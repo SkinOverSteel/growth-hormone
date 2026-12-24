@@ -1,39 +1,65 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CitationFootnote from "../components/CitationFootnote.astro";
-import TierBadge from "../components/TierBadge.astro";
-import TierFootnote from "../components/TierFootnote.astro";
-import { claims, uniqueSources } from "../lib/data";
+import { trials } from "../lib/data";
+import { formatTrialPhase, formatTrialStatus } from "../lib/format";
 
-const items = claims.filter((claim) => claim.topic === "trials");
-const cited = uniqueSources(items.flatMap((claim) => claim.sources));
-const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
+const results = Astro.url.searchParams.get("results");
+const filtered =
+  results === "posted"
+    ? trials.filter((trial) => trial.results_posted)
+    : results === "none"
+      ? trials.filter((trial) => !trial.results_posted)
+      : trials;
 ---
 
 <BaseLayout
   title="Trials"
-  description="Registered growth hormone and IGF-1 trial claims, restated from the data layer."
+  description="Registered growth hormone and IGF-1 trials from ClinicalTrials.gov records."
+  wide
 >
   <h1>Trials</h1>
   <div class="scope-banner">
-    This page renders the <span class="mono">trials</span> claims already in the data. It adds no new
-    statements. Registry status is not a finding about efficacy or safety.
+    Registry status is not a finding about efficacy or safety. Each row is a ClinicalTrials.gov
+    record. Claims about those records are listed on the trial page.
   </div>
-  <div class="claim-prose">
-    {
-      items.map((claim) => (
-        <p>
-          {claim.statement}{" "}
-          {claim.sources.map((id) => (
-            <a href={`#cite-${citeIndex.get(id)}`} class="figure">
-              [{citeIndex.get(id)}]
-            </a>
-          ))}{" "}
-          <TierBadge tier={claim.tier} />
-        </p>
-      ))
-    }
+  <nav class="filter-links" aria-label="Filter trials by posted results">
+    <a href="/trials" aria-current={!results ? "true" : undefined}>All trials ({trials.length})</a>
+    <a href="/trials/results/posted" aria-current={results === "posted" ? "true" : undefined}>
+      has:results ({trials.filter((trial) => trial.results_posted).length})
+    </a>
+    <a href="/trials/results/none" aria-current={results === "none" ? "true" : undefined}>
+      has:no-results ({trials.filter((trial) => !trial.results_posted).length})
+    </a>
+  </nav>
+  <div class="table-wrap">
+    <table class="trials-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Condition</th>
+          <th>Phase</th>
+          <th>Status</th>
+          <th>Enrollment</th>
+          <th>Results posted</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          filtered.map((trial) => (
+            <tr>
+              <td>
+                <a href={`/trials/${trial.id}`}>{trial.title}</a>
+                <div class="muted mono">{trial.id}</div>
+              </td>
+              <td>{trial.condition}</td>
+              <td>{formatTrialPhase(trial.phase)}</td>
+              <td>{formatTrialStatus(trial.status)}</td>
+              <td class="figure">{trial.enrollment}</td>
+              <td>{trial.results_posted ? "Yes" : "No"}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
   </div>
-  <CitationFootnote sources={cited} heading="Citations" />
-  <TierFootnote />
 </BaseLayout>

@@ -285,6 +285,7 @@ kbd {
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
+  margin-bottom: 1rem;
 }
 
 table {
@@ -309,6 +310,11 @@ td {
 
 .products-table td:first-child,
 .products-table td:nth-child(2) {
+  white-space: normal;
+}
+
+.trials-table td:first-child,
+.trials-table td:nth-child(2) {
   white-space: normal;
 }
 
@@ -372,6 +378,10 @@ button,
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.filter-empty {
+  color: var(--muted);
 }
 
 .tier-badge {
@@ -502,6 +512,10 @@ button,
   background: var(--surface);
   padding: 0.4rem 0.6rem;
   z-index: 5;
+}
+
+.privacy-table td:nth-child(2) {
+  overflow-wrap: anywhere;
 }
 
 .theme-toggle {

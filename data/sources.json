@@ -257,5 +257,40 @@
     "publisher": "ClinicalTrials.gov, US National Library of Medicine",
     "url": "https://clinicaltrials.gov/study/NCT00125190",
     "accessed": "2026-12-24"
+  },
+  {
+    "id": "finkelstein-gh-secretion-1972",
+    "title": "Age-related change in the twenty-four-hour spontaneous secretion of growth hormone",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://doi.org/10.1210/jcem-35-5-665",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "celniker-gh-immunoassays-1989",
+    "title": "Variability in the quantitation of circulating growth hormone using commercial immunoassays",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://doi.org/10.1210/jcem-68-2-469",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "daughaday-somatomedin-binding-1980",
+    "title": "Inhibition of access of bound somatomedin to membrane receptor and immunobinding sites: a comparison of radioreceptor and radioimmunoassay of somatomedin in native and acid-ethanol-extracted serum",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://doi.org/10.1210/jcem-51-4-781",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "juul-igf1-1030-1994",
+    "title": "Serum insulin-like growth factor-I in 1030 healthy children, adolescents, and adults: relation to age, sex, stage of puberty, testicular size, and body mass index",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://doi.org/10.1210/jcem.78.3.8126152",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "girard-hplc-somatropin-1999",
+    "title": "Analysis of human growth hormone by hydrophobic interaction HPLC: method development, validation, and comparative selectivity to reversed phase HPLC",
+    "publisher": "Journal of Liquid Chromatography & Related Technologies",
+    "url": "https://doi.org/10.1081/jlc-100101720",
+    "accessed": "2026-12-24"
   }
 ]

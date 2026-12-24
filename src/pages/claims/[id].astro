@@ -40,6 +40,13 @@ const sources = sourcesForIds(claim.sources);
     <span class="muted"> · {formatTopic(claim.topic)}</span>
   </p>
   {claim.limits && <p class="limits">Limits: {claim.limits}</p>}
+  {
+    claim.trial_id && (
+      <p>
+        Trial: <a href={`/trials/${claim.trial_id}`}>{claim.trial_id}</a>
+      </p>
+    )
+  }
 
   <h2>Sources</h2>
   <ul>
