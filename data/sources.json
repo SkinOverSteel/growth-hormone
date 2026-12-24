@@ -173,5 +173,40 @@
     "publisher": "US Food and Drug Administration",
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/019774Orig1s031ltr.pdf",
     "accessed": "2026-12-24"
+  },
+  {
+    "id": "nibsc-98-574",
+    "title": "WHO International Standard: Somatropin, NIBSC 98/574, instructions for use",
+    "publisher": "National Institute for Biological Standards and Control",
+    "url": "https://nibsc.org/documents/ifu/98-574.pdf",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "nibsc-80-505",
+    "title": "WHO International Standard: Growth Hormone, Human, Pituitary, NIBSC 80/505, instructions for use",
+    "publisher": "National Institute for Biological Standards and Control",
+    "url": "https://nibsc.org/documents/ifu/80-505.pdf",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "nibsc-19-166",
+    "title": "WHO International Standard: Insulin-like Growth Factor-I, recombinant, human, 2nd IS, NIBSC 19/166, instructions for use",
+    "publisher": "National Institute for Biological Standards and Control",
+    "url": "https://nibsc.org/documents/ifu/19-166.pdf",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "clemmons-assay-consensus-2011",
+    "title": "Consensus statement on the standardization and evaluation of growth hormone and insulin-like growth factor assays",
+    "publisher": "Clinical Chemistry",
+    "url": "https://doi.org/10.1373/clinchem.2010.150631",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "endocrine-hypopituitarism-2016",
+    "title": "Hormonal replacement in hypopituitarism in adults: an Endocrine Society clinical practice guideline",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://doi.org/10.1210/jc.2016-2118",
+    "accessed": "2026-12-24"
   }
 ]

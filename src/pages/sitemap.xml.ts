@@ -9,6 +9,7 @@ const paths = [
   "/claims",
   "/sources",
   "/molecule",
+  "/assays",
   "/calculators",
   "/calculators/reconstitution",
   "/calculators/igf-1-sds",

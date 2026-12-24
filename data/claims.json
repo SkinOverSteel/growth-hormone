@@ -377,5 +377,243 @@
       "fda-zomacton-name-change-2015"
     ],
     "limits": "June 12, 2015; NDA 019774"
+  },
+  {
+    "id": "gh-is-98-574-use",
+    "topic": "assays",
+    "statement": "WHO International Standard 98/574 is intended to calibrate somatropin potency assays and diagnostic immunoassays for human growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-98-574"
+    ],
+    "limits": "NIBSC instructions for use, version dated 14 November 2025"
+  },
+  {
+    "id": "gh-is-98-574-established",
+    "topic": "assays",
+    "statement": "WHO established 98/574 in 2001 as the second International Standard for somatropin, replacing 88/624.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-98-574"
+    ],
+    "limits": "2001"
+  },
+  {
+    "id": "gh-is-98-574-mass",
+    "topic": "assays",
+    "statement": "NIBSC assigns 98/574 a content of 1.95 mg total somatropin protein per ampoule, including higher molecular weight forms and related impurities.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-98-574"
+    ],
+    "limits": "Per ampoule"
+  },
+  {
+    "id": "gh-is-98-574-iu",
+    "topic": "assays",
+    "statement": "NIBSC assigns 98/574 a specific activity of 3.0 International Units per mg somatropin.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-98-574"
+    ]
+  },
+  {
+    "id": "gh-is-98-574-monomer",
+    "topic": "assays",
+    "statement": "NIBSC states that the monomer percentage of 98/574 is not defined, and that the 1.95 mg ampoule content should be corrected for monomer percentage by the method used in the user's laboratory.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-98-574"
+    ],
+    "limits": "Laboratory-specific monomer assay"
+  },
+  {
+    "id": "gh-is-98-574-mass-units",
+    "topic": "assays",
+    "statement": "NIBSC states that 98/574 is value-assigned in mass units, which supports reporting clinical growth hormone measurements in micrograms per litre.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-98-574"
+    ]
+  },
+  {
+    "id": "gh-is-80-505-unitage",
+    "topic": "assays",
+    "statement": "WHO International Standard 80/505, a pituitary human growth hormone preparation, is assigned 4.4 International Units per ampoule.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-80-505"
+    ],
+    "limits": "Pituitary hGH standard"
+  },
+  {
+    "id": "gh-is-80-505-isoforms",
+    "topic": "assays",
+    "statement": "NIBSC reports that 80/505 showed a predominant 22 kDa growth hormone band and about 5 percent 20 kDa growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-80-505"
+    ],
+    "limits": "Pituitary hGH standard; polyacrylamide gel analysis reported in the instructions for use"
+  },
+  {
+    "id": "igf1-is-19-166-use",
+    "topic": "assays",
+    "statement": "WHO International Standard 19/166 is the primary reference material for calibration of IGF-I immunoassays.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-19-166"
+    ],
+    "limits": "NIBSC instructions for use, version dated 1 December 2025"
+  },
+  {
+    "id": "igf1-is-19-166-replaces",
+    "topic": "assays",
+    "statement": "WHO established 19/166 in October 2020 as the second International Standard for recombinant human IGF-I, replacing 02/254.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-19-166"
+    ],
+    "limits": "October 2020"
+  },
+  {
+    "id": "igf1-is-19-166-content",
+    "topic": "assays",
+    "statement": "NIBSC assigns 19/166 a content of 33.0 micrograms of IGF-I per ampoule.",
+    "tier": "reference",
+    "sources": [
+      "nibsc-19-166"
+    ],
+    "limits": "Per ampoule"
+  },
+  {
+    "id": "gh-circulating-forms",
+    "topic": "assays",
+    "statement": "Circulating growth hormone includes monomers, dimers, and other modified forms, and assays differ in which of those forms they detect.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "gh-antibody-specificity",
+    "topic": "assays",
+    "statement": "Growth hormone assays differ in antibody epitope specificity, so the same sample can yield different results.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "gh-ghbp-interference",
+    "topic": "assays",
+    "statement": "Growth hormone-binding protein can interfere with growth hormone measurements.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "gh-pulsatile",
+    "topic": "assays",
+    "statement": "Growth hormone is secreted in a pulsatile fashion.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "gh-report-mass-units",
+    "topic": "assays",
+    "statement": "The 2011 assay consensus recommends reporting growth hormone results in mass units.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "igf1-igfbp-interference",
+    "topic": "assays",
+    "statement": "IGF-binding proteins may interfere with IGF-I assays.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "igf1-igfbp-falsely-low",
+    "topic": "assays",
+    "statement": "IGF-binding protein interference generally produces falsely low IGF-I values.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "igf1-igfbp-dissociation",
+    "topic": "assays",
+    "statement": "IGF-I assays commonly use a reagent that dissociates IGF-I from binding proteins and then prevents those proteins from reassociating with IGF-I.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "igf1-age-puberty-bmi",
+    "topic": "assays",
+    "statement": "Age, pubertal stage, pregnancy, and extremes of body mass index affect IGF-I concentrations.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "2011 assay consensus"
+  },
+  {
+    "id": "igf1-sex-specific-6-18",
+    "topic": "assays",
+    "statement": "Sex-specific IGF-I reference intervals are required for ages 6 to 18 years.",
+    "tier": "clinical",
+    "sources": [
+      "clemmons-assay-consensus-2011"
+    ],
+    "limits": "Ages 6 to 18 years; 2011 assay consensus"
+  },
+  {
+    "id": "gh-single-measure-adult",
+    "topic": "assays",
+    "statement": "The 2016 Endocrine Society hypopituitarism guideline states that single growth hormone measurements are not helpful when growth hormone deficiency is suspected in adults.",
+    "tier": "clinical",
+    "sources": [
+      "endocrine-hypopituitarism-2016"
+    ],
+    "limits": "Adults; 2016 Endocrine Society guideline"
+  },
+  {
+    "id": "gh-interassay-variability",
+    "topic": "assays",
+    "statement": "The 2016 Endocrine Society hypopituitarism guideline states that growth hormone assays showed large interassay variability.",
+    "tier": "clinical",
+    "sources": [
+      "endocrine-hypopituitarism-2016"
+    ],
+    "limits": "2016 Endocrine Society guideline"
+  },
+  {
+    "id": "gh-same-assay-serial",
+    "topic": "assays",
+    "statement": "The 2016 Endocrine Society hypopituitarism guideline advises using the same assay for serial growth hormone measurements.",
+    "tier": "clinical",
+    "sources": [
+      "endocrine-hypopituitarism-2016"
+    ],
+    "limits": "2016 Endocrine Society guideline"
   }
 ]

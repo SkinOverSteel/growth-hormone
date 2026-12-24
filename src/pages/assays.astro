@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CitationFootnote from "../components/CitationFootnote.astro";
+import TierBadge from "../components/TierBadge.astro";
+import TierFootnote from "../components/TierFootnote.astro";
+import { claims, uniqueSources } from "../lib/data";
+
+const items = claims.filter((claim) => claim.topic === "assays");
+const cited = uniqueSources(items.flatMap((claim) => claim.sources));
+const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
+---
+
+<BaseLayout
+  title="Assays"
+  description="Growth hormone and IGF-1 assay claims, restated from the data layer."
+>
+  <h1>Assays</h1>
+  <div class="scope-banner">
+    This page renders the <span class="mono">assays</span> claims already in the data. It adds no new
+    statements. It does not recommend a laboratory method or a diagnostic cutoff.
+  </div>
+  <div class="claim-prose">
+  {
+    items.map((claim) => (
+      <p>
+        {claim.statement}{" "}
+        {claim.sources.map((id) => (
+          <a href={`#cite-${citeIndex.get(id)}`} class="figure">
+            [{citeIndex.get(id)}]
+          </a>
+        ))}{" "}
+        <TierBadge tier={claim.tier} />
+      </p>
+    ))
+  }
+  </div>
+  <CitationFootnote sources={cited} heading="Citations" />
+  <TierFootnote />
+</BaseLayout>

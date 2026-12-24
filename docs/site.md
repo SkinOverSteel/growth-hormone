@@ -10,6 +10,7 @@ In scope, because they render existing records:
 - Claims
 - Sources
 - Molecule page, which restates the `molecule` claims
+- Assays page, which restates the `assays` claims
 
 Presentational only, with no new data files:
 
