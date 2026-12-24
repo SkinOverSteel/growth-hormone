@@ -294,41 +294,6 @@
     "accessed": "2026-12-24"
   },
   {
-    "id": "maison-gh-cv-risk-2004",
-    "title": "Impact of growth hormone (GH) treatment on cardiovascular risk factors in GH-deficient adults: a metaanalysis of blinded, randomized, placebo-controlled trials",
-    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
-    "url": "https://doi.org/10.1210/jc.2003-030840",
-    "accessed": "2026-12-24"
-  },
-  {
-    "id": "hazem-gh-body-qol-2012",
-    "title": "Body composition and quality of life in adults treated with GH therapy: a systematic review and meta-analysis",
-    "publisher": "European Journal of Endocrinology",
-    "url": "https://doi.org/10.1530/eje-11-0558",
-    "accessed": "2026-12-24"
-  },
-  {
-    "id": "chanson-agh-body-composition-2004",
-    "title": "Growth hormone (GH) replacement therapy in adult-onset GH deficiency: effects on body composition in men and women in a double-blind, randomized, placebo-controlled trial",
-    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
-    "url": "https://doi.org/10.1210/jc.2003-030346",
-    "accessed": "2026-12-24"
-  },
-  {
-    "id": "ezzat-gh-lean-mass-2002",
-    "title": "Gender-specific responses of lean body composition and non-gender-specific cardiac function improvement after GH replacement in GH-deficient adults",
-    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
-    "url": "https://doi.org/10.1210/jc.87.6.2725",
-    "accessed": "2026-12-24"
-  },
-  {
-    "id": "deijen-gh-qol-2005",
-    "title": "Differential effect sizes of growth hormone replacement on quality of life, well-being and health status in growth hormone deficient patients: a meta-analysis",
-    "publisher": "Health and Quality of Life Outcomes",
-    "url": "https://doi.org/10.1186/1477-7525-3-63",
-    "accessed": "2026-12-24"
-  },
-  {
     "id": "chihara-gh-dose-body-2010",
     "title": "Dose-dependent changes in body composition during growth hormone (GH) treatment in Japanese patients with adult GH deficiency: a randomized, placebo-controlled trial",
     "publisher": "Growth Hormone & IGF Research",
@@ -336,10 +301,31 @@
     "accessed": "2026-12-24"
   },
   {
-    "id": "liu-gh-healthy-elderly-2007",
-    "title": "Systematic review: the safety and efficacy of growth hormone in the healthy elderly",
+    "id": "salomon-body-composition-1989",
+    "title": "The effects of treatment with recombinant human growth hormone on body composition and metabolism in adults with growth hormone deficiency",
+    "publisher": "The New England Journal of Medicine",
+    "url": "https://doi.org/10.1056/NEJM198912283212605",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "liu-gh-athletic-2008",
+    "title": "Systematic review: the effects of growth hormone on athletic performance",
     "publisher": "Annals of Internal Medicine",
-    "url": "https://doi.org/10.7326/0003-4819-146-2-200701160-00005",
+    "url": "https://doi.org/10.7326/0003-4819-148-10-200805200-00215",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "endocrine-ghd-guideline-2011",
+    "title": "Evaluation and treatment of adult growth hormone deficiency: an Endocrine Society clinical practice guideline",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://doi.org/10.1210/jc.2011-0179",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "nice-ta64-assessment",
+    "title": "Clinical and cost effectiveness of recombinant human growth hormone (somatropin) in adults: ScHARR assessment report for NICE TA64",
+    "publisher": "School of Health and Related Research, University of Sheffield, for the National Institute for Health and Care Excellence",
+    "url": "https://www.nice.org.uk/guidance/ta64/documents/clinical-and-cost-effectiveness-of-recombinant-human-growth-hormone-somatropin-in-adults-report-by-a-consortium-from-the-school-of-health-and-related-research-scharr-university-of-sheffield2",
     "accessed": "2026-12-24"
   }
 ]
