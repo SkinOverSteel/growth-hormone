@@ -1,17 +1,19 @@
 @import "tailwindcss";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
+@import "@fontsource/newsreader/500.css";
 
 :root {
   color-scheme: dark;
-  --bg: #101214;
-  --fg: #e8eaed;
-  --muted: #9aa3ad;
-  --accent: #0e7490;
-  --accent-fg: #e8eaed;
+  --bg: #17141a;
+  --fg: #efecf0;
+  --muted: #a69fab;
+  --accent: #f093a9;
+  --accent-fg: #17141a;
   --border: color-mix(in srgb, var(--fg) 8%, transparent);
-  --surface: #16191c;
+  --surface: #201c24;
   --font-ui: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: Newsreader, Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --measure: 68ch;
   --page: 720px;
@@ -32,10 +34,10 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
-    --bg: #f6f5f2;
-    --fg: #1b1d1f;
-    --muted: #5c656e;
-    --accent: #0e7490;
+    --bg: #f8f8fa;
+    --fg: #17181c;
+    --muted: #5e5f69;
+    --accent: #8a1c3b;
     --accent-fg: #ffffff;
     --border: color-mix(in srgb, var(--fg) 8%, transparent);
     --surface: #ffffff;
@@ -56,10 +58,10 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f5f2;
-  --fg: #1b1d1f;
-  --muted: #5c656e;
-  --accent: #0e7490;
+  --bg: #f8f8fa;
+  --fg: #17181c;
+  --muted: #5e5f69;
+  --accent: #8a1c3b;
   --accent-fg: #ffffff;
   --border: color-mix(in srgb, var(--fg) 8%, transparent);
   --surface: #ffffff;
@@ -79,13 +81,13 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101214;
-  --fg: #e8eaed;
-  --muted: #9aa3ad;
-  --accent: #0e7490;
-  --accent-fg: #e8eaed;
+  --bg: #17141a;
+  --fg: #efecf0;
+  --muted: #a69fab;
+  --accent: #f093a9;
+  --accent-fg: #17141a;
   --border: color-mix(in srgb, var(--fg) 8%, transparent);
-  --surface: #16191c;
+  --surface: #201c24;
   --tier-reference-bg: #12343c;
   --tier-reference-fg: #9ad4e0;
   --tier-reference-border: #0e7490;
@@ -150,23 +152,24 @@ a:hover {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 2.1rem;
   margin: 0 0 0.75rem;
 }
 
 h2 {
-  font-size: 1.2rem;
+  font-size: 1.45rem;
   margin: 2rem 0 0.75rem;
 }
 
 h3 {
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   margin: 1.5rem 0 0.5rem;
 }
 
@@ -264,11 +267,24 @@ kbd {
   color: var(--accent);
 }
 
-.brand {
+.nav .brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
   font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
   margin-right: auto;
-  color: var(--fg);
-  text-decoration: none;
+}
+
+.brand sup {
+  position: relative;
+  top: -0.72em;
+  margin-left: 0.1em;
+  font-size: 0.5em;
+  line-height: 0;
+  vertical-align: baseline;
+  color: var(--accent);
 }
 
 .stack {
