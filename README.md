@@ -13,6 +13,7 @@ This repository holds the data behind [growth-hormone.com](https://growth-hormon
 | [`data/trials.json`](data/trials.json) | Registered trial records, each pointing at a ClinicalTrials.gov source |
 | [`data/sources.json`](data/sources.json) | Every source cited by the data files |
 | [`docs/methodology.md`](docs/methodology.md) | Evidence tiers, source rules, and what a record does not mean |
+| [`docs/privacy.md`](docs/privacy.md) | What the site measures, what it stores in the browser, and what it does not collect |
 | [`scripts/validate.mjs`](scripts/validate.mjs) | Checks that every record is complete and properly sourced |
 | [`src/`](src/) | Static site that renders the data layer |
 

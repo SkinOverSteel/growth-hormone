@@ -91,7 +91,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       s: fields.s?.value ?? "",
     };
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const empty = !payload.value && !payload.mean && !payload.sd && !payload.l && !payload.m && !payload.s;
+      if (empty) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       /* ignore */
     }

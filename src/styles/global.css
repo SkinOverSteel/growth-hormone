@@ -281,6 +281,7 @@ kbd {
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
+  margin-bottom: 1rem;
 }
 
 table {
@@ -500,6 +501,10 @@ button,
   background: var(--surface);
   padding: 0.4rem 0.6rem;
   z-index: 5;
+}
+
+.privacy-table td:nth-child(2) {
+  overflow-wrap: anywhere;
 }
 
 .theme-toggle {

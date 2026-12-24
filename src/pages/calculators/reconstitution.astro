@@ -95,7 +95,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       syringeUnitsPerMl: fields.syringeUnitsPerMl?.value ?? "100",
     };
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const empty = !payload.amount && !payload.diluentMl && !payload.drawAmount;
+      if (empty) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       /* ignore quota or private-mode failures */
     }
