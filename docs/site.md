@@ -9,14 +9,14 @@ In scope, because they render existing records:
 - Products, including discontinued and historical records
 - Claims
 - Sources
-- Molecule page, which restates the three `molecule` claims
+- Molecule page, which restates the `molecule` claims
 
 Presentational only, with no new data files:
 
 - Reconstitution calculator
 - IGF-1 SDS calculator
 
-These two pages do unit conversion and arithmetic. They keep no records, cite no sources, and recommend no amounts. Dosing protocols, vendors, prices, and sourcing stay out of scope. If the calculators are unwanted, delete `src/pages/calculators/`, `src/lib/calculators.ts`, and `tests/calculators.test.ts`, and remove the nav link.
+These two pages do unit conversion and arithmetic. They keep no records, cite no sources, and recommend no amounts. The reconstitution calculator converts IU amounts with `SOMATROPIN_IU_PER_MG = 3` and warns when a draw is below 0.02 mL. The IGF-1 calculator uses laboratory-supplied mean and SD, or L, M, and S. This site does not supply reference ranges or interpolated means. Dosing protocols, vendors, prices, and sourcing stay out of scope. If the calculators are unwanted, delete `src/pages/calculators/`, `src/lib/calculators.ts`, and `tests/calculators.test.ts`, and remove the nav link.
 
 Protocol, risk, and vendor pages are not part of this milestone.
 
@@ -29,3 +29,7 @@ This repository includes Pages config and does not deploy.
 | Build command | `npm run build` |
 | Output directory | `dist` |
 | Node | 20 or later |
+
+Retired claim ids redirect with `public/_redirects`. The live host also reads the same map from `vercel.json`.
+
+The build writes `sitemap.xml` from the route set. `robots.txt` points at `https://growth-hormone.com/sitemap.xml`.

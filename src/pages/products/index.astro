@@ -2,11 +2,24 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductRow from "../../components/ProductRow.astro";
 import { productsByStatus } from "../../lib/data";
+import { SITE } from "../../lib/seo";
 
 const products = productsByStatus();
 ---
 
-<BaseLayout title="Products" wide>
+<BaseLayout
+  title="Products"
+  description="US growth hormone products, including discontinued and historical records."
+  wide
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Growth hormone products",
+    description: "US growth hormone products, including discontinued and historical records.",
+    url: `${SITE}/products`,
+    creator: { "@type": "Organization", name: "growth-hormone" },
+  }}
+>
   <h1>Products</h1>
   <p>
     US growth hormone products in the current data set, including discontinued and historical
@@ -22,7 +35,8 @@ const products = productsByStatus();
           <th>Class</th>
           <th>Labeler</th>
           <th>Status</th>
-          <th>Year</th>
+          <th>Approved</th>
+          <th>Label year</th>
           <th>Source</th>
         </tr>
       </thead>
@@ -32,8 +46,9 @@ const products = productsByStatus();
     </table>
   </div>
   <p class="muted" style="margin-top: 1rem">
-    <span class="mono">label_initial_us_approval</span> is the label year when a label is the
-    source, not the approval date. Several competing somatropin brands therefore share 1987. The
-    year is shown as — when this data set has no label year for the product.
+    Approved is the regulator approval date when a source in this data set states one, or
+    <span class="mono">pre-1982</span> when FDA gives only that phrase. Label year is the year
+    printed on a label in this data set. Several somatropin labels share 1987 because that year
+    refers to the active ingredient, not the brand. An em dash means the value is not recorded here.
   </p>
 </BaseLayout>

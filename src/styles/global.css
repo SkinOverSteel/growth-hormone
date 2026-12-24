@@ -365,6 +365,9 @@ button,
 
 .filter-links a[aria-current="true"] {
   font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .tier-badge {

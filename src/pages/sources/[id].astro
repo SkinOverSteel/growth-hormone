@@ -18,7 +18,7 @@ const citingClaims = claimsCitingSource(source.id);
 const citingProducts = productsCitingSource(source.id);
 ---
 
-<BaseLayout title={source.id}>
+<BaseLayout title={source.id} description={source.title}>
   <p class="muted"><a href="/sources">Sources</a></p>
   <h1>{source.title}</h1>
   <p class="mono">{source.id}</p>

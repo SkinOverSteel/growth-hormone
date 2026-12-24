@@ -2,36 +2,55 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Reconstitution calculator">
+<BaseLayout
+  title="Reconstitution calculator"
+  description="Convert a vial amount and diluent volume into concentration and draw volume."
+>
   <p class="muted"><a href="/calculators">Calculators</a></p>
   <h1>Reconstitution</h1>
   <div class="scope-banner">
     Presentational only. Pure client-side math. No records, no sourcing, no recommended amounts.
-    This is not a dosing protocol.
+    This is not a dosing protocol. Somatropin conversion uses 3 IU per mg.
   </div>
-  <form class="calc-grid" data-reconstitution>
+  <div class="calc-grid" data-reconstitution>
     <label>
       Amount in the vial
-      <input class="figure" name="amount" type="number" min="0" step="any" required />
+      <input class="figure" id="recon-amount" name="amount" type="number" min="0" step="any" />
+    </label>
+    <label>
+      Amount unit
+      <select id="recon-amount-unit" name="amountUnit">
+        <option value="mg">mg</option>
+        <option value="iu">IU</option>
+      </select>
     </label>
     <label>
       Diluent volume (mL)
-      <input class="figure" name="diluentMl" type="number" min="0" step="any" required />
+      <input class="figure" id="recon-diluent" name="diluentMl" type="number" min="0" step="any" />
     </label>
     <label>
       Amount to draw
-      <input class="figure" name="drawAmount" type="number" min="0" step="any" required />
+      <input class="figure" id="recon-draw" name="drawAmount" type="number" min="0" step="any" />
+    </label>
+    <label>
+      Draw unit
+      <select id="recon-draw-unit" name="drawUnit">
+        <option value="mg">mg</option>
+        <option value="iu">IU</option>
+      </select>
     </label>
     <label>
       Syringe scale (units per mL)
-      <input class="figure" name="syringeUnitsPerMl" type="number" min="0" step="any" value="100" required />
+      <input class="figure" id="recon-syringe" name="syringeUnitsPerMl" type="number" min="0" step="any" value="100" />
     </label>
-    <button type="submit">Calculate</button>
-  </form>
-  <div class="result" data-reconstitution-result hidden>
-    <p>Concentration: <span class="figure" data-concentration></span> per mL</p>
-    <p>Draw volume: <span class="figure" data-volume></span> mL</p>
-    <p>Syringe units: <span class="figure" data-units></span></p>
+    <button type="button" data-reconstitution-reset>Reset</button>
+  </div>
+  <div class="result" data-reconstitution-result aria-live="polite">
+    <p>Concentration: <span class="figure" data-concentration>—</span> mg/mL</p>
+    <p>Concentration: <span class="figure" data-concentration-iu>—</span> IU/mL</p>
+    <p>Draw volume: <span class="figure" data-volume>—</span> mL</p>
+    <p>Syringe units: <span class="figure" data-units>—</span></p>
+    <p class="muted" data-small-draw hidden>Draw volume is below 0.02 mL.</p>
   </div>
   <p class="muted" data-reconstitution-error hidden></p>
   <noscript>
@@ -40,35 +59,116 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <script>
-  import { formatFigure, reconstitution } from "../../lib/calculators";
+  import { formatFigure, reconstitution, type AmountUnit } from "../../lib/calculators";
 
-  const form = document.querySelector<HTMLFormElement>("[data-reconstitution]");
+  const STORAGE_KEY = "gh-reconstitution";
+  const root = document.querySelector<HTMLElement>("[data-reconstitution]");
   const result = document.querySelector<HTMLElement>("[data-reconstitution-result]");
   const error = document.querySelector<HTMLElement>("[data-reconstitution-error]");
+  const reset = document.querySelector<HTMLButtonElement>("[data-reconstitution-reset]");
 
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
+  const fields = {
+    amount: document.querySelector<HTMLInputElement>("#recon-amount"),
+    amountUnit: document.querySelector<HTMLSelectElement>("#recon-amount-unit"),
+    diluentMl: document.querySelector<HTMLInputElement>("#recon-diluent"),
+    drawAmount: document.querySelector<HTMLInputElement>("#recon-draw"),
+    drawUnit: document.querySelector<HTMLSelectElement>("#recon-draw-unit"),
+    syringeUnitsPerMl: document.querySelector<HTMLInputElement>("#recon-syringe"),
+  };
+
+  function unit(value: string | undefined): AmountUnit {
+    return value === "iu" ? "iu" : "mg";
+  }
+
+  function persist() {
+    const payload = {
+      amount: fields.amount?.value ?? "",
+      amountUnit: fields.amountUnit?.value ?? "mg",
+      diluentMl: fields.diluentMl?.value ?? "",
+      drawAmount: fields.drawAmount?.value ?? "",
+      drawUnit: fields.drawUnit?.value ?? "mg",
+      syringeUnitsPerMl: fields.syringeUnitsPerMl?.value ?? "100",
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      /* ignore quota or private-mode failures */
+    }
+  }
+
+  function restore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const stored = JSON.parse(raw) as Record<string, string>;
+      if (fields.amount && stored.amount != null) fields.amount.value = stored.amount;
+      if (fields.amountUnit && stored.amountUnit) fields.amountUnit.value = stored.amountUnit;
+      if (fields.diluentMl && stored.diluentMl != null) fields.diluentMl.value = stored.diluentMl;
+      if (fields.drawAmount && stored.drawAmount != null) fields.drawAmount.value = stored.drawAmount;
+      if (fields.drawUnit && stored.drawUnit) fields.drawUnit.value = stored.drawUnit;
+      if (fields.syringeUnitsPerMl && stored.syringeUnitsPerMl != null) {
+        fields.syringeUnitsPerMl.value = stored.syringeUnitsPerMl;
+      }
+    } catch {
+      /* ignore malformed storage */
+    }
+  }
+
+  function setText(selector: string, value: string) {
+    const node = result?.querySelector(selector);
+    if (node) node.textContent = value;
+  }
+
+  function calculate() {
     if (!result || !error) return;
-    const data = new FormData(form);
+    persist();
     try {
       const output = reconstitution({
-        amount: Number(data.get("amount")),
-        diluentMl: Number(data.get("diluentMl")),
-        drawAmount: Number(data.get("drawAmount")),
-        syringeUnitsPerMl: Number(data.get("syringeUnitsPerMl")),
+        amount: Number(fields.amount?.value),
+        amountUnit: unit(fields.amountUnit?.value),
+        diluentMl: Number(fields.diluentMl?.value),
+        drawAmount: Number(fields.drawAmount?.value),
+        drawUnit: unit(fields.drawUnit?.value),
+        syringeUnitsPerMl: Number(fields.syringeUnitsPerMl?.value),
       });
-      result.hidden = false;
       error.hidden = true;
-      const concentration = result.querySelector("[data-concentration]");
-      const volume = result.querySelector("[data-volume]");
-      const units = result.querySelector("[data-units]");
-      if (concentration) concentration.textContent = formatFigure(output.concentrationPerMl);
-      if (volume) volume.textContent = formatFigure(output.drawVolumeMl);
-      if (units) units.textContent = formatFigure(output.syringeUnits);
+      setText("[data-concentration]", formatFigure(output.concentrationPerMl));
+      setText("[data-concentration-iu]", formatFigure(output.concentrationIuPerMl));
+      setText("[data-volume]", formatFigure(output.drawVolumeMl));
+      setText("[data-units]", formatFigure(output.syringeUnits));
+      const warning = result.querySelector<HTMLElement>("[data-small-draw]");
+      if (warning) warning.hidden = !output.smallDraw;
     } catch (err) {
-      result.hidden = true;
-      error.hidden = false;
-      error.textContent = err instanceof Error ? err.message : "Could not calculate.";
+      setText("[data-concentration]", "—");
+      setText("[data-concentration-iu]", "—");
+      setText("[data-volume]", "—");
+      setText("[data-units]", "—");
+      const warning = result.querySelector<HTMLElement>("[data-small-draw]");
+      if (warning) warning.hidden = true;
+      const incomplete = [fields.amount, fields.diluentMl, fields.drawAmount, fields.syringeUnitsPerMl].some(
+        (field) => !field?.value,
+      );
+      error.hidden = incomplete;
+      error.textContent = incomplete ? "" : err instanceof Error ? err.message : "Could not calculate.";
     }
+  }
+
+  restore();
+  calculate();
+  root?.addEventListener("input", calculate);
+  root?.addEventListener("change", calculate);
+  reset?.addEventListener("click", () => {
+    if (fields.amount) fields.amount.value = "";
+    if (fields.amountUnit) fields.amountUnit.value = "mg";
+    if (fields.diluentMl) fields.diluentMl.value = "";
+    if (fields.drawAmount) fields.drawAmount.value = "";
+    if (fields.drawUnit) fields.drawUnit.value = "mg";
+    if (fields.syringeUnitsPerMl) fields.syringeUnitsPerMl.value = "100";
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+    calculate();
   });
 </script>

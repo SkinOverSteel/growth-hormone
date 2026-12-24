@@ -13,8 +13,10 @@ import {
 } from "../src/lib/data";
 import {
   CLAIM_FIELDS,
+  CLAIM_OPTIONAL_FIELDS,
   CLASSES,
   PRODUCT_FIELDS,
+  PRODUCT_OPTIONAL_FIELDS,
   SOURCE_FIELDS,
   STATUSES,
   TIERS,
@@ -39,22 +41,37 @@ describe("validator alignment", () => {
   it("lists the same record fields the validator requires", () => {
     for (const field of SOURCE_FIELDS) expect(validator).toContain(field);
     for (const field of PRODUCT_FIELDS) expect(validator).toContain(field);
+    for (const field of PRODUCT_OPTIONAL_FIELDS) expect(validator).toContain(field);
     for (const field of CLAIM_FIELDS) expect(validator).toContain(field);
+    for (const field of CLAIM_OPTIONAL_FIELDS) expect(validator).toContain(field);
   });
 });
 
 describe("records", () => {
-  it("keeps source, product, and claim keys identical to the typed field lists", () => {
+  it("keeps source, product, and claim keys aligned with the typed field lists", () => {
     for (const source of sources) expect(Object.keys(source).sort()).toEqual([...SOURCE_FIELDS].sort());
-    for (const product of products) expect(Object.keys(product).sort()).toEqual([...PRODUCT_FIELDS].sort());
-    for (const claim of claims) expect(Object.keys(claim).sort()).toEqual([...CLAIM_FIELDS].sort());
+    for (const product of products) {
+      const keys = Object.keys(product);
+      for (const field of PRODUCT_FIELDS) expect(keys).toContain(field);
+      for (const key of keys) {
+        expect([...PRODUCT_FIELDS, ...PRODUCT_OPTIONAL_FIELDS]).toContain(key);
+      }
+    }
+    for (const claim of claims) {
+      const keys = Object.keys(claim);
+      for (const field of CLAIM_FIELDS) expect(keys).toContain(field);
+      for (const key of keys) {
+        expect([...CLAIM_FIELDS, ...CLAIM_OPTIONAL_FIELDS]).toContain(key);
+      }
+    }
   });
 });
 
 describe("joins", () => {
   it("finds claims and products that cite a source", () => {
     expect(claimsCitingSource("uniprot-p01241").map((claim) => claim.id)).toEqual([
-      "gh1-precursor-length",
+      "gh1-precursor-217",
+      "gh1-mature-191",
       "gh1-disulfides",
       "gh1-20kda-isoform",
     ]);
@@ -67,8 +84,13 @@ describe("joins", () => {
     expect(claimsForProduct(serostim!).map((claim) => claim.id)).toEqual(["serostim-indication"]);
   });
 
-  it("returns the three molecule claims", () => {
-    expect(moleculeClaims()).toHaveLength(3);
+  it("returns the molecule claims", () => {
+    expect(moleculeClaims().map((claim) => claim.id)).toEqual([
+      "gh1-precursor-217",
+      "gh1-mature-191",
+      "gh1-disulfides",
+      "gh1-20kda-isoform",
+    ]);
   });
 
   it("filters claims by topic and tier", () => {
@@ -84,7 +106,9 @@ describe("joins", () => {
     expect(products.filter((product) => product.class === "pituitary").map((product) => product.id)).toEqual(
       ["asellacrin", "crescormon", "nhpp-pituitary-hgh"],
     );
-    expect(products.find((product) => product.id === "asellacrin")?.label_initial_us_approval).toBeNull();
+    expect(products.find((product) => product.id === "asellacrin")?.label_year).toBeNull();
+    expect(products.find((product) => product.id === "asellacrin")?.approval_date).toBe("pre-1982");
+    expect(products.find((product) => product.id === "protropin")?.approval_date).toBe("1985-10-17");
   });
 
   it("sorts products by status, then brand", () => {

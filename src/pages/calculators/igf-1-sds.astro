@@ -2,49 +2,52 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="IGF-1 SDS calculator">
+<BaseLayout
+  title="IGF-1 SDS calculator"
+  description="Compute an IGF-1 standard deviation score from a measured value and laboratory reference parameters."
+>
   <p class="muted"><a href="/calculators">Calculators</a></p>
   <h1>IGF-1 SDS</h1>
   <div class="scope-banner">
     Presentational only. Pure client-side math. No records, no sourcing. This site does not supply
-    reference ranges. Enter the parameters printed by the reporting laboratory.
+    reference ranges or interpolated means. Enter the parameters printed by the reporting laboratory.
   </div>
-  <form class="calc-grid" data-igf>
+  <div class="calc-grid" data-igf>
     <label>
       Method
-      <select name="method">
+      <select id="igf-method" name="method">
         <option value="z">Z-score: (value − mean) / SD</option>
         <option value="lms">LMS</option>
       </select>
     </label>
     <label>
       Measured IGF-1
-      <input class="figure" name="value" type="number" step="any" required />
+      <input class="figure" id="igf-value" name="value" type="number" step="any" />
     </label>
     <label data-z>
       Mean
-      <input class="figure" name="mean" type="number" step="any" />
+      <input class="figure" id="igf-mean" name="mean" type="number" step="any" />
     </label>
     <label data-z>
       SD
-      <input class="figure" name="sd" type="number" step="any" />
+      <input class="figure" id="igf-sd" name="sd" type="number" step="any" />
     </label>
     <label data-lms hidden>
       L
-      <input class="figure" name="l" type="number" step="any" />
+      <input class="figure" id="igf-l" name="l" type="number" step="any" />
     </label>
     <label data-lms hidden>
       M
-      <input class="figure" name="m" type="number" step="any" />
+      <input class="figure" id="igf-m" name="m" type="number" step="any" />
     </label>
     <label data-lms hidden>
       S
-      <input class="figure" name="s" type="number" step="any" />
+      <input class="figure" id="igf-s" name="s" type="number" step="any" />
     </label>
-    <button type="submit">Calculate</button>
-  </form>
-  <div class="result" data-igf-result hidden>
-    <p>SDS: <span class="figure" data-sds></span></p>
+    <button type="button" data-igf-reset>Reset</button>
+  </div>
+  <div class="result" data-igf-result aria-live="polite">
+    <p>SDS: <span class="figure" data-sds>—</span></p>
   </div>
   <p class="muted" data-igf-error hidden></p>
   <noscript>
@@ -55,48 +58,106 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 <script>
   import { formatFigure, lmsSds, zScoreSds } from "../../lib/calculators";
 
-  const form = document.querySelector<HTMLFormElement>("[data-igf]");
+  const STORAGE_KEY = "gh-igf-sds";
+  const root = document.querySelector<HTMLElement>("[data-igf]");
   const result = document.querySelector<HTMLElement>("[data-igf-result]");
   const error = document.querySelector<HTMLElement>("[data-igf-error]");
-  const methodField = form?.elements.namedItem("method");
-  const method = methodField instanceof HTMLSelectElement ? methodField : null;
+  const reset = document.querySelector<HTMLButtonElement>("[data-igf-reset]");
+  const method = document.querySelector<HTMLSelectElement>("#igf-method");
+  const fields = {
+    value: document.querySelector<HTMLInputElement>("#igf-value"),
+    mean: document.querySelector<HTMLInputElement>("#igf-mean"),
+    sd: document.querySelector<HTMLInputElement>("#igf-sd"),
+    l: document.querySelector<HTMLInputElement>("#igf-l"),
+    m: document.querySelector<HTMLInputElement>("#igf-m"),
+    s: document.querySelector<HTMLInputElement>("#igf-s"),
+  };
 
-  function syncMethod() {
-    if (!method || !form) return;
-    const lms = method.value === "lms";
-    for (const node of form.querySelectorAll<HTMLElement>("[data-z]")) node.hidden = lms;
-    for (const node of form.querySelectorAll<HTMLElement>("[data-lms]")) node.hidden = !lms;
+  function persist() {
+    const payload = {
+      method: method?.value ?? "z",
+      value: fields.value?.value ?? "",
+      mean: fields.mean?.value ?? "",
+      sd: fields.sd?.value ?? "",
+      l: fields.l?.value ?? "",
+      m: fields.m?.value ?? "",
+      s: fields.s?.value ?? "",
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      /* ignore */
+    }
   }
 
-  method?.addEventListener("change", syncMethod);
-  syncMethod();
+  function restore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const stored = JSON.parse(raw) as Record<string, string>;
+      if (method && stored.method) method.value = stored.method;
+      for (const [key, field] of Object.entries(fields)) {
+        if (field && stored[key] != null) field.value = stored[key];
+      }
+    } catch {
+      /* ignore */
+    }
+  }
 
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
+  function syncMethod() {
+    if (!method || !root) return;
+    const lms = method.value === "lms";
+    for (const node of root.querySelectorAll<HTMLElement>("[data-z]")) node.hidden = lms;
+    for (const node of root.querySelectorAll<HTMLElement>("[data-lms]")) node.hidden = !lms;
+  }
+
+  function calculate() {
     if (!result || !error || !method) return;
-    const data = new FormData(form);
+    persist();
+    syncMethod();
+    const target = result.querySelector("[data-sds]");
     try {
       const sds =
         method.value === "lms"
           ? lmsSds({
-              value: Number(data.get("value")),
-              l: Number(data.get("l")),
-              m: Number(data.get("m")),
-              s: Number(data.get("s")),
+              value: Number(fields.value?.value),
+              l: Number(fields.l?.value),
+              m: Number(fields.m?.value),
+              s: Number(fields.s?.value),
             })
           : zScoreSds({
-              value: Number(data.get("value")),
-              mean: Number(data.get("mean")),
-              sd: Number(data.get("sd")),
+              value: Number(fields.value?.value),
+              mean: Number(fields.mean?.value),
+              sd: Number(fields.sd?.value),
             });
-      result.hidden = false;
       error.hidden = true;
-      const target = result.querySelector("[data-sds]");
       if (target) target.textContent = formatFigure(sds);
     } catch (err) {
-      result.hidden = true;
-      error.hidden = false;
-      error.textContent = err instanceof Error ? err.message : "Could not calculate.";
+      if (target) target.textContent = "—";
+      const needed =
+        method.value === "lms"
+          ? [fields.value, fields.l, fields.m, fields.s]
+          : [fields.value, fields.mean, fields.sd];
+      const incomplete = needed.some((field) => !field?.value);
+      error.hidden = incomplete;
+      error.textContent = incomplete ? "" : err instanceof Error ? err.message : "Could not calculate.";
     }
+  }
+
+  restore();
+  calculate();
+  root?.addEventListener("input", calculate);
+  root?.addEventListener("change", calculate);
+  reset?.addEventListener("click", () => {
+    if (method) method.value = "z";
+    for (const field of Object.values(fields)) {
+      if (field) field.value = "";
+    }
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+    calculate();
   });
 </script>

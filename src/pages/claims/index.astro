@@ -3,11 +3,29 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClaimsBrowser from "../../components/ClaimsBrowser.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
 import { claims } from "../../lib/data";
+import { SITE } from "../../lib/seo";
+
+const topic = Astro.url.searchParams.get("topic") ?? "";
+const tier = Astro.url.searchParams.get("tier") ?? "";
+const search = Astro.url.search;
 ---
 
-<BaseLayout title="Claims">
+<BaseLayout
+  title="Claims"
+  description="Individual growth hormone claims, each with an evidence tier and sources."
+  canonicalPath="/claims"
+  canonicalSearch={search}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Growth hormone claims",
+    description: "Individual statements about human growth hormone, each with an evidence tier and sources.",
+    url: `${SITE}/claims`,
+    creator: { "@type": "Organization", name: "growth-hormone" },
+  }}
+>
   <h1>Claims</h1>
-  <p>Each statement has one evidence tier and at least one source. Limits are stated in the claim.</p>
-  <ClaimsBrowser claims={claims} topic="" tier="" />
+  <p>Each statement has one evidence tier and at least one source. A limits line appears only when the claim carries one.</p>
+  <ClaimsBrowser claims={claims} topic={topic as never} tier={tier as never} />
   <TierFootnote />
 </BaseLayout>

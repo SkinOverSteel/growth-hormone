@@ -20,7 +20,10 @@ const { topic, tier } = Astro.props as { topic: Topic; tier: Tier };
 const filtered = filterClaims(claims, { topic, tier });
 ---
 
-<BaseLayout title={`Claims · ${formatTopic(topic)} · ${TIER_LABELS[tier]}`}>
+<BaseLayout
+  title={`Claims · ${formatTopic(topic)} · ${TIER_LABELS[tier]}`}
+  description={`Growth hormone claims filtered to topic ${formatTopic(topic)} and the ${TIER_LABELS[tier]} tier.`}
+>
   <h1>Claims</h1>
   <p>
     Filtered to topic {formatTopic(topic)} and tier {TIER_LABELS[tier]}.

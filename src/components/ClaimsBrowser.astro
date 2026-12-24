@@ -1,7 +1,7 @@
 ---
 import type { Claim, Tier, Topic } from "../types/data";
 import { TIERS, TOPICS } from "../types/data";
-import { claimsFilterPath } from "../lib/data";
+import { claims as allClaims, claimsFilterPath } from "../lib/data";
 import { formatTopic } from "../lib/format";
 import { TIER_LABELS } from "../lib/tiers";
 import ClaimCard from "./ClaimCard.astro";
@@ -14,72 +14,75 @@ interface Props {
 }
 
 const { claims, topic, tier } = Astro.props;
+const unfiltered = !topic && !tier;
+const topicCounts = Object.fromEntries(
+  TOPICS.map((value) => [value, allClaims.filter((claim) => claim.topic === value).length]),
+);
+const tierCounts = Object.fromEntries(
+  TIERS.map((value) => [value, allClaims.filter((claim) => claim.tier === value).length]),
+);
+const grouped = TOPICS.map((value) => ({
+  topic: value,
+  claims: claims.filter((claim) => claim.topic === value),
+})).filter((group) => group.claims.length > 0);
 ---
 
-<form class="filters" method="get" action="/claims" data-claims-filter>
-  <label>
-    Topic
-    <select name="topic">
-      <option value="">All topics</option>
-      {
-        TOPICS.map((value) => (
-          <option value={value} selected={topic === value}>
-            {formatTopic(value)}
-          </option>
-        ))
-      }
-    </select>
-  </label>
-  <label>
-    Tier
-    <select name="tier">
-      <option value="">All tiers</option>
-      {
-        TIERS.map((value) => (
-          <option value={value} selected={tier === value}>
-            {TIER_LABELS[value]}
-          </option>
-        ))
-      }
-    </select>
-  </label>
-  <button type="submit">Filter</button>
-</form>
-<noscript>
-  <p class="muted">JavaScript is off. Use the filter links to open a pre-rendered list.</p>
-</noscript>
-
 <nav class="filter-links" aria-label="Filter claims">
-  <a href="/claims" aria-current={!topic && !tier ? "true" : undefined}>All claims</a>
+  <a href="/claims" aria-current={!topic && !tier ? "true" : undefined}>All claims ({allClaims.length})</a>
   {
     TOPICS.map((value) => (
-      <a href={claimsFilterPath(value, tier)} aria-current={topic === value ? "true" : undefined}>
-        {formatTopic(value)}
+      <a
+        href={claimsFilterPath(value, tier)}
+        data-filter-topic={value}
+        aria-current={topic === value ? "true" : undefined}
+      >
+        {formatTopic(value)} ({topicCounts[value]})
       </a>
     ))
   }
   {
     TIERS.map((value) => (
-      <a href={claimsFilterPath(topic, value)} aria-current={tier === value ? "true" : undefined}>
-        {TIER_LABELS[value]}
+      <a
+        href={claimsFilterPath(topic, value)}
+        data-filter-tier={value}
+        aria-current={tier === value ? "true" : undefined}
+      >
+        {TIER_LABELS[value]} ({tierCounts[value]})
       </a>
     ))
   }
 </nav>
 
-<p class="muted">
-  Filters use the URL. With JavaScript, <span class="mono">/claims?topic=</span> and
-  <span class="mono">tier=</span> apply on this page. Without JavaScript, use the filter links, which
-  open a pre-rendered list.
+<p class="muted" data-claims-count>
+  Showing {claims.length} of {allClaims.length} claims.
 </p>
 
 <div class="stack" data-claims-list>
   {
     claims.length === 0 ? (
-      <EmptyState
-        title="No claims match these filters"
-        message="Clear the topic or tier filter to see the full list."
-      />
+      <div data-filter-empty>
+        <EmptyState
+          title="No claims match these filters"
+          message="No claim in the current data set matches this topic and tier."
+        />
+        <p><a href="/claims">Clear filters</a></p>
+      </div>
+    ) : unfiltered ? (
+      grouped.map((group) => (
+        <section data-claim-group={group.topic}>
+          <h2>
+            {formatTopic(group.topic)}
+            <span class="muted"> · {group.claims.length}</span>
+          </h2>
+          <div class="stack">
+            {group.claims.map((claim) => (
+              <div data-claim data-topic={claim.topic} data-tier={claim.tier}>
+                <ClaimCard claim={claim} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
     ) : (
       claims.map((claim) => (
         <div data-claim data-topic={claim.topic} data-tier={claim.tier}>
@@ -91,20 +94,72 @@ const { claims, topic, tier } = Astro.props;
 </div>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>("[data-claims-filter]");
   const list = document.querySelector("[data-claims-list]");
+  const count = document.querySelector("[data-claims-count]");
+
+  function setCanonical(topic: string, tier: string) {
+    const params = new URLSearchParams();
+    if (topic) params.set("topic", topic);
+    if (tier) params.set("tier", tier);
+    const query = params.toString();
+    const href = query ? `https://growth-hormone.com/claims?${query}` : "https://growth-hormone.com/claims";
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (canonical) canonical.setAttribute("href", href);
+    if (ogUrl) ogUrl.setAttribute("content", href);
+  }
+
+  function queryHref(topic: string, tier: string): string {
+    const params = new URLSearchParams();
+    if (topic) params.set("topic", topic);
+    if (tier) params.set("tier", tier);
+    const query = params.toString();
+    return query ? `/claims?${query}` : "/claims";
+  }
+
+  function currentFilters(): { topic: string; tier: string } {
+    const params = new URLSearchParams(window.location.search);
+    const path = window.location.pathname.replace(/\/$/, "");
+    const topicMatch = path.match(/^\/claims\/topic\/([^/]+)/);
+    const tierMatch = path.match(/\/tier\/([^/]+)$/) ?? path.match(/^\/claims\/tier\/([^/]+)$/);
+    return {
+      topic: params.get("topic") ?? topicMatch?.[1] ?? "",
+      tier: params.get("tier") ?? tierMatch?.[1] ?? "",
+    };
+  }
+
+  function rewriteFilterLinks() {
+    const { topic, tier } = currentFilters();
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".filter-links a")) {
+      if (link.getAttribute("href") === "/claims") {
+        link.href = "/claims";
+        continue;
+      }
+      const nextTopic = link.dataset.filterTopic ?? topic;
+      const nextTier = link.dataset.filterTier ?? tier;
+      const sameTopic = link.dataset.filterTopic && topic === link.dataset.filterTopic;
+      const sameTier = link.dataset.filterTier && tier === link.dataset.filterTier;
+      link.href = queryHref(sameTopic ? "" : nextTopic, sameTier ? "" : nextTier);
+    }
+  }
+
+  function markCurrentFilters(topic: string, tier: string) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".filter-links a")) {
+      const isAll = !link.dataset.filterTopic && !link.dataset.filterTier;
+      const topicMatch = Boolean(link.dataset.filterTopic) && link.dataset.filterTopic === topic;
+      const tierMatch = Boolean(link.dataset.filterTier) && link.dataset.filterTier === tier;
+      const current = isAll ? !topic && !tier : topicMatch || tierMatch;
+      if (current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }
 
   function applyQueryFilter() {
-    if (!list || !form) return;
-    const params = new URLSearchParams(window.location.search);
-    const topic = params.get("topic") ?? "";
-    const tier = params.get("tier") ?? "";
-    if (!topic && !tier) return;
-
-    const topicSelect = form.elements.namedItem("topic");
-    const tierSelect = form.elements.namedItem("tier");
-    if (topicSelect instanceof HTMLSelectElement && topic) topicSelect.value = topic;
-    if (tierSelect instanceof HTMLSelectElement && tier) tierSelect.value = tier;
+    if (!list) return;
+    rewriteFilterLinks();
+    const { topic, tier } = currentFilters();
+    markCurrentFilters(topic, tier);
+    if (window.location.pathname.replace(/\/$/, "") !== "/claims") return;
 
     let visible = 0;
     for (const node of list.querySelectorAll<HTMLElement>("[data-claim]")) {
@@ -114,31 +169,32 @@ const { claims, topic, tier } = Astro.props;
       node.hidden = !show;
       if (show) visible += 1;
     }
+    for (const group of list.querySelectorAll<HTMLElement>("[data-claim-group]")) {
+      const anyVisible = [...group.querySelectorAll<HTMLElement>("[data-claim]")].some((node) => !node.hidden);
+      group.hidden = Boolean(topic || tier) && !anyVisible;
+    }
 
     const existingEmpty = list.querySelector("[data-filter-empty]");
     existingEmpty?.remove();
     if (visible === 0) {
       const empty = document.createElement("div");
       empty.dataset.filterEmpty = "true";
-      empty.className = "card";
-      empty.setAttribute("role", "status");
       empty.innerHTML =
-        '<p style="font-weight: 500">No claims match these filters</p><p class="muted">Clear the topic or tier filter to see the full list.</p>';
+        '<div class="card" role="status"><p style="font-weight: 500">No claims match these filters</p><p class="muted">No claim in the current data set matches this topic and tier.</p></div><p><a href="/claims">Clear filters</a></p>';
       list.append(empty);
     }
+    if (count) count.textContent = `Showing ${visible} of ${list.querySelectorAll("[data-claim]").length} claims.`;
+    setCanonical(topic, tier);
   }
 
-  form?.addEventListener("submit", (event) => {
+  document.querySelector(".filter-links")?.addEventListener("click", (event) => {
+    const link = (event.target as HTMLElement).closest("a");
+    if (!link || window.location.pathname.replace(/\/$/, "") !== "/claims") return;
     event.preventDefault();
-    const data = new FormData(form);
-    const params = new URLSearchParams();
-    const topic = String(data.get("topic") ?? "");
-    const tier = String(data.get("tier") ?? "");
-    if (topic) params.set("topic", topic);
-    if (tier) params.set("tier", tier);
-    const query = params.toString();
-    window.location.assign(query ? `/claims?${query}` : "/claims");
+    history.pushState({}, "", link.getAttribute("href") ?? "/claims");
+    applyQueryFilter();
   });
 
+  window.addEventListener("popstate", applyQueryFilter);
   applyQueryFilter();
 </script>
