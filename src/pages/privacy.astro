@@ -4,32 +4,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Privacy"
-  description="What this site stores in the browser, what it sends, and how page views are counted."
->
-  <h1>Privacy</h1>
-  <div class="claim-prose">
-  <p>
-    This site has no accounts and keeps no server-side records of what you type. Nothing is installed
-    on your device.
-  </p>
-  <p>
-    Calculator inputs are held in this browser's localStorage so they survive a reload. The theme
-    choice is stored the same way. Clearing site data removes them. Nothing you type into a
-    calculator is sent to a server.
-  </p>
-  <p>
-    Page views are counted with Vercel Web Analytics. That measurement uses no cookies. Vercel
-    records the page URL, referrer, approximate location, device type, browser, and operating system,
-    and a visitor hash that resets after 24 hours. Calculator inputs are not included.
-  </p>
-  <p>
-    The host may keep ordinary request logs, such as the path requested and the time of the request.
-    Those logs are not a record of calculator inputs.
-  </p>
-  </div>
   description="What this site measures, what it stores in the browser, and what it does not collect."
 >
   <h1>Privacy</h1>
+  <div class="claim-prose">
   <p>
     This site sets no cookies and has no accounts, no email capture, no ads, and no affiliate links.
     Nothing you type into a calculator is transmitted anywhere.
@@ -119,4 +97,5 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     If you choose light or dark, that choice is kept in localStorage under the key
     <span class="mono">theme</span>. It is not sent anywhere.
   </p>
+  </div>
 </BaseLayout>
