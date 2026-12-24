@@ -37,6 +37,10 @@ A claim never gets a higher tier than its sources support. Preprints are not acc
 
 WHO International Standard instructions from NIBSC are treated as `reference`. The 2011 GH and IGF-I assay consensus and the 2016 Endocrine Society hypopituitarism guideline are treated as `clinical`. This repository has no separate tier for consensus statements or practice guidelines.
 
+## Trial sources
+
+ClinicalTrials.gov records are treated as `reference`. A registry status, enrollment count, stop reason, or results-posted flag is not a finding about efficacy or safety.
+
 ## Residue numbering
 
 Positions follow the 217-residue UniProt precursor unless marked "mature". Subtract 26 to convert to mature numbering.

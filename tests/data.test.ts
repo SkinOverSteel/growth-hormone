@@ -99,7 +99,7 @@ describe("joins", () => {
       true,
     );
     expect(filterClaims(claims, { topic: "assays" }).length).toBeGreaterThan(0);
-    expect(filterClaims(claims, { topic: "trials" })).toEqual([]);
+    expect(filterClaims(claims, { topic: "trials" }).length).toBeGreaterThan(0);
   });
 
   it("marks Nutropin AQ discontinued and includes pituitary historical records", () => {

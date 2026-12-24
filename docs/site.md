@@ -11,6 +11,7 @@ In scope, because they render existing records:
 - Sources
 - Molecule page, which restates the `molecule` claims
 - Assays page, which restates the `assays` claims
+- Trials page, which restates the `trials` claims
 
 Presentational only, with no new data files:
 

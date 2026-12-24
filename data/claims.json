@@ -615,5 +615,197 @@
       "endocrine-hypopituitarism-2016"
     ],
     "limits": "2016 Endocrine Society guideline"
+  },
+  {
+    "id": "nct02092077-terminated",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov lists NCT02092077 as terminated.",
+    "tier": "reference",
+    "sources": ["ctgov-nct02092077"],
+    "limits": "Registry status as accessed 2026-12-24"
+  },
+  {
+    "id": "nct02092077-enrollment",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov records 65 participants for NCT02092077.",
+    "tier": "reference",
+    "sources": ["ctgov-nct02092077"],
+    "limits": "Registry enrollment count"
+  },
+  {
+    "id": "nct02092077-no-results",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT02092077.",
+    "tier": "reference",
+    "sources": ["ctgov-nct02092077"],
+    "limits": "Registry results flag as accessed 2026-12-24"
+  },
+  {
+    "id": "nct02092077-why-stopped",
+    "topic": "trials",
+    "statement": "The NCT02092077 registry record gives the stop reason as a business decision.",
+    "tier": "reference",
+    "sources": ["ctgov-nct02092077"],
+    "limits": "Sponsor-reported stop reason"
+  },
+  {
+    "id": "nct01698944-terminated",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov lists NCT01698944 as terminated.",
+    "tier": "reference",
+    "sources": ["ctgov-nct01698944"],
+    "limits": "Registry status as accessed 2026-12-24"
+  },
+  {
+    "id": "nct01698944-enrollment",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov records 7 participants for NCT01698944.",
+    "tier": "reference",
+    "sources": ["ctgov-nct01698944"],
+    "limits": "Registry enrollment count"
+  },
+  {
+    "id": "nct01698944-no-results",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT01698944.",
+    "tier": "reference",
+    "sources": ["ctgov-nct01698944"],
+    "limits": "Registry results flag as accessed 2026-12-24"
+  },
+  {
+    "id": "nct01698944-why-stopped",
+    "topic": "trials",
+    "statement": "The NCT01698944 registry record says the trial was stopped early because of low recruitment.",
+    "tier": "reference",
+    "sources": ["ctgov-nct01698944"],
+    "limits": "Sponsor-reported stop reason"
+  },
+  {
+    "id": "nct00432263-withdrawn",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov lists NCT00432263 as withdrawn.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00432263"],
+    "limits": "Registry status as accessed 2026-12-24"
+  },
+  {
+    "id": "nct00432263-enrollment",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov records 0 participants for NCT00432263.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00432263"],
+    "limits": "Registry enrollment count"
+  },
+  {
+    "id": "nct00432263-no-results",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00432263.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00432263"],
+    "limits": "Registry results flag as accessed 2026-12-24"
+  },
+  {
+    "id": "nct00600808-completed",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov lists NCT00600808 as completed.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00600808"],
+    "limits": "Registry status as accessed 2026-12-24"
+  },
+  {
+    "id": "nct00600808-enrollment",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov records 51 participants for NCT00600808.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00600808"],
+    "limits": "Registry enrollment count"
+  },
+  {
+    "id": "nct00600808-no-results",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00600808.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00600808"],
+    "limits": "Registry results flag as accessed 2026-12-24"
+  },
+  {
+    "id": "nct03309891-completed",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov lists NCT03309891 as completed.",
+    "tier": "reference",
+    "sources": ["ctgov-nct03309891"],
+    "limits": "Registry status as accessed 2026-12-24"
+  },
+  {
+    "id": "nct03309891-enrollment",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov records 56 participants for NCT03309891.",
+    "tier": "reference",
+    "sources": ["ctgov-nct03309891"],
+    "limits": "Registry enrollment count"
+  },
+  {
+    "id": "nct03309891-no-results",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT03309891.",
+    "tier": "reference",
+    "sources": ["ctgov-nct03309891"],
+    "limits": "Registry results flag as accessed 2026-12-24"
+  },
+  {
+    "id": "nct01169103-completed",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov lists NCT01169103 as completed.",
+    "tier": "reference",
+    "sources": ["ctgov-nct01169103"],
+    "limits": "Registry status as accessed 2026-12-24"
+  },
+  {
+    "id": "nct01169103-enrollment",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov records 22 participants for NCT01169103.",
+    "tier": "reference",
+    "sources": ["ctgov-nct01169103"],
+    "limits": "Registry enrollment count"
+  },
+  {
+    "id": "nct01169103-results",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT01169103.",
+    "tier": "reference",
+    "sources": ["ctgov-nct01169103"],
+    "limits": "Registry results flag as accessed 2026-12-24"
+  },
+  {
+    "id": "nct00125190-completed",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov lists NCT00125190 as completed.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00125190"],
+    "limits": "Registry status as accessed 2026-12-24"
+  },
+  {
+    "id": "nct00125190-enrollment",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov records 45 participants for NCT00125190.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00125190"],
+    "limits": "Registry enrollment count"
+  },
+  {
+    "id": "nct00125190-results",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT00125190.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00125190"],
+    "limits": "Registry results flag as accessed 2026-12-24"
+  },
+  {
+    "id": "nct00125190-intervention",
+    "topic": "trials",
+    "statement": "The NCT00125190 registry record lists rhIGF-1, also named mecasermin, as an intervention.",
+    "tier": "reference",
+    "sources": ["ctgov-nct00125190"],
+    "limits": "Registry intervention name"
   }
 ]
