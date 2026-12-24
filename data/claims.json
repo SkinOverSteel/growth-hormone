@@ -933,67 +933,64 @@
   {
     "id": "ghd-replacement-lean-mass",
     "topic": "products",
-    "statement": "Adult GHD replacement increases lean mass over 6-12 months.",
+    "statement": "In adults with growth hormone deficiency, six months of recombinant growth hormone increased mean lean body mass by 5.5 kg and reduced fat mass by 5.7 kg.",
     "tier": "clinical",
     "sources": [
-      "maison-gh-cv-risk-2004",
-      "hazem-gh-body-qol-2012",
-      "ezzat-gh-lean-mass-2002",
-      "chanson-agh-body-composition-2004"
+      "salomon-body-composition-1989"
     ],
-    "limits": "Adults with confirmed GH deficiency; 6-month and 12-month randomized placebo-controlled trials and meta-analyses of such trials"
+    "limits": "24 adults with growth hormone deficiency; 6 months; one double-blind placebo-controlled trial; dose higher than current replacement practice"
   },
   {
     "id": "ghd-replacement-qol",
     "topic": "products",
-    "statement": "Replacement improves quality of life scores, with a smaller effect than lean mass; this is among the weakest of these outcome claims, because placebo-controlled trials disagree and a pooled quality-of-life estimate was not feasible.",
+    "statement": "Randomised trials of growth hormone replacement in adults report quality of life improvement, but effects are modest and results are inconsistent between studies.",
     "tier": "clinical",
     "sources": [
-      "hazem-gh-body-qol-2012",
-      "deijen-gh-qol-2005",
-      "chanson-agh-body-composition-2004"
+      "endocrine-ghd-guideline-2011",
+      "nice-ta64-assessment"
     ],
-    "limits": "Adults with GH deficiency; quality-of-life instruments in randomized trials and meta-analyses; duration typically 6-12 months; open-label gains are larger than placebo-controlled gains"
+    "limits": "Adult growth hormone deficiency; 17 randomised trials in about 900 adults, typically about 6 months, often small, and often poorly reported; quality-of-life effects smaller and less consistent than body-composition effects"
   },
   {
     "id": "ghd-lean-mass-dose-dependent",
     "topic": "products",
-    "statement": "The lean-mass effect is dose-dependent.",
+    "statement": "The increase in lean body mass with growth hormone treatment is dose-dependent.",
     "tier": "clinical",
     "sources": [
       "chihara-gh-dose-body-2010"
     ],
-    "limits": "Japanese adults with adult GH deficiency; 24-week randomized placebo-controlled comparison of two replacement doses"
+    "limits": "96 Japanese adults with adult growth hormone deficiency; 24 weeks; one randomized placebo-controlled comparison of two replacement doses"
   },
   {
     "id": "ghd-replacement-glucose-insulin",
     "topic": "products",
-    "statement": "Replacement raises fasting glucose and insulin-resistance markers.",
+    "statement": "Growth hormone treatment raises fasting glucose and markers of insulin resistance in adults with growth hormone deficiency.",
     "tier": "clinical",
     "sources": [
-      "maison-gh-cv-risk-2004"
+      "salomon-body-composition-1989",
+      "endocrine-ghd-guideline-2011"
     ],
-    "limits": "Adults with GH deficiency; blinded randomized placebo-controlled trials pooled through August 2003; fasting glucose and insulin"
+    "limits": "Adult growth hormone deficiency; on-treatment; 24 adults over 6 months in the 1989 trial, where fasting glucose rose but remained within the normal range"
   },
   {
     "id": "ghd-replacement-fluid-retention",
     "topic": "products",
-    "statement": "Fluid retention and carpal tunnel are the most frequent adverse events at replacement doses; oedema is the clearer signal, and the pooled carpal-tunnel result is less certain.",
+    "statement": "Fluid-retention effects are the most frequently reported adverse events of growth hormone replacement in adults with growth hormone deficiency; carpal tunnel syndrome also occurs, and most of these reactions improve with dose reduction.",
     "tier": "clinical",
     "sources": [
-      "hazem-gh-body-qol-2012"
+      "endocrine-ghd-guideline-2011"
     ],
-    "limits": "Adults with confirmed GH deficiency; randomized placebo-controlled trials lasting at least 3 months; oedema, joint stiffness, and carpal tunnel syndrome"
+    "limits": "Adult growth hormone deficiency; replacement-dose range; frequency falls with dose reduction; carpal tunnel syndrome is reported less often than fluid-retention effects"
   },
   {
     "id": "gh-effects-nondeficient-smaller",
     "topic": "products",
-    "statement": "Effect sizes in non-deficient adults are smaller than in deficient adults; this is among the weakest of these outcome claims, because the non-deficient evidence is mostly small trials in healthy older adults.",
+    "statement": "In adults without growth hormone deficiency, the lean mass increase is smaller than in deficient adults, a mean of 2.1 kg across trials, and strength does not improve.",
     "tier": "clinical",
     "sources": [
-      "liu-gh-healthy-elderly-2007",
-      "maison-gh-cv-risk-2004"
+      "liu-gh-athletic-2008",
+      "salomon-body-composition-1989"
     ],
-    "limits": "Healthy older adults without diagnosed GH deficiency versus adults with GH deficiency; randomized trials and systematic reviews; body-composition outcomes"
+    "limits": "Healthy, physically fit participants, mean age 27 years; short-term trials with heterogeneous dosing; 27 study samples and 440 participants; comparison with the 5.5 kg lean-mass gain in one 6-month trial of 24 adults with growth hormone deficiency"
   }
 ]
