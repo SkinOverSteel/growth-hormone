@@ -6,7 +6,7 @@ The site is a static Astro build of the data layer. It reads `data/*.json` at bu
 
 In scope, because they render existing records:
 
-- Products
+- Products, including discontinued and historical records
 - Claims
 - Sources
 - Molecule page, which restates the three `molecule` claims

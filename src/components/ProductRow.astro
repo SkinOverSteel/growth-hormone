@@ -1,13 +1,13 @@
 ---
 import type { Product } from "../types/data";
 import { getSource } from "../lib/data";
-import { formatClass } from "../lib/format";
+import { formatClass, formatStatus, formatYear } from "../lib/format";
 interface Props {
   product: Product;
 }
 
 const { product } = Astro.props;
-const label = getSource(product.label_source);
+const source = getSource(product.label_source);
 ---
 
 <tr>
@@ -18,8 +18,9 @@ const label = getSource(product.label_source);
   <td class="mono">{product.nonproprietary_name}</td>
   <td>{formatClass(product.class)}</td>
   <td>{product.labeler}</td>
-  <td class="figure">{product.label_initial_us_approval}</td>
+  <td>{formatStatus(product.status)}</td>
+  <td class="figure">{formatYear(product.label_initial_us_approval)}</td>
   <td>
-    <a class="external" href={label.url} rel="noopener noreferrer">Label</a>
+    <a class="external" href={source.url} rel="noopener noreferrer">Source</a>
   </td>
 </tr>

@@ -89,5 +89,89 @@
     "publisher": "Legal Information Institute, Cornell Law School",
     "url": "https://www.law.cornell.edu/uscode/text/21/333",
     "accessed": "2026-12-24"
+  },
+  {
+    "id": "niddk-nhpp",
+    "title": "National Hormone and Pituitary Program: information for people treated with pituitary human growth hormone",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/national-hormone-pituitary-program",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fda-withdrawn-biologics-2020",
+    "title": "List of withdrawn applications for biological products removed from the Orange Book on March 23, 2020",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/media/136420/download",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fr-asellacrin-withdrawal-2002",
+    "title": "Lilly Research Labs et al.; withdrawal of approval of 16 new drug applications and 30 abbreviated new drug applications",
+    "publisher": "Federal Register, US Government Publishing Office",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2002-10-10/html/02-25882.htm",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fr-crescormon-withdrawal-2003",
+    "title": "Eli Lilly and Co. et al.; withdrawal of approval of 80 new drug applications and 75 abbreviated new drug applications",
+    "publisher": "Federal Register, US Government Publishing Office",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2003-08-18/html/03-20949.htm",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fr-protropin-withdrawal-2006",
+    "title": "Merck & Co., Inc., et al.; withdrawal of approval of 65 new drug applications and 52 abbreviated new drug applications",
+    "publisher": "Federal Register",
+    "url": "https://www.federalregister.gov/documents/2006/06/16/E6-9440/merck-and-co-inc-et-al-withdrawal-of-approval-of-65-new-drug-applications-and-52-abbreviated-new",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fr-nutropin-depot-withdrawal-2007",
+    "title": "Lederle Laboratories et al.; withdrawal of approval of 73 new drug applications and 62 abbreviated new drug applications",
+    "publisher": "Federal Register",
+    "url": "https://www.federalregister.gov/documents/2007/11/07/E7-21886/lederle-laboratories-et-al-withdrawal-of-approval-of-73-new-drug-applications-and-62-abbreviated-new",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fr-valtropin-withdrawal-2019",
+    "title": "Teva Women's Health, Inc., et al.; withdrawal of approval of 16 new drug applications",
+    "publisher": "Federal Register",
+    "url": "https://www.federalregister.gov/documents/2019/04/01/2019-06237/teva-womens-health-inc-et-al-withdrawal-of-approval-of-16-new-drug-applications",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "purple-nutropin",
+    "title": "Purple Book product details for Nutropin, BLA 020168",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=020168&event=productdetails",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "purple-nutropin-aq",
+    "title": "Purple Book product details for Nutropin AQ, BLA 020522",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=020522&event=productdetails",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "purple-saizen",
+    "title": "Purple Book product details for Saizen, BLA 019764",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=019764&event=productdetails",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "purple-accretropin",
+    "title": "Purple Book product details for Accretropin, BLA 021538",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=021538&event=productdetails",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fda-zomacton-name-change-2015",
+    "title": "NDA 019774/S-031 supplement approval: Tev-Tropin and Tjet to Zomacton and ZOMA-Jet",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/019774Orig1s031ltr.pdf",
+    "accessed": "2026-12-24"
   }
 ]

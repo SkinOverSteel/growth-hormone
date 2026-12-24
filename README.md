@@ -8,7 +8,7 @@ This repository holds the data behind [growth-hormone.com](https://growth-hormon
 
 | Path | Contents |
 | --- | --- |
-| [`data/products.json`](data/products.json) | US-labeled growth hormone products, with links to current labels |
+| [`data/products.json`](data/products.json) | US growth hormone products, including discontinued and historical records |
 | [`data/claims.json`](data/claims.json) | Individual statements, each with an evidence tier and sources |
 | [`data/sources.json`](data/sources.json) | Every source cited by the two files above |
 | [`docs/methodology.md`](docs/methodology.md) | Evidence tiers, source rules, and what a record does not mean |
@@ -42,7 +42,7 @@ npm run build
 
 - [x] Data model, methodology, and validation
 - [x] First set of US-labeled products
-- [ ] Discontinued and historical products, including pituitary-derived hormone
+- [x] Discontinued and historical products, including pituitary-derived hormone
 - [ ] GH and IGF-1 assays, and why results differ between labs
 - [ ] Registered trials, including those that failed or never reported
 - [ ] Regulatory timeline

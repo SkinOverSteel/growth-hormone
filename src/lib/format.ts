@@ -1,7 +1,20 @@
-import type { ProductClass, Topic } from "../types/data";
+import type { ProductClass, ProductStatus, Topic } from "../types/data";
 
 export function formatClass(value: ProductClass): string {
-  return value === "long_acting" ? "Long-acting" : "Somatropin";
+  if (value === "long_acting") return "Long-acting";
+  if (value === "somatrem") return "Somatrem";
+  if (value === "pituitary") return "Pituitary";
+  return "Somatropin";
+}
+
+export function formatStatus(value: ProductStatus): string {
+  if (value === "discontinued") return "Discontinued";
+  if (value === "withdrawn") return "Withdrawn";
+  return "Listed";
+}
+
+export function formatYear(value: number | null): string {
+  return value === null ? "—" : String(value);
 }
 
 export function formatTopic(value: Topic): string {

@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 
 const TIERS = ["reference", "clinical", "preclinical", "third_party"];
 const TOPICS = ["molecule", "products", "assays", "trials", "regulation"];
-const CLASSES = ["somatropin", "long_acting"];
+const CLASSES = ["somatropin", "long_acting", "somatrem", "pituitary"];
+const STATUSES = ["listed", "discontinued", "withdrawn"];
 
 const errors = [];
 const load = (name) =>
@@ -37,7 +38,8 @@ const date = (v) => {
   const d = new Date(v);
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v) && d <= new Date();
 };
-const year = (v) => Number.isInteger(v) && v >= 1950 && v <= new Date().getFullYear();
+const year = (v) =>
+  v === null || (Number.isInteger(v) && v >= 1950 && v <= new Date().getFullYear());
 
 const sourceIds = new Set(sources.map((s) => s.id));
 const knownSource = (v) => sourceIds.has(v);
@@ -49,6 +51,7 @@ check("products", products, {
   nonproprietary_name: text,
   class: oneOf(CLASSES),
   labeler: text,
+  status: oneOf(STATUSES),
   label_initial_us_approval: year,
   label_source: knownSource,
 });
