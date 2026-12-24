@@ -60,7 +60,9 @@ function isCurrent(href: string): boolean {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={OG_IMAGE} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{pageTitle}</title>
     {
       jsonLd && (
@@ -83,7 +85,7 @@ function isCurrent(href: string): boolean {
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
       <nav class:list={["nav", wide && "nav-wide"]} aria-label="Primary">
-        <a class="brand" href="/">growth-hormone</a>
+        <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
         {
           nav.map((item) => (
             <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>

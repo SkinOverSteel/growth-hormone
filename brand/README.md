@@ -1,6 +1,6 @@
 # Brand directions
 
-Four candidate identities for growth-hormone.com. None is in use on the site yet.
+Four identities drawn for growth-hormone.com. The site uses [`c-superscript`](c-superscript/). The other three are kept as alternatives.
 
 | Folder | Idea | Typeface |
 | --- | --- | --- |
@@ -29,9 +29,8 @@ Lettering is converted to outlines, so no font is needed to display the files. A
 
 Artwork of the molecule itself is in [`molecule`](molecule/).
 
-## Adopt one
+## Switch to another direction
 
 1. Copy `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, and `og.png` into `public/`.
 2. Copy the values from `colors.css` into the light and dark blocks of `src/styles/global.css`, including the `prefers-color-scheme` block.
-3. Replace the text link in `src/layouts/BaseLayout.astro` with the logo or wordmark, and add a link tag for the touch icon.
-4. Delete the other direction folders.
+3. Replace the site name in `src/layouts/BaseLayout.astro`, which is set as live text in Newsreader, and set `--font-display` in `src/styles/global.css`.
