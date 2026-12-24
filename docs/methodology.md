@@ -39,7 +39,7 @@ WHO International Standard instructions from NIBSC are treated as `reference`. T
 
 ## Trial sources
 
-ClinicalTrials.gov records are treated as `reference`. A registry status, enrollment count, stop reason, or results-posted flag is not a finding about efficacy or safety.
+ClinicalTrials.gov records are treated as `reference`. A registry status, enrollment count, stop reason, or results-posted flag is not a finding about efficacy or safety. `data/trials.json` holds the trial identity. Claims with `topic: "trials"` hold the sourced assertions and may link to a trial with `trial_id`.
 
 ## Residue numbering
 

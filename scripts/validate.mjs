@@ -5,13 +5,32 @@ const TIERS = ["reference", "clinical", "preclinical", "third_party"];
 const TOPICS = ["molecule", "products", "assays", "trials", "regulation"];
 const CLASSES = ["somatropin", "long_acting", "somatrem", "pituitary"];
 const STATUSES = ["listed", "discontinued", "withdrawn"];
+const TRIAL_STATUSES = [
+  "completed",
+  "terminated",
+  "withdrawn",
+  "recruiting",
+  "active_not_recruiting",
+  "not_yet_recruiting",
+  "suspended",
+  "unknown",
+];
+const TRIAL_PHASES = [
+  "early_phase1",
+  "phase1",
+  "phase2",
+  "phase3",
+  "phase4",
+  "phase2_phase3",
+  "na",
+];
 
 const errors = [];
 const warnings = [];
 const load = (name) =>
   JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 
-const [sources, products, claims] = ["sources", "products", "claims"].map(load);
+const [sources, products, claims, trials] = ["sources", "products", "claims", "trials"].map(load);
 
 function check(file, records, fields, optional = {}) {
   const seen = new Set();
@@ -45,6 +64,17 @@ const date = (v) => {
 const year = (v) =>
   v === null || (Number.isInteger(v) && v >= 1950 && v <= new Date().getFullYear());
 const approvalDate = (v) => v === "pre-1982" || date(v);
+const registryDate = (v) => {
+  if (typeof v !== "string") return false;
+  if (/^\d{4}-\d{2}$/.test(v)) {
+    const [year, month] = v.split("-").map(Number);
+    return month >= 1 && month <= 12 && year >= 1950 && year <= new Date().getFullYear();
+  }
+  return date(v);
+};
+const nctId = (v) => typeof v === "string" && /^nct-\d{8}$/.test(v);
+const wholeNumber = (v) => Number.isInteger(v) && v >= 0;
+const bool = (v) => typeof v === "boolean";
 
 const sourceIds = new Set(sources.map((s) => s.id));
 const knownSource = (v) => sourceIds.has(v);
@@ -79,6 +109,28 @@ check(
   },
   {
     limits: text,
+    trial_id: nctId,
+  },
+);
+check(
+  "trials",
+  trials,
+  {
+    id: nctId,
+    title: text,
+    condition: text,
+    phase: oneOf(TRIAL_PHASES),
+    sponsor: text,
+    intervention: text,
+    status: oneOf(TRIAL_STATUSES),
+    enrollment: wholeNumber,
+    start_date: registryDate,
+    results_posted: bool,
+    source: knownSource,
+  },
+  {
+    completion_date: registryDate,
+    stop_reason: text,
   },
 );
 
@@ -87,6 +139,7 @@ for (const [file, records] of [
   ["sources", sources],
   ["products", products],
   ["claims", claims],
+  ["trials", trials],
 ]) {
   for (const record of records) {
     const previous = seenIds.get(record.id);
@@ -122,7 +175,18 @@ for (const source of sources) {
   }
 }
 
-const used = new Set([...products.map((p) => p.label_source), ...claims.flatMap((c) => c.sources ?? [])]);
+const trialIds = new Set(trials.map((trial) => trial.id));
+for (const claim of claims) {
+  if (claim.trial_id && !trialIds.has(claim.trial_id)) {
+    errors.push(`claims.json: ${claim.id}: unknown trial_id "${claim.trial_id}"`);
+  }
+}
+
+const used = new Set([
+  ...products.map((p) => p.label_source),
+  ...claims.flatMap((c) => c.sources ?? []),
+  ...trials.map((trial) => trial.source),
+]);
 for (const s of sources) if (!used.has(s.id)) errors.push(`sources.json: ${s.id}: never cited`);
 
 if (warnings.length) {
@@ -134,4 +198,6 @@ if (errors.length) {
   console.error(`\n${errors.length} problem(s) found.`);
   process.exit(1);
 }
-console.log(`OK: ${products.length} products, ${claims.length} claims, ${sources.length} sources.`);
+console.log(
+  `OK: ${products.length} products, ${claims.length} claims, ${sources.length} sources, ${trials.length} trials.`,
+);

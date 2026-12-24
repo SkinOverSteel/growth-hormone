@@ -5,7 +5,7 @@ import ClaimCard from "../../components/ClaimCard.astro";
 import EmptyState from "../../components/EmptyState.astro";
 import SourceLink from "../../components/SourceLink.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
-import { claimsCitingSource, productsCitingSource, sources } from "../../lib/data";
+import { claimsCitingSource, productsCitingSource, sources, trialsCitingSource } from "../../lib/data";
 
 export const getStaticPaths = (() =>
   sources.map((source) => ({
@@ -16,6 +16,7 @@ export const getStaticPaths = (() =>
 const { source } = Astro.props;
 const citingClaims = claimsCitingSource(source.id);
 const citingProducts = productsCitingSource(source.id);
+const citingTrials = trialsCitingSource(source.id);
 ---
 
 <BaseLayout title={source.id} description={source.title}>
@@ -35,6 +36,21 @@ const citingProducts = productsCitingSource(source.id);
         {citingProducts.map((product) => (
           <li>
             <a href={`/products/${product.id}`}>{product.brand}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <h2>Trials citing this source</h2>
+  {
+    citingTrials.length === 0 ? (
+      <EmptyState title="No trials cite this source" message="No trial record points here." />
+    ) : (
+      <ul>
+        {citingTrials.map((trial) => (
+          <li>
+            <a href={`/trials/${trial.id}`}>{trial.id}</a>
           </li>
         ))}
       </ul>

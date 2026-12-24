@@ -7,7 +7,7 @@ Open an issue with the record's `id`, what is wrong, and a source for the correc
 ## Add or change a record
 
 1. Add the source to `data/sources.json`, with the date you opened it.
-2. Add or edit the record in `data/products.json` or `data/claims.json`.
+2. Add or edit the record in `data/products.json`, `data/claims.json`, or `data/trials.json`.
 3. Run `npm run validate`.
 4. Open a pull request. Disclose any financial tie to a company or product involved.
 

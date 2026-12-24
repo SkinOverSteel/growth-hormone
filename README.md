@@ -10,7 +10,8 @@ This repository holds the data behind [growth-hormone.com](https://growth-hormon
 | --- | --- |
 | [`data/products.json`](data/products.json) | US growth hormone products, including discontinued and historical records |
 | [`data/claims.json`](data/claims.json) | Individual statements, each with an evidence tier and sources |
-| [`data/sources.json`](data/sources.json) | Every source cited by the two files above |
+| [`data/trials.json`](data/trials.json) | Registered trial records, each pointing at a ClinicalTrials.gov source |
+| [`data/sources.json`](data/sources.json) | Every source cited by the data files |
 | [`docs/methodology.md`](docs/methodology.md) | Evidence tiers, source rules, and what a record does not mean |
 | [`docs/privacy.md`](docs/privacy.md) | What the site measures, what it stores in the browser, and what it does not collect |
 | [`scripts/validate.mjs`](scripts/validate.mjs) | Checks that every record is complete and properly sourced |
@@ -60,3 +61,7 @@ Code is under the [MIT License](LICENSE). Content in `data/` and `docs/` is unde
 ## Disclaimer
 
 This is an educational reference, not medical or legal advice. It does not sell, source, or recommend products, and it is not affiliated with any manufacturer or agency. Product names are trademarks of their owners.
+
+## Privacy
+
+The site uses Vercel Web Analytics. Vercel states that the tool collects page URL, referrer, filtered query parameters, approximate location, device, browser, and operating system for aggregated statistics, identifies a visit with a hash of the incoming request, and does not use cookies. A first load of the live site set no cookies. Vercel Analytics is the only third-party script this repository loads. Calculator pages do not load it.
