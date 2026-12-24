@@ -9,9 +9,20 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 >
   <p class="muted"><a href="/calculators">Calculators</a></p>
   <h1>Reconstitution</h1>
-  <div class="scope-banner">
-    Presentational only. Pure client-side math. No records, no sourcing, no recommended amounts.
-    This is not a dosing protocol. Somatropin conversion uses 3 IU per mg.
+  <div class="claim-prose">
+  <p>
+    Arithmetic only. Converts an amount and a diluent volume into a concentration and a draw volume.
+    Recommends no amounts.
+  </p>
+  <p>Nothing you type is sent to a server; it is stored in this browser only.</p>
+  <p>
+    Somatropin is converted at <strong>3 IU per mg</strong>. That ratio is the one sourced number on
+    this page: WHO International Standard 98/574 is assigned a specific activity of exactly 3.0 IU
+    per mg by NIBSC (<a href="/claims/gh-is-98-574-iu">claim</a>). The ratio is a labelling
+    convention inherited from that standard, which is why pharmaceutical labels are written against
+    it — a 5 mg vial is 15 IU.
+  </p>
+  <p>Everything else here is arithmetic on what you enter.</p>
   </div>
   <p class="muted">
     The 3 IU/mg conversion is the calculator’s one exception to the no-sources rule. It links claim

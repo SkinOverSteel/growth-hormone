@@ -239,6 +239,10 @@ kbd {
   margin-top: 3rem;
 }
 
+.site-footer p + p {
+  margin-top: 0.5rem;
+}
+
 .nav {
   display: flex;
   flex-wrap: wrap;
@@ -447,6 +451,12 @@ button,
   margin: 0 0 0.9rem;
 }
 
+.claim-prose ul {
+  margin: 0.9rem 0 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
 .limits {
   margin: 0.65rem 0 0;
   font-size: 0.9rem;
@@ -477,6 +487,7 @@ button,
   display: grid;
   gap: 0.85rem;
   max-width: 28rem;
+  margin-top: 1.25rem;
 }
 
 .calc-grid label {

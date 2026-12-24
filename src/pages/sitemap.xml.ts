@@ -11,6 +11,24 @@ import {
 import { TIERS, TOPICS } from "../types/data";
 import { SITE } from "../lib/seo";
 
+const paths = [
+  "/",
+  "/products",
+  "/claims",
+  "/sources",
+  "/molecule",
+  "/assays",
+  "/trials",
+  "/calculators",
+  "/calculators/reconstitution",
+  "/calculators/igf-1-sds",
+  "/privacy",
+  ...products.map((product) => `/products/${product.id}`),
+  ...claims.map((claim) => `/claims/${claim.id}`),
+  ...sources.map((source) => `/sources/${source.id}`),
+  ...TOPICS.map((topic) => `/claims/topic/${topic}`),
+  ...TIERS.map((tier) => `/claims/tier/${tier}`),
+  ...TOPICS.flatMap((topic) => TIERS.map((tier) => `/claims/topic/${topic}/tier/${tier}`)),
 interface SitemapEntry {
   path: string;
   lastmod: string;
