@@ -1,11 +1,13 @@
 import claimsJson from "../../data/claims.json";
 import productsJson from "../../data/products.json";
 import sourcesJson from "../../data/sources.json";
-import type { Claim, Product, ProductStatus, Source, Tier, Topic } from "../types/data";
+import trialsJson from "../../data/trials.json";
+import type { Claim, Product, ProductStatus, Source, Tier, Topic, Trial } from "../types/data";
 
 export const sources = sourcesJson as Source[];
 export const products = productsJson as Product[];
 export const claims = claimsJson as Claim[];
+export const trials = trialsJson as Trial[];
 
 const STATUS_ORDER: Record<ProductStatus, number> = {
   listed: 0,
@@ -24,6 +26,7 @@ export function productsByStatus(list: Product[] = products): Product[] {
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 const productById = new Map(products.map((product) => [product.id, product]));
 const claimById = new Map(claims.map((claim) => [claim.id, claim]));
+const trialById = new Map(trials.map((trial) => [trial.id, trial]));
 
 export function getSource(id: string): Source {
   const source = sourceById.get(id);
@@ -37,6 +40,27 @@ export function getProduct(id: string): Product | undefined {
 
 export function getClaim(id: string): Claim | undefined {
   return claimById.get(id);
+}
+
+export function getTrial(id: string): Trial | undefined {
+  return trialById.get(id);
+}
+
+export function claimsForTrial(trialId: string): Claim[] {
+  return claims.filter((claim) => claim.trial_id === trialId);
+}
+
+export function trialsCitingSource(sourceId: string): Trial[] {
+  return trials.filter((trial) => trial.source === sourceId);
+}
+
+export function newestAccessed(sourceIds: string[]): string | undefined {
+  const dates = sourceIds.map((id) => getSource(id).accessed).sort();
+  return dates.at(-1);
+}
+
+export function newestSourceAccessed(): string {
+  return [...sources.map((source) => source.accessed)].sort().at(-1) ?? "";
 }
 
 export function sourcesForIds(ids: string[]): Source[] {

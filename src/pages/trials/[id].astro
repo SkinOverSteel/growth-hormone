@@ -1,0 +1,68 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClaimCard from "../../components/ClaimCard.astro";
+import SourceLink from "../../components/SourceLink.astro";
+import TierFootnote from "../../components/TierFootnote.astro";
+import { claimsForTrial, getSource, trials } from "../../lib/data";
+import { formatTrialPhase, formatTrialStatus } from "../../lib/format";
+
+export const getStaticPaths = (() =>
+  trials.map((trial) => ({
+    params: { id: trial.id },
+    props: { trial },
+  }))) satisfies GetStaticPaths;
+
+const { trial } = Astro.props;
+const source = getSource(trial.source);
+const linkedClaims = claimsForTrial(trial.id);
+---
+
+<BaseLayout title={trial.id} description={trial.title} wide>
+  <p class="muted"><a href="/trials">Trials</a></p>
+  <h1>{trial.title}</h1>
+  <p class="mono">{trial.id}</p>
+  <div class="scope-banner">
+    Registry status is not a finding about efficacy or safety.
+  </div>
+  <dl>
+    <dt>Condition</dt>
+    <dd>{trial.condition}</dd>
+    <dt>Phase</dt>
+    <dd>{formatTrialPhase(trial.phase)}</dd>
+    <dt>Sponsor</dt>
+    <dd>{trial.sponsor}</dd>
+    <dt>Intervention</dt>
+    <dd>{trial.intervention}</dd>
+    <dt>Status</dt>
+    <dd>{formatTrialStatus(trial.status)}</dd>
+    <dt>Enrollment</dt>
+    <dd class="figure">{trial.enrollment}</dd>
+    <dt>Start</dt>
+    <dd class="figure">{trial.start_date}</dd>
+    <dt>Completion</dt>
+    <dd class="figure">{trial.completion_date ?? "—"}</dd>
+    <dt>Results posted</dt>
+    <dd>{trial.results_posted ? "Yes" : "No"}</dd>
+    {
+      trial.stop_reason && (
+        <>
+          <dt>Stop reason</dt>
+          <dd>{trial.stop_reason}</dd>
+        </>
+      )
+    }
+    <dt>Source</dt>
+    <dd>
+      <a href={`/sources/${source.id}`}>{source.id}</a>
+      {" — "}
+      <SourceLink source={source} />
+    </dd>
+  </dl>
+
+  <h2>Claims</h2>
+  <div class="stack">
+    {linkedClaims.map((claim) => <ClaimCard claim={claim} />)}
+  </div>
+  <TierFootnote />
+</BaseLayout>
