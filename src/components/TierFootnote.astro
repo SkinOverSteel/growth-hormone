@@ -1,0 +1,22 @@
+---
+import { TIERS } from "../types/data";
+import { TIER_DEFINITIONS, TIER_LABELS } from "../lib/tiers";
+import TierBadge from "./TierBadge.astro";
+---
+
+<aside class="footnote" id="tier-definitions">
+  <h2>Evidence tiers</h2>
+  <p class="muted">
+    A tier records where a claim comes from, not how confident we are in it. How recently a source
+    was checked is recorded separately, in its accessed date.
+  </p>
+  <ul>
+    {
+      TIERS.map((tier) => (
+        <li>
+          <TierBadge tier={tier} /> {TIER_LABELS[tier]}: {TIER_DEFINITIONS[tier]}
+        </li>
+      ))
+    }
+  </ul>
+</aside>

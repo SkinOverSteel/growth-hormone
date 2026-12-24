@@ -1,0 +1,38 @@
+---
+import type { Claim } from "../types/data";
+import { sourcesForIds } from "../lib/data";
+import { formatTopic } from "../lib/format";
+import SourceLink from "./SourceLink.astro";
+import TierBadge from "./TierBadge.astro";
+
+interface Props {
+  claim: Claim;
+}
+
+const { claim } = Astro.props;
+const sources = sourcesForIds(claim.sources);
+---
+
+<article class="card" id={claim.id}>
+  <p>
+    <a href={`/claims/${claim.id}`}>{claim.statement}</a>
+  </p>
+  <p>
+    <TierBadge tier={claim.tier} />
+    <span class="muted"> · {formatTopic(claim.topic)}</span>
+    <span class="muted"> · </span>
+    <a class="mono" href={`/claims/${claim.id}`}>{claim.id}</a>
+  </p>
+  <ul>
+    {
+      sources.map((source) => (
+        <li>
+          <a href={`/sources/${source.id}`}>{source.id}</a>
+          {" — "}
+          <SourceLink source={source} />
+        </li>
+      ))
+    }
+  </ul>
+  <p class="limits">Limits stated in claim.</p>
+</article>

@@ -1,0 +1,25 @@
+---
+import type { Product } from "../types/data";
+import { getSource } from "../lib/data";
+import { formatClass } from "../lib/format";
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const label = getSource(product.label_source);
+---
+
+<tr>
+  <td>
+    <a href={`/products/${product.id}`}>{product.brand}</a>
+    <div class="mono muted">{product.id}</div>
+  </td>
+  <td class="mono">{product.nonproprietary_name}</td>
+  <td>{formatClass(product.class)}</td>
+  <td>{product.labeler}</td>
+  <td class="figure">{product.label_initial_us_approval}</td>
+  <td>
+    <a class="external" href={label.url} rel="noopener noreferrer">Label</a>
+  </td>
+</tr>

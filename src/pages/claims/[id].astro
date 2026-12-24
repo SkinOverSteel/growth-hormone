@@ -1,0 +1,58 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import SourceLink from "../../components/SourceLink.astro";
+import TierBadge from "../../components/TierBadge.astro";
+import TierFootnote from "../../components/TierFootnote.astro";
+import { claims, sourcesForIds } from "../../lib/data";
+import { formatTopic } from "../../lib/format";
+
+export const getStaticPaths = (() =>
+  claims.map((claim) => ({
+    params: { id: claim.id },
+    props: { claim },
+  }))) satisfies GetStaticPaths;
+
+const { claim } = Astro.props;
+const sources = sourcesForIds(claim.sources);
+---
+
+<BaseLayout title={claim.id}>
+  <p class="muted"><a href="/claims">Claims</a></p>
+  <h1>Claim</h1>
+  <p class="mono">{claim.id}</p>
+  <p>{claim.statement}</p>
+  <p>
+    <TierBadge tier={claim.tier} />
+    <span class="muted"> · {formatTopic(claim.topic)}</span>
+  </p>
+  <p class="limits">Limits stated in claim.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    {
+      sources.map((source) => (
+        <li>
+          <a href={`/sources/${source.id}`}>{source.id}</a>
+          {" — "}
+          <SourceLink source={source} />
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Methodology note</h2>
+  <p>
+    One claim, one statement. The wording is a paraphrase, not pasted label or paper text. The
+    primary source is cited where one exists. Limits such as species, population, or jurisdiction
+    belong inside the claim. A claim never gets a higher tier than its sources support.
+  </p>
+  <p>
+    See the project methodology for the full rules. A tier records where a claim comes from, not how
+    confident we are in it.
+  </p>
+
+  <CitationFootnote sources={sources} />
+  <TierFootnote />
+</BaseLayout>

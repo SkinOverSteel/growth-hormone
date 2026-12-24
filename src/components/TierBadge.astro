@@ -1,0 +1,17 @@
+---
+import type { Tier } from "../types/data";
+import { TIER_DEFINITIONS, TIER_LABELS } from "../lib/tiers";
+
+interface Props {
+  tier: Tier;
+}
+
+const { tier } = Astro.props;
+const definition = TIER_DEFINITIONS[tier];
+const label = TIER_LABELS[tier];
+---
+
+<span class="tier-badge" data-tier={tier} tabindex="0" title={definition}>
+  {label}
+  <span class="tier-tip" role="tooltip">{definition}</span>
+</span>

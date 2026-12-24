@@ -1,0 +1,58 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClaimCard from "../../components/ClaimCard.astro";
+import EmptyState from "../../components/EmptyState.astro";
+import SourceLink from "../../components/SourceLink.astro";
+import TierFootnote from "../../components/TierFootnote.astro";
+import { claimsCitingSource, productsCitingSource, sources } from "../../lib/data";
+
+export const getStaticPaths = (() =>
+  sources.map((source) => ({
+    params: { id: source.id },
+    props: { source },
+  }))) satisfies GetStaticPaths;
+
+const { source } = Astro.props;
+const citingClaims = claimsCitingSource(source.id);
+const citingProducts = productsCitingSource(source.id);
+---
+
+<BaseLayout title={source.id}>
+  <p class="muted"><a href="/sources">Sources</a></p>
+  <h1>{source.title}</h1>
+  <p class="mono">{source.id}</p>
+  <p>
+    <SourceLink source={source} />
+  </p>
+
+  <h2>Products citing this source</h2>
+  {
+    citingProducts.length === 0 ? (
+      <EmptyState title="No products cite this source" message="No product label_source points here." />
+    ) : (
+      <ul>
+        {citingProducts.map((product) => (
+          <li>
+            <a href={`/products/${product.id}`}>{product.brand}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <h2>Claims citing this source</h2>
+  {
+    citingClaims.length === 0 ? (
+      <EmptyState title="No claims cite this source" message="No claim lists this source id." />
+    ) : (
+      <div class="stack">
+        {citingClaims.map((claim) => (
+          <ClaimCard claim={claim} />
+        ))}
+      </div>
+    )
+  }
+
+  {citingClaims.length > 0 && <TierFootnote />}
+</BaseLayout>

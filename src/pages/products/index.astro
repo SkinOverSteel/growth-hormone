@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductRow from "../../components/ProductRow.astro";
+import { products } from "../../lib/data";
+---
+
+<BaseLayout title="Products" wide>
+  <h1>Products</h1>
+  <p>
+    US-labeled growth hormone products in the current data set. Inclusion does not mean a product is
+    on the market. The current label always overrides this table.
+  </p>
+  <div class="table-wrap">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Nonproprietary name</th>
+          <th>Class</th>
+          <th>Labeler</th>
+          <th>Label year</th>
+          <th>Label</th>
+        </tr>
+      </thead>
+      <tbody>
+        {products.map((product) => <ProductRow product={product} />)}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="margin-top: 1rem">
+    <span class="mono">label_initial_us_approval</span> is the label year, not the approval date. It
+    is the year printed on the label, which generally refers to the active ingredient. Several
+    competing somatropin brands therefore share 1987.
+  </p>
+</BaseLayout>
