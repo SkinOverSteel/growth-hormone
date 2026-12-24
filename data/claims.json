@@ -1,0 +1,87 @@
+[
+  {
+    "id": "gh1-precursor-length",
+    "topic": "molecule",
+    "statement": "Human pituitary growth hormone is made as a 217-residue precursor. Removing the 26-residue signal peptide leaves a mature protein of 191 residues.",
+    "tier": "reference",
+    "sources": [
+      "uniprot-p01241"
+    ]
+  },
+  {
+    "id": "gh1-disulfides",
+    "topic": "molecule",
+    "statement": "The protein has two disulfide bonds, at precursor positions 79-191 and 208-215 (53-165 and 182-189 in mature numbering).",
+    "tier": "reference",
+    "sources": [
+      "uniprot-p01241"
+    ]
+  },
+  {
+    "id": "gh1-20kda-isoform",
+    "topic": "molecule",
+    "statement": "The 20 kDa isoform is a splice variant that lacks precursor residues 58-72 (32-46 in mature numbering).",
+    "tier": "reference",
+    "sources": [
+      "uniprot-p01241"
+    ]
+  },
+  {
+    "id": "long-acting-weekly",
+    "topic": "products",
+    "statement": "The three long-acting products listed here (Ngenla, Skytrofa, and Sogroya) are labeled for once-weekly injection.",
+    "tier": "reference",
+    "sources": [
+      "label-ngenla",
+      "label-skytrofa",
+      "label-sogroya"
+    ]
+  },
+  {
+    "id": "serostim-indication",
+    "topic": "products",
+    "statement": "Serostim is labeled for adults with HIV and wasting or cachexia.",
+    "tier": "reference",
+    "sources": [
+      "label-serostim"
+    ]
+  },
+  {
+    "id": "us-distribution-law",
+    "topic": "regulation",
+    "statement": "US federal law makes it a crime to knowingly distribute human growth hormone, or possess it with intent to distribute, for human use other than treating a disease or recognized medical condition as authorized by the government and ordered by a physician.",
+    "tier": "reference",
+    "sources": [
+      "usc-21-333",
+      "fda-import-alert-66-71"
+    ]
+  },
+  {
+    "id": "us-unauthorized-uses",
+    "topic": "regulation",
+    "statement": "As of April 2026, FDA states that no use of human growth hormone for anti-aging, bodybuilding, or athletic enhancement has been authorized in the United States.",
+    "tier": "reference",
+    "sources": [
+      "fda-import-alert-66-71"
+    ]
+  },
+  {
+    "id": "us-compounding",
+    "topic": "regulation",
+    "statement": "FDA treats human growth hormone as a licensed biological product, so the US exemptions for compounded drugs do not apply to it.",
+    "tier": "reference",
+    "sources": [
+      "fda-import-alert-66-71"
+    ]
+  },
+  {
+    "id": "us-not-scheduled",
+    "topic": "regulation",
+    "statement": "Somatropin is not a federally controlled substance in the United States. Its distribution is restricted by a separate provision of food and drug law.",
+    "tier": "reference",
+    "sources": [
+      "label-skytrofa",
+      "usc-21-333"
+    ]
+  }
+]

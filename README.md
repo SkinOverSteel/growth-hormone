@@ -1,0 +1,53 @@
+# growth-hormone
+
+Growth hormone is one of the most studied protein hormones in medicine, and one of the most heavily marketed. This project keeps the two apart.
+
+This repository holds the data behind [growth-hormone.com](https://growth-hormone.com): a source-linked reference on human growth hormone and the GH/IGF-1 axis. Every claim points to its source and states what kind of evidence it is.
+
+## What's here
+
+| Path | Contents |
+| --- | --- |
+| [`data/products.json`](data/products.json) | US-labeled growth hormone products, with links to current labels |
+| [`data/claims.json`](data/claims.json) | Individual statements, each with an evidence tier and sources |
+| [`data/sources.json`](data/sources.json) | Every source cited by the two files above |
+| [`docs/methodology.md`](docs/methodology.md) | Evidence tiers, source rules, and what a record does not mean |
+| [`scripts/validate.mjs`](scripts/validate.mjs) | Checks that every record is complete and properly sourced |
+
+## Check the data
+
+Requires Node 20 or later. There is nothing to install.
+
+```sh
+npm run validate
+```
+
+The same check runs on every push and pull request.
+
+## Scope
+
+**Covered:** the molecule, approved products, laboratory assays, clinical trials, and regulatory history.
+
+**Not covered:** dosing protocols, vendors, prices, or where to obtain anything. Pull requests that add these will be closed.
+
+## Roadmap
+
+- [x] Data model, methodology, and validation
+- [x] First set of US-labeled products
+- [ ] Discontinued and historical products, including pituitary-derived hormone
+- [ ] GH and IGF-1 assays, and why results differ between labs
+- [ ] Registered trials, including those that failed or never reported
+- [ ] Regulatory timeline
+- [ ] Website
+
+## Contributing
+
+Corrections are especially welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Code is under the [MIT License](LICENSE). Content in `data/` and `docs/` is under [CC BY 4.0](LICENSE-DATA).
+
+## Disclaimer
+
+This is an educational reference, not medical or legal advice. It does not sell, source, or recommend products, and it is not affiliated with any manufacturer or agency. Product names are trademarks of their owners.

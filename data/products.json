@@ -1,0 +1,92 @@
+[
+  {
+    "id": "genotropin",
+    "brand": "Genotropin",
+    "nonproprietary_name": "somatropin",
+    "class": "somatropin",
+    "labeler": "Pfizer",
+    "label_initial_us_approval": 1987,
+    "label_source": "label-genotropin"
+  },
+  {
+    "id": "humatrope",
+    "brand": "Humatrope",
+    "nonproprietary_name": "somatropin",
+    "class": "somatropin",
+    "labeler": "Eli Lilly and Company",
+    "label_initial_us_approval": 1987,
+    "label_source": "label-humatrope"
+  },
+  {
+    "id": "ngenla",
+    "brand": "Ngenla",
+    "nonproprietary_name": "somatrogon-ghla",
+    "class": "long_acting",
+    "labeler": "Pfizer",
+    "label_initial_us_approval": 2023,
+    "label_source": "label-ngenla"
+  },
+  {
+    "id": "norditropin",
+    "brand": "Norditropin",
+    "nonproprietary_name": "somatropin",
+    "class": "somatropin",
+    "labeler": "Novo Nordisk",
+    "label_initial_us_approval": 1987,
+    "label_source": "label-norditropin"
+  },
+  {
+    "id": "nutropin-aq",
+    "brand": "Nutropin AQ",
+    "nonproprietary_name": "somatropin",
+    "class": "somatropin",
+    "labeler": "Genentech",
+    "label_initial_us_approval": 1987,
+    "label_source": "label-nutropin-aq"
+  },
+  {
+    "id": "omnitrope",
+    "brand": "Omnitrope",
+    "nonproprietary_name": "somatropin",
+    "class": "somatropin",
+    "labeler": "Sandoz",
+    "label_initial_us_approval": 1987,
+    "label_source": "label-omnitrope"
+  },
+  {
+    "id": "serostim",
+    "brand": "Serostim",
+    "nonproprietary_name": "somatropin",
+    "class": "somatropin",
+    "labeler": "EMD Serono",
+    "label_initial_us_approval": 1987,
+    "label_source": "label-serostim"
+  },
+  {
+    "id": "skytrofa",
+    "brand": "Skytrofa",
+    "nonproprietary_name": "lonapegsomatropin-tcgd",
+    "class": "long_acting",
+    "labeler": "Ascendis Pharma",
+    "label_initial_us_approval": 2021,
+    "label_source": "label-skytrofa"
+  },
+  {
+    "id": "sogroya",
+    "brand": "Sogroya",
+    "nonproprietary_name": "somapacitan-beco",
+    "class": "long_acting",
+    "labeler": "Novo Nordisk",
+    "label_initial_us_approval": 2020,
+    "label_source": "label-sogroya"
+  },
+  {
+    "id": "zomacton",
+    "brand": "Zomacton",
+    "nonproprietary_name": "somatropin",
+    "class": "somatropin",
+    "labeler": "Ferring Pharmaceuticals",
+    "label_initial_us_approval": 1995,
+    "label_source": "label-zomacton"
+  }
+]

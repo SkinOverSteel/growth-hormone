@@ -1,0 +1,93 @@
+[
+  {
+    "id": "label-genotropin",
+    "title": "Genotropin (somatropin) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ffebf88b-d257-4542-9808-74d9b7167765",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-humatrope",
+    "title": "Humatrope (somatropin) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a774e1ae-3997-49ee-8b0e-99a2b315d409",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-ngenla",
+    "title": "Ngenla (somatrogon-ghla) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06dce529-b741-4a1b-8842-3ad77be6e308",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-norditropin",
+    "title": "Norditropin (somatropin) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1058e17c-9261-459c-a3e6-fae38d196c14",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-nutropin-aq",
+    "title": "Nutropin AQ (somatropin) prescribing information",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020522s068lbl.pdf",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-omnitrope",
+    "title": "Omnitrope (somatropin) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58d84ffa-4056-4e36-ad67-7bd4aef444a5",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-serostim",
+    "title": "Serostim (somatropin) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62b01d29-90f0-45b2-a0c4-3a750ba36c8a",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-skytrofa",
+    "title": "Skytrofa (lonapegsomatropin-tcgd) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9229f871-bc61-4ddc-8122-d126d40e36ac",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-sogroya",
+    "title": "Sogroya (somapacitan-beco) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eadd03b4-adc3-4b88-8a24-9d205c5b85aa",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "label-zomacton",
+    "title": "Zomacton (somatropin) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=85ba081b-bee0-4a9a-aa0f-ae5b5e9a0886",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "fda-import-alert-66-71",
+    "title": "Import Alert 66-71: Unapproved Human Growth Hormone",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/cms_ia/importalert_204.html",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "uniprot-p01241",
+    "title": "P01241: Somatotropin, Homo sapiens",
+    "publisher": "UniProt",
+    "url": "https://rest.uniprot.org/uniprotkb/P01241.txt",
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "usc-21-333",
+    "title": "21 U.S.C. 333: Penalties, subsection (e)",
+    "publisher": "Legal Information Institute, Cornell Law School",
+    "url": "https://www.law.cornell.edu/uscode/text/21/333",
+    "accessed": "2026-12-24"
+  }
+]
