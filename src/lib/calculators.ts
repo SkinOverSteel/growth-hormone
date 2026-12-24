@@ -1,4 +1,4 @@
-/** Pure client-side math. No records, no sourcing, no recommended amounts. */
+/** Pure client-side math. No records and no recommended amounts. */
 
 /** Somatropin conversion used when an entered amount is in international units. */
 export const SOMATROPIN_IU_PER_MG = 3;

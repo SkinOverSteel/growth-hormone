@@ -8,10 +8,24 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 >
   <p class="muted"><a href="/calculators">Calculators</a></p>
   <h1>IGF-1 SDS</h1>
-  <div class="scope-banner">
-    Presentational only. Pure client-side math. No records, no sourcing. This site does not supply
-    reference ranges or interpolated means. Enter the parameters printed by the reporting laboratory.
-  </div>
+  <p>
+    Arithmetic only. Computes a standard deviation score from a value, a mean, and a standard
+    deviation — all three from your laboratory report. This site supplies no reference ranges and no
+    cutoffs.
+  </p>
+  <p>Nothing you type is sent to a server; it is stored in this browser only.</p>
+  <p>
+    Reference intervals are not interchangeable between laboratories, and two claims on this site
+    explain why: intervals differ by sex for ages 6 to 18
+    (<a href="/claims/igf1-sex-specific-6-18">claim</a>), and age, pubertal stage, pregnancy, and
+    extreme body mass index all shift IGF-I concentrations
+    (<a href="/claims/igf1-age-puberty-bmi">claim</a>). Use the mean and SD printed on your own
+    report, not one borrowed from elsewhere.
+  </p>
+  <p>
+    If the laboratory printed L, M, and S instead of a mean and SD, choose LMS and enter those three
+    parameters.
+  </p>
   <div class="calc-grid" data-igf>
     <label>
       Method
