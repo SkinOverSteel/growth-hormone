@@ -4,12 +4,14 @@ import {
   claims,
   claimsCitingSource,
   claimsForProduct,
+  claimsForTrial,
   filterClaims,
   moleculeClaims,
   products,
   productsByStatus,
   productsCitingSource,
   sources,
+  trials,
 } from "../src/lib/data";
 import {
   CLAIM_FIELDS,
@@ -21,6 +23,10 @@ import {
   STATUSES,
   TIERS,
   TOPICS,
+  TRIAL_FIELDS,
+  TRIAL_OPTIONAL_FIELDS,
+  TRIAL_PHASES,
+  TRIAL_STATUSES,
 } from "../src/types/data";
 
 const validator = readFileSync(new URL("../scripts/validate.mjs", import.meta.url), "utf8");
@@ -28,14 +34,16 @@ const validator = readFileSync(new URL("../scripts/validate.mjs", import.meta.ur
 describe("validator alignment", () => {
   it("uses the same tier, topic, class, and status lists as the validator", () => {
     const list = (name: string) => {
-      const match = validator.match(new RegExp(`const ${name} = (\\[[^\\]]+\\])`));
+      const match = validator.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\]);`));
       expect(match?.[1]).toBeDefined();
-      return JSON.parse(match![1].replaceAll("'", '"')) as string[];
+      return JSON.parse(match![1].replaceAll("'", '"').replace(/,(\s*])/g, "$1")) as string[];
     };
     expect(list("TIERS")).toEqual([...TIERS]);
     expect(list("TOPICS")).toEqual([...TOPICS]);
     expect(list("CLASSES")).toEqual([...CLASSES]);
     expect(list("STATUSES")).toEqual([...STATUSES]);
+    expect(list("TRIAL_STATUSES")).toEqual([...TRIAL_STATUSES]);
+    expect(list("TRIAL_PHASES")).toEqual([...TRIAL_PHASES]);
   });
 
   it("lists the same record fields the validator requires", () => {
@@ -44,6 +52,8 @@ describe("validator alignment", () => {
     for (const field of PRODUCT_OPTIONAL_FIELDS) expect(validator).toContain(field);
     for (const field of CLAIM_FIELDS) expect(validator).toContain(field);
     for (const field of CLAIM_OPTIONAL_FIELDS) expect(validator).toContain(field);
+    for (const field of TRIAL_FIELDS) expect(validator).toContain(field);
+    for (const field of TRIAL_OPTIONAL_FIELDS) expect(validator).toContain(field);
   });
 });
 
@@ -62,6 +72,13 @@ describe("records", () => {
       for (const field of CLAIM_FIELDS) expect(keys).toContain(field);
       for (const key of keys) {
         expect([...CLAIM_FIELDS, ...CLAIM_OPTIONAL_FIELDS]).toContain(key);
+      }
+    }
+    for (const trial of trials) {
+      const keys = Object.keys(trial);
+      for (const field of TRIAL_FIELDS) expect(keys).toContain(field);
+      for (const key of keys) {
+        expect([...TRIAL_FIELDS, ...TRIAL_OPTIONAL_FIELDS]).toContain(key);
       }
     }
   });
@@ -100,6 +117,10 @@ describe("joins", () => {
     );
     expect(filterClaims(claims, { topic: "assays" }).length).toBeGreaterThan(0);
     expect(filterClaims(claims, { topic: "trials" }).length).toBeGreaterThan(0);
+    expect(trials).toHaveLength(7);
+    expect(claimsForTrial("nct-02092077").length).toBeGreaterThan(0);
+    expect(filterClaims(claims, { tier: "third_party" }).length).toBeGreaterThan(0);
+    expect(filterClaims(claims, { tier: "preclinical" })).toEqual([]);
   });
 
   it("marks Nutropin AQ discontinued and includes pituitary historical records", () => {

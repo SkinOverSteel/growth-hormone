@@ -1,0 +1,68 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { trials } from "../../../lib/data";
+import { formatTrialPhase, formatTrialStatus } from "../../../lib/format";
+
+export const getStaticPaths = (() => [
+  { params: { filter: "posted" }, props: { posted: true } },
+  { params: { filter: "none" }, props: { posted: false } },
+]) satisfies GetStaticPaths;
+
+const { posted } = Astro.props as { posted: boolean };
+const filtered = trials.filter((trial) => trial.results_posted === posted);
+const label = posted ? "has:results" : "has:no-results";
+---
+
+<BaseLayout
+  title={`Trials · ${label}`}
+  description={`Registered growth hormone and IGF-1 trials filtered to ${label}.`}
+  wide
+>
+  <h1>Trials</h1>
+  <div class="scope-banner">
+    Registry status is not a finding about efficacy or safety. Each row is a ClinicalTrials.gov
+    record. Claims about those records are listed on the trial page.
+  </div>
+  <nav class="filter-links" aria-label="Filter trials by posted results">
+    <a href="/trials">All trials ({trials.length})</a>
+    <a href="/trials/results/posted" aria-current={posted ? "true" : undefined}>
+      has:results ({trials.filter((trial) => trial.results_posted).length})
+    </a>
+    <a href="/trials/results/none" aria-current={!posted ? "true" : undefined}>
+      has:no-results ({trials.filter((trial) => !trial.results_posted).length})
+    </a>
+  </nav>
+  <p class="muted">Filtered to {label}. Showing {filtered.length} of {trials.length} trials.</p>
+  <div class="table-wrap">
+    <table class="trials-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Condition</th>
+          <th>Phase</th>
+          <th>Status</th>
+          <th>Enrollment</th>
+          <th>Results posted</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          filtered.map((trial) => (
+            <tr>
+              <td>
+                <a href={`/trials/${trial.id}`}>{trial.title}</a>
+                <div class="muted mono">{trial.id}</div>
+              </td>
+              <td>{trial.condition}</td>
+              <td>{formatTrialPhase(trial.phase)}</td>
+              <td>{formatTrialStatus(trial.status)}</td>
+              <td class="figure">{trial.enrollment}</td>
+              <td>{trial.results_posted ? "Yes" : "No"}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>

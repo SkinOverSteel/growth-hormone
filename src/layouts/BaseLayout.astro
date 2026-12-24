@@ -11,6 +11,7 @@ interface Props {
   canonicalPath?: string;
   canonicalSearch?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  analytics?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   canonicalPath,
   canonicalSearch = "",
   jsonLd,
+  analytics = true,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = canonicalUrl(canonicalPath ?? path, canonicalSearch);
@@ -65,7 +67,7 @@ function isCurrent(href: string): boolean {
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
       )
     }
-    <Analytics />
+    {analytics && <Analytics />}
     <script is:inline>
       (function () {
         try {
@@ -101,6 +103,13 @@ function isCurrent(href: string): boolean {
           This is an educational reference, not medical or legal advice. It does not sell, source, or
           recommend products, and it is not affiliated with any manufacturer or agency. Product names
           are trademarks of their owners.
+        </p>
+        <p class="muted">
+          Privacy: this site uses Vercel Web Analytics. Vercel states that it collects page URL,
+          referrer, filtered query parameters, approximate location, device, browser, and operating
+          system for aggregated statistics, identifies a visit with a hash of the incoming request,
+          and does not use cookies. A first load of the live site set no cookies. Vercel Analytics is
+          the only third-party script this repository loads. Calculator pages do not load it.
         </p>
       </div>
     </footer>

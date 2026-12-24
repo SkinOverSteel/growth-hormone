@@ -5,6 +5,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 <BaseLayout
   title="Reconstitution calculator"
   description="Convert a vial amount and diluent volume into concentration and draw volume."
+  analytics={false}
 >
   <p class="muted"><a href="/calculators">Calculators</a></p>
   <h1>Reconstitution</h1>
@@ -12,6 +13,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     Presentational only. Pure client-side math. No records, no sourcing, no recommended amounts.
     This is not a dosing protocol. Somatropin conversion uses 3 IU per mg.
   </div>
+  <p class="muted">
+    The 3 IU/mg conversion is the calculator’s one exception to the no-sources rule. It links claim
+    <a href="/claims/gh-is-98-574-iu">gh-is-98-574-iu</a>.
+  </p>
   <div class="calc-grid" data-reconstitution>
     <label>
       Amount in the vial

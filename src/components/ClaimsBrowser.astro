@@ -16,10 +16,16 @@ interface Props {
 const { claims, topic, tier } = Astro.props;
 const unfiltered = !topic && !tier;
 const topicCounts = Object.fromEntries(
-  TOPICS.map((value) => [value, allClaims.filter((claim) => claim.topic === value).length]),
+  TOPICS.map((value) => [
+    value,
+    allClaims.filter((claim) => claim.topic === value && (!tier || claim.tier === tier)).length,
+  ]),
 );
 const tierCounts = Object.fromEntries(
-  TIERS.map((value) => [value, allClaims.filter((claim) => claim.tier === value).length]),
+  TIERS.map((value) => [
+    value,
+    allClaims.filter((claim) => claim.tier === value && (!topic || claim.topic === topic)).length,
+  ]),
 );
 const grouped = TOPICS.map((value) => ({
   topic: value,
@@ -30,26 +36,38 @@ const grouped = TOPICS.map((value) => ({
 <nav class="filter-links" aria-label="Filter claims">
   <a href="/claims" aria-current={!topic && !tier ? "true" : undefined}>All claims ({allClaims.length})</a>
   {
-    TOPICS.map((value) => (
-      <a
-        href={claimsFilterPath(value, tier)}
-        data-filter-topic={value}
-        aria-current={topic === value ? "true" : undefined}
-      >
-        {formatTopic(value)} ({topicCounts[value]})
-      </a>
-    ))
+    TOPICS.map((value) =>
+      topicCounts[value] === 0 ? (
+        <span class="filter-empty" data-filter-topic={value}>
+          {formatTopic(value)} (0)
+        </span>
+      ) : (
+        <a
+          href={claimsFilterPath(value, tier)}
+          data-filter-topic={value}
+          aria-current={topic === value ? "true" : undefined}
+        >
+          {formatTopic(value)} ({topicCounts[value]})
+        </a>
+      ),
+    )
   }
   {
-    TIERS.map((value) => (
-      <a
-        href={claimsFilterPath(topic, value)}
-        data-filter-tier={value}
-        aria-current={tier === value ? "true" : undefined}
-      >
-        {TIER_LABELS[value]} ({tierCounts[value]})
-      </a>
-    ))
+    TIERS.map((value) =>
+      tierCounts[value] === 0 ? (
+        <span class="filter-empty" data-filter-tier={value}>
+          {TIER_LABELS[value]} (0)
+        </span>
+      ) : (
+        <a
+          href={claimsFilterPath(topic, value)}
+          data-filter-tier={value}
+          aria-current={tier === value ? "true" : undefined}
+        >
+          {TIER_LABELS[value]} ({tierCounts[value]})
+        </a>
+      ),
+    )
   }
 </nav>
 
@@ -128,18 +146,46 @@ const grouped = TOPICS.map((value) => ({
     };
   }
 
+  function claimNodes(): HTMLElement[] {
+    return [...(list?.querySelectorAll<HTMLElement>("[data-claim]") ?? [])];
+  }
+
+  function countFor(nextTopic: string, nextTier: string): number {
+    return claimNodes().filter((node) => {
+      const topicMatch = !nextTopic || node.dataset.topic === nextTopic;
+      const tierMatch = !nextTier || node.dataset.tier === nextTier;
+      return topicMatch && tierMatch;
+    }).length;
+  }
+
   function rewriteFilterLinks() {
     const { topic, tier } = currentFilters();
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(".filter-links a")) {
-      if (link.getAttribute("href") === "/claims") {
-        link.href = "/claims";
-        continue;
+    for (const item of document.querySelectorAll<HTMLElement>(".filter-links [data-filter-topic], .filter-links [data-filter-tier]")) {
+      const nextTopic = item.dataset.filterTopic ?? topic;
+      const nextTier = item.dataset.filterTier ?? tier;
+      const sameTopic = Boolean(item.dataset.filterTopic) && topic === item.dataset.filterTopic;
+      const sameTier = Boolean(item.dataset.filterTier) && tier === item.dataset.filterTier;
+      const countTopic = item.dataset.filterTopic ? (sameTopic ? "" : nextTopic) : topic;
+      const countTier = item.dataset.filterTier ? (sameTier ? "" : nextTier) : tier;
+      const count = countFor(
+        item.dataset.filterTopic ? item.dataset.filterTopic : countTopic,
+        item.dataset.filterTier ? item.dataset.filterTier : countTier,
+      );
+      const label = item.textContent?.replace(/\s*\(\d+\)\s*$/, "") ?? "";
+      item.textContent = `${label} (${count})`;
+      if (item instanceof HTMLAnchorElement) {
+        item.href = queryHref(sameTopic ? "" : nextTopic, sameTier ? "" : nextTier);
+        if (count === 0) {
+          item.setAttribute("aria-disabled", "true");
+          item.classList.add("filter-empty");
+        } else {
+          item.removeAttribute("aria-disabled");
+          item.classList.remove("filter-empty");
+        }
       }
-      const nextTopic = link.dataset.filterTopic ?? topic;
-      const nextTier = link.dataset.filterTier ?? tier;
-      const sameTopic = link.dataset.filterTopic && topic === link.dataset.filterTopic;
-      const sameTier = link.dataset.filterTier && tier === link.dataset.filterTier;
-      link.href = queryHref(sameTopic ? "" : nextTopic, sameTier ? "" : nextTier);
+    }
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".filter-links a")) {
+      if (link.getAttribute("href") === "/claims") link.href = "/claims";
     }
   }
 
@@ -190,6 +236,10 @@ const grouped = TOPICS.map((value) => ({
   document.querySelector(".filter-links")?.addEventListener("click", (event) => {
     const link = (event.target as HTMLElement).closest("a");
     if (!link || window.location.pathname.replace(/\/$/, "") !== "/claims") return;
+    if (link.getAttribute("aria-disabled") === "true") {
+      event.preventDefault();
+      return;
+    }
     event.preventDefault();
     history.pushState({}, "", link.getAttribute("href") ?? "/claims");
     applyQueryFilter();

@@ -5,6 +5,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 <BaseLayout
   title="IGF-1 SDS calculator"
   description="Compute an IGF-1 standard deviation score from a measured value and laboratory reference parameters."
+  analytics={false}
 >
   <p class="muted"><a href="/calculators">Calculators</a></p>
   <h1>IGF-1 SDS</h1>
@@ -12,6 +13,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     Presentational only. Pure client-side math. No records, no sourcing. This site does not supply
     reference ranges or interpolated means. Enter the parameters printed by the reporting laboratory.
   </div>
+  <p class="muted">
+    Reference ranges vary. Sex-specific intervals for ages 6 to 18 are claim
+    <a href="/claims/igf1-sex-specific-6-18">igf1-sex-specific-6-18</a>. Age, puberty, and body mass
+    index effects are claim
+    <a href="/claims/igf1-age-puberty-bmi">igf1-age-puberty-bmi</a>.
+  </p>
   <div class="calc-grid" data-igf>
     <label>
       Method
