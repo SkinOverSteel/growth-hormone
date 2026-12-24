@@ -33,6 +33,10 @@ A claim never gets a higher tier than its sources support. Preprints are not acc
 - **A DailyMed listing is not proof of FDA approval.** Searching DailyMed for "somatropin" also returns homeopathic sprays, creams, and gels. Only products with prescription biologic labeling, or historical products documented by a regulator or program record, belong in the table.
 - **Norditropin NDA 019721 is not a separate row.** FDA withdrew that application in 2009. The current Norditropin product is a different application.
 
+## Assay sources
+
+WHO International Standard instructions from NIBSC are treated as `reference`. The 2011 GH and IGF-I assay consensus and the 2016 Endocrine Society hypopituitarism guideline are treated as `clinical`. This repository has no separate tier for consensus statements or practice guidelines.
+
 ## Residue numbering
 
 Positions follow the 217-residue UniProt precursor unless marked "mature". Subtract 26 to convert to mature numbering.

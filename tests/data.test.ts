@@ -98,7 +98,8 @@ describe("joins", () => {
     expect(filtered.every((claim) => claim.topic === "regulation" && claim.tier === "reference")).toBe(
       true,
     );
-    expect(filterClaims(claims, { topic: "assays" })).toEqual([]);
+    expect(filterClaims(claims, { topic: "assays" }).length).toBeGreaterThan(0);
+    expect(filterClaims(claims, { topic: "trials" })).toEqual([]);
   });
 
   it("marks Nutropin AQ discontinued and includes pituitary historical records", () => {

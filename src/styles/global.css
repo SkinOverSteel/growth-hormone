@@ -244,7 +244,7 @@ kbd {
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   align-items: center;
-  width: min(100% - 2rem, var(--page));
+  width: min(100% - 2rem, 960px);
   margin-inline: auto;
   padding-block: 0.9rem;
 }
@@ -431,6 +431,10 @@ button,
 .tier-badge:hover .tier-tip,
 .tier-badge:focus-visible .tier-tip {
   display: block;
+}
+
+.claim-prose p {
+  margin: 0 0 0.9rem;
 }
 
 .limits {
