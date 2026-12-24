@@ -482,6 +482,43 @@ button,
   max-width: var(--measure);
 }
 
+.fold {
+  max-width: var(--measure);
+  margin: 0 0 2rem;
+}
+
+.fold img {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin: 0 auto 1rem;
+}
+
+.fold figcaption {
+  font-size: 0.9rem;
+}
+
+/* Show the drawing that matches the theme. Dark is the default, as in the color blocks above. */
+.fold .fold-light,
+:root[data-theme="light"] .fold .fold-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .fold .fold-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .fold .fold-light {
+    display: block;
+  }
+
+  :root:not([data-theme="dark"]) .fold .fold-dark {
+    display: none;
+  }
+}
+
 .footnote {
   margin-top: 2.5rem;
   padding-top: 1rem;
