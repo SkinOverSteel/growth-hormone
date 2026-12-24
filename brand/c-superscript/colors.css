@@ -1,0 +1,18 @@
+/* Same variable names as src/styles/global.css. */
+:root[data-theme="light"] {
+  --bg: #f8f8fa;
+  --surface: #ffffff;
+  --fg: #17181c;
+  --muted: #5e5f69;
+  --accent: #8a1c3b;
+  --accent-fg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --bg: #17141a;
+  --surface: #201c24;
+  --fg: #efecf0;
+  --muted: #a69fab;
+  --accent: #f093a9;
+  --accent-fg: #17141a;
+}
