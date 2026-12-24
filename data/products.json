@@ -6,8 +6,9 @@
     "class": "somatropin",
     "labeler": "Emergent Biosolutions Canada Inc.",
     "status": "discontinued",
-    "label_initial_us_approval": null,
-    "label_source": "purple-accretropin"
+    "label_source": "purple-accretropin",
+    "label_year": null,
+    "approval_date": "2008-01-23"
   },
   {
     "id": "asellacrin",
@@ -16,8 +17,9 @@
     "class": "pituitary",
     "labeler": "Serono, Inc.",
     "status": "withdrawn",
-    "label_initial_us_approval": null,
-    "label_source": "fr-asellacrin-withdrawal-2002"
+    "label_source": "fr-asellacrin-withdrawal-2002",
+    "label_year": null,
+    "approval_date": "pre-1982"
   },
   {
     "id": "crescormon",
@@ -26,8 +28,9 @@
     "class": "pituitary",
     "labeler": "Genentech, Inc.",
     "status": "withdrawn",
-    "label_initial_us_approval": null,
-    "label_source": "fr-crescormon-withdrawal-2003"
+    "label_source": "fr-crescormon-withdrawal-2003",
+    "label_year": null,
+    "approval_date": "pre-1982"
   },
   {
     "id": "genotropin",
@@ -36,8 +39,8 @@
     "class": "somatropin",
     "labeler": "Pfizer",
     "status": "listed",
-    "label_initial_us_approval": 1987,
-    "label_source": "label-genotropin"
+    "label_source": "label-genotropin",
+    "label_year": 1987
   },
   {
     "id": "humatrope",
@@ -46,8 +49,8 @@
     "class": "somatropin",
     "labeler": "Eli Lilly and Company",
     "status": "listed",
-    "label_initial_us_approval": 1987,
-    "label_source": "label-humatrope"
+    "label_source": "label-humatrope",
+    "label_year": 1987
   },
   {
     "id": "ngenla",
@@ -56,8 +59,8 @@
     "class": "long_acting",
     "labeler": "Pfizer",
     "status": "listed",
-    "label_initial_us_approval": 2023,
-    "label_source": "label-ngenla"
+    "label_source": "label-ngenla",
+    "label_year": 2023
   },
   {
     "id": "nhpp-pituitary-hgh",
@@ -66,8 +69,8 @@
     "class": "pituitary",
     "labeler": "National Hormone and Pituitary Program",
     "status": "discontinued",
-    "label_initial_us_approval": null,
-    "label_source": "niddk-nhpp"
+    "label_source": "niddk-nhpp",
+    "label_year": null
   },
   {
     "id": "norditropin",
@@ -76,8 +79,8 @@
     "class": "somatropin",
     "labeler": "Novo Nordisk",
     "status": "listed",
-    "label_initial_us_approval": 1987,
-    "label_source": "label-norditropin"
+    "label_source": "label-norditropin",
+    "label_year": 1987
   },
   {
     "id": "nutropin",
@@ -86,8 +89,9 @@
     "class": "somatropin",
     "labeler": "Genentech, Inc.",
     "status": "discontinued",
-    "label_initial_us_approval": null,
-    "label_source": "purple-nutropin"
+    "label_source": "purple-nutropin",
+    "label_year": null,
+    "approval_date": "1993-11-17"
   },
   {
     "id": "nutropin-aq",
@@ -96,8 +100,8 @@
     "class": "somatropin",
     "labeler": "Genentech",
     "status": "discontinued",
-    "label_initial_us_approval": 1987,
-    "label_source": "label-nutropin-aq"
+    "label_source": "label-nutropin-aq",
+    "label_year": 1987
   },
   {
     "id": "nutropin-depot",
@@ -106,8 +110,9 @@
     "class": "somatropin",
     "labeler": "Genentech Inc.",
     "status": "withdrawn",
-    "label_initial_us_approval": null,
-    "label_source": "fr-nutropin-depot-withdrawal-2007"
+    "label_source": "fr-nutropin-depot-withdrawal-2007",
+    "label_year": null,
+    "approval_date": "1999-12-22"
   },
   {
     "id": "omnitrope",
@@ -116,8 +121,8 @@
     "class": "somatropin",
     "labeler": "Sandoz",
     "status": "listed",
-    "label_initial_us_approval": 1987,
-    "label_source": "label-omnitrope"
+    "label_source": "label-omnitrope",
+    "label_year": 1987
   },
   {
     "id": "protropin",
@@ -126,8 +131,9 @@
     "class": "somatrem",
     "labeler": "Genentech, Inc.",
     "status": "withdrawn",
-    "label_initial_us_approval": null,
-    "label_source": "fr-protropin-withdrawal-2006"
+    "label_source": "fr-protropin-withdrawal-2006",
+    "label_year": null,
+    "approval_date": "1985-10-17"
   },
   {
     "id": "saizen",
@@ -136,8 +142,9 @@
     "class": "somatropin",
     "labeler": "EMD Serono, Inc.",
     "status": "discontinued",
-    "label_initial_us_approval": null,
-    "label_source": "purple-saizen"
+    "label_source": "purple-saizen",
+    "label_year": null,
+    "approval_date": "1996-10-08"
   },
   {
     "id": "serostim",
@@ -146,8 +153,8 @@
     "class": "somatropin",
     "labeler": "EMD Serono",
     "status": "listed",
-    "label_initial_us_approval": 1987,
-    "label_source": "label-serostim"
+    "label_source": "label-serostim",
+    "label_year": 1987
   },
   {
     "id": "skytrofa",
@@ -156,8 +163,8 @@
     "class": "long_acting",
     "labeler": "Ascendis Pharma",
     "status": "listed",
-    "label_initial_us_approval": 2021,
-    "label_source": "label-skytrofa"
+    "label_source": "label-skytrofa",
+    "label_year": 2021
   },
   {
     "id": "sogroya",
@@ -166,8 +173,8 @@
     "class": "long_acting",
     "labeler": "Novo Nordisk",
     "status": "listed",
-    "label_initial_us_approval": 2020,
-    "label_source": "label-sogroya"
+    "label_source": "label-sogroya",
+    "label_year": 2020
   },
   {
     "id": "valtropin",
@@ -176,8 +183,9 @@
     "class": "somatropin",
     "labeler": "LG Chem, Ltd.",
     "status": "withdrawn",
-    "label_initial_us_approval": null,
-    "label_source": "fr-valtropin-withdrawal-2019"
+    "label_source": "fr-valtropin-withdrawal-2019",
+    "label_year": null,
+    "approval_date": "2007-04-19"
   },
   {
     "id": "zomacton",
@@ -186,7 +194,7 @@
     "class": "somatropin",
     "labeler": "Ferring Pharmaceuticals",
     "status": "listed",
-    "label_initial_us_approval": 1995,
-    "label_source": "label-zomacton"
+    "label_source": "label-zomacton",
+    "label_year": 1995
   }
 ]

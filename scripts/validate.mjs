@@ -7,12 +7,13 @@ const CLASSES = ["somatropin", "long_acting", "somatrem", "pituitary"];
 const STATUSES = ["listed", "discontinued", "withdrawn"];
 
 const errors = [];
+const warnings = [];
 const load = (name) =>
   JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 
 const [sources, products, claims] = ["sources", "products", "claims"].map(load);
 
-function check(file, records, fields) {
+function check(file, records, fields, optional = {}) {
   const seen = new Set();
   records.forEach((record, i) => {
     const where = `${file}.json: ${record.id ?? `record ${i}`}`;
@@ -21,8 +22,11 @@ function check(file, records, fields) {
       if (!(key in record)) fail(`missing "${key}"`);
       else if (!test(record[key])) fail(`invalid "${key}": ${JSON.stringify(record[key])}`);
     }
+    for (const [key, test] of Object.entries(optional)) {
+      if (key in record && !test(record[key])) fail(`invalid "${key}": ${JSON.stringify(record[key])}`);
+    }
     for (const key of Object.keys(record)) {
-      if (!(key in fields)) fail(`unknown field "${key}"`);
+      if (!(key in fields) && !(key in optional)) fail(`unknown field "${key}"`);
     }
     if (seen.has(record.id)) fail("duplicate id");
     seen.add(record.id);
@@ -40,32 +44,91 @@ const date = (v) => {
 };
 const year = (v) =>
   v === null || (Number.isInteger(v) && v >= 1950 && v <= new Date().getFullYear());
+const approvalDate = (v) => v === "pre-1982" || date(v);
 
 const sourceIds = new Set(sources.map((s) => s.id));
 const knownSource = (v) => sourceIds.has(v);
 
 check("sources", sources, { id, title: text, publisher: text, url: httpsUrl, accessed: date });
-check("products", products, {
-  id,
-  brand: text,
-  nonproprietary_name: text,
-  class: oneOf(CLASSES),
-  labeler: text,
-  status: oneOf(STATUSES),
-  label_initial_us_approval: year,
-  label_source: knownSource,
-});
-check("claims", claims, {
-  id,
-  topic: oneOf(TOPICS),
-  statement: text,
-  tier: oneOf(TIERS),
-  sources: (v) => Array.isArray(v) && v.length > 0 && v.every(knownSource),
-});
+check(
+  "products",
+  products,
+  {
+    id,
+    brand: text,
+    nonproprietary_name: text,
+    class: oneOf(CLASSES),
+    labeler: text,
+    status: oneOf(STATUSES),
+    label_source: knownSource,
+  },
+  {
+    label_year: year,
+    approval_date: approvalDate,
+  },
+);
+check(
+  "claims",
+  claims,
+  {
+    id,
+    topic: oneOf(TOPICS),
+    statement: text,
+    tier: oneOf(TIERS),
+    sources: (v) => Array.isArray(v) && v.length > 0 && v.every(knownSource),
+  },
+  {
+    limits: text,
+  },
+);
+
+const seenIds = new Map();
+for (const [file, records] of [
+  ["sources", sources],
+  ["products", products],
+  ["claims", claims],
+]) {
+  for (const record of records) {
+    const previous = seenIds.get(record.id);
+    if (previous) {
+      errors.push(`${file}.json: ${record.id}: duplicate id also used in ${previous}.json`);
+    } else {
+      seenIds.set(record.id, file);
+    }
+  }
+}
+
+for (const claim of claims) {
+  if (!Array.isArray(claim.sources)) continue;
+  const seen = new Set();
+  for (const sourceId of claim.sources) {
+    if (seen.has(sourceId)) {
+      errors.push(`claims.json: ${claim.id}: duplicate source "${sourceId}"`);
+    }
+    seen.add(sourceId);
+  }
+  if (typeof claim.statement === "string" && claim.statement.includes(" and ") && !claim.limits) {
+    warnings.push(
+      `claims.json: ${claim.id}: statement contains " and " and has no limits field`,
+    );
+  }
+}
+
+const cutoff = new Date();
+cutoff.setUTCDate(cutoff.getUTCDate() - 365);
+for (const source of sources) {
+  if (typeof source.accessed === "string" && new Date(source.accessed) < cutoff) {
+    warnings.push(`sources.json: ${source.id}: accessed ${source.accessed} is older than 365 days`);
+  }
+}
 
 const used = new Set([...products.map((p) => p.label_source), ...claims.flatMap((c) => c.sources ?? [])]);
 for (const s of sources) if (!used.has(s.id)) errors.push(`sources.json: ${s.id}: never cited`);
 
+if (warnings.length) {
+  console.warn(warnings.join("\n"));
+  console.warn(`\n${warnings.length} warning(s).`);
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   console.error(`\n${errors.length} problem(s) found.`);

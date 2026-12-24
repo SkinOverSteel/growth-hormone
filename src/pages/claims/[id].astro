@@ -7,6 +7,7 @@ import TierBadge from "../../components/TierBadge.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
 import { claims, sourcesForIds } from "../../lib/data";
 import { formatTopic } from "../../lib/format";
+import { SITE } from "../../lib/seo";
 
 export const getStaticPaths = (() =>
   claims.map((claim) => ({
@@ -18,7 +19,18 @@ const { claim } = Astro.props;
 const sources = sourcesForIds(claim.sources);
 ---
 
-<BaseLayout title={claim.id}>
+<BaseLayout
+  title={claim.id}
+  description={claim.statement}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: claim.statement,
+    identifier: claim.id,
+    url: `${SITE}/claims/${claim.id}`,
+    about: "Human growth hormone",
+  }}
+>
   <p class="muted"><a href="/claims">Claims</a></p>
   <h1>Claim</h1>
   <p class="mono">{claim.id}</p>
@@ -27,7 +39,7 @@ const sources = sourcesForIds(claim.sources);
     <TierBadge tier={claim.tier} />
     <span class="muted"> · {formatTopic(claim.topic)}</span>
   </p>
-  <p class="limits">Limits stated in claim.</p>
+  {claim.limits && <p class="limits">Limits: {claim.limits}</p>}
 
   <h2>Sources</h2>
   <ul>
@@ -45,8 +57,9 @@ const sources = sourcesForIds(claim.sources);
   <h2>Methodology note</h2>
   <p>
     One claim, one statement. The wording is a paraphrase, not pasted label or paper text. The
-    primary source is cited where one exists. Limits such as species, population, or jurisdiction
-    belong inside the claim. A claim never gets a higher tier than its sources support.
+    primary source is cited where one exists. Limits such as species, population, jurisdiction, or
+    date belong in the optional limits field when the claim carries one. A claim never gets a higher
+    tier than its sources support.
   </p>
   <p>
     See the project methodology for the full rules. A tier records where a claim comes from, not how

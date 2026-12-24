@@ -7,7 +7,7 @@ import EmptyState from "../../components/EmptyState.astro";
 import SourceLink from "../../components/SourceLink.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
 import { claimsForProduct, getSource, products, uniqueSources } from "../../lib/data";
-import { formatClass, formatStatus, formatYear } from "../../lib/format";
+import { formatApproval, formatClass, formatStatus, formatYear } from "../../lib/format";
 
 export const getStaticPaths = (() =>
   products.map((product) => ({
@@ -19,13 +19,9 @@ const { product } = Astro.props;
 const source = getSource(product.label_source);
 const related = claimsForProduct(product);
 const cited = uniqueSources([product.label_source, ...related.flatMap((claim) => claim.sources)]);
-const yearNote =
-  product.label_initial_us_approval === null
-    ? "No label year is recorded for this product."
-    : "label_initial_us_approval is the label year, not the approval date.";
 ---
 
-<BaseLayout title={product.brand}>
+<BaseLayout title={product.brand} description={`${product.brand} (${product.nonproprietary_name}), ${product.status}.`}>
   <p class="muted"><a href="/products">Products</a></p>
   <h1>{product.brand}</h1>
   <p class="mono">{product.id}</p>
@@ -38,10 +34,15 @@ const yearNote =
     <dd>{product.labeler}</dd>
     <dt>Status</dt>
     <dd>{formatStatus(product.status)}</dd>
-    <dt>Year</dt>
-    <dd class="figure">{formatYear(product.label_initial_us_approval)}</dd>
+    <dt>Approved</dt>
+    <dd class="figure">{formatApproval(product.approval_date)}</dd>
+    <dt>Label year</dt>
+    <dd class="figure">{formatYear(product.label_year)}</dd>
   </dl>
-  <p class="muted">{yearNote}</p>
+  <p class="muted">
+    Approved is the regulator date when one is recorded. Label year is the year printed on a label
+    in this data set.
+  </p>
 
   <h2>Source</h2>
   <p>

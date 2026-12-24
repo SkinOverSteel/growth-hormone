@@ -1,12 +1,23 @@
 [
   {
-    "id": "gh1-precursor-length",
+    "id": "gh1-precursor-217",
     "topic": "molecule",
-    "statement": "Human pituitary growth hormone is made as a 217-residue precursor. Removing the 26-residue signal peptide leaves a mature protein of 191 residues.",
+    "statement": "Human pituitary growth hormone is made as a 217-residue precursor.",
     "tier": "reference",
     "sources": [
       "uniprot-p01241"
-    ]
+    ],
+    "limits": "Human; UniProt precursor numbering"
+  },
+  {
+    "id": "gh1-mature-191",
+    "topic": "molecule",
+    "statement": "Removing the 26-residue signal peptide leaves a mature protein of 191 residues.",
+    "tier": "reference",
+    "sources": [
+      "uniprot-p01241"
+    ],
+    "limits": "Human; UniProt precursor numbering"
   },
   {
     "id": "gh1-disulfides",
@@ -15,7 +26,8 @@
     "tier": "reference",
     "sources": [
       "uniprot-p01241"
-    ]
+    ],
+    "limits": "Human; precursor and mature numbering"
   },
   {
     "id": "gh1-20kda-isoform",
@@ -24,7 +36,8 @@
     "tier": "reference",
     "sources": [
       "uniprot-p01241"
-    ]
+    ],
+    "limits": "Human; precursor and mature numbering"
   },
   {
     "id": "long-acting-weekly",
@@ -35,7 +48,8 @@
       "label-ngenla",
       "label-skytrofa",
       "label-sogroya"
-    ]
+    ],
+    "limits": "Products listed in this data set"
   },
   {
     "id": "serostim-indication",
@@ -44,7 +58,8 @@
     "tier": "reference",
     "sources": [
       "label-serostim"
-    ]
+    ],
+    "limits": "Adults"
   },
   {
     "id": "us-distribution-law",
@@ -54,7 +69,8 @@
     "sources": [
       "usc-21-333",
       "fda-import-alert-66-71"
-    ]
+    ],
+    "limits": "United States"
   },
   {
     "id": "us-unauthorized-uses",
@@ -63,7 +79,8 @@
     "tier": "reference",
     "sources": [
       "fda-import-alert-66-71"
-    ]
+    ],
+    "limits": "As of April 2026; United States"
   },
   {
     "id": "us-compounding",
@@ -72,17 +89,30 @@
     "tier": "reference",
     "sources": [
       "fda-import-alert-66-71"
-    ]
+    ],
+    "limits": "United States"
   },
   {
     "id": "us-not-scheduled",
     "topic": "regulation",
-    "statement": "Somatropin is not a federally controlled substance in the United States. Its distribution is restricted by a separate provision of food and drug law.",
+    "statement": "Somatropin is not a federally controlled substance in the United States.",
     "tier": "reference",
     "sources": [
       "label-skytrofa",
       "usc-21-333"
-    ]
+    ],
+    "limits": "United States"
+  },
+  {
+    "id": "us-distribution-restricted-by",
+    "topic": "regulation",
+    "statement": "Somatropin distribution in the United States is restricted by food-and-drug law, not by controlled-substance scheduling.",
+    "tier": "reference",
+    "sources": [
+      "label-skytrofa",
+      "usc-21-333"
+    ],
+    "limits": "United States"
   },
   {
     "id": "nhpp-distribution",
@@ -91,7 +121,8 @@
     "tier": "reference",
     "sources": [
       "niddk-nhpp"
-    ]
+    ],
+    "limits": "United States; 1963 to 1985"
   },
   {
     "id": "nhpp-stopped-1985",
@@ -100,7 +131,8 @@
     "tier": "reference",
     "sources": [
       "niddk-nhpp"
-    ]
+    ],
+    "limits": "United States; 1985"
   },
   {
     "id": "nhpp-cjd-count",
@@ -109,7 +141,8 @@
     "tier": "reference",
     "sources": [
       "niddk-nhpp"
-    ]
+    ],
+    "limits": "United States"
   },
   {
     "id": "nhpp-cjd-after-1977",
@@ -118,7 +151,8 @@
     "tier": "reference",
     "sources": [
       "niddk-nhpp"
-    ]
+    ],
+    "limits": "United States; treatment start after 1977"
   },
   {
     "id": "asellacrin-commercial-pituitary",
@@ -127,7 +161,8 @@
     "tier": "reference",
     "sources": [
       "niddk-nhpp"
-    ]
+    ],
+    "limits": "United States"
   },
   {
     "id": "crescormon-commercial-pituitary",
@@ -154,7 +189,8 @@
     "tier": "reference",
     "sources": [
       "fda-withdrawn-biologics-2020"
-    ]
+    ],
+    "limits": "FDA withdrawn-biologics list; pre-1982"
   },
   {
     "id": "crescormon-pre-1982",
@@ -163,7 +199,8 @@
     "tier": "reference",
     "sources": [
       "fda-withdrawn-biologics-2020"
-    ]
+    ],
+    "limits": "FDA withdrawn-biologics list; pre-1982"
   },
   {
     "id": "protropin-approval-1985",
@@ -172,7 +209,8 @@
     "tier": "reference",
     "sources": [
       "fda-withdrawn-biologics-2020"
-    ]
+    ],
+    "limits": "October 17, 1985"
   },
   {
     "id": "valtropin-approval-2007",
@@ -181,7 +219,8 @@
     "tier": "reference",
     "sources": [
       "fda-withdrawn-biologics-2020"
-    ]
+    ],
+    "limits": "April 19, 2007"
   },
   {
     "id": "nutropin-depot-approval-1999",
@@ -190,7 +229,8 @@
     "tier": "reference",
     "sources": [
       "fda-withdrawn-biologics-2020"
-    ]
+    ],
+    "limits": "December 22, 1999"
   },
   {
     "id": "asellacrin-withdrawn",
@@ -199,7 +239,8 @@
     "tier": "reference",
     "sources": [
       "fr-asellacrin-withdrawal-2002"
-    ]
+    ],
+    "limits": "Effective November 12, 2002"
   },
   {
     "id": "crescormon-withdrawn",
@@ -208,7 +249,8 @@
     "tier": "reference",
     "sources": [
       "fr-crescormon-withdrawal-2003"
-    ]
+    ],
+    "limits": "Effective September 17, 2003"
   },
   {
     "id": "crescormon-pituitary-nda",
@@ -217,7 +259,8 @@
     "tier": "reference",
     "sources": [
       "fr-crescormon-withdrawal-2003"
-    ]
+    ],
+    "limits": "2003 withdrawal notice"
   },
   {
     "id": "protropin-withdrawn",
@@ -226,7 +269,8 @@
     "tier": "reference",
     "sources": [
       "fr-protropin-withdrawal-2006"
-    ]
+    ],
+    "limits": "Effective June 16, 2006"
   },
   {
     "id": "nutropin-depot-withdrawn",
@@ -235,16 +279,28 @@
     "tier": "reference",
     "sources": [
       "fr-nutropin-depot-withdrawal-2007"
-    ]
+    ],
+    "limits": "Effective December 7, 2007"
   },
   {
     "id": "valtropin-withdrawn",
     "topic": "regulation",
-    "statement": "FDA withdrew approval of NDA 021905 as of May 1, 2019. The notice names the product Valtropine (somatropin) for Injection.",
+    "statement": "FDA withdrew approval of NDA 021905 as of May 1, 2019.",
     "tier": "reference",
     "sources": [
       "fr-valtropin-withdrawal-2019"
-    ]
+    ],
+    "limits": "As of May 1, 2019"
+  },
+  {
+    "id": "valtropin-notice-naming",
+    "topic": "regulation",
+    "statement": "The 2019 withdrawal notice names the product Valtropine (somatropin) for Injection.",
+    "tier": "reference",
+    "sources": [
+      "fr-valtropin-withdrawal-2019"
+    ],
+    "limits": "2019 withdrawal notice"
   },
   {
     "id": "nutropin-discontinued",
@@ -289,7 +345,8 @@
     "tier": "reference",
     "sources": [
       "purple-nutropin"
-    ]
+    ],
+    "limits": "November 17, 1993"
   },
   {
     "id": "saizen-original-approval",
@@ -298,7 +355,8 @@
     "tier": "reference",
     "sources": [
       "purple-saizen"
-    ]
+    ],
+    "limits": "October 8, 1996"
   },
   {
     "id": "accretropin-original-approval",
@@ -307,7 +365,8 @@
     "tier": "reference",
     "sources": [
       "purple-accretropin"
-    ]
+    ],
+    "limits": "January 23, 2008"
   },
   {
     "id": "tev-tropin-rename",
@@ -316,6 +375,7 @@
     "tier": "reference",
     "sources": [
       "fda-zomacton-name-change-2015"
-    ]
+    ],
+    "limits": "June 12, 2015; NDA 019774"
   }
 ]

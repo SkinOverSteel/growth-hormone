@@ -34,5 +34,5 @@ const sources = sourcesForIds(claim.sources);
       ))
     }
   </ul>
-  <p class="limits">Limits stated in claim.</p>
+  {claim.limits && <p class="limits">Limits: {claim.limits}</p>}
 </article>

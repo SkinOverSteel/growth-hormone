@@ -13,8 +13,12 @@ export function formatStatus(value: ProductStatus): string {
   return "Listed";
 }
 
-export function formatYear(value: number | null): string {
-  return value === null ? "—" : String(value);
+export function formatYear(value: number | null | undefined): string {
+  return value == null ? "—" : String(value);
+}
+
+export function formatApproval(value: string | undefined): string {
+  return value ?? "—";
 }
 
 export function formatTopic(value: Topic): string {

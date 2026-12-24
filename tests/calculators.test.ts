@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { lmsSds, reconstitution, zScoreSds } from "../src/lib/calculators";
+import {
+  SMALL_DRAW_ML,
+  SOMATROPIN_IU_PER_MG,
+  lmsSds,
+  reconstitution,
+  zScoreSds,
+} from "../src/lib/calculators";
 
 describe("reconstitution", () => {
   it("computes concentration, draw volume, and syringe units", () => {
@@ -12,6 +18,34 @@ describe("reconstitution", () => {
     expect(result.concentrationPerMl).toBe(5);
     expect(result.drawVolumeMl).toBe(0.2);
     expect(result.syringeUnits).toBe(20);
+    expect(result.smallDraw).toBe(false);
+  });
+
+  it("converts IU amounts with 3 IU per mg", () => {
+    expect(SOMATROPIN_IU_PER_MG).toBe(3);
+    const result = reconstitution({
+      amount: 30,
+      amountUnit: "iu",
+      diluentMl: 2,
+      drawAmount: 3,
+      drawUnit: "iu",
+      syringeUnitsPerMl: 100,
+    });
+    expect(result.concentrationPerMl).toBe(5);
+    expect(result.concentrationIuPerMl).toBe(15);
+    expect(result.drawVolumeMl).toBe(0.2);
+  });
+
+  it("warns when the draw volume is below 0.02 mL", () => {
+    const result = reconstitution({
+      amount: 10,
+      diluentMl: 1,
+      drawAmount: 0.1,
+      syringeUnitsPerMl: 100,
+    });
+    expect(result.drawVolumeMl).toBe(0.01);
+    expect(result.smallDraw).toBe(true);
+    expect(SMALL_DRAW_ML).toBe(0.02);
   });
 
   it("rejects non-positive inputs", () => {

@@ -1,7 +1,7 @@
 ---
 import type { Product } from "../types/data";
 import { getSource } from "../lib/data";
-import { formatClass, formatStatus, formatYear } from "../lib/format";
+import { formatApproval, formatClass, formatStatus, formatYear } from "../lib/format";
 interface Props {
   product: Product;
 }
@@ -13,13 +13,13 @@ const source = getSource(product.label_source);
 <tr>
   <td>
     <a href={`/products/${product.id}`}>{product.brand}</a>
-    <div class="mono muted">{product.id}</div>
   </td>
   <td class="mono">{product.nonproprietary_name}</td>
   <td>{formatClass(product.class)}</td>
   <td>{product.labeler}</td>
   <td>{formatStatus(product.status)}</td>
-  <td class="figure">{formatYear(product.label_initial_us_approval)}</td>
+  <td class="figure">{formatApproval(product.approval_date)}</td>
+  <td class="figure">{formatYear(product.label_year)}</td>
   <td>
     <a class="external" href={source.url} rel="noopener noreferrer">Source</a>
   </td>

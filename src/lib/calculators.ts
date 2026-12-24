@@ -1,27 +1,53 @@
 /** Pure client-side math. No records, no sourcing, no recommended amounts. */
 
+/** Somatropin conversion used when an entered amount is in international units. */
+export const SOMATROPIN_IU_PER_MG = 3;
+
+/** Warn when a calculated draw is smaller than this volume. */
+export const SMALL_DRAW_ML = 0.02;
+
+export type AmountUnit = "mg" | "iu";
+
 export interface ReconstitutionInput {
   amount: number;
+  amountUnit?: AmountUnit;
   diluentMl: number;
   drawAmount: number;
+  drawUnit?: AmountUnit;
   syringeUnitsPerMl: number;
 }
 
 export interface ReconstitutionResult {
   concentrationPerMl: number;
+  concentrationIuPerMl: number;
   drawVolumeMl: number;
   syringeUnits: number;
+  smallDraw: boolean;
+}
+
+function toMg(amount: number, unit: AmountUnit): number {
+  return unit === "iu" ? amount / SOMATROPIN_IU_PER_MG : amount;
 }
 
 export function reconstitution(input: ReconstitutionInput): ReconstitutionResult {
+  const amountUnit = input.amountUnit ?? "mg";
+  const drawUnit = input.drawUnit ?? "mg";
   const { amount, diluentMl, drawAmount, syringeUnitsPerMl } = input;
   if (![amount, diluentMl, drawAmount, syringeUnitsPerMl].every((n) => Number.isFinite(n) && n > 0)) {
     throw new Error("All values must be positive numbers.");
   }
-  const concentrationPerMl = amount / diluentMl;
-  const drawVolumeMl = drawAmount / concentrationPerMl;
+  const amountMg = toMg(amount, amountUnit);
+  const drawMg = toMg(drawAmount, drawUnit);
+  const concentrationPerMl = amountMg / diluentMl;
+  const drawVolumeMl = drawMg / concentrationPerMl;
   const syringeUnits = drawVolumeMl * syringeUnitsPerMl;
-  return { concentrationPerMl, drawVolumeMl, syringeUnits };
+  return {
+    concentrationPerMl,
+    concentrationIuPerMl: concentrationPerMl * SOMATROPIN_IU_PER_MG,
+    drawVolumeMl,
+    syringeUnits,
+    smallDraw: drawVolumeMl < SMALL_DRAW_ML,
+  };
 }
 
 export interface ZScoreInput {

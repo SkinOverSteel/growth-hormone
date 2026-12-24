@@ -28,7 +28,8 @@ export interface Product {
   class: ProductClass;
   labeler: string;
   status: ProductStatus;
-  label_initial_us_approval: number | null;
+  label_year?: number | null;
+  approval_date?: string;
   label_source: string;
 }
 
@@ -38,6 +39,7 @@ export interface Claim {
   statement: string;
   tier: Tier;
   sources: string[];
+  limits?: string;
 }
 
 export const SOURCE_FIELDS = ["id", "title", "publisher", "url", "accessed"] as const;
@@ -48,7 +50,8 @@ export const PRODUCT_FIELDS = [
   "class",
   "labeler",
   "status",
-  "label_initial_us_approval",
   "label_source",
 ] as const;
+export const PRODUCT_OPTIONAL_FIELDS = ["label_year", "approval_date"] as const;
 export const CLAIM_FIELDS = ["id", "topic", "statement", "tier", "sources"] as const;
+export const CLAIM_OPTIONAL_FIELDS = ["limits"] as const;

@@ -10,11 +10,11 @@ const cited = uniqueSources(items.flatMap((claim) => claim.sources));
 const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
 ---
 
-<BaseLayout title="Molecule">
+<BaseLayout title="Molecule" description="Molecule claims for human growth hormone, restated from the data layer.">
   <h1>Molecule</h1>
   <div class="scope-banner">
-    This page renders the three <span class="mono">molecule</span> claims already in the data. It
-    adds no new statements.
+    This page renders the <span class="mono">molecule</span> claims already in the data. It adds no
+    new statements.
   </div>
   <p>
     Positions follow the 217-residue UniProt precursor unless marked mature. Subtract 26 to convert

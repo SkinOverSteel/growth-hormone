@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/claims/gh1-precursor-length",
+      "destination": "/claims/gh1-precursor-217",
+      "permanent": true
+    }
+  ]
+}
