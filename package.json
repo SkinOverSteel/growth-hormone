@@ -19,6 +19,7 @@
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^5.18.2",
     "tailwindcss": "^4.3.5"
   },

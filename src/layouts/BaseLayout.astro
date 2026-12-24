@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import "../styles/global.css";
 
@@ -38,6 +39,7 @@ function isCurrent(href: string): boolean {
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title} · growth-hormone</title>
+    <Analytics />
     <script is:inline>
       (function () {
         try {
