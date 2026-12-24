@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { trials } from "../lib/data";
-import { formatTrialPhase, formatTrialStatus } from "../lib/format";
+import { formatTrialPhase, formatTrialStatus, truncate } from "../lib/format";
 
 const results = Astro.url.searchParams.get("results");
 const filtered =
@@ -37,6 +37,7 @@ const filtered =
         <tr>
           <th>Title</th>
           <th>Condition</th>
+          <th>Intervention</th>
           <th>Phase</th>
           <th>Status</th>
           <th>Enrollment</th>
@@ -49,9 +50,9 @@ const filtered =
             <tr>
               <td>
                 <a href={`/trials/${trial.id}`}>{trial.title}</a>
-                <div class="muted mono">{trial.id}</div>
               </td>
               <td>{trial.condition}</td>
+              <td title={trial.intervention}>{truncate(trial.intervention, 40)}</td>
               <td>{formatTrialPhase(trial.phase)}</td>
               <td>{formatTrialStatus(trial.status)}</td>
               <td class="figure">{trial.enrollment}</td>

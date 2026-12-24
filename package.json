@@ -14,7 +14,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "linkcheck": "node scripts/linkcheck.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

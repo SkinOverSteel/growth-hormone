@@ -929,5 +929,71 @@
       "girard-hplc-somatropin-1999"
     ],
     "limits": "WHO International Standard for somatropin 88/624; Health Canada laboratory"
+  },
+  {
+    "id": "ghd-replacement-lean-mass",
+    "topic": "products",
+    "statement": "Adult GHD replacement increases lean mass over 6-12 months.",
+    "tier": "clinical",
+    "sources": [
+      "maison-gh-cv-risk-2004",
+      "hazem-gh-body-qol-2012",
+      "ezzat-gh-lean-mass-2002",
+      "chanson-agh-body-composition-2004"
+    ],
+    "limits": "Adults with confirmed GH deficiency; 6-month and 12-month randomized placebo-controlled trials and meta-analyses of such trials"
+  },
+  {
+    "id": "ghd-replacement-qol",
+    "topic": "products",
+    "statement": "Replacement improves quality of life scores, with a smaller effect than lean mass; this is among the weakest of these outcome claims, because placebo-controlled trials disagree and a pooled quality-of-life estimate was not feasible.",
+    "tier": "clinical",
+    "sources": [
+      "hazem-gh-body-qol-2012",
+      "deijen-gh-qol-2005",
+      "chanson-agh-body-composition-2004"
+    ],
+    "limits": "Adults with GH deficiency; quality-of-life instruments in randomized trials and meta-analyses; duration typically 6-12 months; open-label gains are larger than placebo-controlled gains"
+  },
+  {
+    "id": "ghd-lean-mass-dose-dependent",
+    "topic": "products",
+    "statement": "The lean-mass effect is dose-dependent.",
+    "tier": "clinical",
+    "sources": [
+      "chihara-gh-dose-body-2010"
+    ],
+    "limits": "Japanese adults with adult GH deficiency; 24-week randomized placebo-controlled comparison of two replacement doses"
+  },
+  {
+    "id": "ghd-replacement-glucose-insulin",
+    "topic": "products",
+    "statement": "Replacement raises fasting glucose and insulin-resistance markers.",
+    "tier": "clinical",
+    "sources": [
+      "maison-gh-cv-risk-2004"
+    ],
+    "limits": "Adults with GH deficiency; blinded randomized placebo-controlled trials pooled through August 2003; fasting glucose and insulin"
+  },
+  {
+    "id": "ghd-replacement-fluid-retention",
+    "topic": "products",
+    "statement": "Fluid retention and carpal tunnel are the most frequent adverse events at replacement doses; oedema is the clearer signal, and the pooled carpal-tunnel result is less certain.",
+    "tier": "clinical",
+    "sources": [
+      "hazem-gh-body-qol-2012"
+    ],
+    "limits": "Adults with confirmed GH deficiency; randomized placebo-controlled trials lasting at least 3 months; oedema, joint stiffness, and carpal tunnel syndrome"
+  },
+  {
+    "id": "gh-effects-nondeficient-smaller",
+    "topic": "products",
+    "statement": "Effect sizes in non-deficient adults are smaller than in deficient adults; this is among the weakest of these outcome claims, because the non-deficient evidence is mostly small trials in healthy older adults.",
+    "tier": "clinical",
+    "sources": [
+      "liu-gh-healthy-elderly-2007",
+      "maison-gh-cv-risk-2004"
+    ],
+    "limits": "Healthy older adults without diagnosed GH deficiency versus adults with GH deficiency; randomized trials and systematic reviews; body-composition outcomes"
   }
 ]

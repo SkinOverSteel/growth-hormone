@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Prose from "../components/Prose.astro";
 ---
 
 <BaseLayout
@@ -7,95 +8,99 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   description="What this site measures, what it stores in the browser, and what it does not collect."
 >
   <h1>Privacy</h1>
-  <div class="claim-prose">
-  <p>
-    This site sets no cookies and has no accounts, no email capture, no ads, and no affiliate links.
-    Nothing you type into a calculator is transmitted anywhere.
-  </p>
+  <Prose>
+    <p>
+      This site sets no cookies and has no accounts, no email capture, no ads, and no affiliate links.
+      Nothing you type into a calculator is transmitted anywhere.
+    </p>
 
-  <h2>What is measured</h2>
-  <p>
-    Page views, through Vercel Web Analytics. Per view, the following is stored against an aggregate
-    count:
-  </p>
-  <div class="table-wrap">
-    <table class="privacy-table">
-      <thead>
-        <tr>
-          <th>Field</th>
-          <th>Example</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Timestamp</td>
-          <td class="figure">2026-12-24 09:06:30</td>
-        </tr>
-        <tr>
-          <td>Path</td>
-          <td class="mono">/claims/gh1-precursor-217</td>
-        </tr>
-        <tr>
-          <td>Referrer</td>
-          <td class="mono">https://news.ycombinator.com/</td>
-        </tr>
-        <tr>
-          <td>Query parameters</td>
-          <td class="mono">?topic=assays</td>
-        </tr>
-        <tr>
-          <td>Approximate location</td>
-          <td>US, California, San Francisco</td>
-        </tr>
-        <tr>
-          <td>Operating system</td>
-          <td>Android 10</td>
-        </tr>
-        <tr>
-          <td>Browser</td>
-          <td>Chrome 86</td>
-        </tr>
-        <tr>
-          <td>Device type</td>
-          <td>Mobile</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>
-    Visitors are distinguished by a hash computed from the request, not by a cookie. The session hash
-    is discarded after 24 hours. Nothing is stored that identifies you across other sites, and no
-    record can be reconstructed into a browsing session.
-  </p>
-  <p>
-    The filter parameters in claim URLs (<span class="mono">?topic=</span>,
-    <span class="mono">tier=</span>) are collected with the page view. They carry no personal
-    information.
-  </p>
-  <p class="muted">
-    Vercel documents this measurement in
-    <a class="external" href="https://vercel.com/docs/analytics/privacy-policy">Privacy and Compliance</a>.
-  </p>
+    <h2>What is measured</h2>
+    <p>
+      Page views, through Vercel Web Analytics. Per view, the following is stored against an aggregate
+      count:
+    </p>
+    <div class="table-wrap">
+      <table class="privacy-table">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Timestamp</td>
+            <td class="figure">2026-12-24 09:06:30</td>
+          </tr>
+          <tr>
+            <td>Path</td>
+            <td class="mono">/claims/gh1-precursor-217</td>
+          </tr>
+          <tr>
+            <td>Referrer</td>
+            <td class="mono">https://news.ycombinator.com/</td>
+          </tr>
+          <tr>
+            <td>Query parameters</td>
+            <td class="mono">?topic=assays</td>
+          </tr>
+          <tr>
+            <td>Approximate location</td>
+            <td>US, California, San Francisco</td>
+          </tr>
+          <tr>
+            <td>Operating system</td>
+            <td>Android 10</td>
+          </tr>
+          <tr>
+            <td>Browser</td>
+            <td>Chrome 86</td>
+          </tr>
+          <tr>
+            <td>Device type</td>
+            <td>Mobile</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Visitors are distinguished by a hash computed from the request, not by a cookie. The session hash
+      is discarded after 24 hours. Nothing is stored that identifies you across other sites, and no
+      record can be reconstructed into a browsing session.
+    </p>
+    <p>
+      The filter parameters in claim URLs (<span class="mono">?topic=</span>,
+      <span class="mono">tier=</span>) are collected with the page view. They carry no personal
+      information.
+    </p>
+    <p class="muted">
+      Vercel documents this measurement in
+      <a class="external" href="https://vercel.com/docs/analytics/privacy-policy">Privacy and Compliance</a>.
+    </p>
 
-  <h2>What is not measured</h2>
-  <p>
-    No cookies, first-party or third-party. No localStorage for tracking. No fingerprinting. No
-    cross-site identifiers. No session recording, heatmaps, or scroll depth. No IP address retained
-    against a visitor record. No advertising or social pixels.
-  </p>
+    <h2>What is not measured</h2>
+    <ul>
+      <li>Cookies, first-party or third-party</li>
+      <li>localStorage for tracking</li>
+      <li>Fingerprinting</li>
+      <li>Cross-site identifiers</li>
+      <li>Session recording, heatmaps, or scroll depth</li>
+      <li>IP address retained against a visitor record</li>
+      <li>Advertising or social pixels</li>
+    </ul>
 
-  <h2>Calculators</h2>
-  <p>
-    Calculator pages do not load Vercel Web Analytics. Calculator inputs are kept in your browser's
-    localStorage so they survive a reload. They stay on this device. Reset on a calculator page
-    clears that calculator's stored inputs. Clearing this site's data in the browser also removes
-    them.
-  </p>
+    <h2>Calculators</h2>
+    <p>
+      Calculator pages do not load Vercel Web Analytics. Calculator inputs are kept in your browser's
+      localStorage so they survive a reload. They stay on this device. Reset on a calculator page
+      clears that calculator's stored inputs. Clearing this site's data in the browser also removes
+      them.
+    </p>
 
-  <h2>Theme</h2>
-  <p>
-    If you choose light or dark, that choice is kept in localStorage under the key
-    <span class="mono">theme</span>. It is not sent anywhere.
-  </p>
-  </div>
+    <h2>Theme</h2>
+    <p>
+      If you choose light or dark, that choice is kept in localStorage under the key
+      <span class="mono">theme</span>. It is not sent anywhere.
+    </p>
+  </Prose>
 </BaseLayout>

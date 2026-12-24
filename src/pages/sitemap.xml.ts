@@ -1,9 +1,9 @@
 import type { APIRoute } from "astro";
 import {
+  buildDate,
   claims,
   filterClaims,
-  newestAccessed,
-  newestSourceAccessed,
+  lastmodForSources,
   products,
   sources,
   trials,
@@ -16,10 +16,14 @@ interface SitemapEntry {
   lastmod: string;
 }
 
-const fallback = newestSourceAccessed();
+const built = buildDate();
 
 function entry(path: string, sourceIds: string[]): SitemapEntry {
-  return { path, lastmod: newestAccessed(sourceIds) ?? fallback };
+  return { path, lastmod: lastmodForSources(sourceIds, built) };
+}
+
+function staticEntry(path: string): SitemapEntry {
+  return { path, lastmod: built };
 }
 
 const topicTierPaths = TOPICS.flatMap((topic) =>
@@ -46,10 +50,11 @@ const entries: SitemapEntry[] = [
   entry("/trials", trials.map((trial) => trial.source)),
   entry("/trials/results/posted", trials.filter((trial) => trial.results_posted).map((trial) => trial.source)),
   entry("/trials/results/none", trials.filter((trial) => !trial.results_posted).map((trial) => trial.source)),
-  { path: "/calculators", lastmod: fallback },
-  { path: "/calculators/reconstitution", lastmod: fallback },
-  { path: "/calculators/igf-1-sds", lastmod: fallback },
-  { path: "/privacy", lastmod: fallback },
+  staticEntry("/calculators"),
+  staticEntry("/calculators/reconstitution"),
+  staticEntry("/calculators/igf-1-sds"),
+  staticEntry("/privacy"),
+  staticEntry("/methodology"),
   ...products.map((product) => entry(`/products/${product.id}`, [product.label_source])),
   ...claims.map((claim) => entry(`/claims/${claim.id}`, claim.sources)),
   ...sources.map((source) => entry(`/sources/${source.id}`, [source.id])),

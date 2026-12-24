@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
+import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
 import { claims, uniqueSources } from "../lib/data";
@@ -19,21 +20,21 @@ const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
     This page renders the <span class="mono">assays</span> claims already in the data. It adds no new
     statements. It does not recommend a laboratory method or a diagnostic cutoff.
   </div>
-  <div class="claim-prose">
-  {
-    items.map((claim) => (
-      <p>
-        {claim.statement}{" "}
-        {claim.sources.map((id) => (
-          <a href={`#cite-${citeIndex.get(id)}`} class="figure">
-            [{citeIndex.get(id)}]
-          </a>
-        ))}{" "}
-        <TierBadge tier={claim.tier} />
-      </p>
-    ))
-  }
-  </div>
+  <Prose>
+    {
+      items.map((claim) => (
+        <p>
+          {claim.statement}{" "}
+          {claim.sources.map((id) => (
+            <a href={`#cite-${citeIndex.get(id)}`} class="figure">
+              [{citeIndex.get(id)}]
+            </a>
+          ))}{" "}
+          <TierBadge tier={claim.tier} />
+        </p>
+      ))
+    }
+  </Prose>
   <CitationFootnote sources={cited} heading="Citations" />
   <TierFootnote />
 </BaseLayout>

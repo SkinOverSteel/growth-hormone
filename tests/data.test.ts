@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  buildDate,
   claims,
   claimsCitingSource,
   claimsForProduct,
   claimsForTrial,
   filterClaims,
+  lastmodForSources,
   moleculeClaims,
+  newestAccessed,
   products,
   productsByStatus,
   productsCitingSource,
@@ -137,5 +140,32 @@ describe("joins", () => {
     const sorted = productsByStatus();
     expect(sorted[0]?.status).toBe("listed");
     expect(sorted.at(-1)?.status).toBe("withdrawn");
+  });
+});
+
+describe("freshness", () => {
+  it("derives lastmod from the newest accessed date among a record's sources", () => {
+    expect(newestAccessed(["uniprot-p01241"])).toBe("2026-12-24");
+    expect(lastmodForSources(["uniprot-p01241"])).toBe("2026-12-24");
+    expect(lastmodForSources([], "2026-01-01")).toBe("2026-01-01");
+    expect(buildDate(new Date("2026-12-24T22:00:00Z"))).toBe("2026-12-24");
+  });
+
+  it("adds the six adult GH outcome claims with limits", () => {
+    const ids = [
+      "ghd-replacement-lean-mass",
+      "ghd-replacement-qol",
+      "ghd-lean-mass-dose-dependent",
+      "ghd-replacement-glucose-insulin",
+      "ghd-replacement-fluid-retention",
+      "gh-effects-nondeficient-smaller",
+    ];
+    for (const id of ids) {
+      const claim = claims.find((item) => item.id === id);
+      expect(claim?.topic).toBe("products");
+      expect(claim?.tier).toBe("clinical");
+      expect(claim?.limits).toBeTruthy();
+      expect(claim?.sources.length).toBeGreaterThan(0);
+    }
   });
 });

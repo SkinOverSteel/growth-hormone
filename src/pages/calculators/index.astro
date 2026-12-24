@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Prose from "../../components/Prose.astro";
 ---
 
 <BaseLayout
@@ -8,34 +9,26 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   analytics={false}
 >
   <h1>Calculators</h1>
-  <div class="claim-prose">
-  <p>
-    Arithmetic only. These pages convert numbers you enter; they recommend no amounts and are not
-    dosing protocols.
-  </p>
-  <p>
-    Nothing you type is sent to a server. Inputs are held in this browser's localStorage so they
-    survive a reload, and clearing site data removes them. Calculator pages do not load page-view
-    analytics — see <a href="/privacy">privacy</a>.
-  </p>
-  <p>
-    One constant is sourced: somatropin is converted at 3 IU per mg
-    (<a href="/claims/gh-is-98-574-iu">claim</a>). Everything else is arithmetic on your own inputs,
-    which is why no other claim here needs a citation.
-  </p>
-  <p>
-    None of this is part of the sourced data layer, so any calculator can be removed without touching
-    a record.
-  </p>
-  <ul>
-    <li>
-      <a href="/calculators/reconstitution">Reconstitution</a> — concentration and draw volume from
-      amount and diluent volume.
-    </li>
-    <li>
-      <a href="/calculators/igf-1-sds">IGF-1 SDS</a> — standard deviation score from a value and the
-      parameters printed by your laboratory.
-    </li>
-  </ul>
-  </div>
+  <Prose>
+    <p>
+      Arithmetic only. These pages convert numbers you enter; they recommend no amounts and are not
+      dosing protocols.
+    </p>
+    <p>
+      Nothing you type is sent to a server. Inputs are held in this browser's localStorage so they
+      survive a reload, and clearing site data removes them. Calculator pages do not load page-view
+      analytics — see <a href="/privacy">privacy</a>.
+    </p>
+    <p>
+      One constant is sourced: somatropin is converted at 3 IU per mg (<a href="/claims/gh-is-98-574-iu">claim</a>). Everything else is arithmetic on your own inputs, which is why no other claim here needs a citation.
+    </p>
+    <p>
+      None of this is part of the sourced data layer, so any calculator can be removed without touching
+      a record.
+    </p>
+    <ul>
+      <li><a href="/calculators/reconstitution">Reconstitution</a> — concentration and draw volume from amount and diluent volume.</li>
+      <li><a href="/calculators/igf-1-sds">IGF-1 SDS</a> — standard deviation score from a value and the parameters printed by your laboratory.</li>
+    </ul>
+  </Prose>
 </BaseLayout>

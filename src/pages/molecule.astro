@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
+import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
 import { moleculeClaims, uniqueSources } from "../lib/data";
@@ -16,23 +17,25 @@ const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
     This page renders the <span class="mono">molecule</span> claims already in the data. It adds no
     new statements.
   </div>
-  <p>
-    Positions follow the 217-residue UniProt precursor unless marked mature. Subtract 26 to convert
-    to mature numbering.
-  </p>
-  {
-    items.map((claim) => (
-      <p>
-        {claim.statement}{" "}
-        {claim.sources.map((id) => (
-          <a href={`#cite-${citeIndex.get(id)}`} class="figure">
-            [{citeIndex.get(id)}]
-          </a>
-        ))}{" "}
-        <TierBadge tier={claim.tier} />
-      </p>
-    ))
-  }
+  <Prose>
+    <p>
+      Positions follow the 217-residue UniProt precursor unless marked mature. Subtract 26 to convert
+      to mature numbering.
+    </p>
+    {
+      items.map((claim) => (
+        <p>
+          {claim.statement}{" "}
+          {claim.sources.map((id) => (
+            <a href={`#cite-${citeIndex.get(id)}`} class="figure">
+              [{citeIndex.get(id)}]
+            </a>
+          ))}{" "}
+          <TierBadge tier={claim.tier} />
+        </p>
+      ))
+    }
+  </Prose>
   <CitationFootnote sources={cited} heading="Citations" />
   <TierFootnote />
 </BaseLayout>

@@ -63,6 +63,14 @@ export function newestSourceAccessed(): string {
   return [...sources.map((source) => source.accessed)].sort().at(-1) ?? "";
 }
 
+export function buildDate(now = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+export function lastmodForSources(sourceIds: string[], fallback = buildDate()): string {
+  return newestAccessed(sourceIds) ?? fallback;
+}
+
 export function sourcesForIds(ids: string[]): Source[] {
   return ids.map(getSource);
 }
