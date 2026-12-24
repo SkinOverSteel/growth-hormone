@@ -44,7 +44,7 @@ npm run build
 - [x] First set of US-labeled products
 - [x] Discontinued and historical products, including pituitary-derived hormone
 - [x] GH and IGF-1 assays, and why results differ between labs
-- [ ] Registered trials, including those that failed or never reported
+- [x] Registered trials, including those that failed or never reported
 - [ ] Regulatory timeline
 - [x] Website
 

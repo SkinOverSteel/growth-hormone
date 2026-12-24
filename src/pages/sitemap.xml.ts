@@ -10,6 +10,7 @@ const paths = [
   "/sources",
   "/molecule",
   "/assays",
+  "/trials",
   "/calculators",
   "/calculators/reconstitution",
   "/calculators/igf-1-sds",
