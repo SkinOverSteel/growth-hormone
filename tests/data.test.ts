@@ -7,6 +7,7 @@ import {
   filterClaims,
   moleculeClaims,
   products,
+  productsByStatus,
   productsCitingSource,
   sources,
 } from "../src/lib/data";
@@ -15,6 +16,7 @@ import {
   CLASSES,
   PRODUCT_FIELDS,
   SOURCE_FIELDS,
+  STATUSES,
   TIERS,
   TOPICS,
 } from "../src/types/data";
@@ -22,7 +24,7 @@ import {
 const validator = readFileSync(new URL("../scripts/validate.mjs", import.meta.url), "utf8");
 
 describe("validator alignment", () => {
-  it("uses the same tier, topic, and class lists as the validator", () => {
+  it("uses the same tier, topic, class, and status lists as the validator", () => {
     const list = (name: string) => {
       const match = validator.match(new RegExp(`const ${name} = (\\[[^\\]]+\\])`));
       expect(match?.[1]).toBeDefined();
@@ -31,6 +33,7 @@ describe("validator alignment", () => {
     expect(list("TIERS")).toEqual([...TIERS]);
     expect(list("TOPICS")).toEqual([...TOPICS]);
     expect(list("CLASSES")).toEqual([...CLASSES]);
+    expect(list("STATUSES")).toEqual([...STATUSES]);
   });
 
   it("lists the same record fields the validator requires", () => {
@@ -74,5 +77,19 @@ describe("joins", () => {
       true,
     );
     expect(filterClaims(claims, { topic: "assays" })).toEqual([]);
+  });
+
+  it("marks Nutropin AQ discontinued and includes pituitary historical records", () => {
+    expect(products.find((product) => product.id === "nutropin-aq")?.status).toBe("discontinued");
+    expect(products.filter((product) => product.class === "pituitary").map((product) => product.id)).toEqual(
+      ["asellacrin", "crescormon", "nhpp-pituitary-hgh"],
+    );
+    expect(products.find((product) => product.id === "asellacrin")?.label_initial_us_approval).toBeNull();
+  });
+
+  it("sorts products by status, then brand", () => {
+    const sorted = productsByStatus();
+    expect(sorted[0]?.status).toBe("listed");
+    expect(sorted.at(-1)?.status).toBe("withdrawn");
   });
 });

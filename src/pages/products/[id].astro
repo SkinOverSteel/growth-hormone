@@ -7,7 +7,7 @@ import EmptyState from "../../components/EmptyState.astro";
 import SourceLink from "../../components/SourceLink.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
 import { claimsForProduct, getSource, products, uniqueSources } from "../../lib/data";
-import { formatClass } from "../../lib/format";
+import { formatClass, formatStatus, formatYear } from "../../lib/format";
 
 export const getStaticPaths = (() =>
   products.map((product) => ({
@@ -16,9 +16,13 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { product } = Astro.props;
-const label = getSource(product.label_source);
+const source = getSource(product.label_source);
 const related = claimsForProduct(product);
 const cited = uniqueSources([product.label_source, ...related.flatMap((claim) => claim.sources)]);
+const yearNote =
+  product.label_initial_us_approval === null
+    ? "No label year is recorded for this product."
+    : "label_initial_us_approval is the label year, not the approval date.";
 ---
 
 <BaseLayout title={product.brand}>
@@ -32,30 +36,30 @@ const cited = uniqueSources([product.label_source, ...related.flatMap((claim) =>
     <dd>{formatClass(product.class)}</dd>
     <dt>Labeler</dt>
     <dd>{product.labeler}</dd>
-    <dt>Label year</dt>
-    <dd class="figure">{product.label_initial_us_approval}</dd>
+    <dt>Status</dt>
+    <dd>{formatStatus(product.status)}</dd>
+    <dt>Year</dt>
+    <dd class="figure">{formatYear(product.label_initial_us_approval)}</dd>
   </dl>
-  <p class="muted">
-    <span class="mono">label_initial_us_approval</span> is the label year, not the approval date.
-  </p>
+  <p class="muted">{yearNote}</p>
 
-  <h2>Label source</h2>
+  <h2>Source</h2>
   <p>
-    <a href={`/sources/${label.id}`}>{label.id}</a>
+    <a href={`/sources/${source.id}`}>{source.id}</a>
     {" — "}
-    <SourceLink source={label} />
+    <SourceLink source={source} />
   </p>
 
-  <h2>Claims citing this label</h2>
+  <h2>Claims citing this source</h2>
   <p class="muted">
-    The data has no separate product–claim join. This list is every claim that cites the same label
+    The data has no separate product–claim join. This list is every claim that cites the same
     source.
   </p>
   {
     related.length === 0 ? (
       <EmptyState
-        title="No claims cite this label"
-        message="No claim in the current data set cites this product's label source."
+        title="No claims cite this source"
+        message="No claim in the current data set cites this product's source."
       />
     ) : (
       <div class="stack">

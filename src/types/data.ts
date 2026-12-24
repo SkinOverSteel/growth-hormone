@@ -5,11 +5,13 @@
 
 export const TIERS = ["reference", "clinical", "preclinical", "third_party"] as const;
 export const TOPICS = ["molecule", "products", "assays", "trials", "regulation"] as const;
-export const CLASSES = ["somatropin", "long_acting"] as const;
+export const CLASSES = ["somatropin", "long_acting", "somatrem", "pituitary"] as const;
+export const STATUSES = ["listed", "discontinued", "withdrawn"] as const;
 
 export type Tier = (typeof TIERS)[number];
 export type Topic = (typeof TOPICS)[number];
 export type ProductClass = (typeof CLASSES)[number];
+export type ProductStatus = (typeof STATUSES)[number];
 
 export interface Source {
   id: string;
@@ -25,7 +27,8 @@ export interface Product {
   nonproprietary_name: string;
   class: ProductClass;
   labeler: string;
-  label_initial_us_approval: number;
+  status: ProductStatus;
+  label_initial_us_approval: number | null;
   label_source: string;
 }
 
@@ -44,6 +47,7 @@ export const PRODUCT_FIELDS = [
   "nonproprietary_name",
   "class",
   "labeler",
+  "status",
   "label_initial_us_approval",
   "label_source",
 ] as const;

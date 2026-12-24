@@ -1,14 +1,17 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductRow from "../../components/ProductRow.astro";
-import { products } from "../../lib/data";
+import { productsByStatus } from "../../lib/data";
+
+const products = productsByStatus();
 ---
 
 <BaseLayout title="Products" wide>
   <h1>Products</h1>
   <p>
-    US-labeled growth hormone products in the current data set. Inclusion does not mean a product is
-    on the market. The current label always overrides this table.
+    US growth hormone products in the current data set, including discontinued and historical
+    records. Status is listed, discontinued, or withdrawn. The current label always overrides this
+    table when a label is the source.
   </p>
   <div class="table-wrap">
     <table class="products-table">
@@ -18,8 +21,9 @@ import { products } from "../../lib/data";
           <th>Nonproprietary name</th>
           <th>Class</th>
           <th>Labeler</th>
-          <th>Label year</th>
-          <th>Label</th>
+          <th>Status</th>
+          <th>Year</th>
+          <th>Source</th>
         </tr>
       </thead>
       <tbody>
@@ -28,8 +32,8 @@ import { products } from "../../lib/data";
     </table>
   </div>
   <p class="muted" style="margin-top: 1rem">
-    <span class="mono">label_initial_us_approval</span> is the label year, not the approval date. It
-    is the year printed on the label, which generally refers to the active ingredient. Several
-    competing somatropin brands therefore share 1987.
+    <span class="mono">label_initial_us_approval</span> is the label year when a label is the
+    source, not the approval date. Several competing somatropin brands therefore share 1987. The
+    year is shown as — when this data set has no label year for the product.
   </p>
 </BaseLayout>

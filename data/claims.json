@@ -83,5 +83,239 @@
       "label-skytrofa",
       "usc-21-333"
     ]
+  },
+  {
+    "id": "nhpp-distribution",
+    "topic": "products",
+    "statement": "From 1963 to 1985, the National Hormone and Pituitary Program distributed pituitary human growth hormone to doctors in the United States.",
+    "tier": "reference",
+    "sources": [
+      "niddk-nhpp"
+    ]
+  },
+  {
+    "id": "nhpp-stopped-1985",
+    "topic": "regulation",
+    "statement": "In 1985, the US Department of Health and Human Services stopped distribution of NHPP pituitary human growth hormone after deaths from Creutzfeldt-Jakob disease.",
+    "tier": "reference",
+    "sources": [
+      "niddk-nhpp"
+    ]
+  },
+  {
+    "id": "nhpp-cjd-count",
+    "topic": "products",
+    "statement": "HHS has identified 36 cases of Creutzfeldt-Jakob disease among nearly 7,700 people in the United States who received NHPP pituitary human growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "niddk-nhpp"
+    ]
+  },
+  {
+    "id": "nhpp-cjd-after-1977",
+    "topic": "products",
+    "statement": "None of the 36 people with Creutzfeldt-Jakob disease after NHPP pituitary human growth hormone began that treatment after 1977.",
+    "tier": "reference",
+    "sources": [
+      "niddk-nhpp"
+    ]
+  },
+  {
+    "id": "asellacrin-commercial-pituitary",
+    "topic": "products",
+    "statement": "NIDDK identifies Asellacrin, from Serono, as commercial pituitary human growth hormone used in the United States.",
+    "tier": "reference",
+    "sources": [
+      "niddk-nhpp"
+    ]
+  },
+  {
+    "id": "crescormon-commercial-pituitary",
+    "topic": "products",
+    "statement": "NIDDK identifies Crescormon, from Kabi Pharma, as commercial pituitary human growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "niddk-nhpp"
+    ]
+  },
+  {
+    "id": "biosynthetic-no-cjd",
+    "topic": "products",
+    "statement": "NIDDK states that biosynthetic growth hormone poses no threat of infection with Creutzfeldt-Jakob disease.",
+    "tier": "reference",
+    "sources": [
+      "niddk-nhpp"
+    ]
+  },
+  {
+    "id": "asellacrin-pre-1982",
+    "topic": "regulation",
+    "statement": "FDA lists the initial approval of Asellacrin NDA 017726 as pre-1982.",
+    "tier": "reference",
+    "sources": [
+      "fda-withdrawn-biologics-2020"
+    ]
+  },
+  {
+    "id": "crescormon-pre-1982",
+    "topic": "regulation",
+    "statement": "FDA lists the initial approval of Crescormon NDA 017992 as pre-1982.",
+    "tier": "reference",
+    "sources": [
+      "fda-withdrawn-biologics-2020"
+    ]
+  },
+  {
+    "id": "protropin-approval-1985",
+    "topic": "regulation",
+    "statement": "FDA lists Protropin NDA 019107 initial approval as October 17, 1985.",
+    "tier": "reference",
+    "sources": [
+      "fda-withdrawn-biologics-2020"
+    ]
+  },
+  {
+    "id": "valtropin-approval-2007",
+    "topic": "regulation",
+    "statement": "FDA lists Valtropin NDA 021905 initial approval as April 19, 2007.",
+    "tier": "reference",
+    "sources": [
+      "fda-withdrawn-biologics-2020"
+    ]
+  },
+  {
+    "id": "nutropin-depot-approval-1999",
+    "topic": "regulation",
+    "statement": "FDA lists Nutropin Depot NDA 021075 initial approval as December 22, 1999.",
+    "tier": "reference",
+    "sources": [
+      "fda-withdrawn-biologics-2020"
+    ]
+  },
+  {
+    "id": "asellacrin-withdrawn",
+    "topic": "regulation",
+    "statement": "FDA withdrew approval of Asellacrin NDA 17-726, effective November 12, 2002.",
+    "tier": "reference",
+    "sources": [
+      "fr-asellacrin-withdrawal-2002"
+    ]
+  },
+  {
+    "id": "crescormon-withdrawn",
+    "topic": "regulation",
+    "statement": "FDA withdrew approval of Crescormon NDA 17-992, effective September 17, 2003.",
+    "tier": "reference",
+    "sources": [
+      "fr-crescormon-withdrawal-2003"
+    ]
+  },
+  {
+    "id": "crescormon-pituitary-nda",
+    "topic": "products",
+    "statement": "The 2003 withdrawal notice describes Crescormon as somatropin, pituitary.",
+    "tier": "reference",
+    "sources": [
+      "fr-crescormon-withdrawal-2003"
+    ]
+  },
+  {
+    "id": "protropin-withdrawn",
+    "topic": "regulation",
+    "statement": "FDA withdrew approval of Protropin NDA 19-107, effective June 16, 2006.",
+    "tier": "reference",
+    "sources": [
+      "fr-protropin-withdrawal-2006"
+    ]
+  },
+  {
+    "id": "nutropin-depot-withdrawn",
+    "topic": "regulation",
+    "statement": "FDA withdrew approval of Nutropin Depot NDA 21-075, effective December 7, 2007.",
+    "tier": "reference",
+    "sources": [
+      "fr-nutropin-depot-withdrawal-2007"
+    ]
+  },
+  {
+    "id": "valtropin-withdrawn",
+    "topic": "regulation",
+    "statement": "FDA withdrew approval of NDA 021905 as of May 1, 2019. The notice names the product Valtropine (somatropin) for Injection.",
+    "tier": "reference",
+    "sources": [
+      "fr-valtropin-withdrawal-2019"
+    ]
+  },
+  {
+    "id": "nutropin-discontinued",
+    "topic": "products",
+    "statement": "FDA Purple Book lists both Nutropin BLA 020168 presentations as discontinued.",
+    "tier": "reference",
+    "sources": [
+      "purple-nutropin"
+    ]
+  },
+  {
+    "id": "nutropin-aq-discontinued",
+    "topic": "products",
+    "statement": "FDA Purple Book lists all six Nutropin AQ BLA 020522 presentations as discontinued.",
+    "tier": "reference",
+    "sources": [
+      "purple-nutropin-aq"
+    ]
+  },
+  {
+    "id": "saizen-discontinued",
+    "topic": "products",
+    "statement": "FDA Purple Book lists all Saizen BLA 019764 presentations as discontinued.",
+    "tier": "reference",
+    "sources": [
+      "purple-saizen"
+    ]
+  },
+  {
+    "id": "accretropin-discontinued",
+    "topic": "products",
+    "statement": "FDA Purple Book lists Accretropin BLA 021538 as discontinued.",
+    "tier": "reference",
+    "sources": [
+      "purple-accretropin"
+    ]
+  },
+  {
+    "id": "nutropin-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Nutropin BLA 020168 original approval as November 17, 1993.",
+    "tier": "reference",
+    "sources": [
+      "purple-nutropin"
+    ]
+  },
+  {
+    "id": "saizen-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Saizen BLA 019764 original approval as October 8, 1996.",
+    "tier": "reference",
+    "sources": [
+      "purple-saizen"
+    ]
+  },
+  {
+    "id": "accretropin-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Accretropin BLA 021538 original approval as January 23, 2008.",
+    "tier": "reference",
+    "sources": [
+      "purple-accretropin"
+    ]
+  },
+  {
+    "id": "tev-tropin-rename",
+    "topic": "products",
+    "statement": "On June 12, 2015, FDA approved a change of proprietary name from Tev-Tropin and Tjet to Zomacton and ZOMA-Jet for NDA 019774.",
+    "tier": "reference",
+    "sources": [
+      "fda-zomacton-name-change-2015"
+    ]
   }
 ]

@@ -1,11 +1,25 @@
 import claimsJson from "../../data/claims.json";
 import productsJson from "../../data/products.json";
 import sourcesJson from "../../data/sources.json";
-import type { Claim, Product, Source, Tier, Topic } from "../types/data";
+import type { Claim, Product, ProductStatus, Source, Tier, Topic } from "../types/data";
 
 export const sources = sourcesJson as Source[];
 export const products = productsJson as Product[];
 export const claims = claimsJson as Claim[];
+
+const STATUS_ORDER: Record<ProductStatus, number> = {
+  listed: 0,
+  discontinued: 1,
+  withdrawn: 2,
+};
+
+export function productsByStatus(list: Product[] = products): Product[] {
+  return [...list].sort((a, b) => {
+    const status = STATUS_ORDER[a.status] - STATUS_ORDER[b.status];
+    if (status !== 0) return status;
+    return a.brand.localeCompare(b.brand);
+  });
+}
 
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 const productById = new Map(products.map((product) => [product.id, product]));

@@ -184,7 +184,7 @@ ol {
 
 .page.page-wide,
 .nav.nav-wide {
-  width: min(100% - 2rem, 1080px);
+  width: min(100% - 2rem, 1280px);
 }
 
 .muted {
@@ -300,9 +300,11 @@ td {
 .products-table th,
 .products-table td {
   white-space: nowrap;
+  padding-inline: 0.55rem;
 }
 
-.products-table td:first-child {
+.products-table td:first-child,
+.products-table td:nth-child(2) {
   white-space: normal;
 }
 
