@@ -14,6 +14,7 @@ const paths = [
   "/calculators",
   "/calculators/reconstitution",
   "/calculators/igf-1-sds",
+  "/privacy",
   ...products.map((product) => `/products/${product.id}`),
   ...claims.map((claim) => `/claims/${claim.id}`),
   ...sources.map((source) => `/sources/${source.id}`),

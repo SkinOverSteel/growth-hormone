@@ -12,6 +12,7 @@ In scope, because they render existing records:
 - Molecule page, which restates the `molecule` claims
 - Assays page, which restates the `assays` claims
 - Trials page, which restates the `trials` claims
+- Privacy page, which states what the site measures and what it stores in the browser
 
 Presentational only, with no new data files:
 
@@ -35,3 +36,5 @@ This repository includes Pages config and does not deploy.
 Retired claim ids redirect with `public/_redirects`. The live host also reads the same map from `vercel.json`.
 
 The build writes `sitemap.xml` from the route set. `robots.txt` points at `https://growth-hormone.com/sitemap.xml`.
+
+The privacy policy is in [`docs/privacy.md`](privacy.md) and on [`/privacy`](https://growth-hormone.com/privacy).
