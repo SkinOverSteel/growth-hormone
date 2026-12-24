@@ -24,7 +24,6 @@ const cited = uniqueSources([product.label_source, ...related.flatMap((claim) =>
 <BaseLayout title={product.brand} description={`${product.brand} (${product.nonproprietary_name}), ${product.status}.`}>
   <p class="muted"><a href="/products">Products</a></p>
   <h1>{product.brand}</h1>
-  <p class="mono">{product.id}</p>
   <dl>
     <dt>Nonproprietary name</dt>
     <dd class="mono">{product.nonproprietary_name}</dd>

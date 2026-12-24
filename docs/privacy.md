@@ -25,7 +25,13 @@ Vercel documents this measurement in [Privacy and Compliance](https://vercel.com
 
 ## What is not measured
 
-No cookies, first-party or third-party. No localStorage for tracking. No fingerprinting. No cross-site identifiers. No session recording, heatmaps, or scroll depth. No IP address retained against a visitor record. No advertising or social pixels.
+- Cookies, first-party or third-party
+- localStorage for tracking
+- Fingerprinting
+- Cross-site identifiers
+- Session recording, heatmaps, or scroll depth
+- IP address retained against a visitor record
+- Advertising or social pixels
 
 ## Calculators
 

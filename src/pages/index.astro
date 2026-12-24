@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
 import { TIERS } from "../types/data";
@@ -57,11 +58,13 @@ import { claims, products, sources } from "../lib/data";
   </p>
 
   <h2>Disclaimer</h2>
-  <p>
-    This is an educational reference, not medical or legal advice. It does not sell, source, or
-    recommend products, and it is not affiliated with any manufacturer or agency. Product names are
-    trademarks of their owners.
-  </p>
+  <Prose>
+    <p>
+      This is an educational reference, not medical or legal advice. It does not sell, source, or
+      recommend products, and it is not affiliated with any manufacturer or agency. Product names are
+      trademarks of their owners.
+    </p>
+  </Prose>
 
   <TierFootnote />
 </BaseLayout>

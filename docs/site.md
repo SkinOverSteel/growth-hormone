@@ -36,6 +36,8 @@ This repository includes Pages config and does not deploy.
 
 Retired claim ids redirect from `vercel.json`. `permanent: true` on Vercel is a 308, so the redirect uses `statusCode: 301`. `public/_redirects` keeps the same map for the unused Pages config.
 
-The build writes `sitemap.xml` from the route set and omits topic and tier filter URLs that have no claims. Each URL carries a `lastmod` date from the newest `accessed` date among its sources. `robots.txt` points at `https://growth-hormone.com/sitemap.xml`.
+The build writes `sitemap.xml` from the route set and omits topic and tier filter URLs that have no claims. A record URL carries a `lastmod` date from the newest `accessed` date among that record's sources. A collection URL takes the newest `accessed` date among its members. Pages with no record, such as the calculators, privacy, and methodology, use the build date. `robots.txt` points at `https://growth-hormone.com/sitemap.xml`.
+
+The methodology page is [`/methodology`](https://growth-hormone.com/methodology).
 
 The privacy policy is in [`docs/privacy.md`](privacy.md) and on [`/privacy`](https://growth-hormone.com/privacy).

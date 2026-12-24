@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CitationFootnote from "../../components/CitationFootnote.astro";
+import Prose from "../../components/Prose.astro";
 import SourceLink from "../../components/SourceLink.astro";
 import TierBadge from "../../components/TierBadge.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
@@ -62,16 +63,18 @@ const sources = sourcesForIds(claim.sources);
   </ul>
 
   <h2>Methodology note</h2>
-  <p>
-    One claim, one statement. The wording is a paraphrase, not pasted label or paper text. The
-    primary source is cited where one exists. Limits such as species, population, jurisdiction, or
-    date belong in the optional limits field when the claim carries one. A claim never gets a higher
-    tier than its sources support.
-  </p>
-  <p>
-    See the project methodology for the full rules. A tier records where a claim comes from, not how
-    confident we are in it.
-  </p>
+  <Prose>
+    <p>
+      One claim, one statement. The wording is a paraphrase, not pasted label or paper text. The
+      primary source is cited where one exists. Limits such as species, population, jurisdiction, or
+      date belong in the optional limits field when the claim carries one. A claim never gets a higher
+      tier than its sources support.
+    </p>
+    <p>
+      See the <a href="/methodology">project methodology</a> for the full rules. A tier records where a claim comes from, not how
+      confident we are in it.
+    </p>
+  </Prose>
 
   <CitationFootnote sources={sources} />
   <TierFootnote />

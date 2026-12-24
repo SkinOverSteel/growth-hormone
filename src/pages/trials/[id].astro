@@ -60,6 +60,12 @@ const linkedClaims = claimsForTrial(trial.id);
     </dd>
   </dl>
 
+  {
+    (trial.status === "terminated" || trial.status === "withdrawn") && trial.stop_reason && (
+      <p class="limits">Stop reason: {trial.stop_reason}</p>
+    )
+  }
+
   <h2>Claims</h2>
   <div class="stack">
     {linkedClaims.map((claim) => <ClaimCard claim={claim} />)}

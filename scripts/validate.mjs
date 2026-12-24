@@ -169,9 +169,15 @@ for (const claim of claims) {
 
 const cutoff = new Date();
 cutoff.setUTCDate(cutoff.getUTCDate() - 365);
+const buildDay = new Date().toISOString().slice(0, 10);
 for (const source of sources) {
   if (typeof source.accessed === "string" && new Date(source.accessed) < cutoff) {
     warnings.push(`sources.json: ${source.id}: accessed ${source.accessed} is older than 365 days`);
+  }
+  if (typeof source.accessed === "string" && source.accessed > buildDay) {
+    warnings.push(
+      `sources.json: ${source.id}: accessed ${source.accessed} postdates the build (${buildDay})`,
+    );
   }
 }
 

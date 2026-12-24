@@ -49,6 +49,10 @@ npm run build
 - [x] Registered trials, including those that failed or never reported
 - [ ] Regulatory timeline
 - [x] Website
+- [ ] Renderer consolidation
+- [ ] Evidence breadth beyond assay methodology
+- [ ] Per-record freshness
+- [ ] First efficacy claims
 
 ## Contributing
 
