@@ -11,24 +11,6 @@ import {
 import { TIERS, TOPICS } from "../types/data";
 import { SITE } from "../lib/seo";
 
-const paths = [
-  "/",
-  "/products",
-  "/claims",
-  "/sources",
-  "/molecule",
-  "/assays",
-  "/trials",
-  "/calculators",
-  "/calculators/reconstitution",
-  "/calculators/igf-1-sds",
-  "/privacy",
-  ...products.map((product) => `/products/${product.id}`),
-  ...claims.map((claim) => `/claims/${claim.id}`),
-  ...sources.map((source) => `/sources/${source.id}`),
-  ...TOPICS.map((topic) => `/claims/topic/${topic}`),
-  ...TIERS.map((tier) => `/claims/tier/${tier}`),
-  ...TOPICS.flatMap((topic) => TIERS.map((tier) => `/claims/topic/${topic}/tier/${tier}`)),
 interface SitemapEntry {
   path: string;
   lastmod: string;
@@ -67,6 +49,7 @@ const entries: SitemapEntry[] = [
   { path: "/calculators", lastmod: fallback },
   { path: "/calculators/reconstitution", lastmod: fallback },
   { path: "/calculators/igf-1-sds", lastmod: fallback },
+  { path: "/privacy", lastmod: fallback },
   ...products.map((product) => entry(`/products/${product.id}`, [product.label_source])),
   ...claims.map((claim) => entry(`/claims/${claim.id}`, claim.sources)),
   ...sources.map((source) => entry(`/sources/${source.id}`, [source.id])),

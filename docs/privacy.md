@@ -29,7 +29,7 @@ No cookies, first-party or third-party. No localStorage for tracking. No fingerp
 
 ## Calculators
 
-Calculator inputs are kept in your browser's localStorage so they survive a reload. They stay on this device. Reset on a calculator page clears that calculator's stored inputs. Clearing this site's data in the browser also removes them.
+Calculator pages do not load Vercel Web Analytics. Calculator inputs are kept in your browser's localStorage so they survive a reload. They stay on this device. Reset on a calculator page clears that calculator's stored inputs. Clearing this site's data in the browser also removes them.
 
 ## Theme
 
