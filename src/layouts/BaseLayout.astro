@@ -1,0 +1,80 @@
+---
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const {
+  title,
+  description = "Source-linked reference on human growth hormone and the GH/IGF-1 axis.",
+  wide = false,
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
+  { href: "/claims", label: "Claims" },
+  { href: "/sources", label: "Sources" },
+  { href: "/molecule", label: "Molecule" },
+  { href: "/calculators", label: "Calculators" },
+];
+
+function isCurrent(href: string): boolean {
+  if (href === "/") return path === "/";
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} · growth-hormone</title>
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            document.documentElement.setAttribute("data-theme", stored);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <nav class:list={["nav", wide && "nav-wide"]} aria-label="Primary">
+        <a class="brand" href="/">growth-hormone</a>
+        {
+          nav.map((item) => (
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+        <ThemeToggle />
+      </nav>
+    </header>
+    <main class:list={["page", wide && "page-wide"]} id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class:list={["page", wide && "page-wide"]}>
+        <p class="muted">
+          This is an educational reference, not medical or legal advice. It does not sell, source, or
+          recommend products, and it is not affiliated with any manufacturer or agency. Product names
+          are trademarks of their owners.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

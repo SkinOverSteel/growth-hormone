@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Reconstitution calculator">
+  <p class="muted"><a href="/calculators">Calculators</a></p>
+  <h1>Reconstitution</h1>
+  <div class="scope-banner">
+    Presentational only. Pure client-side math. No records, no sourcing, no recommended amounts.
+    This is not a dosing protocol.
+  </div>
+  <form class="calc-grid" data-reconstitution>
+    <label>
+      Amount in the vial
+      <input class="figure" name="amount" type="number" min="0" step="any" required />
+    </label>
+    <label>
+      Diluent volume (mL)
+      <input class="figure" name="diluentMl" type="number" min="0" step="any" required />
+    </label>
+    <label>
+      Amount to draw
+      <input class="figure" name="drawAmount" type="number" min="0" step="any" required />
+    </label>
+    <label>
+      Syringe scale (units per mL)
+      <input class="figure" name="syringeUnitsPerMl" type="number" min="0" step="any" value="100" required />
+    </label>
+    <button type="submit">Calculate</button>
+  </form>
+  <div class="result" data-reconstitution-result hidden>
+    <p>Concentration: <span class="figure" data-concentration></span> per mL</p>
+    <p>Draw volume: <span class="figure" data-volume></span> mL</p>
+    <p>Syringe units: <span class="figure" data-units></span></p>
+  </div>
+  <p class="muted" data-reconstitution-error hidden></p>
+  <noscript>
+    <p>This calculator needs JavaScript. It performs arithmetic only.</p>
+  </noscript>
+</BaseLayout>
+
+<script>
+  import { formatFigure, reconstitution } from "../../lib/calculators";
+
+  const form = document.querySelector<HTMLFormElement>("[data-reconstitution]");
+  const result = document.querySelector<HTMLElement>("[data-reconstitution-result]");
+  const error = document.querySelector<HTMLElement>("[data-reconstitution-error]");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!result || !error) return;
+    const data = new FormData(form);
+    try {
+      const output = reconstitution({
+        amount: Number(data.get("amount")),
+        diluentMl: Number(data.get("diluentMl")),
+        drawAmount: Number(data.get("drawAmount")),
+        syringeUnitsPerMl: Number(data.get("syringeUnitsPerMl")),
+      });
+      result.hidden = false;
+      error.hidden = true;
+      const concentration = result.querySelector("[data-concentration]");
+      const volume = result.querySelector("[data-volume]");
+      const units = result.querySelector("[data-units]");
+      if (concentration) concentration.textContent = formatFigure(output.concentrationPerMl);
+      if (volume) volume.textContent = formatFigure(output.drawVolumeMl);
+      if (units) units.textContent = formatFigure(output.syringeUnits);
+    } catch (err) {
+      result.hidden = true;
+      error.hidden = false;
+      error.textContent = err instanceof Error ? err.message : "Could not calculate.";
+    }
+  });
+</script>

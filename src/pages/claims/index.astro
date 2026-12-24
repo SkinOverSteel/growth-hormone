@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClaimsBrowser from "../../components/ClaimsBrowser.astro";
+import TierFootnote from "../../components/TierFootnote.astro";
+import { claims } from "../../lib/data";
+---
+
+<BaseLayout title="Claims">
+  <h1>Claims</h1>
+  <p>Each statement has one evidence tier and at least one source. Limits are stated in the claim.</p>
+  <ClaimsBrowser claims={claims} topic="" tier="" />
+  <TierFootnote />
+</BaseLayout>

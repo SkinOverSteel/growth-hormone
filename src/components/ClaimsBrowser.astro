@@ -1,0 +1,144 @@
+---
+import type { Claim, Tier, Topic } from "../types/data";
+import { TIERS, TOPICS } from "../types/data";
+import { claimsFilterPath } from "../lib/data";
+import { formatTopic } from "../lib/format";
+import { TIER_LABELS } from "../lib/tiers";
+import ClaimCard from "./ClaimCard.astro";
+import EmptyState from "./EmptyState.astro";
+
+interface Props {
+  claims: Claim[];
+  topic: Topic | "";
+  tier: Tier | "";
+}
+
+const { claims, topic, tier } = Astro.props;
+---
+
+<form class="filters" method="get" action="/claims" data-claims-filter>
+  <label>
+    Topic
+    <select name="topic">
+      <option value="">All topics</option>
+      {
+        TOPICS.map((value) => (
+          <option value={value} selected={topic === value}>
+            {formatTopic(value)}
+          </option>
+        ))
+      }
+    </select>
+  </label>
+  <label>
+    Tier
+    <select name="tier">
+      <option value="">All tiers</option>
+      {
+        TIERS.map((value) => (
+          <option value={value} selected={tier === value}>
+            {TIER_LABELS[value]}
+          </option>
+        ))
+      }
+    </select>
+  </label>
+  <button type="submit">Filter</button>
+</form>
+<noscript>
+  <p class="muted">JavaScript is off. Use the filter links to open a pre-rendered list.</p>
+</noscript>
+
+<nav class="filter-links" aria-label="Filter claims">
+  <a href="/claims" aria-current={!topic && !tier ? "true" : undefined}>All claims</a>
+  {
+    TOPICS.map((value) => (
+      <a href={claimsFilterPath(value, tier)} aria-current={topic === value ? "true" : undefined}>
+        {formatTopic(value)}
+      </a>
+    ))
+  }
+  {
+    TIERS.map((value) => (
+      <a href={claimsFilterPath(topic, value)} aria-current={tier === value ? "true" : undefined}>
+        {TIER_LABELS[value]}
+      </a>
+    ))
+  }
+</nav>
+
+<p class="muted">
+  Filters use the URL. With JavaScript, <span class="mono">/claims?topic=</span> and
+  <span class="mono">tier=</span> apply on this page. Without JavaScript, use the filter links, which
+  open a pre-rendered list.
+</p>
+
+<div class="stack" data-claims-list>
+  {
+    claims.length === 0 ? (
+      <EmptyState
+        title="No claims match these filters"
+        message="Clear the topic or tier filter to see the full list."
+      />
+    ) : (
+      claims.map((claim) => (
+        <div data-claim data-topic={claim.topic} data-tier={claim.tier}>
+          <ClaimCard claim={claim} />
+        </div>
+      ))
+    )
+  }
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-claims-filter]");
+  const list = document.querySelector("[data-claims-list]");
+
+  function applyQueryFilter() {
+    if (!list || !form) return;
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get("topic") ?? "";
+    const tier = params.get("tier") ?? "";
+    if (!topic && !tier) return;
+
+    const topicSelect = form.elements.namedItem("topic");
+    const tierSelect = form.elements.namedItem("tier");
+    if (topicSelect instanceof HTMLSelectElement && topic) topicSelect.value = topic;
+    if (tierSelect instanceof HTMLSelectElement && tier) tierSelect.value = tier;
+
+    let visible = 0;
+    for (const node of list.querySelectorAll<HTMLElement>("[data-claim]")) {
+      const matchTopic = !topic || node.dataset.topic === topic;
+      const matchTier = !tier || node.dataset.tier === tier;
+      const show = matchTopic && matchTier;
+      node.hidden = !show;
+      if (show) visible += 1;
+    }
+
+    const existingEmpty = list.querySelector("[data-filter-empty]");
+    existingEmpty?.remove();
+    if (visible === 0) {
+      const empty = document.createElement("div");
+      empty.dataset.filterEmpty = "true";
+      empty.className = "card";
+      empty.setAttribute("role", "status");
+      empty.innerHTML =
+        '<p style="font-weight: 500">No claims match these filters</p><p class="muted">Clear the topic or tier filter to see the full list.</p>';
+      list.append(empty);
+    }
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const params = new URLSearchParams();
+    const topic = String(data.get("topic") ?? "");
+    const tier = String(data.get("tier") ?? "");
+    if (topic) params.set("topic", topic);
+    if (tier) params.set("tier", tier);
+    const query = params.toString();
+    window.location.assign(query ? `/claims?${query}` : "/claims");
+  });
+
+  applyQueryFilter();
+</script>

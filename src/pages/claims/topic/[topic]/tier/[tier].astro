@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import ClaimsBrowser from "../../../../../components/ClaimsBrowser.astro";
+import TierFootnote from "../../../../../components/TierFootnote.astro";
+import { claims, filterClaims } from "../../../../../lib/data";
+import { formatTopic } from "../../../../../lib/format";
+import { TIER_LABELS } from "../../../../../lib/tiers";
+import { TIERS, TOPICS, type Tier, type Topic } from "../../../../../types/data";
+
+export const getStaticPaths = (() =>
+  TOPICS.flatMap((topic) =>
+    TIERS.map((tier) => ({
+      params: { topic, tier },
+      props: { topic, tier },
+    })),
+  )) satisfies GetStaticPaths;
+
+const { topic, tier } = Astro.props as { topic: Topic; tier: Tier };
+const filtered = filterClaims(claims, { topic, tier });
+---
+
+<BaseLayout title={`Claims · ${formatTopic(topic)} · ${TIER_LABELS[tier]}`}>
+  <h1>Claims</h1>
+  <p>
+    Filtered to topic {formatTopic(topic)} and tier {TIER_LABELS[tier]}.
+  </p>
+  <ClaimsBrowser claims={filtered} topic={topic} tier={tier} />
+  <TierFootnote />
+</BaseLayout>

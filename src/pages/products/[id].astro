@@ -1,0 +1,71 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClaimCard from "../../components/ClaimCard.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import EmptyState from "../../components/EmptyState.astro";
+import SourceLink from "../../components/SourceLink.astro";
+import TierFootnote from "../../components/TierFootnote.astro";
+import { claimsForProduct, getSource, products, uniqueSources } from "../../lib/data";
+import { formatClass } from "../../lib/format";
+
+export const getStaticPaths = (() =>
+  products.map((product) => ({
+    params: { id: product.id },
+    props: { product },
+  }))) satisfies GetStaticPaths;
+
+const { product } = Astro.props;
+const label = getSource(product.label_source);
+const related = claimsForProduct(product);
+const cited = uniqueSources([product.label_source, ...related.flatMap((claim) => claim.sources)]);
+---
+
+<BaseLayout title={product.brand}>
+  <p class="muted"><a href="/products">Products</a></p>
+  <h1>{product.brand}</h1>
+  <p class="mono">{product.id}</p>
+  <dl>
+    <dt>Nonproprietary name</dt>
+    <dd class="mono">{product.nonproprietary_name}</dd>
+    <dt>Class</dt>
+    <dd>{formatClass(product.class)}</dd>
+    <dt>Labeler</dt>
+    <dd>{product.labeler}</dd>
+    <dt>Label year</dt>
+    <dd class="figure">{product.label_initial_us_approval}</dd>
+  </dl>
+  <p class="muted">
+    <span class="mono">label_initial_us_approval</span> is the label year, not the approval date.
+  </p>
+
+  <h2>Label source</h2>
+  <p>
+    <a href={`/sources/${label.id}`}>{label.id}</a>
+    {" — "}
+    <SourceLink source={label} />
+  </p>
+
+  <h2>Claims citing this label</h2>
+  <p class="muted">
+    The data has no separate product–claim join. This list is every claim that cites the same label
+    source.
+  </p>
+  {
+    related.length === 0 ? (
+      <EmptyState
+        title="No claims cite this label"
+        message="No claim in the current data set cites this product's label source."
+      />
+    ) : (
+      <div class="stack">
+        {related.map((claim) => (
+          <ClaimCard claim={claim} />
+        ))}
+      </div>
+    )
+  }
+
+  <CitationFootnote sources={cited} />
+  {related.length > 0 && <TierFootnote />}
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  title?: string;
+  message: string;
+}
+
+const { title = "Nothing to show", message } = Astro.props;
+---
+
+<div class="card" role="status">
+  <p style="font-weight: 500">{title}</p>
+  <p class="muted">{message}</p>
+</div>

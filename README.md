@@ -13,16 +13,24 @@ This repository holds the data behind [growth-hormone.com](https://growth-hormon
 | [`data/sources.json`](data/sources.json) | Every source cited by the two files above |
 | [`docs/methodology.md`](docs/methodology.md) | Evidence tiers, source rules, and what a record does not mean |
 | [`scripts/validate.mjs`](scripts/validate.mjs) | Checks that every record is complete and properly sourced |
+| [`src/`](src/) | Static site that renders the data layer |
 
 ## Check the data
 
-Requires Node 20 or later. There is nothing to install.
+Requires Node 20 or later. Checking the data needs nothing to install:
 
 ```sh
 npm run validate
 ```
 
-The same check runs on every push and pull request.
+The site needs an install:
+
+```sh
+npm install
+npm run build
+```
+
+`npm run build`, `astro check`, `vitest run`, and `npm run validate` are the checks for the site.
 
 ## Scope
 
@@ -38,7 +46,7 @@ The same check runs on every push and pull request.
 - [ ] GH and IGF-1 assays, and why results differ between labs
 - [ ] Registered trials, including those that failed or never reported
 - [ ] Regulatory timeline
-- [ ] Website
+- [x] Website
 
 ## Contributing
 

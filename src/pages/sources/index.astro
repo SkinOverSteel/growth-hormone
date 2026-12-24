@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SourceLink from "../../components/SourceLink.astro";
+import { claimsCitingSource, productsCitingSource, sources } from "../../lib/data";
+---
+
+<BaseLayout title="Sources">
+  <h1>Sources</h1>
+  <p>Every source cited by a product label or a claim. Each entry links to the records that cite it.</p>
+  <div class="stack">
+    {
+      sources.map((source) => {
+        const citingClaims = claimsCitingSource(source.id);
+        const citingProducts = productsCitingSource(source.id);
+        return (
+          <article class="card">
+            <h2>
+              <a href={`/sources/${source.id}`}>{source.id}</a>
+            </h2>
+            <p>
+              <SourceLink source={source} />
+            </p>
+            <p class="muted">
+              Cited by {citingProducts.length} product{citingProducts.length === 1 ? "" : "s"} and{" "}
+              {citingClaims.length} claim{citingClaims.length === 1 ? "" : "s"}.
+            </p>
+            {citingProducts.length > 0 && (
+              <p>
+                Products:{" "}
+                {citingProducts.map((product, index) => (
+                  <>
+                    {index > 0 && ", "}
+                    <a href={`/products/${product.id}`}>{product.brand}</a>
+                  </>
+                ))}
+              </p>
+            )}
+            {citingClaims.length > 0 && (
+              <p>
+                Claims:{" "}
+                {citingClaims.map((claim, index) => (
+                  <>
+                    {index > 0 && ", "}
+                    <a class="mono" href={`/claims/${claim.id}`}>
+                      {claim.id}
+                    </a>
+                  </>
+                ))}
+              </p>
+            )}
+          </article>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TierBadge from "../components/TierBadge.astro";
+import TierFootnote from "../components/TierFootnote.astro";
+import { TIERS } from "../types/data";
+import { TIER_DEFINITIONS } from "../lib/tiers";
+import { claims, products, sources } from "../lib/data";
+---
+
+<BaseLayout title="Home">
+  <h1>Growth hormone, sourced</h1>
+  <p>
+    This site renders the data layer in this repository: US-labeled products, individual claims, and
+    the sources those records cite. Every claim points to its source and states what kind of evidence
+    it is.
+  </p>
+  <p>
+    Covered here: the molecule, approved products, laboratory assays, clinical trials, and regulatory
+    history. Dosing protocols, vendors, prices, and where to obtain anything are out of scope.
+  </p>
+  <p>
+    <a class="btn btn-accent" href="/products">Products</a>
+    <a class="btn" href="/claims">Claims</a>
+    <a class="btn" href="/sources">Sources</a>
+  </p>
+  <p class="muted">
+    <span class="figure">{products.length}</span> products,
+    <span class="figure">{claims.length}</span> claims,
+    <span class="figure">{sources.length}</span> sources.
+  </p>
+
+  <h2>Evidence tiers</h2>
+  <p>
+    A tier records where a claim comes from, not how confident we are in it. Hover a badge for the
+    definition.
+  </p>
+  <ul>
+    {
+      TIERS.map((tier) => (
+        <li>
+          <TierBadge tier={tier} /> {TIER_DEFINITIONS[tier]}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Also on this site</h2>
+  <p>
+    The <a href="/molecule">molecule</a> page restates the three molecule claims as prose with inline
+    citations.
+  </p>
+  <p>
+    <a href="/calculators">Calculators</a> are presentational only. They run in the browser, keep no
+    records, and cite no sources. They are not part of the data layer.
+  </p>
+
+  <h2>Disclaimer</h2>
+  <p>
+    This is an educational reference, not medical or legal advice. It does not sell, source, or
+    recommend products, and it is not affiliated with any manufacturer or agency. Product names are
+    trademarks of their owners.
+  </p>
+
+  <TierFootnote />
+</BaseLayout>

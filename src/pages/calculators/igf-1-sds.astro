@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="IGF-1 SDS calculator">
+  <p class="muted"><a href="/calculators">Calculators</a></p>
+  <h1>IGF-1 SDS</h1>
+  <div class="scope-banner">
+    Presentational only. Pure client-side math. No records, no sourcing. This site does not supply
+    reference ranges. Enter the parameters printed by the reporting laboratory.
+  </div>
+  <form class="calc-grid" data-igf>
+    <label>
+      Method
+      <select name="method">
+        <option value="z">Z-score: (value − mean) / SD</option>
+        <option value="lms">LMS</option>
+      </select>
+    </label>
+    <label>
+      Measured IGF-1
+      <input class="figure" name="value" type="number" step="any" required />
+    </label>
+    <label data-z>
+      Mean
+      <input class="figure" name="mean" type="number" step="any" />
+    </label>
+    <label data-z>
+      SD
+      <input class="figure" name="sd" type="number" step="any" />
+    </label>
+    <label data-lms hidden>
+      L
+      <input class="figure" name="l" type="number" step="any" />
+    </label>
+    <label data-lms hidden>
+      M
+      <input class="figure" name="m" type="number" step="any" />
+    </label>
+    <label data-lms hidden>
+      S
+      <input class="figure" name="s" type="number" step="any" />
+    </label>
+    <button type="submit">Calculate</button>
+  </form>
+  <div class="result" data-igf-result hidden>
+    <p>SDS: <span class="figure" data-sds></span></p>
+  </div>
+  <p class="muted" data-igf-error hidden></p>
+  <noscript>
+    <p>This calculator needs JavaScript. It performs arithmetic only.</p>
+  </noscript>
+</BaseLayout>
+
+<script>
+  import { formatFigure, lmsSds, zScoreSds } from "../../lib/calculators";
+
+  const form = document.querySelector<HTMLFormElement>("[data-igf]");
+  const result = document.querySelector<HTMLElement>("[data-igf-result]");
+  const error = document.querySelector<HTMLElement>("[data-igf-error]");
+  const methodField = form?.elements.namedItem("method");
+  const method = methodField instanceof HTMLSelectElement ? methodField : null;
+
+  function syncMethod() {
+    if (!method || !form) return;
+    const lms = method.value === "lms";
+    for (const node of form.querySelectorAll<HTMLElement>("[data-z]")) node.hidden = lms;
+    for (const node of form.querySelectorAll<HTMLElement>("[data-lms]")) node.hidden = !lms;
+  }
+
+  method?.addEventListener("change", syncMethod);
+  syncMethod();
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!result || !error || !method) return;
+    const data = new FormData(form);
+    try {
+      const sds =
+        method.value === "lms"
+          ? lmsSds({
+              value: Number(data.get("value")),
+              l: Number(data.get("l")),
+              m: Number(data.get("m")),
+              s: Number(data.get("s")),
+            })
+          : zScoreSds({
+              value: Number(data.get("value")),
+              mean: Number(data.get("mean")),
+              sd: Number(data.get("sd")),
+            });
+      result.hidden = false;
+      error.hidden = true;
+      const target = result.querySelector("[data-sds]");
+      if (target) target.textContent = formatFigure(sds);
+    } catch (err) {
+      result.hidden = true;
+      error.hidden = false;
+      error.textContent = err instanceof Error ? err.message : "Could not calculate.";
+    }
+  });
+</script>
