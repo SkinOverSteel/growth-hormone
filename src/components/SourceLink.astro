@@ -1,6 +1,5 @@
 ---
 import type { Source } from "../types/data";
-import { formatAccessed } from "../lib/format";
 
 interface Props {
   source: Source;
@@ -13,5 +12,4 @@ const { source, showTitle = true } = Astro.props;
 <span class="source-link">
   <a class="external" href={source.url} rel="noopener noreferrer">{source.publisher}</a>
   {showTitle && <>: {source.title}</>}
-  <span class="muted"> · accessed <time class="figure" datetime={source.accessed}>{formatAccessed(source.accessed)}</time></span>
 </span>

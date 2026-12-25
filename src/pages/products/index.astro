@@ -1,31 +1,45 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductRow from "../../components/ProductRow.astro";
-import { getSource, productsByStatus } from "../../lib/data";
-import { SITE } from "../../lib/seo";
+import { getSource, newestAccessed, productsByStatus } from "../../lib/data";
+import { datasetLd, medicalWebPageLd, OG_IMAGE_PRODUCTS } from "../../lib/seo";
 
 const products = productsByStatus();
+const description = "US growth hormone products, including discontinued and historical records.";
 ---
 
 <BaseLayout
   title="Products"
-  description="US growth hormone products, including discontinued and historical records."
+  description={description}
   wide
+  indexSearch
+  searchTitle="Products"
+  searchType="Products"
+  ogImage={OG_IMAGE_PRODUCTS}
   printPage
-  jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: "Growth hormone products",
-    description: "US growth hormone products, including discontinued and historical records.",
-    url: `${SITE}/products`,
-    creator: { "@type": "Organization", name: "growth-hormone" },
-  }}
+  jsonLd={[
+    medicalWebPageLd({
+      name: "Products",
+      description,
+      path: "/products",
+      lastReviewed: newestAccessed(products.map((product) => product.label_source)),
+    }),
+    datasetLd({
+      name: "Growth hormone products",
+      description,
+      path: "/products",
+    }),
+  ]}
 >
   <h1>Products</h1>
   <p>
     US growth hormone products in the current data set, including discontinued and historical
     records. Status is listed, discontinued, or withdrawn. The current label always overrides this
     table when a label is the source.
+  </p>
+  <p>
+    Withdrawn and discontinued records are also listed in date order on the
+    <a href="/products/history">regulatory history</a> page.
   </p>
   <div class="table-wrap">
     <table class="products-table">

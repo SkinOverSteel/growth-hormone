@@ -10,12 +10,16 @@ import {
   lastmodForSources,
   moleculeClaims,
   newestAccessed,
+  newestSourceAccessed,
+  parseTierList,
+  parseTopicList,
   products,
   productsByStatus,
   productsCitingSource,
   sources,
   trials,
 } from "../src/lib/data";
+import { historicalProducts } from "../src/lib/history";
 import {
   CLAIM_FIELDS,
   CLAIM_OPTIONAL_FIELDS,
@@ -126,6 +130,18 @@ describe("joins", () => {
     expect(filterClaims(claims, { tier: "preclinical" })).toEqual([]);
   });
 
+  it("filters claims by more than one topic or tier", () => {
+    const filtered = filterClaims(claims, {
+      topic: ["molecule", "assays"],
+      tier: ["reference", "clinical"],
+    });
+    expect(filtered.length).toBeGreaterThan(0);
+    expect(filtered.every((claim) => ["molecule", "assays"].includes(claim.topic))).toBe(true);
+    expect(filtered.every((claim) => ["reference", "clinical"].includes(claim.tier))).toBe(true);
+    expect(parseTopicList(["molecule,assays", "nope"])).toEqual(["molecule", "assays"]);
+    expect(parseTierList(["clinical", "reference"])).toEqual(["clinical", "reference"]);
+  });
+
   it("marks Nutropin AQ discontinued and includes pituitary historical records", () => {
     expect(products.find((product) => product.id === "nutropin-aq")?.status).toBe("discontinued");
     expect(products.filter((product) => product.class === "pituitary").map((product) => product.id)).toEqual(
@@ -141,11 +157,24 @@ describe("joins", () => {
     expect(sorted[0]?.status).toBe("listed");
     expect(sorted.at(-1)?.status).toBe("withdrawn");
   });
+
+  it("orders withdrawn and discontinued products by recorded dates", () => {
+    const history = historicalProducts();
+    expect(history.every((entry) => entry.product.status !== "listed")).toBe(true);
+    expect(history.map((entry) => entry.product.id)).toContain("asellacrin");
+    expect(history.map((entry) => entry.product.id)).toContain("nutropin-aq");
+    const keys = history.map((entry) => entry.sortKey);
+    expect(keys).toEqual([...keys].sort());
+    expect(history.find((entry) => entry.product.id === "asellacrin")?.claim?.id).toBe(
+      "asellacrin-withdrawn",
+    );
+  });
 });
 
 describe("freshness", () => {
   it("derives lastmod from the newest accessed date among a record's sources", () => {
     expect(newestAccessed(["uniprot-p01241"])).toBe("2026-12-24");
+    expect(newestSourceAccessed()).toBe("2026-12-24");
     expect(lastmodForSources(["uniprot-p01241"])).toBe("2026-12-24");
     expect(lastmodForSources([], "2026-01-01")).toBe("2026-01-01");
     expect(buildDate(new Date("2026-12-24T22:00:00Z"))).toBe("2026-12-24");

@@ -2,31 +2,40 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClaimsBrowser from "../../components/ClaimsBrowser.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
-import { claims } from "../../lib/data";
-import { SITE } from "../../lib/seo";
+import { claims, claimsFilterSearch, newestSourceAccessed, parseTierList, parseTopicList } from "../../lib/data";
+import { datasetLd, medicalWebPageLd } from "../../lib/seo";
 
-const topic = Astro.url.searchParams.get("topic") ?? "";
-const tier = Astro.url.searchParams.get("tier") ?? "";
-const search = Astro.url.search;
+const topics = parseTopicList(Astro.url.searchParams.getAll("topic"));
+const tiers = parseTierList(Astro.url.searchParams.getAll("tier"));
+const search = claimsFilterSearch(topics, tiers);
+const description = "Individual growth hormone claims, each with an evidence tier and sources.";
 ---
 
 <BaseLayout
   title="Claims"
-  description="Individual growth hormone claims, each with an evidence tier and sources."
+  description={description}
   printPage
   canonicalPath="/claims"
   canonicalSearch={search}
-  jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: "Growth hormone claims",
-    description: "Individual statements about human growth hormone, each with an evidence tier and sources.",
-    url: `${SITE}/claims`,
-    creator: { "@type": "Organization", name: "growth-hormone" },
-  }}
+  indexSearch
+  searchTitle="Claims"
+  searchType="Claims"
+  jsonLd={[
+    medicalWebPageLd({
+      name: "Claims",
+      description,
+      path: "/claims",
+      lastReviewed: newestSourceAccessed(),
+    }),
+    datasetLd({
+      name: "Growth hormone claims",
+      description: "Individual statements about human growth hormone, each with an evidence tier and sources.",
+      path: "/claims",
+    }),
+  ]}
 >
   <h1>Claims</h1>
   <p>Each statement has one evidence tier and at least one source. A limits line appears only when the claim carries one.</p>
-  <ClaimsBrowser claims={claims} topic={topic as never} tier={tier as never} />
+  <ClaimsBrowser claims={claims} topics={topics} tiers={tiers} />
   <TierFootnote />
 </BaseLayout>

@@ -19,7 +19,7 @@ Page views, through Vercel Web Analytics. Per view, the following is stored agai
 
 Visitors are distinguished by a hash computed from the request, not by a cookie. The session hash is discarded after 24 hours. Nothing is stored that identifies you across other sites, and no record can be reconstructed into a browsing session.
 
-The filter parameters in claim URLs (`?topic=`, `tier=`) are collected with the page view. They carry no personal information.
+The filter parameters in claim URLs (`?topic=`, `tier=`) are collected with the page view. They carry no personal information. Search queries typed into the header stay in the browser.
 
 Vercel documents this measurement in [Privacy and Compliance](https://vercel.com/docs/analytics/privacy-policy).
 

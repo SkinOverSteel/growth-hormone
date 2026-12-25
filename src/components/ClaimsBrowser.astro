@@ -1,112 +1,139 @@
 ---
 import type { Claim, Tier, Topic } from "../types/data";
 import { TIERS, TOPICS } from "../types/data";
-import { claims as allClaims, claimsFilterPath } from "../lib/data";
+import { claims as allClaims, filterClaims } from "../lib/data";
 import { formatTopic } from "../lib/format";
 import { TIER_LABELS } from "../lib/tiers";
 import ClaimCard from "./ClaimCard.astro";
 import EmptyState from "./EmptyState.astro";
 
 interface Props {
-  claims: Claim[];
-  topic: Topic | "";
-  tier: Tier | "";
+  claims?: Claim[];
+  topics: Topic[];
+  tiers: Tier[];
 }
 
-const { claims, topic, tier } = Astro.props;
-const unfiltered = !topic && !tier;
+const { topics, tiers } = Astro.props;
+const claims = Astro.props.claims ?? allClaims;
+const visible = filterClaims(claims, { topic: topics, tier: tiers });
+const unfiltered = topics.length === 0 && tiers.length === 0;
 const topicCounts = Object.fromEntries(
   TOPICS.map((value) => [
     value,
-    allClaims.filter((claim) => claim.topic === value && (!tier || claim.tier === tier)).length,
+    allClaims.filter(
+      (claim) => claim.topic === value && (tiers.length === 0 || tiers.includes(claim.tier)),
+    ).length,
   ]),
 );
 const tierCounts = Object.fromEntries(
   TIERS.map((value) => [
     value,
-    allClaims.filter((claim) => claim.tier === value && (!topic || claim.topic === topic)).length,
+    allClaims.filter(
+      (claim) => claim.tier === value && (topics.length === 0 || topics.includes(claim.topic)),
+    ).length,
   ]),
 );
 const grouped = TOPICS.map((value) => ({
   topic: value,
-  claims: claims.filter((claim) => claim.topic === value),
+  claims: visible.filter((claim) => claim.topic === value),
 })).filter((group) => group.claims.length > 0);
 ---
 
-<nav class="filter-links" aria-label="Filter claims">
-  <a href="/claims" aria-current={!topic && !tier ? "true" : undefined}>All claims ({allClaims.length})</a>
-  {
-    TOPICS.map((value) =>
-      topicCounts[value] === 0 ? (
-        <span class="filter-empty" data-filter-topic={value}>
-          {formatTopic(value)} (0)
-        </span>
-      ) : (
-        <a
-          href={claimsFilterPath(value, tier)}
-          data-filter-topic={value}
-          aria-current={topic === value ? "true" : undefined}
-        >
-          {formatTopic(value)} ({topicCounts[value]})
-        </a>
-      ),
-    )
-  }
-  {
-    TIERS.map((value) =>
-      tierCounts[value] === 0 ? (
-        <span class="filter-empty" data-filter-tier={value}>
-          {TIER_LABELS[value]} (0)
-        </span>
-      ) : (
-        <a
-          href={claimsFilterPath(topic, value)}
-          data-filter-tier={value}
-          aria-current={tier === value ? "true" : undefined}
-        >
-          {TIER_LABELS[value]} ({tierCounts[value]})
-        </a>
-      ),
-    )
-  }
-</nav>
+<form class="filters claims-filters" method="get" action="/claims" data-claims-filters>
+  <fieldset>
+    <legend>Topic</legend>
+    {
+      TOPICS.map((value) => (
+        <label class:list={[topicCounts[value] === 0 && "filter-empty"]}>
+          <input
+            type="checkbox"
+            name="topic"
+            value={value}
+            checked={topics.includes(value)}
+            disabled={topicCounts[value] === 0 && !topics.includes(value)}
+            data-filter-topic={value}
+          />
+          {formatTopic(value)}
+          <span class="muted" data-filter-count>
+            ({topicCounts[value]})
+          </span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <fieldset>
+    <legend>Tier</legend>
+    {
+      TIERS.map((value) => (
+        <label class:list={[tierCounts[value] === 0 && "filter-empty"]}>
+          <input
+            type="checkbox"
+            name="tier"
+            value={value}
+            checked={tiers.includes(value)}
+            disabled={tierCounts[value] === 0 && !tiers.includes(value)}
+            data-filter-tier={value}
+          />
+          {TIER_LABELS[value]}
+          <span class="muted" data-filter-count>
+            ({tierCounts[value]})
+          </span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <div class="filter-actions">
+    <button type="submit">Apply filters</button>
+    <a href="/claims">Clear filters</a>
+  </div>
+</form>
 
 <p class="muted" data-claims-count>
-  Showing {claims.length} of {allClaims.length} claims.
+  Showing {visible.length} of {allClaims.length} claims.
 </p>
 
 <div class="stack" data-claims-list>
   {
-    claims.length === 0 ? (
+    unfiltered
+      ? grouped.map((group) => (
+          <section data-claim-group={group.topic}>
+            <h2>
+              {formatTopic(group.topic)}
+              <span class="muted"> · {group.claims.length}</span>
+            </h2>
+            <div class="stack">
+              {claims
+                .filter((claim) => claim.topic === group.topic)
+                .map((claim) => (
+                  <div data-claim data-topic={claim.topic} data-tier={claim.tier}>
+                    <ClaimCard claim={claim} />
+                  </div>
+                ))}
+            </div>
+          </section>
+        ))
+      : claims.map((claim) => {
+          const show =
+            (topics.length === 0 || topics.includes(claim.topic)) &&
+            (tiers.length === 0 || tiers.includes(claim.tier));
+          return (
+            <div data-claim data-topic={claim.topic} data-tier={claim.tier} hidden={!show}>
+              <ClaimCard claim={claim} />
+            </div>
+          );
+        })
+  }
+  {
+    visible.length === 0 && (
       <div data-filter-empty>
         <EmptyState
           title="No claims match these filters"
           message="No claim in the current data set matches this topic and tier."
         />
-        <p><a href="/claims">Clear filters</a></p>
+        <p>
+          <a href="/claims">Clear filters</a>
+        </p>
       </div>
-    ) : unfiltered ? (
-      grouped.map((group) => (
-        <section data-claim-group={group.topic}>
-          <h2>
-            {formatTopic(group.topic)}
-            <span class="muted"> · {group.claims.length}</span>
-          </h2>
-          <div class="stack">
-            {group.claims.map((claim) => (
-              <div data-claim data-topic={claim.topic} data-tier={claim.tier}>
-                <ClaimCard claim={claim} />
-              </div>
-            ))}
-          </div>
-        </section>
-      ))
-    ) : (
-      claims.map((claim) => (
-        <div data-claim data-topic={claim.topic} data-tier={claim.tier}>
-          <ClaimCard claim={claim} />
-        </div>
-      ))
     )
   }
 </div>
@@ -114,110 +141,121 @@ const grouped = TOPICS.map((value) => ({
 <script>
   const list = document.querySelector("[data-claims-list]");
   const count = document.querySelector("[data-claims-count]");
+  const form = document.querySelector<HTMLFormElement>("[data-claims-filters]");
+  const TOPICS = ["molecule", "products", "assays", "trials", "regulation"];
+  const TIERS = ["reference", "clinical", "preclinical", "third_party"];
 
-  function setCanonical(topic: string, tier: string) {
+  function selectedValues(name: "topic" | "tier"): string[] {
+    return [...(form?.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`) ?? [])].map(
+      (input) => input.value,
+    );
+  }
+
+  function parseList(params: URLSearchParams, key: string, allowed: string[]): string[] {
+    const seen = new Set<string>();
+    const result: string[] = [];
+    for (const raw of params.getAll(key)) {
+      for (const part of raw.split(",")) {
+        const value = part.trim();
+        if (allowed.includes(value) && !seen.has(value)) {
+          seen.add(value);
+          result.push(value);
+        }
+      }
+    }
+    return result;
+  }
+
+  function currentFilters(): { topics: string[]; tiers: string[] } {
+    const params = new URLSearchParams(window.location.search);
+    const path = window.location.pathname.replace(/\/$/, "");
+    const topicMatch = path.match(/^\/claims\/topic\/([^/]+)/);
+    const tierMatch = path.match(/\/tier\/([^/]+)$/) ?? path.match(/^\/claims\/tier\/([^/]+)$/);
+    const topics = parseList(params, "topic", TOPICS);
+    const tiers = parseList(params, "tier", TIERS);
+    if (topics.length === 0 && topicMatch?.[1] && TOPICS.includes(topicMatch[1])) topics.push(topicMatch[1]);
+    if (tiers.length === 0 && tierMatch?.[1] && TIERS.includes(tierMatch[1])) tiers.push(tierMatch[1]);
+    return { topics, tiers };
+  }
+
+  function queryHref(topics: string[], tiers: string[]): string {
     const params = new URLSearchParams();
-    if (topic) params.set("topic", topic);
-    if (tier) params.set("tier", tier);
+    for (const topic of topics) params.append("topic", topic);
+    for (const tier of tiers) params.append("tier", tier);
     const query = params.toString();
-    const href = query ? `https://growth-hormone.com/claims?${query}` : "https://growth-hormone.com/claims";
+    return query ? `/claims?${query}` : "/claims";
+  }
+
+  function setCanonical(topics: string[], tiers: string[]) {
+    const href = `https://growth-hormone.com${queryHref(topics, tiers)}`;
     const canonical = document.querySelector('link[rel="canonical"]');
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (canonical) canonical.setAttribute("href", href);
     if (ogUrl) ogUrl.setAttribute("content", href);
   }
 
-  function queryHref(topic: string, tier: string): string {
-    const params = new URLSearchParams();
-    if (topic) params.set("topic", topic);
-    if (tier) params.set("tier", tier);
-    const query = params.toString();
-    return query ? `/claims?${query}` : "/claims";
-  }
-
-  function currentFilters(): { topic: string; tier: string } {
-    const params = new URLSearchParams(window.location.search);
-    const path = window.location.pathname.replace(/\/$/, "");
-    const topicMatch = path.match(/^\/claims\/topic\/([^/]+)/);
-    const tierMatch = path.match(/\/tier\/([^/]+)$/) ?? path.match(/^\/claims\/tier\/([^/]+)$/);
-    return {
-      topic: params.get("topic") ?? topicMatch?.[1] ?? "",
-      tier: params.get("tier") ?? tierMatch?.[1] ?? "",
-    };
-  }
-
   function claimNodes(): HTMLElement[] {
     return [...(list?.querySelectorAll<HTMLElement>("[data-claim]") ?? [])];
   }
 
-  function countFor(nextTopic: string, nextTier: string): number {
-    return claimNodes().filter((node) => {
-      const topicMatch = !nextTopic || node.dataset.topic === nextTopic;
-      const tierMatch = !nextTier || node.dataset.tier === nextTier;
-      return topicMatch && tierMatch;
-    }).length;
-  }
-
-  function rewriteFilterLinks() {
-    const { topic, tier } = currentFilters();
-    for (const item of document.querySelectorAll<HTMLElement>(".filter-links [data-filter-topic], .filter-links [data-filter-tier]")) {
-      const nextTopic = item.dataset.filterTopic ?? topic;
-      const nextTier = item.dataset.filterTier ?? tier;
-      const sameTopic = Boolean(item.dataset.filterTopic) && topic === item.dataset.filterTopic;
-      const sameTier = Boolean(item.dataset.filterTier) && tier === item.dataset.filterTier;
-      const countTopic = item.dataset.filterTopic ? (sameTopic ? "" : nextTopic) : topic;
-      const countTier = item.dataset.filterTier ? (sameTier ? "" : nextTier) : tier;
-      const count = countFor(
-        item.dataset.filterTopic ? item.dataset.filterTopic : countTopic,
-        item.dataset.filterTier ? item.dataset.filterTier : countTier,
-      );
-      const label = item.textContent?.replace(/\s*\(\d+\)\s*$/, "") ?? "";
-      item.textContent = `${label} (${count})`;
-      if (item instanceof HTMLAnchorElement) {
-        item.href = queryHref(sameTopic ? "" : nextTopic, sameTier ? "" : nextTier);
-        if (count === 0) {
-          item.setAttribute("aria-disabled", "true");
-          item.classList.add("filter-empty");
-        } else {
-          item.removeAttribute("aria-disabled");
-          item.classList.remove("filter-empty");
-        }
-      }
-    }
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(".filter-links a")) {
-      if (link.getAttribute("href") === "/claims") link.href = "/claims";
-    }
-  }
-
-  function markCurrentFilters(topic: string, tier: string) {
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(".filter-links a")) {
-      const isAll = !link.dataset.filterTopic && !link.dataset.filterTier;
-      const topicMatch = Boolean(link.dataset.filterTopic) && link.dataset.filterTopic === topic;
-      const tierMatch = Boolean(link.dataset.filterTier) && link.dataset.filterTier === tier;
-      const current = isAll ? !topic && !tier : topicMatch || tierMatch;
-      if (current) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    }
-  }
-
-  function applyQueryFilter() {
+  function ensureAllClaimsRendered() {
     if (!list) return;
-    rewriteFilterLinks();
-    const { topic, tier } = currentFilters();
-    markCurrentFilters(topic, tier);
-    if (window.location.pathname.replace(/\/$/, "") !== "/claims") return;
+    if (!list.querySelector("[data-claim-group]")) return;
+    const nodes = claimNodes();
+    const fragment = document.createDocumentFragment();
+    for (const node of nodes) fragment.append(node);
+    list.replaceChildren(fragment);
+  }
+
+  function syncCheckboxes(topics: string[], tiers: string[]) {
+    for (const input of form?.querySelectorAll<HTMLInputElement>('input[name="topic"]') ?? []) {
+      input.checked = topics.includes(input.value);
+    }
+    for (const input of form?.querySelectorAll<HTMLInputElement>('input[name="tier"]') ?? []) {
+      input.checked = tiers.includes(input.value);
+    }
+  }
+
+  function rewriteCounts(topics: string[], tiers: string[]) {
+    const nodes = claimNodes();
+    for (const input of form?.querySelectorAll<HTMLInputElement>("[data-filter-topic]") ?? []) {
+      const nextCount = nodes.filter((node) => {
+        const topicMatch = node.dataset.topic === input.dataset.filterTopic;
+        const tierMatch = tiers.length === 0 || tiers.includes(node.dataset.tier ?? "");
+        return topicMatch && tierMatch;
+      }).length;
+      const countEl = input.parentElement?.querySelector("[data-filter-count]");
+      if (countEl) countEl.textContent = `(${nextCount})`;
+      input.disabled = nextCount === 0 && !topics.includes(input.value);
+      input.parentElement?.classList.toggle("filter-empty", nextCount === 0);
+    }
+    for (const input of form?.querySelectorAll<HTMLInputElement>("[data-filter-tier]") ?? []) {
+      const nextCount = nodes.filter((node) => {
+        const tierMatch = node.dataset.tier === input.dataset.filterTier;
+        const topicMatch = topics.length === 0 || topics.includes(node.dataset.topic ?? "");
+        return topicMatch && tierMatch;
+      }).length;
+      const countEl = input.parentElement?.querySelector("[data-filter-count]");
+      if (countEl) countEl.textContent = `(${nextCount})`;
+      input.disabled = nextCount === 0 && !tiers.includes(input.value);
+      input.parentElement?.classList.toggle("filter-empty", nextCount === 0);
+    }
+  }
+
+  function applyFilters(push: boolean) {
+    if (!list || !form) return;
+    ensureAllClaimsRendered();
+    const topics = selectedValues("topic");
+    const tiers = selectedValues("tier");
+    if (push) history.pushState({}, "", queryHref(topics, tiers));
 
     let visible = 0;
-    for (const node of list.querySelectorAll<HTMLElement>("[data-claim]")) {
-      const matchTopic = !topic || node.dataset.topic === topic;
-      const matchTier = !tier || node.dataset.tier === tier;
+    for (const node of claimNodes()) {
+      const matchTopic = topics.length === 0 || topics.includes(node.dataset.topic ?? "");
+      const matchTier = tiers.length === 0 || tiers.includes(node.dataset.tier ?? "");
       const show = matchTopic && matchTier;
       node.hidden = !show;
       if (show) visible += 1;
-    }
-    for (const group of list.querySelectorAll<HTMLElement>("[data-claim-group]")) {
-      const anyVisible = [...group.querySelectorAll<HTMLElement>("[data-claim]")].some((node) => !node.hidden);
-      group.hidden = Boolean(topic || tier) && !anyVisible;
     }
 
     const existingEmpty = list.querySelector("[data-filter-empty]");
@@ -229,22 +267,22 @@ const grouped = TOPICS.map((value) => ({
         '<div class="card" role="status"><p style="font-weight: 500">No claims match these filters</p><p class="muted">No claim in the current data set matches this topic and tier.</p></div><p><a href="/claims">Clear filters</a></p>';
       list.append(empty);
     }
-    if (count) count.textContent = `Showing ${visible} of ${list.querySelectorAll("[data-claim]").length} claims.`;
-    setCanonical(topic, tier);
+    if (count) count.textContent = `Showing ${visible} of ${claimNodes().length} claims.`;
+    rewriteCounts(topics, tiers);
+    setCanonical(topics, tiers);
   }
 
-  document.querySelector(".filter-links")?.addEventListener("click", (event) => {
-    const link = (event.target as HTMLElement).closest("a");
-    if (!link || window.location.pathname.replace(/\/$/, "") !== "/claims") return;
-    if (link.getAttribute("aria-disabled") === "true") {
-      event.preventDefault();
-      return;
-    }
-    event.preventDefault();
-    history.pushState({}, "", link.getAttribute("href") ?? "/claims");
-    applyQueryFilter();
-  });
+  function applyFromUrl() {
+    const { topics, tiers } = currentFilters();
+    syncCheckboxes(topics, tiers);
+    applyFilters(false);
+  }
 
-  window.addEventListener("popstate", applyQueryFilter);
-  applyQueryFilter();
+  form?.addEventListener("change", () => applyFilters(true));
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyFilters(true);
+  });
+  window.addEventListener("popstate", applyFromUrl);
+  applyFromUrl();
 </script>

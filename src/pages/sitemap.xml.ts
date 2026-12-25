@@ -43,6 +43,12 @@ const tierPaths = TIERS.flatMap((tier) => {
 const entries: SitemapEntry[] = [
   entry("/", sources.map((source) => source.id)),
   entry("/products", products.map((product) => product.label_source)),
+  entry(
+    "/products/history",
+    products
+      .filter((product) => product.status === "withdrawn" || product.status === "discontinued")
+      .map((product) => product.label_source),
+  ),
   entry("/claims", claims.flatMap((claim) => claim.sources)),
   entry("/sources", sources.map((source) => source.id)),
   entry("/molecule", claims.filter((claim) => claim.topic === "molecule").flatMap((claim) => claim.sources)),

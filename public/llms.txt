@@ -1,0 +1,22 @@
+# growth-hormone
+
+> Source-linked reference on human growth hormone and the GH/IGF-1 axis. Every claim points to its source and states what kind of evidence it is.
+
+This site renders the data layer in the growth-hormone repository. It does not sell, source, or recommend products. Dosing protocols, vendors, prices, and where to obtain anything are out of scope.
+
+## Main pages
+
+- [Home](https://growth-hormone.com/): Overview of the reference, evidence tiers, and record counts.
+- [Products](https://growth-hormone.com/products): US growth hormone products, including discontinued and historical records.
+- [Regulatory history](https://growth-hormone.com/products/history): Withdrawn and discontinued product records already in the data, listed in date order.
+- [Claims](https://growth-hormone.com/claims): Individual statements, each with an evidence tier and sources.
+- [Sources](https://growth-hormone.com/sources): Every source cited by a product, claim, or trial, with the accessed date.
+- [Molecule](https://growth-hormone.com/molecule): Molecule claims restated from the data layer.
+- [Assays](https://growth-hormone.com/assays): Growth hormone and IGF-1 assay claims restated from the data layer.
+- [Trials](https://growth-hormone.com/trials): Registered trial records from ClinicalTrials.gov.
+
+## Notes
+
+- [Methodology](https://growth-hormone.com/methodology): Evidence tiers, source rules, and what a record does not mean.
+- [Privacy](https://growth-hormone.com/privacy): What the site measures and what it stores in the browser.
+- [Sitemap](https://growth-hormone.com/sitemap.xml)

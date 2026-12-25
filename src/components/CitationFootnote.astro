@@ -1,5 +1,6 @@
 ---
 import type { Source } from "../types/data";
+import { formatAccessed } from "../lib/format";
 import SourceLink from "./SourceLink.astro";
 
 interface Props {
@@ -21,6 +22,12 @@ const { sources, heading = "Citations" } = Astro.props;
               <a href={`/sources/${source.id}`}>{source.id}</a>
               {" — "}
               <SourceLink source={source} />
+              <div class="accessed">
+                Accessed{" "}
+                <time class="figure" datetime={source.accessed}>
+                  {formatAccessed(source.accessed)}
+                </time>
+              </div>
             </li>
           ))}
         </ol>

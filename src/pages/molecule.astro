@@ -4,14 +4,29 @@ import CitationFootnote from "../components/CitationFootnote.astro";
 import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
-import { moleculeClaims, uniqueSources } from "../lib/data";
+import { moleculeClaims, newestAccessed, uniqueSources } from "../lib/data";
+import { medicalWebPageLd, OG_IMAGE_MOLECULE } from "../lib/seo";
 
 const items = moleculeClaims();
 const cited = uniqueSources(items.flatMap((claim) => claim.sources));
 const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
+const description = "Molecule claims for human growth hormone, restated from the data layer.";
 ---
 
-<BaseLayout title="Molecule" description="Molecule claims for human growth hormone, restated from the data layer.">
+<BaseLayout
+  title="Molecule"
+  description={description}
+  indexSearch
+  searchTitle="Molecule"
+  searchType="Molecule"
+  ogImage={OG_IMAGE_MOLECULE}
+  jsonLd={medicalWebPageLd({
+    name: "Molecule",
+    description,
+    path: "/molecule",
+    lastReviewed: newestAccessed(cited.map((source) => source.id)),
+  })}
+>
   <h1>Molecule</h1>
   <div class="scope-banner">
     This page renders the <span class="mono">molecule</span> claims already in the data, with one
