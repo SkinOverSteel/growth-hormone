@@ -25,6 +25,7 @@ const { topic, tier } = Astro.props as { topic: Topic; tier: Tier };
   indexSearch
   searchTitle={`Claims · ${formatTopic(topic)} · ${TIER_LABELS[tier]}`}
   searchType="Claims"
+  printPage
 >
   <h1>Claims</h1>
   <p>

@@ -126,6 +126,7 @@ html {
   font-weight: 400;
   font-size: 16px;
   line-height: 1.55;
+  overflow-x: clip;
 }
 
 body {
@@ -133,6 +134,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
+  overflow-x: clip;
 }
 
 a {
@@ -295,12 +297,42 @@ kbd {
 .card {
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--fg);
   padding: 1rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.claim-card {
+  border-left-width: 3px;
+}
+
+.claim-card[data-tier="reference"] {
+  border-left-color: var(--tier-reference-border);
+  background: color-mix(in srgb, var(--tier-reference-bg) 42%, var(--surface));
+}
+
+.claim-card[data-tier="clinical"] {
+  border-left-color: var(--tier-clinical-border);
+  background: color-mix(in srgb, var(--tier-clinical-bg) 42%, var(--surface));
+}
+
+.claim-card[data-tier="preclinical"] {
+  border-left-color: var(--tier-preclinical-border);
+  background: color-mix(in srgb, var(--tier-preclinical-bg) 42%, var(--surface));
+}
+
+.claim-card[data-tier="third_party"] {
+  border-left-color: var(--tier-third-border);
+  background: color-mix(in srgb, var(--tier-third-bg) 42%, var(--surface));
 }
 
 .table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   border: 1px solid var(--border);
+  background: var(--bg);
   margin-bottom: 1rem;
 }
 
@@ -308,6 +340,8 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 th,
@@ -316,6 +350,12 @@ td {
   padding: 0.6rem 0.75rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+th {
+  background: var(--surface);
 }
 
 .products-table th,
@@ -334,6 +374,58 @@ td {
   white-space: normal;
 }
 
+@media (max-width: 767px) {
+  .table-wrap a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    min-height: 2.5rem;
+  }
+
+  .products-table,
+  .trials-table {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .products-table th:first-child,
+  .products-table td:first-child,
+  .trials-table th:first-child,
+  .trials-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 8.5rem;
+    max-width: 12rem;
+    white-space: normal;
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  .products-table th:first-child,
+  .trials-table th:first-child {
+    background: var(--surface);
+  }
+
+  .products-table td:first-child,
+  .trials-table td:first-child {
+    background: var(--bg);
+  }
+
+  .stack,
+  .card,
+  .source-link {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .card a,
+  .filter-links a,
+  .source-link a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    min-height: 2.5rem;
+  }
+}
+
 th {
   font-weight: 500;
 }
@@ -345,14 +437,26 @@ tr:last-child td {
 .btn,
 button,
 select,
-input {
+input,
+textarea {
   font: inherit;
   font-weight: 400;
   color: var(--fg);
-  background: var(--surface);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0;
   padding: 0.4rem 0.65rem;
+  color-scheme: inherit;
+}
+
+select option {
+  color: var(--fg);
+  background-color: var(--surface);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
 }
 
 button,
@@ -409,6 +513,7 @@ button,
   line-height: 1;
   padding: 0.28rem 0.45rem;
   border: 1px solid;
+  border-left-width: 3px;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -482,6 +587,43 @@ button,
   max-width: var(--measure);
 }
 
+.fold {
+  max-width: var(--measure);
+  margin: 0 0 2rem;
+}
+
+.fold img {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin: 0 auto 1rem;
+}
+
+.fold figcaption {
+  font-size: 0.9rem;
+}
+
+/* Show the drawing that matches the theme. Dark is the default, as in the color blocks above. */
+.fold .fold-light,
+:root[data-theme="light"] .fold .fold-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .fold .fold-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .fold .fold-light {
+    display: block;
+  }
+
+  :root:not([data-theme="dark"]) .fold .fold-dark {
+    display: none;
+  }
+}
+
 .footnote {
   margin-top: 2.5rem;
   padding-top: 1rem;
@@ -501,10 +643,54 @@ button,
   gap: 0.3rem;
 }
 
+.calc-grid input,
+.calc-grid select,
+.calc-grid button {
+  color: var(--fg);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+.calc-formula,
+.calc-steps,
+.calc-limits {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  max-width: 40rem;
+}
+
+.calc-formula h2,
+.calc-steps h2,
+.calc-limits h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+
+.calc-formula p,
+.calc-steps p,
+.calc-limits p,
+.calc-limits li {
+  margin: 0.25rem 0;
+  max-width: none;
+}
+
+.calc-limits ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-width: none;
+  list-style: disc;
+}
+
 .result {
   margin-top: 1rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  max-width: 40rem;
 }
 
 .skip {
@@ -671,5 +857,155 @@ button,
     left: 0;
     right: auto;
     width: 100%;
+  }
+}
+
+.print-sources {
+  display: none;
+}
+
+@media print {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #17181c;
+    --muted: #3f4048;
+    --accent: #17181c;
+    --accent-fg: #ffffff;
+    --border: #c8c8ce;
+    --surface: #ffffff;
+    --tier-reference-bg: #e6f3f6;
+    --tier-reference-fg: #0e7490;
+    --tier-reference-border: #0e7490;
+    --tier-clinical-bg: #e7f0eb;
+    --tier-clinical-fg: #245c40;
+    --tier-clinical-border: #3d6b54;
+    --tier-preclinical-bg: #f4eee0;
+    --tier-preclinical-fg: #6d5720;
+    --tier-preclinical-border: #8a7340;
+    --tier-third-bg: #f1eaf3;
+    --tier-third-fg: #5c3d66;
+    --tier-third-border: #6d5474;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #17181c;
+    overflow: visible;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  .print-page .site-header,
+  .print-page .theme-toggle,
+  .print-page .skip,
+  .print-page .footer-meta,
+  .print-page .filter-links,
+  .print-page .claims-filters,
+  .print-page .site-search,
+  .print-page .tier-tip {
+    display: none !important;
+  }
+
+  .print-page .page,
+  .print-page .page.page-wide {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-page .site-footer {
+    margin-top: 1.25rem;
+    border-top: 1px solid #c8c8ce;
+  }
+
+  .print-page a {
+    color: #17181c;
+    text-decoration: underline;
+  }
+
+  .print-page .table-wrap {
+    overflow: visible;
+    border: 0;
+  }
+
+  .print-page table {
+    width: 100%;
+    font-size: 9.5pt;
+  }
+
+  .print-page th,
+  .print-page td {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: manual;
+    padding: 0.35rem 0.4rem;
+    background: #ffffff;
+    color: #17181c;
+  }
+
+  @page {
+    margin: 0.6in;
+  }
+
+  .print-page .print-sources {
+    display: block;
+    margin-top: 1rem;
+  }
+
+  .print-page .print-sources ul {
+    max-width: none;
+    padding-left: 1.2rem;
+  }
+
+  .print-page .print-sources li {
+    overflow-wrap: anywhere;
+    font-size: 8.5pt;
+  }
+
+  .print-page .figure {
+    white-space: nowrap;
+  }
+
+  .print-page .products-table th:first-child,
+  .print-page .products-table td:first-child,
+  .print-page .trials-table th:first-child,
+  .print-page .trials-table td:first-child {
+    position: static;
+    box-shadow: none;
+    max-width: none;
+  }
+
+  .print-page .external::after {
+    content: none;
+  }
+
+  .print-page .card,
+  .print-page .claim-card,
+  .print-page .scope-banner,
+  .print-page .footnote {
+    break-inside: avoid;
+    background: #ffffff;
+    color: #17181c;
+  }
+
+  .print-page .claim-card[data-tier="reference"],
+  .print-page .claim-card[data-tier="clinical"],
+  .print-page .claim-card[data-tier="preclinical"],
+  .print-page .claim-card[data-tier="third_party"] {
+    background: #ffffff;
+  }
+
+  .print-page details,
+  .print-page details > *:not(summary) {
+    display: block;
+  }
+
+  .print-page .tier-badge {
+    border-color: currentColor;
   }
 }

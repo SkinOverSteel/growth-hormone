@@ -10,7 +10,7 @@ In scope, because they render existing records:
 - Regulatory history, which lists withdrawn and discontinued product records already in the data
 - Claims
 - Sources
-- Molecule page, which restates the `molecule` claims
+- Molecule page, which restates the `molecule` claims and shows one illustration of the fold
 - Assays page, which restates the `assays` claims
 - Trials page, which restates the `trials` claims
 - Privacy page, which states what the site measures and what it stores in the browser

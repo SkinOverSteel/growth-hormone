@@ -18,6 +18,8 @@ export interface ReconstitutionInput {
 }
 
 export interface ReconstitutionResult {
+  amountMg: number;
+  drawMg: number;
   concentrationPerMl: number;
   concentrationIuPerMl: number;
   drawVolumeMl: number;
@@ -42,6 +44,8 @@ export function reconstitution(input: ReconstitutionInput): ReconstitutionResult
   const drawVolumeMl = drawMg / concentrationPerMl;
   const syringeUnits = drawVolumeMl * syringeUnitsPerMl;
   return {
+    amountMg,
+    drawMg,
     concentrationPerMl,
     concentrationIuPerMl: concentrationPerMl * SOMATROPIN_IU_PER_MG,
     drawVolumeMl,

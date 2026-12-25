@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductRow from "../../components/ProductRow.astro";
-import { newestAccessed, productsByStatus } from "../../lib/data";
+import { getSource, newestAccessed, productsByStatus } from "../../lib/data";
 import { datasetLd, medicalWebPageLd, OG_IMAGE_PRODUCTS } from "../../lib/seo";
 
 const products = productsByStatus();
@@ -16,6 +16,7 @@ const description = "US growth hormone products, including discontinued and hist
   searchTitle="Products"
   searchType="Products"
   ogImage={OG_IMAGE_PRODUCTS}
+  printPage
   jsonLd={[
     medicalWebPageLd({
       name: "Products",
@@ -59,6 +60,21 @@ const description = "US growth hormone products, including discontinued and hist
       </tbody>
     </table>
   </div>
+  <section class="print-sources">
+    <h2>Sources</h2>
+    <ul>
+      {
+        products.map((product) => {
+          const source = getSource(product.label_source);
+          return (
+            <li>
+              {product.brand}: {source.url}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
   <p class="muted" style="margin-top: 1rem">
     Approved is the regulator approval date when a source in this data set states one, or
     <span class="mono">pre-1982</span> when FDA gives only that phrase. Label year is the year

@@ -1,6 +1,6 @@
 # Molecule artwork
 
-Seven images built from the 191-residue mature chain of human growth hormone. Each pairs with one of the brand directions in the parent folder, and none is in use on the site yet.
+Seven images built from the 191-residue mature chain of human growth hormone. Each pairs with one of the brand directions in the parent folder, and `fold-in-letters` is on the [molecule page](https://growth-hormone.com/molecule), in light and dark versions kept in `public/`.
 
 | File | What it shows | Pairs with |
 | --- | --- | --- |
