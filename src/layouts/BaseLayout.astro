@@ -75,6 +75,8 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
     {analytics && <Analytics />}
     <script is:inline>
       (function () {
+        // The phone menu collapses only when scripts run, so the links are never out of reach.
+        document.documentElement.setAttribute("data-js", "");
         try {
           var stored = localStorage.getItem("theme");
           if (stored === "light" || stored === "dark") {
@@ -91,8 +93,9 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
         <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
         <SiteSearch />
         <ThemeToggle />
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
-      <nav class="nav" aria-label="Primary">
+      <nav class="nav" id="site-nav" aria-label="Primary">
         <a
           class="nav-home"
           href={HOME_LINK.href}
@@ -214,6 +217,26 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
         </p>
       </div>
     </footer>
+    <script>
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+
+      function setMenu(open: boolean) {
+        header?.toggleAttribute("data-menu-open", open);
+        menuToggle?.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      menuToggle?.addEventListener("click", () => {
+        setMenu(!header?.hasAttribute("data-menu-open"));
+      });
+
+      header?.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (!header.hasAttribute("data-menu-open")) return;
+        setMenu(false);
+        menuToggle?.focus();
+      });
+    </script>
     <script is:inline>
       window.addEventListener("beforeprint", function () {
         document.querySelectorAll("details").forEach(function (node) {

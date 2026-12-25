@@ -505,6 +505,10 @@ kbd {
   margin-right: auto;
 }
 
+.menu-toggle {
+  display: none;
+}
+
 .brand sup {
   position: relative;
   top: -0.72em;
@@ -526,18 +530,54 @@ kbd {
 }
 
 @media (max-width: 640px) {
+  /* One row holds the name, search, and menu. The search field, links, and theme button follow. */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.35rem;
+    align-items: center;
+    padding: 0.6rem 1rem;
+  }
+
+  .header-bar {
+    display: contents;
+  }
+
   .header-bar .brand {
-    margin-right: auto;
     order: 1;
+    font-size: 1.4rem;
   }
 
   .header-bar .theme-toggle {
+    order: 6;
+    min-height: 2.75rem;
+  }
+
+  .menu-toggle {
     order: 3;
+    min-height: 2.75rem;
   }
 
   .nav {
     display: grid;
+    order: 5;
     gap: 0.75rem;
+    width: 100%;
+    padding-block: 0.35rem;
+  }
+
+  .nav a {
+    display: inline-block;
+    padding-block: 0.45rem;
+  }
+
+  :root[data-js] .menu-toggle {
+    display: block;
+  }
+
+  :root[data-js] .site-header:not([data-menu-open]) .nav,
+  :root[data-js] .site-header:not([data-menu-open]) .theme-toggle {
+    display: none;
   }
 
   .nav-home {
@@ -550,6 +590,12 @@ kbd {
 
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-bar .brand {
+    font-size: 1.2rem;
   }
 }
 
