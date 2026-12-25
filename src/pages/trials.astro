@@ -2,6 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { trials } from "../lib/data";
 import { formatTrialPhase, formatTrialStatus, truncate } from "../lib/format";
+import { datasetLd } from "../lib/seo";
+
+const description = "Registered growth hormone and IGF-1 trials from ClinicalTrials.gov records.";
 
 const results = Astro.url.searchParams.get("results");
 const filtered =
@@ -14,8 +17,16 @@ const filtered =
 
 <BaseLayout
   title="Trials"
-  description="Registered growth hormone and IGF-1 trials from ClinicalTrials.gov records."
+  description={description}
   wide
+  indexSearch
+  searchTitle="Trials"
+  searchType="Trials"
+  jsonLd={datasetLd({
+    name: "Growth hormone trials",
+    description,
+    path: "/trials",
+  })}
 >
   <h1>Trials</h1>
   <div class="scope-banner">

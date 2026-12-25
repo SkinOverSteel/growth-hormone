@@ -5,7 +5,7 @@ import ClaimCard from "../../components/ClaimCard.astro";
 import SourceLink from "../../components/SourceLink.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
 import { claimsForTrial, getSource, trials } from "../../lib/data";
-import { formatTrialPhase, formatTrialStatus } from "../../lib/format";
+import { formatAccessed, formatTrialPhase, formatTrialStatus } from "../../lib/format";
 
 export const getStaticPaths = (() =>
   trials.map((trial) => ({
@@ -18,7 +18,14 @@ const source = getSource(trial.source);
 const linkedClaims = claimsForTrial(trial.id);
 ---
 
-<BaseLayout title={trial.id} description={trial.title} wide>
+<BaseLayout
+  title={trial.id}
+  description={trial.title}
+  wide
+  indexSearch
+  searchTitle={trial.title}
+  searchType="Trial"
+>
   <p class="muted"><a href="/trials">Trials</a></p>
   <h1>{trial.title}</h1>
   <p class="mono">{trial.id}</p>
@@ -57,6 +64,10 @@ const linkedClaims = claimsForTrial(trial.id);
       <a href={`/sources/${source.id}`}>{source.id}</a>
       {" — "}
       <SourceLink source={source} />
+    </dd>
+    <dt>Accessed</dt>
+    <dd>
+      <time class="figure" datetime={source.accessed}>{formatAccessed(source.accessed)}</time>
     </dd>
   </dl>
 

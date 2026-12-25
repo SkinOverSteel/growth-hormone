@@ -93,32 +93,67 @@ export function moleculeClaims(): Claim[] {
 }
 
 export interface ClaimFilter {
-  topic?: Topic | "";
-  tier?: Tier | "";
+  topic?: Topic | Topic[] | "";
+  tier?: Tier | Tier[] | "";
+}
+
+function asFilterList<T extends string>(value: T | T[] | "" | undefined): T[] {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
 }
 
 export function filterClaims(list: Claim[], filter: ClaimFilter): Claim[] {
+  const topics = asFilterList(filter.topic);
+  const tiers = asFilterList(filter.tier);
   return list.filter((claim) => {
-    if (filter.topic && claim.topic !== filter.topic) return false;
-    if (filter.tier && claim.tier !== filter.tier) return false;
+    if (topics.length > 0 && !topics.includes(claim.topic)) return false;
+    if (tiers.length > 0 && !tiers.includes(claim.tier)) return false;
     return true;
   });
 }
 
+const TOPIC_VALUES = ["molecule", "products", "assays", "trials", "regulation"] as const;
+const TIER_VALUES = ["reference", "clinical", "preclinical", "third_party"] as const;
+
 export function parseTopicParam(value: string | null): Topic | "" {
   if (!value) return "";
-  return (["molecule", "products", "assays", "trials", "regulation"] as const).includes(
-    value as Topic,
-  )
-    ? (value as Topic)
-    : "";
+  return (TOPIC_VALUES as readonly string[]).includes(value) ? (value as Topic) : "";
 }
 
 export function parseTierParam(value: string | null): Tier | "" {
   if (!value) return "";
-  return (["reference", "clinical", "preclinical", "third_party"] as const).includes(value as Tier)
-    ? (value as Tier)
-    : "";
+  return (TIER_VALUES as readonly string[]).includes(value) ? (value as Tier) : "";
+}
+
+function parseFilterList<T extends string>(values: string[], allowed: readonly T[]): T[] {
+  const seen = new Set<T>();
+  const result: T[] = [];
+  for (const raw of values) {
+    for (const part of raw.split(",")) {
+      const value = part.trim();
+      if ((allowed as readonly string[]).includes(value) && !seen.has(value as T)) {
+        seen.add(value as T);
+        result.push(value as T);
+      }
+    }
+  }
+  return result;
+}
+
+export function parseTopicList(values: string[]): Topic[] {
+  return parseFilterList(values, TOPIC_VALUES);
+}
+
+export function parseTierList(values: string[]): Tier[] {
+  return parseFilterList(values, TIER_VALUES);
+}
+
+export function claimsFilterSearch(topics: Topic[], tiers: Tier[]): string {
+  const params = new URLSearchParams();
+  for (const topic of topics) params.append("topic", topic);
+  for (const tier of tiers) params.append("tier", tier);
+  const query = params.toString();
+  return query ? `?${query}` : "";
 }
 
 export function claimsFilterPath(topic: Topic | "", tier: Tier | ""): string {

@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatStatus } from "../../lib/format";
+import { historicalProducts } from "../../lib/history";
+import { datasetLd } from "../../lib/seo";
+
+const entries = historicalProducts();
+const description =
+  "Withdrawn and discontinued growth hormone products already in the data set, listed in date order.";
+---
+
+<BaseLayout
+  title="Regulatory history"
+  description={description}
+  indexSearch
+  searchTitle="Regulatory history"
+  searchType="Products"
+  jsonLd={datasetLd({
+    name: "Withdrawn and discontinued growth hormone products",
+    description,
+    path: "/products/history",
+  })}
+>
+  <p class="muted"><a href="/products">Products</a></p>
+  <h1>Regulatory history</h1>
+  <div class="scope-banner">
+    This page lists withdrawn and discontinued product records already in the data. It adds no new
+    claims. Status records marketing or approval state, not safety.
+  </div>
+  <p>
+    Entries are ordered by a date already recorded on the product or on an existing claim that cites
+    the same source. A withdrawal date is used when an existing claim records one. Otherwise the
+    list uses the recorded approval date or label year.
+  </p>
+  <ol class="history-list">
+    {
+      entries.map((entry) => (
+        <li class="card">
+          <p>
+            <a href={`/products/${entry.product.id}`}>{entry.product.brand}</a>
+            <span class="muted"> · {formatStatus(entry.product.status)}</span>
+          </p>
+          <p>
+            <span class="figure">{entry.dateLabel}</span>
+            <span class="muted"> · {entry.dateKind}</span>
+          </p>
+          {entry.claim && (
+            <p>
+              <a href={`/claims/${entry.claim.id}`}>{entry.claim.statement}</a>
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>

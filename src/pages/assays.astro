@@ -4,16 +4,27 @@ import CitationFootnote from "../components/CitationFootnote.astro";
 import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
-import { claims, uniqueSources } from "../lib/data";
+import { claims, newestAccessed, uniqueSources } from "../lib/data";
+import { medicalWebPageLd } from "../lib/seo";
 
 const items = claims.filter((claim) => claim.topic === "assays");
 const cited = uniqueSources(items.flatMap((claim) => claim.sources));
 const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
+const description = "Growth hormone and IGF-1 assay claims, restated from the data layer.";
 ---
 
 <BaseLayout
   title="Assays"
-  description="Growth hormone and IGF-1 assay claims, restated from the data layer."
+  description={description}
+  indexSearch
+  searchTitle="Assays"
+  searchType="Assays"
+  jsonLd={medicalWebPageLd({
+    name: "Assays",
+    description,
+    path: "/assays",
+    lastReviewed: newestAccessed(cited.map((source) => source.id)),
+  })}
 >
   <h1>Assays</h1>
   <div class="scope-banner">

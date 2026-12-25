@@ -7,6 +7,7 @@ The site is a static Astro build of the data layer. It reads `data/*.json` at bu
 In scope, because they render existing records:
 
 - Products, including discontinued and historical records
+- Regulatory history, which lists withdrawn and discontinued product records already in the data
 - Claims
 - Sources
 - Molecule page, which restates the `molecule` claims
@@ -14,6 +15,7 @@ In scope, because they render existing records:
 - Trials page, which restates the `trials` claims
 - Privacy page, which states what the site measures and what it stores in the browser
 - Trials table and trial pages, which render `data/trials.json` and the linked `trials` claims
+- Header search, which indexes Products, Claims, Sources, Molecule, Assays, and Trials
 
 Presentational only, with no new data files:
 
@@ -36,7 +38,9 @@ This repository includes Pages config and does not deploy.
 
 Retired claim ids redirect from `vercel.json`. `permanent: true` on Vercel is a 308, so the redirect uses `statusCode: 301`. `public/_redirects` keeps the same map for the unused Pages config.
 
-The build writes `sitemap.xml` from the route set and omits topic and tier filter URLs that have no claims. A record URL carries a `lastmod` date from the newest `accessed` date among that record's sources. A collection URL takes the newest `accessed` date among its members. Pages with no record, such as the calculators, privacy, and methodology, use the build date. `robots.txt` points at `https://growth-hormone.com/sitemap.xml`.
+The build writes `sitemap.xml` from the route set and omits topic and tier filter URLs that have no claims. A record URL carries a `lastmod` date from the newest `accessed` date among that record's sources. A collection URL takes the newest `accessed` date among its members. Pages with no record, such as the calculators, privacy, and methodology, use the build date. `robots.txt` points at `https://growth-hormone.com/sitemap.xml`. `llms.txt` at the site root lists the main pages for automated readers.
+
+Claims filters accept more than one topic and more than one tier. Selected values are stored in the `/claims` query string so a filtered view can be shared or reloaded.
 
 The methodology page is [`/methodology`](https://growth-hormone.com/methodology).
 

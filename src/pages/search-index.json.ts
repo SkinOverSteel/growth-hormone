@@ -1,0 +1,76 @@
+import type { APIRoute } from "astro";
+import { claims, moleculeClaims, products, sources, trials } from "../lib/data";
+
+export const prerender = true;
+
+export const GET: APIRoute = () => {
+  const assays = claims.filter((claim) => claim.topic === "assays");
+  const entries = [
+    {
+      type: "Molecule",
+      title: "Molecule",
+      url: "/molecule",
+      text: moleculeClaims()
+        .map((claim) => claim.statement)
+        .join(" "),
+    },
+    {
+      type: "Assays",
+      title: "Assays",
+      url: "/assays",
+      text: assays.map((claim) => claim.statement).join(" "),
+    },
+    {
+      type: "Products",
+      title: "Products",
+      url: "/products",
+      text: "US growth hormone products, including discontinued and historical records.",
+    },
+    {
+      type: "Claims",
+      title: "Claims",
+      url: "/claims",
+      text: "Individual growth hormone claims, each with an evidence tier and sources.",
+    },
+    {
+      type: "Sources",
+      title: "Sources",
+      url: "/sources",
+      text: "Every source cited by a growth hormone product or claim.",
+    },
+    {
+      type: "Trials",
+      title: "Trials",
+      url: "/trials",
+      text: "Registered growth hormone and IGF-1 trials from ClinicalTrials.gov records.",
+    },
+    ...products.map((product) => ({
+      type: "Product",
+      title: product.brand,
+      url: `/products/${product.id}`,
+      text: `${product.brand} ${product.nonproprietary_name} ${product.labeler} ${product.status}`,
+    })),
+    ...claims.map((claim) => ({
+      type: "Claim",
+      title: claim.statement,
+      url: `/claims/${claim.id}`,
+      text: `${claim.id} ${claim.statement} ${claim.topic} ${claim.tier} ${claim.limits ?? ""}`,
+    })),
+    ...sources.map((source) => ({
+      type: "Source",
+      title: source.title,
+      url: `/sources/${source.id}`,
+      text: `${source.id} ${source.title} ${source.publisher} accessed ${source.accessed}`,
+    })),
+    ...trials.map((trial) => ({
+      type: "Trial",
+      title: trial.title,
+      url: `/trials/${trial.id}`,
+      text: `${trial.id} ${trial.title} ${trial.condition} ${trial.intervention} ${trial.sponsor}`,
+    })),
+  ];
+
+  return new Response(JSON.stringify(entries), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+};

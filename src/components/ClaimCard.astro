@@ -1,7 +1,7 @@
 ---
 import type { Claim } from "../types/data";
 import { sourcesForIds } from "../lib/data";
-import { formatTopic } from "../lib/format";
+import { formatAccessed, formatTopic } from "../lib/format";
 import SourceLink from "./SourceLink.astro";
 import TierBadge from "./TierBadge.astro";
 
@@ -30,6 +30,12 @@ const sources = sourcesForIds(claim.sources);
           <a href={`/sources/${source.id}`}>{source.id}</a>
           {" — "}
           <SourceLink source={source} />
+          <div class="accessed">
+            Accessed{" "}
+            <time class="figure" datetime={source.accessed}>
+              {formatAccessed(source.accessed)}
+            </time>
+          </div>
         </li>
       ))
     }

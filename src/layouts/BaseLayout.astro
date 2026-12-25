@@ -1,5 +1,6 @@
 ---
 import Analytics from "@vercel/analytics/astro";
+import SiteSearch from "../components/SiteSearch.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, canonicalUrl } from "../lib/seo";
 import "../styles/global.css";
@@ -12,6 +13,10 @@ interface Props {
   canonicalSearch?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   analytics?: boolean;
+  ogImage?: string;
+  indexSearch?: boolean;
+  searchTitle?: string;
+  searchType?: string;
 }
 
 const {
@@ -22,10 +27,15 @@ const {
   canonicalSearch = "",
   jsonLd,
   analytics = true,
+  ogImage = OG_IMAGE,
+  indexSearch = false,
+  searchTitle,
+  searchType,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = canonicalUrl(canonicalPath ?? path, canonicalSearch);
 const pageTitle = `${title} · growth-hormone`;
+const resultTitle = searchTitle ?? title;
 
 const nav = [
   { href: "/", label: "Home" },
@@ -45,7 +55,7 @@ function isCurrent(href: string): boolean {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-pagefind-ignore={indexSearch ? undefined : true}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,11 +65,11 @@ function isCurrent(href: string): boolean {
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={OG_IMAGE} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -83,7 +93,7 @@ function isCurrent(href: string): boolean {
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header class="site-header">
+    <header class="site-header" data-pagefind-ignore>
       <nav class:list={["nav", wide && "nav-wide"]} aria-label="Primary">
         <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
         {
@@ -93,13 +103,26 @@ function isCurrent(href: string): boolean {
             </a>
           ))
         }
+        <SiteSearch />
         <ThemeToggle />
       </nav>
     </header>
-    <main class:list={["page", wide && "page-wide"]} id="content">
+    <main
+      class:list={["page", wide && "page-wide"]}
+      id="content"
+      data-pagefind-body={indexSearch ? true : undefined}
+    >
+      {
+        indexSearch && (
+          <>
+            <span class="visually-hidden" data-pagefind-meta="title">{resultTitle}</span>
+            {searchType && <span class="visually-hidden" data-pagefind-meta="type">{searchType}</span>}
+          </>
+        )
+      }
       <slot />
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer" data-pagefind-ignore>
       <div class:list={["page", wide && "page-wide"]}>
         <p class="muted">
           <a href="/privacy" aria-current={path === "/privacy" ? "page" : undefined}>Privacy</a>

@@ -5,10 +5,24 @@ import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
 import { TIERS } from "../types/data";
 import { TIER_DEFINITIONS } from "../lib/tiers";
-import { claims, products, sources } from "../lib/data";
+import { claims, newestSourceAccessed, products, sources } from "../lib/data";
+import { formatAccessed } from "../lib/format";
+import { medicalWebPageLd } from "../lib/seo";
+
+const lastReview = newestSourceAccessed();
+const description = "Source-linked reference on human growth hormone and the GH/IGF-1 axis.";
 ---
 
-<BaseLayout title="Home" description="Source-linked reference on human growth hormone and the GH/IGF-1 axis.">
+<BaseLayout
+  title="Home"
+  description={description}
+  jsonLd={medicalWebPageLd({
+    name: "Growth hormone, sourced",
+    description,
+    path: "/",
+    lastReviewed: lastReview,
+  })}
+>
   <h1>Growth hormone, sourced</h1>
   <p>
     This site renders the data layer in this repository: US growth hormone products, including
@@ -28,6 +42,10 @@ import { claims, products, sources } from "../lib/data";
     <span class="figure">{products.length}</span> products,
     <span class="figure">{claims.length}</span> claims,
     <span class="figure">{sources.length}</span> sources.
+  </p>
+  <p class="accessed">
+    Last data review:{" "}
+    <time class="figure" datetime={lastReview}>{formatAccessed(lastReview)}</time>
   </p>
 
   <h2>Evidence tiers</h2>
@@ -50,6 +68,8 @@ import { claims, products, sources } from "../lib/data";
     The <a href="/molecule">molecule</a> page restates the molecule claims as prose with inline
     citations. The <a href="/assays">assays</a> page restates the growth hormone and IGF-1 assay
     claims the same way. The <a href="/trials">trials</a> page lists registered trial records.
+    Withdrawn and discontinued products are listed in date order on the
+    <a href="/products/history">regulatory history</a> page.
   </p>
   <p>
     <a href="/calculators">Calculators</a> convert numbers you enter. They recommend no amounts and

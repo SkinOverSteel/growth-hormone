@@ -7,7 +7,7 @@ import EmptyState from "../../components/EmptyState.astro";
 import SourceLink from "../../components/SourceLink.astro";
 import TierFootnote from "../../components/TierFootnote.astro";
 import { claimsForProduct, getSource, products, uniqueSources } from "../../lib/data";
-import { formatApproval, formatClass, formatStatus, formatYear } from "../../lib/format";
+import { formatAccessed, formatApproval, formatClass, formatStatus, formatYear } from "../../lib/format";
 
 export const getStaticPaths = (() =>
   products.map((product) => ({
@@ -21,7 +21,13 @@ const related = claimsForProduct(product);
 const cited = uniqueSources([product.label_source, ...related.flatMap((claim) => claim.sources)]);
 ---
 
-<BaseLayout title={product.brand} description={`${product.brand} (${product.nonproprietary_name}), ${product.status}.`}>
+<BaseLayout
+  title={product.brand}
+  description={`${product.brand} (${product.nonproprietary_name}), ${product.status}.`}
+  indexSearch
+  searchTitle={product.brand}
+  searchType="Product"
+>
   <p class="muted"><a href="/products">Products</a></p>
   <h1>{product.brand}</h1>
   <dl>
@@ -48,6 +54,10 @@ const cited = uniqueSources([product.label_source, ...related.flatMap((claim) =>
     <a href={`/sources/${source.id}`}>{source.id}</a>
     {" — "}
     <SourceLink source={source} />
+  </p>
+  <p class="accessed">
+    Accessed{" "}
+    <time class="figure" datetime={source.accessed}>{formatAccessed(source.accessed)}</time>
   </p>
 
   <h2>Claims citing this source</h2>

@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ClaimsBrowser from "../../../components/ClaimsBrowser.astro";
 import TierFootnote from "../../../components/TierFootnote.astro";
-import { claims, filterClaims } from "../../../lib/data";
+import { claims } from "../../../lib/data";
 import { formatTopic } from "../../../lib/format";
 import { TOPICS, type Topic } from "../../../types/data";
 
@@ -14,15 +14,17 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { topic } = Astro.props as { topic: Topic };
-const filtered = filterClaims(claims, { topic });
 ---
 
 <BaseLayout
   title={`Claims · ${formatTopic(topic)}`}
   description={`Growth hormone claims filtered to topic ${formatTopic(topic)}.`}
+  indexSearch
+  searchTitle={`Claims · ${formatTopic(topic)}`}
+  searchType="Claims"
 >
   <h1>Claims</h1>
   <p>Filtered to topic {formatTopic(topic)}.</p>
-  <ClaimsBrowser claims={filtered} topic={topic} tier="" />
+  <ClaimsBrowser claims={claims} topics={[topic]} tiers={[]} />
   <TierFootnote />
 </BaseLayout>

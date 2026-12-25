@@ -2,9 +2,24 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SourceLink from "../../components/SourceLink.astro";
 import { claimsCitingSource, productsCitingSource, sources } from "../../lib/data";
+import { formatAccessed } from "../../lib/format";
+import { datasetLd } from "../../lib/seo";
+
+const description = "Every source cited by a growth hormone product or claim.";
 ---
 
-<BaseLayout title="Sources" description="Every source cited by a growth hormone product or claim.">
+<BaseLayout
+  title="Sources"
+  description={description}
+  indexSearch
+  searchTitle="Sources"
+  searchType="Sources"
+  jsonLd={datasetLd({
+    name: "Growth hormone sources",
+    description,
+    path: "/sources",
+  })}
+>
   <h1>Sources</h1>
   <p>Every source cited by a product label or a claim. Each entry links to the records that cite it.</p>
   <div class="stack">
@@ -19,6 +34,12 @@ import { claimsCitingSource, productsCitingSource, sources } from "../../lib/dat
             </h2>
             <p>
               <SourceLink source={source} />
+            </p>
+            <p class="accessed">
+              Accessed{" "}
+              <time class="figure" datetime={source.accessed}>
+                {formatAccessed(source.accessed)}
+              </time>
             </p>
             <p class="muted">
               Cited by {citingProducts.length} product{citingProducts.length === 1 ? "" : "s"} and{" "}
