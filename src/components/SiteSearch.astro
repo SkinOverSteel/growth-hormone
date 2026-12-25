@@ -2,20 +2,34 @@
 ---
 
 <div class="site-search" data-pagefind-ignore>
-  <label class="site-search-label" for="site-search">Search</label>
-  <input
-    id="site-search"
-    class="site-search-input"
-    type="search"
-    name="q"
-    placeholder="Search records"
-    autocomplete="off"
-    spellcheck="false"
-    aria-autocomplete="list"
-    aria-controls="site-search-results"
+  <button
+    class="site-search-toggle"
+    type="button"
+    aria-label="Search records"
     aria-expanded="false"
-  />
-  <div id="site-search-results" class="site-search-results" hidden role="listbox" aria-label="Search results"></div>
+    aria-controls="site-search-field"
+  >
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="8.5" cy="8.5" r="5.5"></circle>
+      <path d="M12.7 12.7 17.5 17.5"></path>
+    </svg>
+  </button>
+  <div class="site-search-field" id="site-search-field" hidden>
+    <label class="site-search-label" for="site-search">Search</label>
+    <input
+      id="site-search"
+      class="site-search-input"
+      type="search"
+      name="q"
+      placeholder="Search records"
+      autocomplete="off"
+      spellcheck="false"
+      aria-autocomplete="list"
+      aria-controls="site-search-results"
+      aria-expanded="false"
+    />
+    <div id="site-search-results" class="site-search-results" hidden role="listbox" aria-label="Search results"></div>
+  </div>
 </div>
 
 <script>
@@ -35,6 +49,8 @@
 
   const input = document.querySelector<HTMLInputElement>("#site-search");
   const panel = document.querySelector<HTMLElement>("#site-search-results");
+  const toggle = document.querySelector<HTMLButtonElement>(".site-search-toggle");
+  const field = document.querySelector<HTMLElement>("#site-search-field");
   let pagefind: { debouncedSearch: (query: string) => Promise<{ results: { data: () => Promise<{ url: string; excerpt: string; meta: { title?: string; type?: string } }> }[] } | null> } | null = null;
   let fallback: FallbackEntry[] | null = null;
   let active = -1;
@@ -59,6 +75,18 @@
     panel.hidden = !open;
     input.setAttribute("aria-expanded", open ? "true" : "false");
     if (!open) active = -1;
+  }
+
+  function setExpanded(expanded: boolean) {
+    if (!field || !toggle || !input) return;
+    field.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    toggle.setAttribute("aria-label", expanded ? "Close search" : "Search records");
+    if (expanded) input.focus();
+    else {
+      input.value = "";
+      render([], "");
+    }
   }
 
   function render(hits: SearchHit[], query: string) {
@@ -171,6 +199,8 @@
     }
   }
 
+  toggle?.addEventListener("click", () => setExpanded(field?.hidden ?? false));
+
   input?.addEventListener("focus", () => {
     void loadPagefind();
   });
@@ -180,12 +210,14 @@
   });
 
   input?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setExpanded(false);
+      toggle?.focus();
+      return;
+    }
     if (!panel || panel.hidden) return;
     const hits = [...panel.querySelectorAll<HTMLAnchorElement>(".site-search-hit")];
-    if (event.key === "Escape") {
-      setOpen(false);
-      input.blur();
-    }
     if (event.key === "ArrowDown") {
       event.preventDefault();
       active = Math.min(active + 1, hits.length - 1);
@@ -213,6 +245,8 @@
 
   document.addEventListener("click", (event) => {
     const target = event.target as Node;
-    if (!input?.closest(".site-search")?.contains(target)) setOpen(false);
+    if (field?.hidden || input?.closest(".site-search")?.contains(target)) return;
+    if (input?.value.trim()) setOpen(false);
+    else setExpanded(false);
   });
 </script>

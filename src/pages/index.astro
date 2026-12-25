@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
-import TierFootnote from "../components/TierFootnote.astro";
 import { TIERS } from "../types/data";
 import { TIER_DEFINITIONS } from "../lib/tiers";
 import { claims, newestSourceAccessed, products, sources } from "../lib/data";
@@ -10,6 +9,11 @@ import { formatAccessed } from "../lib/format";
 import { datasetLd, medicalWebPageLd } from "../lib/seo";
 
 const lastReview = newestSourceAccessed();
+const entries = [
+  { href: "/products", label: "Products", count: products.length, note: "US records, including discontinued and historical" },
+  { href: "/claims", label: "Claims", count: claims.length, note: "Single statements, each with a tier" },
+  { href: "/sources", label: "Sources", count: sources.length, note: "Every source the records cite" },
+];
 const description = "Source-linked reference on human growth hormone and the GH/IGF-1 axis.";
 ---
 
@@ -31,58 +35,70 @@ const description = "Source-linked reference on human growth hormone and the GH/
   ]}
 >
   <h1>Growth hormone, sourced</h1>
-  <p>
-    This site renders the data layer in this repository: US growth hormone products, including
-    discontinued and historical records, individual claims, and the sources those records cite. Every
-    claim points to its source and states what kind of evidence it is.
-  </p>
-  <p>
-    Covered here: the molecule, approved products, laboratory assays, clinical trials, and regulatory
-    history. Dosing protocols, vendors, prices, and where to obtain anything are out of scope.
-  </p>
-  <p>
-    <a class="btn btn-accent" href="/products">Products</a>
-    <a class="btn" href="/claims">Claims</a>
-    <a class="btn" href="/sources">Sources</a>
-  </p>
-  <p class="muted">
-    <span class="figure">{products.length}</span> products,
-    <span class="figure">{claims.length}</span> claims,
-    <span class="figure">{sources.length}</span> sources.
-  </p>
-  <p class="accessed">
-    Last data review:{" "}
-    <time class="figure" datetime={lastReview}>{formatAccessed(lastReview)}</time>
+  <p class="lede">
+    A reference on human growth hormone and the GH/IGF-1 axis. Every claim points to its source and
+    states what kind of evidence it is.
   </p>
 
-  <h2>Evidence tiers</h2>
-  <p>
-    A tier records where a claim comes from, not how confident we are in it. Hover a badge for the
-    definition.
-  </p>
-  <ul>
+  <ul class="entry-list">
     {
-      TIERS.map((tier) => (
+      entries.map((entry) => (
         <li>
-          <TierBadge tier={tier} /> {TIER_DEFINITIONS[tier]}
+          <a href={entry.href}>
+            <span class="entry-count">{entry.count}</span>
+            <span class="entry-label">{entry.label}</span>
+            <span class="entry-note">{entry.note}</span>
+          </a>
         </li>
       ))
     }
   </ul>
+  <p class="muted">
+    Last data review: <time class="figure" datetime={lastReview}>{formatAccessed(lastReview)}</time>
+  </p>
+
+  <h2>Scope</h2>
+  <dl class="guide">
+    <dt>Covered</dt>
+    <dd>The molecule, approved products, laboratory assays, clinical trials, and regulatory history.</dd>
+    <dt>Not covered</dt>
+    <dd>Dosing protocols, vendors, prices, and where to obtain anything.</dd>
+  </dl>
+
+  <h2 id="tier-definitions">Evidence tiers</h2>
+  <p>
+    A tier records where a claim comes from, not how confident we are in it. How recently a source was
+    checked is recorded separately, in its accessed date.
+  </p>
+  <dl class="guide">
+    {
+      TIERS.map((tier) => (
+        <>
+          <dt>
+            <TierBadge tier={tier} />
+          </dt>
+          <dd>{TIER_DEFINITIONS[tier]}</dd>
+        </>
+      ))
+    }
+  </dl>
 
   <h2>Also on this site</h2>
-  <p>
-    The <a href="/molecule">molecule</a> page restates the molecule claims as prose with inline
-    citations. The <a href="/assays">assays</a> page restates the growth hormone and IGF-1 assay
-    claims the same way. The <a href="/trials">trials</a> page lists registered trial records.
-    Withdrawn and discontinued products are listed in date order on the
-    <a href="/products/history">regulatory history</a> page.
-  </p>
-  <p>
-    <a href="/calculators">Calculators</a> convert numbers you enter. They recommend no amounts and
-    are not part of the data layer. Inputs stay in this browser. See
-    <a href="/privacy">privacy</a>.
-  </p>
+  <dl class="guide">
+    <dt><a href="/molecule">Molecule</a></dt>
+    <dd>The molecule claims as prose, with inline citations.</dd>
+    <dt><a href="/assays">Assays</a></dt>
+    <dd>The growth hormone and IGF-1 assay claims, set out the same way.</dd>
+    <dt><a href="/trials">Trials</a></dt>
+    <dd>Registered trial records.</dd>
+    <dt><a href="/products/history">Regulatory history</a></dt>
+    <dd>Withdrawn and discontinued products, in date order.</dd>
+    <dt><a href="/calculators">Calculators</a></dt>
+    <dd>
+      Convert numbers you enter. They recommend no amounts and are not part of the data layer. Inputs
+      stay in this browser. See <a href="/privacy">privacy</a>.
+    </dd>
+  </dl>
 
   <h2 id="disclaimer">Disclaimer</h2>
   <Prose>
@@ -92,6 +108,4 @@ const description = "Source-linked reference on human growth hormone and the GH/
       trademarks of their owners.
     </p>
   </Prose>
-
-  <TierFootnote />
 </BaseLayout>
