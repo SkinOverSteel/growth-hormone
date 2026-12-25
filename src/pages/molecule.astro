@@ -5,7 +5,7 @@ import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
 import { moleculeClaims, newestAccessed, uniqueSources } from "../lib/data";
-import { medicalWebPageLd, OG_IMAGE_MOLECULE } from "../lib/seo";
+import { datasetLd, medicalWebPageLd, OG_IMAGE_MOLECULE } from "../lib/seo";
 
 const items = moleculeClaims();
 const cited = uniqueSources(items.flatMap((claim) => claim.sources));
@@ -20,12 +20,19 @@ const description = "Molecule claims for human growth hormone, restated from the
   searchTitle="Molecule"
   searchType="Molecule"
   ogImage={OG_IMAGE_MOLECULE}
-  jsonLd={medicalWebPageLd({
-    name: "Molecule",
-    description,
-    path: "/molecule",
-    lastReviewed: newestAccessed(cited.map((source) => source.id)),
-  })}
+  jsonLd={[
+    medicalWebPageLd({
+      name: "Molecule",
+      description,
+      path: "/molecule",
+      lastReviewed: newestAccessed(cited.map((source) => source.id)),
+    }),
+    datasetLd({
+      name: "Growth hormone molecule claims",
+      description,
+      path: "/molecule",
+    }),
+  ]}
 >
   <h1>Molecule</h1>
   <div class="scope-banner">

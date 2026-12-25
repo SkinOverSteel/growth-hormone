@@ -16,6 +16,7 @@ In scope, because they render existing records:
 - Privacy page, which states what the site measures and what it stores in the browser
 - Trials table and trial pages, which render `data/trials.json` and the linked `trials` claims
 - Header search, which indexes Products, Claims, Sources, Molecule, Assays, and Trials
+- Primary navigation grouped as Reference (Products, Claims, Sources), Science (Molecule, Assays, Trials), and Tools (Calculators)
 
 Presentational only, with no new data files:
 
