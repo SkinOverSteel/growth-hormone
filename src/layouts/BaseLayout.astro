@@ -2,7 +2,12 @@
 import Analytics from "@vercel/analytics/astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
-import { DEFAULT_DESCRIPTION, OG_IMAGE, canonicalUrl } from "../lib/seo";
+import TierBadge from "../components/TierBadge.astro";
+import { newestSourceAccessed } from "../lib/data";
+import { formatAccessed } from "../lib/format";
+import { HOME_LINK, NAV_GROUPS, UTILITY_LINKS, isCurrentPath } from "../lib/nav";
+import { DEFAULT_DESCRIPTION, OG_IMAGE, canonicalUrl, jsonLdGraph } from "../lib/seo";
+import { TIERS } from "../types/data";
 import "../styles/global.css";
 
 interface Props {
@@ -38,22 +43,8 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = canonicalUrl(canonicalPath ?? path, canonicalSearch);
 const pageTitle = `${title} · growth-hormone`;
 const resultTitle = searchTitle ?? title;
-
-const nav = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/claims", label: "Claims" },
-  { href: "/sources", label: "Sources" },
-  { href: "/molecule", label: "Molecule" },
-  { href: "/assays", label: "Assays" },
-  { href: "/trials", label: "Trials" },
-  { href: "/calculators", label: "Calculators" },
-];
-
-function isCurrent(href: string): boolean {
-  if (href === "/") return path === "/";
-  return path === href || path.startsWith(`${href}/`);
-}
+const lastReview = newestSourceAccessed();
+const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
 ---
 
 <!doctype html>
@@ -77,8 +68,8 @@ function isCurrent(href: string): boolean {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{pageTitle}</title>
     {
-      jsonLd && (
-        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      structuredData && (
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
       )
     }
     {analytics && <Analytics />}
@@ -96,17 +87,37 @@ function isCurrent(href: string): boolean {
   <body class:list={[printPage && "print-page"]}>
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header" data-pagefind-ignore>
-      <nav class:list={["nav", wide && "nav-wide"]} aria-label="Primary">
+      <div class="header-bar">
         <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
-        {
-          nav.map((item) => (
-            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
-              {item.label}
-            </a>
-          ))
-        }
         <SiteSearch />
         <ThemeToggle />
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a
+          class="nav-home"
+          href={HOME_LINK.href}
+          aria-current={isCurrentPath(path, HOME_LINK.href) ? "page" : undefined}
+        >
+          {HOME_LINK.label}
+        </a>
+        {
+          NAV_GROUPS.map((group) => (
+            <div class="nav-group">
+              <p class="nav-group-label" id={`nav-${group.id}`}>
+                {group.label}
+              </p>
+              <ul class="nav-group-links" aria-labelledby={`nav-${group.id}`}>
+                {group.links.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={isCurrentPath(path, item.href) ? "page" : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
       </nav>
     </header>
     <main
@@ -125,12 +136,78 @@ function isCurrent(href: string): boolean {
       <slot />
     </main>
     <footer class="site-footer" data-pagefind-ignore>
-      <div class:list={["page", wide && "page-wide"]}>
-        <p class="muted footer-meta">
-          <a href="/privacy" aria-current={path === "/privacy" ? "page" : undefined}>Privacy</a>
-          · no server-side records · nothing installed
-        </p>
-        <p class="muted footer-disclaimer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
+            <p class="footer-position">{DEFAULT_DESCRIPTION}</p>
+            <p class="footer-review muted">
+              Last data review:{" "}
+              <time class="figure" datetime={lastReview}>{formatAccessed(lastReview)}</time>
+            </p>
+          </div>
+          {
+            NAV_GROUPS.map((group) => (
+              <nav class="footer-col" aria-labelledby={`footer-${group.id}`}>
+                <p class="footer-heading" id={`footer-${group.id}`}>
+                  {group.label}
+                </p>
+                <ul>
+                  {group.links.map((item) => (
+                    <li>
+                      <a href={item.href} aria-current={isCurrentPath(path, item.href) ? "page" : undefined}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                  {group.id === "reference" && (
+                    <li>
+                      <a
+                        href="/products/history"
+                        aria-current={path === "/products/history" ? "page" : undefined}
+                      >
+                        Regulatory history
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            ))
+          }
+          <nav class="footer-col" aria-labelledby="footer-site">
+            <p class="footer-heading" id="footer-site">Site</p>
+            <ul>
+              {
+                UTILITY_LINKS.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isCurrentPath(path, item.href) ? "page" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-tiers">
+          <p class="footer-heading">
+            <a href="/methodology">Evidence tiers</a>
+          </p>
+          <ul class="footer-tier-key">
+            {
+              TIERS.map((tier) => (
+                <li>
+                  <TierBadge tier={tier} />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <p class="muted footer-meta">no server-side records · nothing installed</p>
+        <p class="muted footer-disclaimer" id="footer-disclaimer">
           This is an educational reference, not medical or legal advice. It does not sell, source, or
           recommend products, and it is not affiliated with any manufacturer or agency. Product names
           are trademarks of their owners.

@@ -7,21 +7,28 @@ import { TIERS } from "../types/data";
 import { TIER_DEFINITIONS } from "../lib/tiers";
 import { claims, newestSourceAccessed, products, sources } from "../lib/data";
 import { formatAccessed } from "../lib/format";
-import { medicalWebPageLd } from "../lib/seo";
+import { datasetLd, medicalWebPageLd } from "../lib/seo";
 
 const lastReview = newestSourceAccessed();
 const description = "Source-linked reference on human growth hormone and the GH/IGF-1 axis.";
 ---
 
 <BaseLayout
-  title="Home"
+  title="Growth hormone, sourced"
   description={description}
-  jsonLd={medicalWebPageLd({
-    name: "Growth hormone, sourced",
-    description,
-    path: "/",
-    lastReviewed: lastReview,
-  })}
+  jsonLd={[
+    medicalWebPageLd({
+      name: "Growth hormone, sourced",
+      description,
+      path: "/",
+      lastReviewed: lastReview,
+    }),
+    datasetLd({
+      name: "Growth hormone reference data",
+      description,
+      path: "/",
+    }),
+  ]}
 >
   <h1>Growth hormone, sourced</h1>
   <p>
@@ -77,7 +84,7 @@ const description = "Source-linked reference on human growth hormone and the GH/
     <a href="/privacy">privacy</a>.
   </p>
 
-  <h2>Disclaimer</h2>
+  <h2 id="disclaimer">Disclaimer</h2>
   <Prose>
     <p>
       This is an educational reference, not medical or legal advice. It does not sell, source, or

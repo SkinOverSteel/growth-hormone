@@ -5,7 +5,7 @@ import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
 import { claims, newestAccessed, uniqueSources } from "../lib/data";
-import { medicalWebPageLd } from "../lib/seo";
+import { datasetLd, medicalWebPageLd } from "../lib/seo";
 
 const items = claims.filter((claim) => claim.topic === "assays");
 const cited = uniqueSources(items.flatMap((claim) => claim.sources));
@@ -19,12 +19,19 @@ const description = "Growth hormone and IGF-1 assay claims, restated from the da
   indexSearch
   searchTitle="Assays"
   searchType="Assays"
-  jsonLd={medicalWebPageLd({
-    name: "Assays",
-    description,
-    path: "/assays",
-    lastReviewed: newestAccessed(cited.map((source) => source.id)),
-  })}
+  jsonLd={[
+    medicalWebPageLd({
+      name: "Assays",
+      description,
+      path: "/assays",
+      lastReviewed: newestAccessed(cited.map((source) => source.id)),
+    }),
+    datasetLd({
+      name: "Growth hormone and IGF-1 assay claims",
+      description,
+      path: "/assays",
+    }),
+  ]}
 >
   <h1>Assays</h1>
   <div class="scope-banner">
