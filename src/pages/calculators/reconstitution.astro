@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CalculatorLimits from "../../components/CalculatorLimits.astro";
 import Prose from "../../components/Prose.astro";
 ---
 
@@ -21,13 +22,21 @@ import Prose from "../../components/Prose.astro";
     </p>
     <p>Everything else here is arithmetic on what you enter.</p>
   </Prose>
+  <div class="calc-formula">
+    <h2>Formula</h2>
+    <p>Amount (mg) = amount (IU) ÷ 3 IU/mg, when the entered unit is IU.</p>
+    <p>Concentration (mg/mL) = amount (mg) ÷ diluent volume (mL).</p>
+    <p>Concentration (IU/mL) = concentration (mg/mL) × 3 IU/mg.</p>
+    <p>Draw volume (mL) = draw amount (mg) ÷ concentration (mg/mL).</p>
+    <p>Syringe units = draw volume (mL) × syringe scale (units per mL).</p>
+  </div>
   <div class="calc-grid" data-reconstitution>
     <label>
-      Amount in the vial
+      Amount in the vial (mg or IU)
       <input class="figure" id="recon-amount" name="amount" type="number" min="0" step="any" />
     </label>
     <label>
-      Amount unit
+      Amount unit (mg or IU)
       <select id="recon-amount-unit" name="amountUnit">
         <option value="mg">mg</option>
         <option value="iu">IU</option>
@@ -38,11 +47,11 @@ import Prose from "../../components/Prose.astro";
       <input class="figure" id="recon-diluent" name="diluentMl" type="number" min="0" step="any" />
     </label>
     <label>
-      Amount to draw
+      Amount to draw (mg or IU)
       <input class="figure" id="recon-draw" name="drawAmount" type="number" min="0" step="any" />
     </label>
     <label>
-      Draw unit
+      Draw unit (mg or IU)
       <select id="recon-draw-unit" name="drawUnit">
         <option value="mg">mg</option>
         <option value="iu">IU</option>
@@ -58,10 +67,23 @@ import Prose from "../../components/Prose.astro";
     <p>Concentration: <span class="figure" data-concentration>—</span> mg/mL</p>
     <p>Concentration: <span class="figure" data-concentration-iu>—</span> IU/mL</p>
     <p>Draw volume: <span class="figure" data-volume>—</span> mL</p>
-    <p>Syringe units: <span class="figure" data-units>—</span></p>
+    <p>Syringe units: <span class="figure" data-units>—</span> units</p>
     <p class="muted" data-small-draw hidden>Draw volume is below 0.02 mL.</p>
   </div>
+  <div class="calc-steps" data-reconstitution-steps hidden>
+    <h2>Steps</h2>
+    <p data-step-amount-mg></p>
+    <p data-step-draw-mg></p>
+    <p data-step-concentration></p>
+    <p data-step-concentration-iu></p>
+    <p data-step-volume></p>
+    <p data-step-units></p>
+  </div>
   <p class="muted" data-reconstitution-error hidden></p>
+  <CalculatorLimits
+    does="This calculator converts a vial amount and a diluent volume into concentration, draw volume, and syringe units."
+    sourcedConstant
+  />
   <noscript>
     <p>This calculator needs JavaScript. It performs arithmetic only.</p>
   </noscript>
@@ -73,6 +95,7 @@ import Prose from "../../components/Prose.astro";
   const STORAGE_KEY = "gh-reconstitution";
   const root = document.querySelector<HTMLElement>("[data-reconstitution]");
   const result = document.querySelector<HTMLElement>("[data-reconstitution-result]");
+  const steps = document.querySelector<HTMLElement>("[data-reconstitution-steps]");
   const error = document.querySelector<HTMLElement>("[data-reconstitution-error]");
   const reset = document.querySelector<HTMLButtonElement>("[data-reconstitution-reset]");
 
@@ -126,21 +149,31 @@ import Prose from "../../components/Prose.astro";
   }
 
   function setText(selector: string, value: string) {
-    const node = result?.querySelector(selector);
+    const node = result?.querySelector(selector) ?? steps?.querySelector(selector);
     if (node) node.textContent = value;
+  }
+
+  function clearSteps() {
+    if (steps) steps.hidden = true;
   }
 
   function calculate() {
     if (!result || !error) return;
     persist();
     try {
+      const amountUnit = unit(fields.amountUnit?.value);
+      const drawUnit = unit(fields.drawUnit?.value);
+      const amount = Number(fields.amount?.value);
+      const diluentMl = Number(fields.diluentMl?.value);
+      const drawAmount = Number(fields.drawAmount?.value);
+      const syringeUnitsPerMl = Number(fields.syringeUnitsPerMl?.value);
       const output = reconstitution({
-        amount: Number(fields.amount?.value),
-        amountUnit: unit(fields.amountUnit?.value),
-        diluentMl: Number(fields.diluentMl?.value),
-        drawAmount: Number(fields.drawAmount?.value),
-        drawUnit: unit(fields.drawUnit?.value),
-        syringeUnitsPerMl: Number(fields.syringeUnitsPerMl?.value),
+        amount,
+        amountUnit,
+        diluentMl,
+        drawAmount,
+        drawUnit,
+        syringeUnitsPerMl,
       });
       error.hidden = true;
       setText("[data-concentration]", formatFigure(output.concentrationPerMl));
@@ -149,6 +182,37 @@ import Prose from "../../components/Prose.astro";
       setText("[data-units]", formatFigure(output.syringeUnits));
       const warning = result.querySelector<HTMLElement>("[data-small-draw]");
       if (warning) warning.hidden = !output.smallDraw;
+      if (steps) {
+        steps.hidden = false;
+        setText(
+          "[data-step-amount-mg]",
+          amountUnit === "iu"
+            ? `Amount in mg: ${formatFigure(amount)} IU ÷ 3 IU/mg = ${formatFigure(output.amountMg)} mg.`
+            : `Amount in mg: ${formatFigure(output.amountMg)} mg.`,
+        );
+        setText(
+          "[data-step-draw-mg]",
+          drawUnit === "iu"
+            ? `Draw amount in mg: ${formatFigure(drawAmount)} IU ÷ 3 IU/mg = ${formatFigure(output.drawMg)} mg.`
+            : `Draw amount in mg: ${formatFigure(output.drawMg)} mg.`,
+        );
+        setText(
+          "[data-step-concentration]",
+          `Concentration: ${formatFigure(output.amountMg)} mg ÷ ${formatFigure(diluentMl)} mL = ${formatFigure(output.concentrationPerMl)} mg/mL.`,
+        );
+        setText(
+          "[data-step-concentration-iu]",
+          `Concentration: ${formatFigure(output.concentrationPerMl)} mg/mL × 3 IU/mg = ${formatFigure(output.concentrationIuPerMl)} IU/mL.`,
+        );
+        setText(
+          "[data-step-volume]",
+          `Draw volume: ${formatFigure(output.drawMg)} mg ÷ ${formatFigure(output.concentrationPerMl)} mg/mL = ${formatFigure(output.drawVolumeMl)} mL.`,
+        );
+        setText(
+          "[data-step-units]",
+          `Syringe units: ${formatFigure(output.drawVolumeMl)} mL × ${formatFigure(syringeUnitsPerMl)} units/mL = ${formatFigure(output.syringeUnits)} units.`,
+        );
+      }
     } catch (err) {
       setText("[data-concentration]", "—");
       setText("[data-concentration-iu]", "—");
@@ -156,6 +220,7 @@ import Prose from "../../components/Prose.astro";
       setText("[data-units]", "—");
       const warning = result.querySelector<HTMLElement>("[data-small-draw]");
       if (warning) warning.hidden = true;
+      clearSteps();
       const incomplete = [fields.amount, fields.diluentMl, fields.drawAmount, fields.syringeUnitsPerMl].some(
         (field) => !field?.value,
       );

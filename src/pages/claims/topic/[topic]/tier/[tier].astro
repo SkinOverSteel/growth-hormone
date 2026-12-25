@@ -23,6 +23,7 @@ const filtered = filterClaims(claims, { topic, tier });
 <BaseLayout
   title={`Claims · ${formatTopic(topic)} · ${TIER_LABELS[tier]}`}
   description={`Growth hormone claims filtered to topic ${formatTopic(topic)} and the ${TIER_LABELS[tier]} tier.`}
+  printPage
 >
   <h1>Claims</h1>
   <p>

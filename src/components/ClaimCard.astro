@@ -13,7 +13,7 @@ const { claim } = Astro.props;
 const sources = sourcesForIds(claim.sources);
 ---
 
-<article class="card" id={claim.id}>
+<article class="card claim-card" data-tier={claim.tier} id={claim.id}>
   <p>
     <a href={`/claims/${claim.id}`}>{claim.statement}</a>
   </p>

@@ -15,6 +15,8 @@ describe("reconstitution", () => {
       drawAmount: 1,
       syringeUnitsPerMl: 100,
     });
+    expect(result.amountMg).toBe(10);
+    expect(result.drawMg).toBe(1);
     expect(result.concentrationPerMl).toBe(5);
     expect(result.drawVolumeMl).toBe(0.2);
     expect(result.syringeUnits).toBe(20);
@@ -31,6 +33,8 @@ describe("reconstitution", () => {
       drawUnit: "iu",
       syringeUnitsPerMl: 100,
     });
+    expect(result.amountMg).toBe(10);
+    expect(result.drawMg).toBe(1);
     expect(result.concentrationPerMl).toBe(5);
     expect(result.concentrationIuPerMl).toBe(15);
     expect(result.drawVolumeMl).toBe(0.2);

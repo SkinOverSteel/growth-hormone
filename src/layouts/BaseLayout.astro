@@ -12,6 +12,7 @@ interface Props {
   canonicalSearch?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   analytics?: boolean;
+  printPage?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   canonicalSearch = "",
   jsonLd,
   analytics = true,
+  printPage = false,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = canonicalUrl(canonicalPath ?? path, canonicalSearch);
@@ -81,7 +83,7 @@ function isCurrent(href: string): boolean {
       })();
     </script>
   </head>
-  <body>
+  <body class:list={[printPage && "print-page"]}>
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
       <nav class:list={["nav", wide && "nav-wide"]} aria-label="Primary">
@@ -101,16 +103,30 @@ function isCurrent(href: string): boolean {
     </main>
     <footer class="site-footer">
       <div class:list={["page", wide && "page-wide"]}>
-        <p class="muted">
+        <p class="muted footer-meta">
           <a href="/privacy" aria-current={path === "/privacy" ? "page" : undefined}>Privacy</a>
           · no server-side records · nothing installed
         </p>
-        <p class="muted">
+        <p class="muted footer-disclaimer">
           This is an educational reference, not medical or legal advice. It does not sell, source, or
           recommend products, and it is not affiliated with any manufacturer or agency. Product names
           are trademarks of their owners.
         </p>
       </div>
     </footer>
+    <script is:inline>
+      window.addEventListener("beforeprint", function () {
+        document.querySelectorAll("details").forEach(function (node) {
+          node.setAttribute("data-print-open", node.open ? "true" : "false");
+          node.open = true;
+        });
+      });
+      window.addEventListener("afterprint", function () {
+        document.querySelectorAll("details[data-print-open]").forEach(function (node) {
+          node.open = node.getAttribute("data-print-open") === "true";
+          node.removeAttribute("data-print-open");
+        });
+      });
+    </script>
   </body>
 </html>

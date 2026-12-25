@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductRow from "../../components/ProductRow.astro";
-import { productsByStatus } from "../../lib/data";
+import { getSource, productsByStatus } from "../../lib/data";
 import { SITE } from "../../lib/seo";
 
 const products = productsByStatus();
@@ -11,6 +11,7 @@ const products = productsByStatus();
   title="Products"
   description="US growth hormone products, including discontinued and historical records."
   wide
+  printPage
   jsonLd={{
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -45,6 +46,21 @@ const products = productsByStatus();
       </tbody>
     </table>
   </div>
+  <section class="print-sources">
+    <h2>Sources</h2>
+    <ul>
+      {
+        products.map((product) => {
+          const source = getSource(product.label_source);
+          return (
+            <li>
+              {product.brand}: {source.url}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
   <p class="muted" style="margin-top: 1rem">
     Approved is the regulator approval date when a source in this data set states one, or
     <span class="mono">pre-1982</span> when FDA gives only that phrase. Label year is the year
