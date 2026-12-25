@@ -1,0 +1,24 @@
+---
+interface Props {
+  does: string;
+  sourcedConstant?: boolean;
+}
+
+const { does, sourcedConstant = false } = Astro.props;
+---
+
+<aside class="calc-limits">
+  <h2>Assumptions and limits</h2>
+  <ul>
+    <li>{does}</li>
+    <li>It recommends no amounts and is not a dosing protocol.</li>
+    {
+      sourcedConstant && (
+        <li>
+          The sourced constant used here is 3 IU per mg (<a href="/claims/gh-is-98-574-iu">claim</a>).
+        </li>
+      )
+    }
+    <li>Inputs stay in this browser.</li>
+  </ul>
+</aside>

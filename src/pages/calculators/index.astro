@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CalculatorLimits from "../../components/CalculatorLimits.astro";
 import Prose from "../../components/Prose.astro";
 ---
 
@@ -31,4 +32,8 @@ import Prose from "../../components/Prose.astro";
       <li><a href="/calculators/igf-1-sds">IGF-1 SDS</a> — standard deviation score from a value and the parameters printed by your laboratory.</li>
     </ul>
   </Prose>
+  <CalculatorLimits
+    does="These calculators convert numbers you enter: reconstitution arithmetic, and an IGF-1 standard deviation score from laboratory parameters."
+    sourcedConstant
+  />
 </BaseLayout>

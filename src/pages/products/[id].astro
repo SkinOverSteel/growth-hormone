@@ -21,7 +21,7 @@ const related = claimsForProduct(product);
 const cited = uniqueSources([product.label_source, ...related.flatMap((claim) => claim.sources)]);
 ---
 
-<BaseLayout title={product.brand} description={`${product.brand} (${product.nonproprietary_name}), ${product.status}.`}>
+<BaseLayout title={product.brand} description={`${product.brand} (${product.nonproprietary_name}), ${product.status}.`} printPage>
   <p class="muted"><a href="/products">Products</a></p>
   <h1>{product.brand}</h1>
   <dl>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CalculatorLimits from "../../components/CalculatorLimits.astro";
 import Prose from "../../components/Prose.astro";
 ---
 
@@ -37,35 +38,38 @@ import Prose from "../../components/Prose.astro";
       </select>
     </label>
     <label>
-      Measured IGF-1
+      Measured IGF-1 (laboratory units)
       <input class="figure" id="igf-value" name="value" type="number" step="any" />
     </label>
     <label data-z>
-      Mean
+      Mean (laboratory units)
       <input class="figure" id="igf-mean" name="mean" type="number" step="any" />
     </label>
     <label data-z>
-      SD
+      SD (laboratory units)
       <input class="figure" id="igf-sd" name="sd" type="number" step="any" />
     </label>
     <label data-lms hidden>
-      L
+      L (dimensionless)
       <input class="figure" id="igf-l" name="l" type="number" step="any" />
     </label>
     <label data-lms hidden>
-      M
+      M (laboratory units)
       <input class="figure" id="igf-m" name="m" type="number" step="any" />
     </label>
     <label data-lms hidden>
-      S
+      S (dimensionless)
       <input class="figure" id="igf-s" name="s" type="number" step="any" />
     </label>
     <button type="button" data-igf-reset>Reset</button>
   </div>
   <div class="result" data-igf-result aria-live="polite">
-    <p>SDS: <span class="figure" data-sds>—</span></p>
+    <p>SDS: <span class="figure" data-sds>—</span> (dimensionless)</p>
   </div>
   <p class="muted" data-igf-error hidden></p>
+  <CalculatorLimits
+    does="This calculator computes a standard deviation score from a measured IGF-1 value and the mean and SD, or L, M, and S, printed by the laboratory."
+  />
   <noscript>
     <p>This calculator needs JavaScript. It performs arithmetic only.</p>
   </noscript>
