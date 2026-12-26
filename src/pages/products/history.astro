@@ -32,25 +32,64 @@ const description =
     the same source. A withdrawal date is used when an existing claim records one. Otherwise the
     list uses the recorded approval date or label year.
   </p>
-  <ol class="history-list">
+  <ol class="history-list" role="list" aria-label="Regulatory timeline">
     {
       entries.map((entry) => (
-        <li class="card">
-          <p>
-            <a href={`/products/${entry.product.id}`}>{entry.product.brand}</a>
-            <span class="muted"> · {formatStatus(entry.product.status)}</span>
-          </p>
-          <p>
+        <li>
+          <div class="event-date">
             <span class="figure">{entry.dateLabel}</span>
-            <span class="muted"> · {entry.dateKind}</span>
-          </p>
+            <span class="muted">{entry.dateKind}</span>
+          </div>
+          <div class="card">
+            <h2><a href={`/products/${entry.product.id}`}>{entry.product.brand}</a></h2>
+            <p class="muted">{formatStatus(entry.product.status)}</p>
           {entry.claim && (
             <p>
               <a href={`/claims/${entry.claim.id}`}>{entry.claim.statement}</a>
             </p>
           )}
+          </div>
         </li>
       ))
     }
   </ol>
 </BaseLayout>
+
+<style>
+  .history-list { gap: 0; margin-top: 2rem; }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1.25rem;
+    padding: 0 0 1.5rem 1.5rem;
+    margin-left: .45rem;
+    break-inside: avoid;
+  }
+  li::before, li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    transform: translateX(-50%);
+  }
+  li::before {
+    top: .4rem;
+    width: .8rem;
+    height: .8rem;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+  li:not(:last-child)::after {
+    top: 1.2rem;
+    bottom: -.4rem;
+    border-left: 1px solid var(--muted);
+  }
+  .event-date { overflow-wrap: anywhere; }
+  .event-date .figure { font-size: 1.05rem; }
+  .muted { display: block; font-size: .9rem; }
+  h2 { margin: 0; }
+  p + p { margin-top: .5rem; }
+  @media (max-width: 38rem) {
+    li { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-left: 1rem; }
+  }
+</style>

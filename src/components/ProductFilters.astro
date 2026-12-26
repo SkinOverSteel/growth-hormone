@@ -1,0 +1,69 @@
+---
+import type { Product } from "../types/data";
+import { formatClass, formatStatus } from "../lib/format";
+import { productFilters, filterKeys, productValues } from "./productFilters";
+interface Props { products: Product[] }
+const { products } = Astro.props;
+const options = products.map(product => ({
+  ...productValues(product),
+  status: formatStatus(product.status),
+  class: formatClass(product.class),
+  approval: product.approval_date ?? "Not recorded",
+}));
+---
+
+<form id="product-filters" aria-label="Filter products" hidden data-pagefind-ignore>
+  <div class="controls">
+    {filterKeys.map(key => (
+      <label>{productFilters[key]}
+        <select name={key}>
+          <option value="">All</option>
+          {Array.from(new Map(products.map((product, i) => [productValues(product)[key], options[i][key]])))
+            .sort((a,b) => a[1].localeCompare(b[1]))
+            .map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+      </label>
+    ))}
+  </div>
+  <div class="filter-actions">
+    <button type="reset">Clear filters</button>
+    <output class="muted" aria-live="polite"></output>
+  </div>
+</form>
+
+<script>
+  import products from "../../data/products.json";
+  import { matchesProduct } from "./productFilters";
+  import type { Product } from "../types/data";
+  const form = document.querySelector<HTMLFormElement>("#product-filters")!;
+  const table = document.querySelector<HTMLTableElement>("#product-records")!;
+  const rows = Array.from(table.tBodies[0].rows);
+  const byId = new Map((products as Product[]).map(p => [p.id, p]));
+  function update() {
+    const filters = Object.fromEntries(Array.from(form.querySelectorAll('select'), s => [s.name, s.value]));
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = !matchesProduct(byId.get(row.dataset.product!)!, filters);
+      if (!row.hidden) count++;
+    }
+    table.hidden = count === 0;
+    form.querySelector('output')!.value = count ? `${count} of ${rows.length} products` : 'No matching products. Try clearing a filter.';
+  }
+  form.hidden = false;
+  form.addEventListener('change', update);
+  form.addEventListener('reset', () => setTimeout(update, 0));
+  update();
+</script>
+
+<style>
+  .controls { display: grid; grid-template-columns: 1fr 1.5fr 2fr 1fr 1fr; gap: .75rem; }
+  label { display: grid; min-width: 0; gap: .25rem; color: var(--muted); font-size: .875rem; }
+  select, button { min-height: 2.75rem; min-width: 0; width: 100%; font-size: 1rem; }
+  button { width: auto; color: var(--accent); }
+  .filter-actions { margin-block: .85rem; }
+  @media (max-width: 64rem) {
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label:nth-child(3) { grid-column: 1 / -1; }
+  }
+  @media print { form { display: none; } }
+</style>

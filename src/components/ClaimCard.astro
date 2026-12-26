@@ -2,7 +2,7 @@
 import type { Claim } from "../types/data";
 import { sourcesForIds } from "../lib/data";
 import { formatAccessed, formatTopic } from "../lib/format";
-import SourceLink from "./SourceLink.astro";
+
 import TierBadge from "./TierBadge.astro";
 
 interface Props {
@@ -13,32 +13,43 @@ const { claim } = Astro.props;
 const sources = sourcesForIds(claim.sources);
 ---
 
-<article class="card claim-card" data-tier={claim.tier} id={claim.id}>
-  <p>
-    <a href={`/claims/${claim.id}`}>{claim.statement}</a>
-  </p>
-  <p>
-    <TierBadge tier={claim.tier} />
-    <span class="muted"> · {formatTopic(claim.topic)}</span>
-    <span class="muted"> · </span>
-    <a class="mono" href={`/claims/${claim.id}`}>{claim.id}</a>
-  </p>
+<article class="evidence" data-tier={claim.tier} id={claim.id}>
+  <p class="context"><TierBadge tier={claim.tier} /> · {formatTopic(claim.topic)}</p>
+  <p class="statement"><a href={`/claims/${claim.id}`}>{claim.statement}</a></p>
+  {claim.limits && <p class="bounds"><strong>Limits:</strong> {claim.limits}</p>}
   <ul>
-    {
-      sources.map((source) => (
-        <li>
-          <a href={`/sources/${source.id}`}>{source.id}</a>
-          {" — "}
-          <SourceLink source={source} />
-          <div class="accessed">
-            Accessed{" "}
-            <time class="figure" datetime={source.accessed}>
-              {formatAccessed(source.accessed)}
-            </time>
-          </div>
-        </li>
-      ))
-    }
+    {sources.map(source => <li>
+      <a href={source.url} rel="noopener noreferrer" class="external">{source.title}</a>
+      <div class="muted">{source.publisher} · Accessed <time datetime={source.accessed}>{formatAccessed(source.accessed)}</time> · <a href={`/sources/${source.id}`}>Source record</a></div>
+    </li>)}
   </ul>
-  {claim.limits && <p class="limits">Limits: {claim.limits}</p>}
+  <div class="actions">
+    <a href={`/claims/${claim.id}`}>View citation →</a>
+    <button type="button" hidden data-copy-claim={`/claims/${claim.id}`} aria-live="polite">Copy link</button>
+  </div>
 </article>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-claim]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const url = new URL(button.dataset.copyClaim!,location.origin).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = 'Copied';
+        setTimeout(() => button.textContent = 'Copy link', 2000);
+      } catch { window.prompt('Copy this link',url); }
+    });
+  }
+</script>
+<style>
+  .evidence{padding:1.4rem 0 .5rem;border-top:1px solid var(--border);overflow-wrap:anywhere;break-inside:avoid}
+  .context,.bounds,li,.actions{font-size:.9rem;line-height:1.55}
+  .context,.bounds{color:var(--muted)}
+  .statement{margin:.7rem 0;font:500 1.42rem/1.34 var(--font-display)}
+  .statement a{color:var(--fg)}a:hover{text-decoration:underline}
+  .evidence ul{padding:0;list-style:none;margin:1rem 0 0}
+  .evidence li{margin-bottom:.75rem}.muted{font-size:.82rem}
+  .actions{display:flex;align-items:center;gap:1.4rem}
+  button{cursor:pointer;color:var(--teal);min-height:44px}
+  @media print{.actions{display:none}}
+</style>

@@ -114,6 +114,11 @@ describe("joins", () => {
       "gh1-mature-191",
       "gh1-disulfides",
       "gh1-20kda-isoform",
+      "axis-ghrh",
+      "axis-somatostatin",
+      "axis-gh-pulses",
+      "axis-igf1-production",
+      "axis-igf1-feedback",
     ]);
   });
 
@@ -174,7 +179,7 @@ describe("joins", () => {
 describe("freshness", () => {
   it("derives lastmod from the newest accessed date among a record's sources", () => {
     expect(newestAccessed(["uniprot-p01241"])).toBe("2026-12-24");
-    expect(newestSourceAccessed()).toBe("2026-12-24");
+    expect(newestSourceAccessed()).toBe("2026-12-26");
     expect(lastmodForSources(["uniprot-p01241"])).toBe("2026-12-24");
     expect(lastmodForSources([], "2026-01-01")).toBe("2026-01-01");
     expect(buildDate(new Date("2026-12-24T22:00:00Z"))).toBe("2026-12-24");

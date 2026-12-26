@@ -1,0 +1,118 @@
+---
+import { readFileSync } from 'node:fs';
+import { foldResidues } from '../lib/fold';
+
+const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', 'utf8'));
+---
+<figure class="gh-fold" data-pagefind-ignore>
+  <div class="tools" hidden>
+    <div role="group" aria-label="Molecule view">
+      <button type="button" data-view="structure" aria-pressed="true">Structure</button>
+      <button type="button" data-view="sequence" aria-pressed="false">Sequence</button>
+    </div>
+    <div role="group" aria-label="Highlight a main helix">
+      Helix
+      {[1,2,3,4].map(h => <button type="button" aria-label={`Helix ${h}`} data-h={h} aria-pressed="false">{h}</button>)}
+    </div>
+  </div>
+  <div class="drawing" role="img" aria-label="Mature human growth hormone drawn as 191 letters. Four long coils run alongside one another.">
+    {['light','dark'].map(theme => <img class={theme} width="1273" height="1700" src={`/fold-in-letters-${theme}.svg`} alt="" />)}
+    <div class="letters" aria-hidden="true">
+      {residues.map(({ code, x, y, helix, estimated }) => (
+        <span style={`--x:${((x-163)/1273*100).toFixed(3)}%;--y:${((y-150)/1700*100).toFixed(3)}%`} data-h={helix} data-estimated={estimated || undefined}>{code}</span>
+      ))}
+    </div>
+  </div>
+  <div class="inspect" hidden>
+    <div class="reading"></div>
+    <input type="range" min="1" max="191" value="1" aria-label="Inspect mature residue" />
+  </div>
+  <figcaption>
+    Color marks the four main helices. Sequence: <a href="/sources/uniprot-p01241">UniProt P01241</a>, mature residues 1–191.
+    Shape: <a href="https://www.rcsb.org/structure/3HHR" rel="noopener noreferrer">PDB 3HHR</a>, chain A, receptor omitted.
+    Positions 148–153 and 191 are estimated because the structure does not resolve them. Some letters are offset for clarity.
+  </figcaption>
+</figure>
+
+<script>
+  const names: Record<string, string> = {
+    A:'Alanine', C:'Cysteine', D:'Aspartic acid', E:'Glutamic acid', F:'Phenylalanine',
+    G:'Glycine', H:'Histidine', I:'Isoleucine', K:'Lysine', L:'Leucine', M:'Methionine',
+    N:'Asparagine', P:'Proline', Q:'Glutamine', R:'Arginine', S:'Serine', T:'Threonine',
+    V:'Valine', W:'Tryptophan', Y:'Tyrosine',
+  };
+  document.querySelectorAll<HTMLElement>('.gh-fold').forEach(root => {
+    const letters = [...root.querySelectorAll<HTMLElement>('.letters span')];
+    const range = root.querySelector('input')!;
+    const reading = root.querySelector('.reading')!;
+    const drawing = root.querySelector('.drawing')!;
+    const views = root.querySelectorAll<HTMLButtonElement>('button[data-view]');
+    const buttons = root.querySelectorAll<HTMLButtonElement>('button[data-h]');
+    let active = letters[0];
+    function inspect(letter: HTMLElement) {
+      active.classList.remove('selected');
+      active = letter;
+      active.classList.add('selected');
+      const position = letters.indexOf(letter) + 1;
+      const code = letter.textContent!;
+      const { h, estimated } = letter.dataset;
+      const label = `${position} · ${names[code]} (${code})` + (h !== '0' ? ` · Helix ${h}` : '') + (estimated ? ' · Estimated position' : '');
+      reading.textContent = label;
+      range.value = String(position);
+      range.setAttribute('aria-valuetext', label);
+    }
+    range.addEventListener('input', () => inspect(letters[range.valueAsNumber-1]));
+    for (const letter of letters) {
+      letter.addEventListener('pointermove', () => { if (active !== letter) inspect(letter); });
+      letter.addEventListener('click', () => inspect(letter));
+    }
+    views.forEach(button => button.addEventListener('click', () => {
+      const sequence = button.dataset.view === 'sequence';
+      root.classList.toggle('sequence', sequence);
+      drawing.setAttribute('aria-label', sequence ? 'Mature human growth hormone sequence, read left to right.' : 'Folded human growth hormone with four main helices.');
+      views.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    }));
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(on && b === button)));
+      root.classList.toggle('highlight', on);
+      const matches = letters.filter(l => l.dataset.h === button.dataset.h);
+      letters.forEach(l => l.classList.toggle('lit', on && matches.includes(l)));
+      if (on) inspect(matches[0]);
+    }));
+    inspect(active);
+    root.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden = false);
+  });
+</script>
+
+<style>
+  .gh-fold { margin: 0; width: 100%; font: .8125rem/1.5 var(--font-ui); color: var(--fg); }
+  .tools:not([hidden]), [role=group] { display:flex; align-items:center; gap:.25rem; }
+  .tools { justify-content:space-between; flex-wrap:wrap; color:var(--muted); }
+  button { padding:.3rem .45rem; background:transparent; min-width:2rem; min-height:2.1rem; border-radius:.3rem; }
+  button:hover { border-color:var(--accent); }
+  button[aria-pressed=true] { color:var(--accent-fg); background:var(--accent); }
+  .drawing { position:relative; width:min(100%, 21rem); margin:.6rem auto; aspect-ratio:1273/1700; }
+  img, .letters { position:absolute; inset:0; width:100%; height:100%; }
+  .light, :global(html[data-theme=light]) .dark, .sequence .drawing img { display:none; }
+  :global(html[data-theme=light]) .light { display:block; }
+  @media (prefers-color-scheme:light) {
+    :global(html:not([data-theme=dark])) .dark { display:none; }
+    :global(html:not([data-theme=dark])) .light { display:block; }
+  }
+  .letters { display:grid; grid-template-columns:repeat(14,1fr); grid-template-rows:repeat(14,1fr); }
+  span { display:grid; place-items:center; cursor:crosshair; font:1rem var(--font-mono); border-radius:50%; user-select:none; }
+  .gh-fold:not(.sequence) span { position:absolute; left:var(--x); top:var(--y); width:5.5%; aspect-ratio:1; transform:translate(-50%,-50%); color:transparent; }
+  .sequence span:not([data-h='0']) { color:var(--accent); font-weight:bold; }
+  .highlight img { opacity:.35; }
+  .gh-fold .drawing span.lit { color:var(--accent); background:var(--bg); }
+  .gh-fold .drawing .letters span.selected { color:var(--accent-fg); background:var(--accent); z-index:1; box-shadow:0 0 0 2px var(--bg); }
+  .inspect { text-align:center; font-variant-numeric:tabular-nums; }
+  input { width:100%; padding:0; height:1.7rem; accent-color:var(--accent); cursor:pointer; }
+  figcaption { color:var(--muted); font-size:.78rem; border-top:1px solid var(--border); padding-top:.6rem; }
+  @media (prefers-reduced-motion:no-preference) {
+    .drawing { animation:settle 1.6s ease-out; }
+    img, button, span { transition:opacity .2s, background-color .18s; }
+    @keyframes settle { from { transform:translateY(5px) rotate(-1deg); } to { transform:none; } }
+  }
+</style>

@@ -1,0 +1,30 @@
+import { expect, it } from "vitest";
+import { GET } from "../src/pages/search-index.json";
+
+const entries = await (await GET({} as Parameters<typeof GET>[0])).json();
+
+it("groups compact matches across punctuation variants and ranks trial IDs first", async () => {
+  const { search } = await import("../src/lib/search");
+  expect(search(entries, "NCT02092077")[0].items[0].url).toBe("/trials/nct-02092077");
+  expect(search(entries, "IGF1")).toEqual(search(entries, "IGF-1"));
+  for (const query of ["IGF1", "GH", "somatropin", "assays"]) {
+    const groups = search(entries, query);
+    expect(groups.length).toBeGreaterThan(0);
+    for (const group of groups) {
+      expect(group.items.length).toBeLessThanOrEqual(3);
+      for (const item of group.items) {
+        expect(item.context.length).toBeLessThan(100);
+        expect(item.context).not.toContain(item.title);
+      }
+    }
+  }
+  expect(search(entries, "  - ")).toEqual([]);
+});
+
+it("ranks an exact brand before source mentions and suppresses duplicate destinations", async () => {
+  const { search } = await import("../src/lib/search");
+  const groups = search([...entries, ...entries], "Genotropin");
+  expect(groups[0].label).toBe("Products");
+  expect(groups[0].items.map(hit => hit.url)).toEqual(["/products/genotropin"]);
+  expect(groups[0].items[0].context).toMatch(/^somatropin/i);
+});

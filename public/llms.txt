@@ -6,6 +6,10 @@ This site renders the data layer in the growth-hormone repository. It does not s
 
 ## Main pages
 
+- [GH/IGF-1 axis](https://growth-hormone.com/axis): Interactive diagram with sources.
+- [Updates](https://growth-hormone.com/updates): Research notes and publication history.
+- [Compare products](https://growth-hormone.com/products#compare): Compare US records side by side.
+
 - [Home](https://growth-hormone.com/): Overview of the reference, evidence tiers, and record counts.
 - [Products](https://growth-hormone.com/products): US growth hormone products, including discontinued and historical records.
 - [Regulatory history](https://growth-hormone.com/products/history): Withdrawn and discontinued product records already in the data, listed in date order.

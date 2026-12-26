@@ -37,9 +37,8 @@ const sources = sourcesForIds(claim.sources);
   }}
 >
   <p class="muted"><a href="/claims">Claims</a></p>
-  <h1>Claim</h1>
-  <p class="mono">{claim.id}</p>
-  <p>{claim.statement}</p>
+  <h1>{claim.statement}</h1>
+  <p class="mono muted">{claim.id}</p>
   <p>
     <TierBadge tier={claim.tier} />
     <span class="muted"> · {formatTopic(claim.topic)}</span>

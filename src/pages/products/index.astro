@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProductRow from "../../components/ProductRow.astro";
+import ProductFilters from "../../components/ProductFilters.astro";
+import ProductCompare from "../../components/ProductCompare.astro";
 import { getSource, newestAccessed, productsByStatus } from "../../lib/data";
 import { datasetLd, medicalWebPageLd, OG_IMAGE_PRODUCTS } from "../../lib/seo";
 
@@ -38,13 +40,13 @@ const description = "US growth hormone products, including discontinued and hist
     table when a label is the source.
   </p>
   <p>
-    Withdrawn and discontinued records are also listed in date order on the
-    <a href="/products/history">regulatory history</a> page.
+    <a href="#compare">Compare products</a> side by side or see the
+    <a href="/products/history">regulatory history</a> of withdrawn and discontinued products.
   </p>
-  <div class="table-wrap">
-    <table class="products-table">
-      <thead>
-        <tr>
+  <ProductFilters products={products} />
+    <table id="product-records" role="table" aria-label="Product records">
+      <thead role="rowgroup">
+        <tr role="row">
           <th>Brand</th>
           <th>Nonproprietary name</th>
           <th>Class</th>
@@ -55,11 +57,10 @@ const description = "US growth hormone products, including discontinued and hist
           <th>Source</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {products.map((product) => <ProductRow product={product} />)}
       </tbody>
     </table>
-  </div>
   <section class="print-sources">
     <h2>Sources</h2>
     <ul>
@@ -81,4 +82,14 @@ const description = "US growth hormone products, including discontinued and hist
     printed on a label in this data set. Several somatropin labels share 1987 because that year
     refers to the active ingredient, not the brand. An em dash means the value is not recorded here.
   </p>
+  <ProductCompare products={products} />
 </BaseLayout>
+
+<style>
+  th { overflow-wrap: anywhere; }
+  @media screen and (max-width: 64rem) {
+    table:not([hidden]) { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+  }
+</style>

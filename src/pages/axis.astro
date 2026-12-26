@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CitationFootnote from "../components/CitationFootnote.astro";
+import { getClaim, newestAccessed, uniqueSources } from "../lib/data";
+import { medicalWebPageLd } from "../lib/seo";
+
+const title = "GH/IGF-1 axis";
+const description = "Trace growth hormone release, IGF-1 production and negative feedback in an interactive diagram of adult human physiology.";
+const stages = [
+  { name: "Hypothalamus", signal: "GHRH stimulates GH release; somatostatin inhibits it", ids: ["axis-ghrh", "axis-somatostatin"] },
+  { name: "Anterior pituitary", signal: "Pulses of growth hormone (GH)", ids: ["axis-gh-pulses"] },
+  { name: "Liver and other tissues", signal: "Production of insulin-like growth factor 1 (IGF-1)", ids: ["axis-igf1-production"] },
+  { name: "Negative feedback", signal: "IGF-1 signals back to the hypothalamus and pituitary", ids: ["axis-igf1-feedback"] },
+].map(({ name, signal, ids }) => ({
+  name, signal,
+  claims: ids.map((id) => {
+    const claim = getClaim(id);
+    if (!claim) throw new Error(`Missing axis claim: ${id}`);
+    return claim;
+  }),
+}));
+const cited = uniqueSources(stages.flatMap(stage => stage.claims.flatMap(claim => claim.sources)));
+const numbers = new Map(cited.map((source, i) => [source.id, i + 1]));
+---
+
+<BaseLayout title={title} description={description} indexSearch searchTitle={title} searchType="Physiology"
+  jsonLd={medicalWebPageLd({ name: title, description, path: "/axis", lastReviewed: newestAccessed(cited.map(source => source.id)) })}>
+  <h1>{title}</h1>
+  <div class="scope-banner">
+    This diagram shows one feedback loop in normal adult human physiology. It does not predict hormone levels or interpret lab results.
+  </div>
+  <figure>
+    <figcaption id="axis-caption">
+      Follow the arrows down, then trace the dashed line back to the first two stages.
+      Open any stage for its explanation and evidence.
+    </figcaption>
+    <ol aria-labelledby="axis-caption" role="list">
+      {stages.map((stage, i) => (
+        <li>
+          <details open={i === 0}>
+            <summary>
+              <span class="step" aria-hidden="true">0{i + 1}</span>
+              <span>{stage.name}<span class="signal">{stage.signal}</span></span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="evidence">
+              {stage.claims.map(claim => (
+                <p>
+                  {claim.statement}{" "}
+                  {claim.sources.map(id => (
+                    <a class="figure" href={`/sources/${id}`} aria-label={`Source ${numbers.get(id)}: ${id}`}>[{numbers.get(id)}]</a>
+                  ))}{" "}
+                  <a class="record" href={`/claims/${claim.id}`} aria-label={`Claim record: ${claim.id}`}>Claim record</a>
+                </p>
+              ))}
+            </div>
+          </details>
+          {i < 2 && <span class="return" aria-hidden="true"></span>}
+        </li>
+      ))}
+    </ol>
+  </figure>
+  <p>Explore the <a href="/molecule">GH molecule</a> or read about <a href="/assays">GH and IGF-1 assays</a>.</p>
+  <CitationFootnote sources={cited} />
+</BaseLayout>
+
+<style>
+  figure { margin-block: 1.5rem 2rem; }
+  figcaption { color: var(--muted); font-size: .9375rem; }
+  ol { --loop: clamp(1.25rem, 5vw, 2.75rem); margin-top: 1.25rem; padding: 0; list-style: none; }
+  li { position: relative; padding-right: var(--loop); }
+  li:not(:last-child) { padding-bottom: 2rem; }
+  li:not(:last-child)::after {
+    content: '↓'; position: absolute; bottom: 0; left: calc(50% - var(--loop) / 2);
+    transform: translateX(-50%); color: var(--accent); line-height: 2rem; font-size: 1.4rem;
+  }
+  li::before {
+    content: ''; position: absolute; right: 0; width: var(--loop); inset-block: 0;
+    border-right: 2px dashed var(--accent); pointer-events: none;
+  }
+  li:first-child::before { top: 2rem; border-top: 2px dashed var(--accent); border-top-right-radius: .6rem; }
+  li:nth-child(2)::before { background: repeating-linear-gradient(to right, var(--accent) 0 5px, transparent 5px 9px) 0 2rem / 100% 2px no-repeat; }
+  li:last-child::before { height: 2rem; border-bottom: 2px dashed var(--accent); border-bottom-right-radius: .6rem; }
+  .return { position: absolute; top: calc(2rem - 4px); right: calc(var(--loop) - 10px); border: 5px solid transparent; border-right: 9px solid var(--accent); }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: .65rem; }
+  details[open] { border-color: var(--accent); }
+  summary { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; padding: 1rem; cursor: pointer; font: 500 1.4rem/1.2 var(--font-display); }
+  summary::-webkit-details-marker { display: none; }
+  .step, .toggle { color: var(--accent); font: 500 .875rem/1.6rem var(--font-mono); }
+  .toggle::before { content: '+'; font-size: 1.25rem; }
+  details[open] .toggle::before { content: '−'; }
+  .signal { display: block; color: var(--muted); margin-top: .25rem; font: 400 .9rem/1.5 var(--font-ui); }
+  .evidence { border-top: 1px solid var(--border); padding: 1rem; }
+  .evidence p { margin: 0; }
+  .evidence p + p { margin-top: .8rem; }
+  .record { font-size: .85rem; white-space: nowrap; }
+  @media (max-width: 26rem) {
+    summary { padding: .85rem .65rem; gap: .45rem; font-size: 1.2rem; }
+    .step { display: none; }
+    summary { grid-template-columns: 1fr auto; }
+  }
+</style>
