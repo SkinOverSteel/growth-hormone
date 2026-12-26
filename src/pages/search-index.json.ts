@@ -6,6 +6,10 @@ export const prerender = true;
 export const GET: APIRoute = () => {
   const assays = claims.filter((claim) => claim.topic === "assays");
   const entries = [
+    { type: "Science", title: "GH/IGF-1 axis", url: "/axis", text: "Interactive diagram of pituitary signals, liver and feedback in adults." },
+    { type: "Reference", title: "Research notes and updates", url: "/updates", text: "Publication history and source checks." },
+    { type: "Reference", title: "Regulatory timeline", url: "/products/history", text: "Withdrawn and discontinued US products." },
+    { type: "Tool", title: "Compare products", url: "/products#compare", text: "US product records side by side." },
     {
       type: "Molecule",
       title: "Molecule",

@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Fold from "../components/Fold.astro";
+import SiteSearch from "../components/SiteSearch.astro";
+import ClaimCard from "../components/ClaimCard.astro";
 import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import { TIERS } from "../types/data";
@@ -9,15 +12,16 @@ import { formatAccessed } from "../lib/format";
 import { datasetLd, medicalWebPageLd } from "../lib/seo";
 
 const lastReview = newestSourceAccessed();
+const featured = claims.find(c => c.id === 'gh-single-measure-adult')!;
 const entries = [
   { href: "/products", label: "Products", count: products.length, note: "US records, including discontinued and historical" },
   { href: "/claims", label: "Claims", count: claims.length, note: "Single statements, each with a tier" },
   { href: "/sources", label: "Sources", count: sources.length, note: "Every source the records cite" },
 ];
-const description = "Source-linked reference on human growth hormone and the GH/IGF-1 axis.";
+const description = "An independent, one-person reference on human growth hormone and the GH/IGF-1 axis.";
 ---
 
-<BaseLayout
+<BaseLayout wide
   title="Growth hormone, sourced"
   description={description}
   jsonLd={[
@@ -34,78 +38,82 @@ const description = "Source-linked reference on human growth hormone and the GH/
     }),
   ]}
 >
-  <h1>Growth hormone, sourced</h1>
-  <p class="lede">
-    A reference on human growth hormone and the GH/IGF-1 axis. Every claim points to its source and
-    states what kind of evidence it is.
-  </p>
-
-  <ul class="entry-list">
-    {
-      entries.map((entry) => (
-        <li>
-          <a href={entry.href}>
-            <span class="entry-count">{entry.count}</span>
-            <span class="entry-label">{entry.label}</span>
-            <span class="entry-note">{entry.note}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-  <p class="muted">
-    Last data review: <time class="figure" datetime={lastReview}>{formatAccessed(lastReview)}</time>
-  </p>
-
-  <h2>Scope</h2>
-  <dl class="guide">
-    <dt>Covered</dt>
-    <dd>The molecule, approved products, laboratory assays, clinical trials, and regulatory history.</dd>
-    <dt>Not covered</dt>
-    <dd>Dosing protocols, vendors, prices, and where to obtain anything.</dd>
-  </dl>
-
-  <h2 id="tier-definitions">Evidence tiers</h2>
-  <p>
-    A tier records where a claim comes from, not how confident we are in it. How recently a source was
-    checked is recorded separately, in its accessed date.
-  </p>
-  <dl class="guide">
-    {
-      TIERS.map((tier) => (
-        <>
-          <dt>
-            <TierBadge tier={tier} />
-          </dt>
-          <dd>{TIER_DEFINITIONS[tier]}</dd>
-        </>
-      ))
-    }
-  </dl>
-
-  <h2>Also on this site</h2>
-  <dl class="guide">
-    <dt><a href="/molecule">Molecule</a></dt>
-    <dd>The molecule claims as prose, with inline citations.</dd>
-    <dt><a href="/assays">Assays</a></dt>
-    <dd>The growth hormone and IGF-1 assay claims, set out the same way.</dd>
-    <dt><a href="/trials">Trials</a></dt>
-    <dd>Registered trial records.</dd>
-    <dt><a href="/products/history">Regulatory history</a></dt>
-    <dd>Withdrawn and discontinued products, in date order.</dd>
-    <dt><a href="/calculators">Calculators</a></dt>
-    <dd>
-      Convert numbers you enter. They recommend no amounts and are not part of the data layer. Inputs
-      stay in this browser. See <a href="/privacy">privacy</a>.
-    </dd>
-  </dl>
-
-  <h2 id="disclaimer">Disclaimer</h2>
-  <Prose>
-    <p>
-      This is an educational reference, not medical or legal advice. It does not sell, source, or
-      recommend products, and it is not affiliated with any manufacturer or agency. Product names are
-      trademarks of their owners.
-    </p>
-  </Prose>
+  <div class="journal">
+    <div class="front">
+      <div class="intro">
+        <p class="rubric">Independent reference · Human GH</p>
+        <h1>Growth hormone,<br/><em>sourced.</em></h1>
+        <p class="deck">Trace a finding to the study, label or regulatory decision behind it. Explore human growth hormone and the GH/IGF-1 axis.</p>
+        <SiteSearch hero />
+      </div>
+      <div class="plate"><Fold /></div>
+    </div>
+    <nav aria-label="Reference collections" class="register">
+      {entries.map(e=><a href={e.href} title={e.note}><span>{e.count}</span> {e.label} <small aria-hidden="true">↗</small></a>)}
+      <a href="/updates" class="review">Last data review <time datetime={lastReview}>{formatAccessed(lastReview)}</time></a>
+    </nav>
+    <div class="spread">
+      <section>
+        <p class="rubric">Selected evidence · Assays</p>
+        <h2>A single GH measurement</h2>
+        <ClaimCard claim={featured}/>
+        <a class="more" href="/claims">Browse all claims &amp; evidence →</a>
+      </section>
+      <section>
+        <p class="rubric">Explore the science</p>
+        <a class="chapter" href="/axis">The GH/IGF-1 axis <span>Interactive diagram</span></a>
+        <a class="chapter" href="/molecule">The molecule <span>Fold &amp; sequence</span></a>
+        <a class="chapter" href="/assays">Laboratory testing <span>GH &amp; IGF-1 assays</span></a>
+        <a class="chapter" href="/trials">Clinical trials <span>Registry records</span></a>
+        <a class="chapter" href="/calculators">Calculators <span>Local arithmetic</span></a>
+      </section>
+    </div>
+    <section class="archive">
+      <p class="rubric">US product archive</p>
+      <h2>From the label to the regulatory record</h2>
+      <p>Check an ingredient, compare labelers or trace a discontinued product through the historical record.</p>
+      <div><a href="/products#compare">Compare products →</a><a href="/products/history">Regulatory timeline →</a></div>
+    </section>
+    <div class="spread notes">
+      <section>
+        <h2 id="tier-definitions">Evidence tiers</h2>
+        <p>The tier tells you where a statement comes from, not how certain it is.</p>
+        <dl class="guide">{TIERS.map(tier=><><dt><TierBadge tier={tier} /></dt><dd>{TIER_DEFINITIONS[tier]}</dd></>)}</dl>
+        <a href="/methodology">Read the methodology →</a>
+      </section>
+      <section>
+        <h2>About the publication</h2>
+        <p>This is an independent, one-person reference. I publish the sources and limits alongside each finding so you can check the evidence yourself.</p>
+        <a href="/updates">Research notes &amp; change history →</a>
+        <h2 id="disclaimer">Scope &amp; disclaimer</h2>
+        <Prose><p>For education, not medical or legal advice. This site does not sell, source or recommend products and has no affiliation with a manufacturer or agency. Dosing protocols, vendors and prices are outside its scope. Product names belong to their respective owners.</p></Prose>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
+<style>
+  .journal{max-width:1180px;margin:auto}
+  .front,.spread{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:2rem 3rem}
+  .plate{max-width:465px;justify-self:center;min-width:0;width:100%}
+  .rubric{font:500 .76rem/1.5 var(--font-mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+  h1{border:0;font-size:clamp(3rem,5.4vw,4.9rem);line-height:1.02;letter-spacing:-.045em;margin:1.5rem 0 .8rem;padding:0}
+  em{color:var(--accent)}
+  .deck{font-size:clamp(1rem,1.32vw,1.2rem);line-height:1.6;margin:0 0 1.55rem;max-width:46ch}
+  .register{display:flex;align-items:center;gap:clamp(1rem,5vw,5rem);border-block:1px solid var(--border);border-top-color:var(--fg);padding:1.15rem 0}
+  .register a,.chapter{display:flex;align-items:baseline;gap:.55rem;color:var(--fg)}
+  .register span{font:500 2rem var(--font-display);color:var(--accent)}
+  .register small{color:var(--muted)}
+  .register .review{margin-left:auto;font-size:.86rem;color:var(--muted)}
+  time{font-family:var(--font-mono)}
+  .spread{align-items:start;padding-block:3rem}
+  h2{font-size:clamp(1.65rem,2.45vw,2.25rem);margin:1.2rem 0}
+  .chapter{font:500 1.45rem var(--font-display);justify-content:space-between;padding:1.15rem 0;border-bottom:1px solid var(--border)}
+  .chapter span{font:400 .85rem var(--font-ui);color:var(--muted);text-align:right}
+  a:hover{text-decoration:underline;color:var(--accent)}
+  .more{display:inline-block;margin-top:1.25rem}
+  .archive{padding:clamp(1rem,3vw,2.8rem);background:color-mix(in srgb,var(--teal) 7%,var(--bg));border-block:1px solid var(--border)}
+  .archive div{display:flex;gap:1rem 2rem;flex-wrap:wrap;margin-top:1.25rem}
+  .notes{font-size:.94rem;line-height:1.65}.notes p,.notes dl{margin-bottom:1rem}.notes dl{grid-template-columns:auto 1fr}
+  @media(max-width:850px){.front,.spread{grid-template-columns:1fr;gap:2rem;padding-block:1.2rem 2rem}.intro,.plate{max-width:560px}.register{flex-wrap:wrap;gap:1rem;justify-content:space-between}.register .review{width:100%;margin:0}.register small{display:none}.register a{gap:.35rem;font-size:.9rem}.register span{font-size:1.6rem}.chapter{font-size:1.25rem}.notes{gap:.6rem}}
+  @media(max-width:380px){.register{gap:.5rem}.register a{font-size:.81rem}.register span{font-size:1.25rem}h1{font-size:2.6rem}}
+</style>

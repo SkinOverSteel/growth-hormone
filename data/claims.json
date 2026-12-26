@@ -992,5 +992,55 @@
       "salomon-body-composition-1989"
     ],
     "limits": "Healthy, physically fit participants, mean age 27 years; short-term trials with heterogeneous dosing; 27 study samples and 440 participants; comparison with the 5.5 kg lean-mass gain in one 6-month trial of 24 adults with growth hormone deficiency"
+  },
+  {
+    "id": "axis-ghrh",
+    "topic": "molecule",
+    "statement": "In adults, growth hormone-releasing hormone (GHRH) from the hypothalamus stimulates the pituitary gland to release growth hormone (GH).",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "Normal adult human physiology"
+  },
+  {
+    "id": "axis-somatostatin",
+    "topic": "molecule",
+    "statement": "In adults, somatostatin from the hypothalamus reduces GH release from the pituitary gland.",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "Normal adult human physiology"
+  },
+  {
+    "id": "axis-gh-pulses",
+    "topic": "molecule",
+    "statement": "In adults, cells called somatotrophs in the anterior pituitary release GH in pulses.",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "Normal adult human physiology"
+  },
+  {
+    "id": "axis-igf1-production",
+    "topic": "molecule",
+    "statement": "In adults, GH stimulates the liver and other tissues to make insulin-like growth factor 1 (IGF-1).",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "Normal adult human physiology"
+  },
+  {
+    "id": "axis-igf1-feedback",
+    "topic": "molecule",
+    "statement": "In adults, IGF-1 acts on both the hypothalamus and the pituitary gland to reduce further GH release. This is negative feedback.",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "Normal adult human physiology"
   }
 ]

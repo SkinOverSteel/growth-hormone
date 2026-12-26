@@ -2,7 +2,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-const dist = new URL("../dist", import.meta.url).pathname;
+import { fileURLToPath } from "node:url";
+const dist = fileURLToPath(new URL("../dist", import.meta.url));
 
 function walk(dir) {
   const out = [];

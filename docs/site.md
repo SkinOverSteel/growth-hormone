@@ -2,6 +2,10 @@
 
 The site is a static Astro build of the data layer. It reads `data/*.json` at build time.
 
+The independent edition pairs the searchable homepage with an interactive molecular illustration. `/axis` presents sourced adult physiology; `/products#compare` compares records without ranking them. `/updates` groups source checks automatically and keeps dated editorial notes separately. Add new editorial entries there when a release changes the evidence or corrects a record. Do not advance access dates for design changes.
+
+Run `node scripts/check-edition.mjs` after `npm run build` to verify the publication links and controls.
+
 ## Scope
 
 In scope, because they render existing records:

@@ -10,17 +10,30 @@ const { product } = Astro.props;
 const source = getSource(product.label_source);
 ---
 
-<tr>
-  <td>
+<tr data-product={product.id} role="row">
+  <th scope="row" role="rowheader">
     <a href={`/products/${product.id}`}>{product.brand}</a>
-  </td>
-  <td class="mono">{product.nonproprietary_name}</td>
-  <td>{formatClass(product.class)}</td>
-  <td>{product.labeler}</td>
-  <td>{formatStatus(product.status)}</td>
-  <td class="figure">{formatApproval(product.approval_date)}</td>
-  <td class="figure">{formatYear(product.label_year)}</td>
-  <td>
-    <a class="external" href={source.url} rel="noopener noreferrer">Source</a>
+  </th>
+  <td role="cell" data-label="Ingredient"><span class="mono">{product.nonproprietary_name}</span></td>
+  <td role="cell" data-label="Class">{formatClass(product.class)}</td>
+  <td role="cell" data-label="Labeler">{product.labeler}</td>
+  <td role="cell" data-label="Status">{formatStatus(product.status)}</td>
+  <td role="cell" data-label="Approved"><span class="figure">{formatApproval(product.approval_date)}</span></td>
+  <td role="cell" data-label="Label year"><span class="figure">{formatYear(product.label_year)}</span></td>
+  <td role="cell" data-label="Source">
+    <a class="external" href={source.url} aria-label={`Source for ${product.brand} (external)`} rel="noopener noreferrer">Source</a>
   </td>
 </tr>
+
+<style>
+  th, td { overflow-wrap: anywhere; white-space: normal; }
+  th { background: var(--bg); }
+  @media screen and (max-width: 64rem) {
+    tr:not([hidden]) { display: block; border: 1px solid var(--border); }
+    th, td { padding: .45rem .85rem; }
+    th { display: block; font: 500 1.35rem var(--font-display); background: var(--surface); }
+    td { display: grid; grid-template-columns: 35% minmax(0, 1fr); gap: .5rem; align-items: baseline; }
+    td::before { content: attr(data-label); color: var(--muted); font-size: .875rem; }
+    a { display: inline-block; padding-block: .35rem; }
+  }
+</style>

@@ -10,7 +10,9 @@ import { datasetLd, medicalWebPageLd, OG_IMAGE_MOLECULE } from "../lib/seo";
 const items = moleculeClaims();
 const cited = uniqueSources(items.flatMap((claim) => claim.sources));
 const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
-const description = "Molecule claims for human growth hormone, restated from the data layer.";
+import Fold from "../components/Fold.astro";
+
+const description = "Explore the 191 amino acids of mature human growth hormone in sequence and in the folded protein. Compare mature and precursor numbering.";
 ---
 
 <BaseLayout
@@ -34,33 +36,9 @@ const description = "Molecule claims for human growth hormone, restated from the
     }),
   ]}
 >
-  <h1>Molecule</h1>
-  <div class="scope-banner">
-    This page renders the <span class="mono">molecule</span> claims already in the data, with one
-    illustration. It adds no new claims.
-  </div>
-  <figure class="fold">
-    {
-      ["light", "dark"].map((theme) => (
-        <img
-          class={`fold-${theme}`}
-          src={`/fold-in-letters-${theme}.svg`}
-          width="1273"
-          height="1700"
-          loading="lazy"
-          alt="The folded chain of human growth hormone, drawn as a line of 191 letters. Four long coiled stretches run side by side, joined by loose loops."
-        />
-      ))
-    }
-    <figcaption class="muted">
-      The fold, drawn with the one-letter codes of the 191 mature residues. Colored letters sit in the
-      four main helices, and nearer letters are larger. Sequence:{" "}
-      <a href="/sources/uniprot-p01241">uniprot-p01241</a>. Shape:{" "}
-      <a class="external" href="https://www.rcsb.org/structure/3HHR" rel="noopener noreferrer">PDB 3HHR</a>,
-      which does not resolve residues 148-153 or 191, so their positions are estimated. Some letters are
-      moved slightly to keep them readable.
-    </figcaption>
-  </figure>
+  <h1>The growth hormone molecule</h1>
+  <p>Explore the <a href="/claims/gh1-mature-191">191 residues of mature human GH</a>. Switch between the folded protein and its sequence, or follow the signal through the <a href="/axis">GH/IGF-1 axis</a>.</p>
+  <Fold />
   <Prose>
     <p>
       Positions follow the 217-residue UniProt precursor unless marked mature. Subtract 26 to convert
