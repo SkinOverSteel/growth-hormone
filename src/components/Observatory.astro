@@ -1,0 +1,64 @@
+---
+import { trials,getSource } from '../lib/data';
+import { formatTrialPhase, formatTrialStatus } from '../lib/format';
+import {missingBreakdown,relatedBrands} from '../lib/observatory';
+import registry from '../lib/registry.json';
+interface Props { posted?:boolean }
+const {posted}=Astro.props;
+const rows=trials.filter(t=>posted===undefined||t.results_posted===posted).sort((a,b)=>a.start_date.localeCompare(b.start_date));
+const gaps=missingBreakdown(trials);
+const yes=trials.filter(t=>t.results_posted).length;
+const fields=['status','phase','condition','sponsor'] as const;
+const year=(d:string)=>Number(d.slice(0,4));
+const first=Math.min(...trials.map(t=>year(t.start_date)));
+const last=Math.max(...trials.map(t=>year(t.completion_date||t.start_date)));
+---
+<div class="observatory">
+  <p class="mono muted">ClinicalTrials.gov · Registry check {registry.checked}</p>
+  <h1>{posted===false?'Missing Results Index':posted?'Trials with posted results':'Trials Observatory'}</h1>
+  <p>Follow a selected set of GH and IGF-1 studies from registration to results. This collection is not a census of all trials.</p>
+  <nav aria-label="Registry results">
+    {[[undefined,'All studies',trials.length,'/trials'],[true,'Results posted',yes,'/trials/results/posted'],[false,'Missing Results Index',trials.length-yes,'/trials/results/none']].map(([flag,label,count,url])=><a href={String(url)} aria-current={flag===posted?'page':undefined}><b>{count}</b> {label}</a>)}
+  </nav>
+  {posted!==true && <aside><strong>No registry results posted:</strong> {Object.entries(gaps).map(([status,count])=>`${count} ${status.replaceAll('_',' ')}`).join(' · ')}. These counts cover the full collection. A missing posting does not establish that a study went unpublished, failed or violated a reporting rule.</aside>}
+  <form hidden id="trial-tools">
+    <label>Intervention, title or ID<input name="query" type="search" placeholder="e.g. Genotropin"/></label>
+    {fields.map(k=><label>{k[0].toUpperCase()+k.slice(1)}<select name={k}><option value="">All</option>{[...new Set(rows.map(t=>t[k]))].sort().map(x=><option value={x}>{k==='phase'?formatTrialPhase(x as typeof trials[number]['phase']):x.replaceAll('_',' ')}</option>)}</select></label>)}
+    <label>Min. enrollment<input type="number" min="0" name="min"/></label><label>Max. enrollment<input type="number" min="0" name="max"/></label>
+    <button type="reset">Clear filters</button>
+  </form>
+  <h2>Study timeline</h2>
+  <p class="muted" aria-live="polite" id="found">Showing {rows.length} studies by start date.</p>
+  <p class="note">Bars mark calendar years, not treatment duration. A dot marks a start date without a recorded end. Open a title for the cited claims and publication links.</p>
+  <div id="studies" data-rows={JSON.stringify(rows)}>
+  {rows.map(t=><article data-id={t.id}>
+    <div><a class="mono" href={getSource(t.source).url}>{t.id.toUpperCase().replace('-','')} ↗</a>
+      <h3><a href={`/trials/${t.id}`}>{t.title}</a></h3><p>{t.intervention} · {t.condition}</p>
+      <p class="muted">{t.sponsor} · {formatTrialPhase(t.phase)} · Enrollment: {t.enrollment}</p>
+      {relatedBrands(t.intervention).map(p=><a href={`/products/${p.id}`}>{p.brand} product record →</a>)}
+    </div>
+    <div><strong>{formatTrialStatus(t.status)}</strong> · {t.results_posted?'Results posted':'No registry results'}
+      <div class="track" aria-hidden="true"><i style={`left:${100*(year(t.start_date)-first)/(last-first+1)}%;width:${t.completion_date?100*(year(t.completion_date)-year(t.start_date)+1)/(last-first+1)+'%':'10px'}`}></i></div>
+      <p class="mono">{t.start_date} → {t.completion_date??'End not recorded'}</p>
+      {t.stop_reason && <p>Registry stop reason: {t.stop_reason}</p>}
+    </div>
+  </article>)}
+  </div>
+  <p>For the US product record, see the <a href="/archive">Historical Archive</a>. A registry status is not an assessment of safety or efficacy.</p>
+</div>
+<script>
+  import {selectTrials} from '../lib/observatory';
+  const form=document.querySelector<HTMLFormElement>('#trial-tools')!;
+  const rows=JSON.parse(document.getElementById('studies')!.dataset.rows!);
+  function apply(){
+    const matches=selectTrials(rows,Object.fromEntries(new URLSearchParams(new FormData(form) as any)));
+    const ids=new Set(matches.map(t=>t.id));
+    document.querySelectorAll<HTMLElement>('#studies article').forEach(el=>el.hidden=!ids.has(el.dataset.id!));
+    document.getElementById('found')!.textContent=ids.size?`Showing ${ids.size} of ${rows.length} studies by start date.`:'No matching studies. Clear filters to see all studies in this view.';
+  }
+  form.hidden=false;form.oninput=apply;form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(apply);apply();
+</script>
+<style>
+.observatory{max-width:1140px;margin:auto}.mono,.note{font-size:.85rem}nav,form:not([hidden]),article:not([hidden]){display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}nav{margin:1.8rem 0 1rem}nav a{padding:1rem;border-top:2px solid var(--border);color:var(--fg)}nav a[aria-current]{border-color:var(--accent);background:var(--surface)}b{display:block;font:500 2.6rem var(--font-display);color:var(--accent)}aside{max-width:82ch;line-height:1.6}form:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr));padding:1rem 0;margin:1rem 0;border-block:1px solid var(--border);align-items:end}label{font-size:.85rem;min-width:0}input,select,button{display:block;width:100%;min-width:0;height:44px;background:var(--surface);color:var(--fg);border:1px solid var(--border);padding:.5rem;margin-top:.3rem;font-size:1rem}button{color:var(--accent);cursor:pointer}article:not([hidden]){grid-template-columns:1.5fr 1fr;padding:1.6rem 0;border-top:1px solid var(--border);font-size:.93rem;gap:3rem;overflow-wrap:anywhere}h3{margin:.45rem 0;font:500 1.35rem/1.3 var(--font-display)}h3 a{color:var(--fg)}h3 a:hover{text-decoration:underline}.track{position:relative;height:10px;background:var(--border);margin:1rem 0}.track i{position:absolute;height:100%;background:var(--teal);border-radius:8px}.note{margin:.3rem 0 1rem}article p{margin:.35rem 0}
+@media(max-width:760px){nav{gap:.3rem}nav a{font-size:.83rem;padding:.4rem}b{font-size:2rem}form:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}article:not([hidden]){grid-template-columns:1fr;gap:.7rem}}
+</style>

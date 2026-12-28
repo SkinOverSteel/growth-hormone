@@ -1,3 +1,4 @@
+import { features } from "../lib/archive";
 import type { APIRoute } from "astro";
 import { claims, moleculeClaims, products, sources, trials } from "../lib/data";
 
@@ -6,6 +7,9 @@ export const prerender = true;
 export const GET: APIRoute = () => {
   const assays = claims.filter((claim) => claim.topic === "assays");
   const entries = [
+    { type:'History', title:'Historical archive', url:'/archive',text:'US growth hormone history and regulatory documents.' },
+    ...features.map(f=>({type:'History',title:f.title,url:`/archive/${f.slug}`,text:`${f.era} · ${f.deck}`})),
+    { type:'Registry',title:'Missing Results Index',url:'/trials/results/none',text:'Selected trials without registry results.' },
     { type: "Science", title: "GH/IGF-1 axis", url: "/axis", text: "Interactive diagram of pituitary signals, liver and feedback in adults." },
     { type: "Reference", title: "Research notes and updates", url: "/updates", text: "Publication history and source checks." },
     { type: "Reference", title: "Regulatory timeline", url: "/products/history", text: "Withdrawn and discontinued US products." },
@@ -44,7 +48,7 @@ export const GET: APIRoute = () => {
     },
     {
       type: "Trials",
-      title: "Trials",
+      title: "Trials Observatory",
       url: "/trials",
       text: "Registered growth hormone and IGF-1 trials from ClinicalTrials.gov records.",
     },

@@ -1,0 +1,42 @@
+{
+  "checked": "2026-12-27",
+  "records": {
+    "nct-02092077": {
+      "updated": "2021-11-09",
+      "papers": []
+    },
+    "nct-01698944": {
+      "updated": "2017-02-27",
+      "papers": []
+    },
+    "nct-00432263": {
+      "updated": "2015-04-22",
+      "papers": []
+    },
+    "nct-00600808": {
+      "updated": "2008-01-25",
+      "papers": []
+    },
+    "nct-03309891": {
+      "updated": "2020-04-20",
+      "papers": []
+    },
+    "nct-01169103": {
+      "updated": "2021-11-02",
+      "papers": [
+        {
+          "pmid": "25435886",
+          "citation": "Slattery M, Bredella MA, Stanley T, Torriani M, Misra M. Effects of recombinant human growth hormone (rhGH) administration on body composition and cardiovascular risk factors in obese adolescent girls. Int J Pediatr Endocrinol. 2014;2014(1):22. doi: 10.1186/1687-9856-2014-22. Epub 2014 Nov 15."
+        },
+        {
+          "pmid": "24251951",
+          "citation": "Slattery MJ, Bredella MA, Thakur H, Torriani M, Misra M. Insulin resistance and impaired mitochondrial function in obese adolescent girls. Metab Syndr Relat Disord. 2014 Feb;12(1):56-61. doi: 10.1089/met.2013.0100. Epub 2013 Nov 19."
+        }
+      ]
+    },
+    "nct-00125190": {
+      "updated": "2020-07-27",
+      "papers": []
+    }
+  }
+}
