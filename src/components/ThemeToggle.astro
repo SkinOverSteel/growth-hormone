@@ -1,34 +1,49 @@
 ---
+const options = [
+  { value: "auto", label: "Auto" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
 ---
 
-<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
-  Theme
-</button>
+<div class="theme-choice" role="group" aria-labelledby="theme-choice-label">
+  <span id="theme-choice-label">Theme</span>
+  {
+    options.map(({ value, label }) => (
+      <button type="button" data-theme-choice={value} aria-pressed={value === "auto" ? "true" : "false"}>
+        {label}
+      </button>
+    ))
+  }
+</div>
 
 <script>
+  // BaseLayout applies a stored choice before first paint. With no stored choice, CSS follows the system.
   const storageKey = "theme";
-  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]");
 
-  function currentTheme(): "light" | "dark" {
-    const stored = localStorage.getItem(storageKey);
-    if (stored === "light" || stored === "dark") return stored;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  function showChoice() {
+    const choice = root.getAttribute("data-theme") ?? "auto";
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice));
+    });
   }
 
-  function apply(theme: "light" | "dark") {
-    document.documentElement.setAttribute("data-theme", theme);
-    if (button) {
-      button.textContent = theme === "dark" ? "Light" : "Dark";
-      button.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
-      button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-    }
-  }
-
-  apply(currentTheme());
-
-  button?.addEventListener("click", () => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    localStorage.setItem(storageKey, next);
-    apply(next);
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const choice = button.dataset.themeChoice!;
+      if (choice === "auto") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", choice);
+      showChoice();
+      try {
+        if (choice === "auto") localStorage.removeItem(storageKey);
+        else localStorage.setItem(storageKey, choice);
+      } catch {
+        // Storage can be blocked. The choice then lasts for this page only.
+      }
+    });
   });
+
+  showChoice();
 </script>

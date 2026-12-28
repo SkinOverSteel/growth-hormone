@@ -9,7 +9,14 @@ export interface NavGroup {
   links: NavLink[];
 }
 
-export const HOME_LINK: NavLink = { href: "/", label: "Home" };
+/** Header links. The footer lists every section through NAV_GROUPS. */
+export const PRIMARY_LINKS: NavLink[] = [
+  { href: "/products", label: "Products" },
+  { href: "/claims", label: "Claims" },
+  { href: "/trials", label: "Trials" },
+  { href: "/archive", label: "Archive" },
+  { href: "/calculators", label: "Calculators" },
+];
 
 export const NAV_GROUPS: NavGroup[] = [
   {
