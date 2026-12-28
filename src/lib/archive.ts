@@ -1,10 +1,17 @@
-import {getClaim} from './data';
+import {getClaim,getSource} from './data';
+import context from './archive-context.json';
+
+// Testimony, retrospective accounts and economic models stay outside the clinical database.
+export function archiveSource(id:string){
+  const document=context.documents.find(s=>s.id===id);
+  return document ? {...document,contextOnly:true} : {...getSource(id),contextOnly:false};
+}
 
 function section(date:string, heading:string, text:string, ...ids:string[]) {
   const records=ids.map(id=>{
-    const c=getClaim(id);
+    const c=getClaim(id) ?? context.notes.find(n=>n.id===id);
     if(!c) throw Error(`Missing historical record: ${id}`);
-    return c;
+    return {...c,contextOnly:!('tier' in c)};
   });
   return {date,heading,text,records};
 }
@@ -43,6 +50,49 @@ export const features=[
       section('2007','Thirty-one papers, eighteen populations','When Hau Liu and colleagues reviewed randomized trials in healthy older adults, 31 articles described only 18 distinct study populations. Counting papers as independent experiments would have overstated the evidence. Compared with controls, GH recipients gained an average of 2.1 kg of lean mass and lost 2.1 kg of fat. Their overall weight did not change significantly. Most studies were small.','liu-aging-composition'),
       section('The trade-off','What the headline leaves out','The review also found higher rates of swelling, joint pain, carpal tunnel syndrome and enlargement of breast tissue. The authors concluded that the evidence did not support recommending GH for anti-aging. That conclusion concerns healthy older people. It does not settle the separate question of replacement therapy for a diagnosed deficiency.','liu-aging-harms'),
       section('Reading the record','Three checks for the next headline','I go back to the paper and underline three things: who took part, what they received and what the researchers measured. In the original study that gives us selected older men, injected GH and changes in body composition. A claim about anyone with a birthday, a bottle of spray and years of life regained would need evidence for all three substitutions.','rudman-population','rudman-composition','ftc-advertising')
+    ]
+  },
+  {
+    slug:'billion-dollar-height-industry',era:'2003–2019',title:'The Billion-Dollar Height Industry',
+    deck:'An $11 billion estimate for treating short stature has a small word attached to it: “potentially.” Follow the money from an FDA label to a family’s share of the bill.',
+    products:['humatrope'],
+    parts:[
+      section('2003','A new reason to prescribe','In July 2003, the FDA approved a new use for Humatrope. Children could qualify for treatment of idiopathic short stature even without a diagnosis of growth hormone deficiency. Read that twice. A medicine associated with replacing a missing hormone now had a place on the label for children without that deficiency.','iss-approval'),
+      section('The cutoff','A line on the growth chart','The 2003 label put the height threshold at 2.25 standard deviations or more below the mean. But the sentence continued. Growth rates had to make normal-range adult height unlikely, growth plates had to remain open, and evaluation had to exclude causes better managed another way. Reporting the cutoff alone makes the eligible population sound much simpler to identify than the label suggests.','iss-label-criteria'),
+      section('2006','The price of a hypothetical inch','Joyce Lee and colleagues compared five years of treatment with no treatment in a model of ten-year-old prepubertal boys. The model estimated an additional 1.9 inches of final height at an additional cost of $99,959 per child. The researchers reported $52,634 per inch. These were model outputs, not invoices. How much children grew in response to treatment was the biggest source of uncertainty in the analysis.','iss-incremental-cost'),
+      section('2009','Where $11 billion came from','In the background to a study of referrals, Leona Cuttler and colleagues described more than 585,000 potentially eligible US children and a potential annual cost above $11 billion. That figure did not come from adding up prescriptions. It describes the scale of a hypothetical budget, not what manufacturers earned. And it cannot be compared directly with Lee’s five-year estimate for one modeled child.','iss-budget-scenario','iss-incremental-cost'),
+      section('The referral','Who gets through the door?','Cuttler’s team studied decisions by pediatricians. Height and growth pattern mattered. So did family concern and the physician’s own attitudes, particularly when the growth impairment was less severe. A referral is one step toward seeing a specialist. Counting it as a prescription would skip the very decision the family and clinician still have to make.','iss-referral-survey'),
+      section('2017','Who paid to ask the next question?','Adda Grimberg and David Allen described a tension in the safety studies manufacturers were required to support. The same collaborations that monitored children after approval helped researchers explore wider uses. The authors argued that education and promotion could become intertwined. That is a reason to examine which outcomes a study chose, not a reason to discard every result from an industry-supported study.','iss-industry-review'),
+      section('2019','The bill that families actually saw','Commercial insurance records tell a different story. From 2001 to 2016, the number of children with GH claims rose from 5.1 to 14.6 per 10,000 beneficiaries. There was no sudden jump around the 2003 approval. Mean total spending per beneficiary receiving GH fell 26% in constant dollars, while mean patient spending rose 163%. The study covered pediatric GH use across diagnoses. Those figures cannot tell us what families paid for idiopathic short stature alone.','iss-commercial-claims','iss-patient-spending'),
+      section('The decision','What would count as a benefit?','An inch is easy to put in a spreadsheet. It tells us little about what daily life is like for the child. Grimberg and Allen’s account of Pediatric Endocrine Society guidance emphasizes shared decisions, attention to physical and psychological burdens, and the possibility of no response. The hardest question in the height business is the one its biggest number cannot answer: what would change for this child?','iss-shared-decisions')
+    ]
+  },
+  {
+    slug:'hgh-black-market',era:'2000–2026',title:'The HGH Black Market Files',
+    deck:'A patient’s testimony, a parcel seizure and a prison sentence all made the HGH record. Only one of those documents describes what a patient saw.',
+    products:['serostim','nutropin-aq'],
+    parts:[
+      section('2000','Something about the refill looked different','In testimony preserved by the US Senate, Rick Roberts recalled noticing changes in his Serostim supply in November and December 2000. He described asking a pharmacist and comparing what he had left. The account captures a peculiar burden: a patient who had already filled a prescription was left trying to establish what he had received. A witness can describe that experience. Identifying the contents of a vial takes different evidence.','roberts-serostim'),
+      section('2001','Counterfeit: whose name was on it?','In June 2001 the BMJ reported that counterfeit prescription medicines had reached American pharmacies. The report named Serostim and Nutropin and described a warning from Genentech concerning Nutropin AQ. That is evidence of a historical counterfeit problem. It gives us no denominator for estimating how common counterfeits were, then or now.','counterfeit-report-2001'),
+      section('2008','Seizure: what did the government intercept?','On February 1 the US Attorney’s Office in Maryland announced that Bradley Blum had pleaded guilty to conspiracy to distribute human growth hormone. The release also reported more than 25 parcels containing HGH seized. The units matter. A parcel count tells us neither how many patients were affected nor how many products were counterfeit. The plea belongs to the person who entered it.','blum-plea','blum-seizures'),
+      section('2010','Diversion: where did the medicine go?','In Florida, a federal judge sentenced former wholesaler Arnesto Segredo to 70 months after convictions involving conspiracy and diversion of Serostim and Nutropin AQ. The same brand names had appeared in the earlier counterfeit reporting. That coincidence does not connect the cases. The prosecution concerned the distribution chain. A conviction for diversion does not, by itself, tell us the contents of a vial were fake.','segredo-diversion','counterfeit-report-2001'),
+      section('2012','Unapproved: which version of the drug?','A California company pleaded guilty to charges that included distributing an unapproved drug. Its owner pleaded guilty to a separate licensing offense. The Justice Department described a somatropin product that lacked US approval. Recognizing the ingredient name on another product’s label does not establish approval for the version in this case.','dnp-unapproved'),
+      section('2026','Detention: a power, not a body count','FDA Import Alert 66-71 tells field divisions they may detain HGH shipments from firms on its Red List without a physical examination. The alert is an instruction about what officials may do. It is not a list of seizures or a criminal judgment. To document an actual seizure, I would go back to a dated case record like the Maryland announcement.','fda-hgh-detention','blum-seizures'),
+      section('Case notes','How to read the next raid headline','I look for the verb before I look at the dollar figure. Officials seized a parcel. A defendant pleaded guilty. A jury or court found someone guilty. A judge imposed a sentence. A headline that swaps one for another can turn an allegation into a verdict or a distribution offense into a counterfeit scare. The files above show why each deserves its own entry.','blum-plea','blum-seizures','segredo-diversion','dnp-unapproved')
+    ]
+  },
+  {
+    slug:'recombinant-revolution',era:'1979–2006',title:'The Recombinant Revolution',
+    deck:'Genentech had a research paper, a deal with Kabi and a problem: bringing a medicine to market would take years. Then the US pituitary hormone program stopped distribution.',
+    products:['nhpp-pituitary-hgh','protropin','nutropin-aq'],
+    parts:[
+      section('1979','The paper came before the emergency','On October 18, 1979, Nature published a report by David Goeddel and colleagues on recombinant human growth hormone. The publication date matters because the US pituitary hormone program was still distributing hormone. The research that would support a different supply had begun years before the 1985 shutdown.','goeddel-publication','nhpp-distribution'),
+      section('The deal','A supplier bet on its own replacement','Genentech’s account places Swedish supplier Kabi on both sides of the transition. Kabi was already supplying human growth hormone when Genentech’s founders persuaded it to back a recombinant alternative. The arrangement reserved US marketing rights for Genentech. For a young company, the prize was the chance to sell a medicine of its own. That is how Genentech remembers the bargain; the retrospective is not the contract.','kabi-us-rights'),
+      section('1985','Two clocks started running','The US Department of Health and Human Services stopped distribution through the National Hormone and Pituitary Program after deaths from Creutzfeldt-Jakob disease. In the same year, FDA approved Genentech’s Protropin. These events belong on one timeline, but the earlier paper and the Kabi agreement make it hard to tell the story as a discovery made in response to the emergency.','nhpp-stopped-1985','protropin-approval-1985','goeddel-publication','kabi-us-rights'),
+      section('October','The missing day','FDA lists October 17, 1985, as the initial approval date for Protropin. Genentech’s history says the company received approval on October 18. The records differ by a day. I use the regulator’s date in the product timeline and preserve the company’s wording here. Neither source explains the gap.','protropin-approval-1985','protropin-company-date'),
+      section('1990','The drawing that went to court','The Federal Circuit had to read an earlier description of the hormone in US Patent 3,853,833. Its Figure 2 showed 190 amino acids. Mature human GH has 191. Protropin had 192. Those three counts refer to three different things: a patent drawing, the natural reference molecule and a marketed product. Calling them all “human growth hormone” did not resolve what the patent actually covered.','protropin-patent','gh1-mature-191'),
+      section('The ruling','What Genentech won, and what it didn’t','The court agreed that Genentech had not literally infringed the asserted claims. It also vacated parts of the lower court’s judgment and sent issues back for further proceedings. A headline announcing an outright victory would erase part of the ruling. And this patent dispute decided neither the safety of the product nor whether FDA should have approved it.','protropin-appeal'),
+      section('2004–2006','Another pair of dates','Genentech says it stopped producing Protropin in 2004. FDA withdrew approval effective June 16, 2006. This time the dates are easy to reconcile. A company stopped making a medicine; a regulator later ended its approval. The distinction also explains why the last date on a regulatory timeline need not be the last day a factory made a product.','protropin-production-end','protropin-withdrawn')
     ]
   }
 ];

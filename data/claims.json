@@ -1638,5 +1638,125 @@
     ],
     "limits": "NCT01909479; this describes the sponsor’s reason, not a safety conclusion.",
     "trial_id": "nct-01909479"
+  },
+  {
+    "id": "iss-approval",
+    "topic": "regulation",
+    "statement": "In July 2003 FDA approved an additional use of Humatrope for idiopathic short stature in certain children without growth hormone deficiency.",
+    "tier": "reference",
+    "sources": [
+      "humatrope-iss-2003"
+    ],
+    "limits": "US supplemental application 19-640/S-033. Historical approval, not individual guidance."
+  },
+  {
+    "id": "iss-label-criteria",
+    "topic": "regulation",
+    "statement": "The 2003 Humatrope label combined a height score at or below −2.25 standard deviations with growth trajectory, open growth plates and diagnostic exclusions.",
+    "tier": "reference",
+    "sources": [
+      "humatrope-label-2003"
+    ],
+    "limits": "Historical US label. A height score alone did not establish eligibility."
+  },
+  {
+    "id": "iss-referral-survey",
+    "topic": "products",
+    "statement": "Family concern and physician attitudes influenced referral decisions in a structured survey of US pediatricians.",
+    "tier": "clinical",
+    "sources": [
+      "cuttler-2009"
+    ],
+    "limits": "Hypothetical referral decisions, not measured prescribing."
+  },
+  {
+    "id": "iss-commercial-claims",
+    "topic": "products",
+    "statement": "In US commercial claims data, pediatric GH use rose from 5.1 to 14.6 beneficiaries per 10,000 between 2001 and 2016, without a sharp shift at the 2003 approval.",
+    "tier": "clinical",
+    "sources": [
+      "grimberg-claims-2019"
+    ],
+    "limits": "All pediatric GH indications in this insured population, not just idiopathic short stature."
+  },
+  {
+    "id": "iss-patient-spending",
+    "topic": "products",
+    "statement": "The claims study reported a 26% fall in mean total GH expenditures in constant dollars but a 163% rise in mean patient spending.",
+    "tier": "clinical",
+    "sources": [
+      "grimberg-claims-2019"
+    ],
+    "limits": "US commercial insurance data, 2001–2016; changes in averages, not national totals."
+  },
+  {
+    "id": "blum-plea",
+    "topic": "regulation",
+    "statement": "In February 2008 the Maryland US Attorney’s Office announced a guilty plea to conspiracy to distribute human growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "doj-blum-2008"
+    ],
+    "limits": "The plea concerns the defendant who entered it, not every party named in the announcement."
+  },
+  {
+    "id": "blum-seizures",
+    "topic": "regulation",
+    "statement": "The same 2008 federal announcement reported seizures of more than 25 parcels containing HGH.",
+    "tier": "reference",
+    "sources": [
+      "doj-blum-2008"
+    ],
+    "limits": "A count of parcels, not patients, prosecutions or counterfeit findings."
+  },
+  {
+    "id": "segredo-diversion",
+    "topic": "regulation",
+    "statement": "In 2010 a former wholesaler was sentenced to 70 months in prison after convictions for conspiracy and diversion involving Serostim and Nutropin AQ.",
+    "tier": "reference",
+    "sources": [
+      "doj-segredo-2010"
+    ],
+    "limits": "Southern District of Florida. The offenses described are not proof of counterfeiting."
+  },
+  {
+    "id": "dnp-unapproved",
+    "topic": "regulation",
+    "statement": "In 2012 a California company pleaded guilty to charges including distribution of an unapproved drug; its owner pleaded guilty to an unlicensed distribution count.",
+    "tier": "reference",
+    "sources": [
+      "doj-dnp-2012"
+    ],
+    "limits": "Central District of California. The case concerned an unapproved somatropin product."
+  },
+  {
+    "id": "fda-hgh-detention",
+    "topic": "regulation",
+    "statement": "Import Alert 66-71 allows FDA divisions to detain HGH drug shipments from firms on its Red List without physical examination.",
+    "tier": "reference",
+    "sources": [
+      "fda-import-alert-66-71"
+    ],
+    "limits": "US import alert, April 2026 revision. Authority to detain is not evidence of a particular seizure."
+  },
+  {
+    "id": "protropin-patent",
+    "topic": "regulation",
+    "statement": "The Federal Circuit distinguished the 190 amino acids in the patent drawing from the 192 in Protropin.",
+    "tier": "reference",
+    "sources": [
+      "hrf-genentech-1990"
+    ],
+    "limits": "Hormone Research Foundation v. Genentech, concerning US Patent 3,853,833. The drawing is not the mature human reference sequence."
+  },
+  {
+    "id": "protropin-appeal",
+    "topic": "regulation",
+    "statement": "The Federal Circuit affirmed no literal infringement but vacated portions of the summary judgment and remanded other issues in June 1990.",
+    "tier": "reference",
+    "sources": [
+      "hrf-genentech-1990"
+    ],
+    "limits": "Disposition in this appeal, not the final outcome of every patent dispute."
   }
 ]
