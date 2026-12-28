@@ -4,6 +4,6 @@ import Observatory from '../../../components/Observatory.astro';
 export const getStaticPaths = () => ['posted','none'].map(filter=>({params:{filter},props:{posted:filter==='posted'}}));
 const {posted}=Astro.props;
 ---
-<BaseLayout title={posted?'Trials with posted results':'Missing Results Index'} description={posted?'Selected GH and IGF-1 studies with registry results.':'Selected trials without posted registry results, separated by status. Absence of a posting does not establish nonpublication.'} wide indexSearch searchType="Trials">
+<BaseLayout title={posted?'Trials with posted results':'Missing Results Index'} description={posted?'Selected GH and IGF-1 studies with registry results.':'Selected trials without posted registry results, separated by status. Absence of a posting does not establish nonpublication.'} wide>
   <Observatory posted={posted}/>
 </BaseLayout>

@@ -5,7 +5,7 @@ import {studyFiles,productFiles,program} from '../../lib/graveyard';
 const filters=[['all','All records',1+studyFiles.length+productFiles.length],['program','Development',1],['trial','Studies',studyFiles.length],['product','Products & supply',productFiles.length]];
 const evidence=['velocity-endpoint','velocity-miss','somavaratan-development'].map(id=>getClaim(id)!);
 ---
-<BaseLayout title="The GH Graveyard" description="Why growth hormone studies stopped, which products disappeared and what the somavaratan trial actually missed. A source-linked archive." indexSearch searchType="History" printPage>
+<BaseLayout title="The GH Graveyard" description="Why growth hormone studies stopped, which products disappeared and what the somavaratan trial actually missed. A source-linked archive." printPage>
   <a href="/archive">Historical archive</a> · <span class="mono">Case files</span>
   <h1>The GH Graveyard</h1>
   <p class="lead">One trial finished and missed its target. Another carries a termination flag even though the main study finished. Here’s what actually ended.</p>

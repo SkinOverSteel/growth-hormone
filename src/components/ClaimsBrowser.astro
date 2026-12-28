@@ -92,7 +92,7 @@ const grouped = TOPICS.map((value) => ({
   Showing {visible.length} of {allClaims.length} claims.
 </p>
 
-<div class="stack" data-claims-list>
+<div class="stack" data-claims-list data-partial={unfiltered ? undefined : ""}>
   {
     unfiltered
       ? grouped.map((group) => (
@@ -112,16 +112,11 @@ const grouped = TOPICS.map((value) => ({
             </div>
           </section>
         ))
-      : claims.map((claim) => {
-          const show =
-            (topics.length === 0 || topics.includes(claim.topic)) &&
-            (tiers.length === 0 || tiers.includes(claim.tier));
-          return (
-            <div data-claim data-topic={claim.topic} data-tier={claim.tier} hidden={!show}>
-              <ClaimCard claim={claim} />
-            </div>
-          );
-        })
+      : visible.map((claim) => (
+          <div data-claim data-topic={claim.topic} data-tier={claim.tier}>
+            <ClaimCard claim={claim} />
+          </div>
+        ))
   }
   {
     visible.length === 0 && (
@@ -278,11 +273,31 @@ const grouped = TOPICS.map((value) => ({
     applyFilters(false);
   }
 
-  form?.addEventListener("change", () => applyFilters(true));
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    applyFilters(true);
-  });
-  window.addEventListener("popstate", applyFromUrl);
-  applyFromUrl();
+  if (list?.hasAttribute("data-partial")) {
+    // A topic or tier page holds only its own claims, so any other filter opens on /claims.
+    const openSelection = () => window.location.assign(queryHref(selectedValues("topic"), selectedValues("tier")));
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("topic") || params.has("tier")) {
+      const { topics, tiers } = currentFilters();
+      window.location.replace(queryHref(topics, tiers));
+    }
+    form?.addEventListener("change", openSelection);
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openSelection();
+    });
+    // Going back can restore the changed checkboxes; put them back to match this page.
+    window.addEventListener("pageshow", () => {
+      const { topics, tiers } = currentFilters();
+      syncCheckboxes(topics, tiers);
+    });
+  } else {
+    form?.addEventListener("change", () => applyFilters(true));
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      applyFilters(true);
+    });
+    window.addEventListener("popstate", applyFromUrl);
+    applyFromUrl();
+  }
 </script>

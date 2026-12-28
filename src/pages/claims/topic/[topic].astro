@@ -19,9 +19,6 @@ const { topic } = Astro.props as { topic: Topic };
 <BaseLayout
   title={`Claims · ${formatTopic(topic)}`}
   description={`Growth hormone claims filtered to topic ${formatTopic(topic)}.`}
-  indexSearch
-  searchTitle={`Claims · ${formatTopic(topic)}`}
-  searchType="Claims"
   printPage
 >
   <h1>Claims</h1>

@@ -48,7 +48,7 @@ Response headers are set in `vercel.json`. Vercel does not read `public/_headers
 
 The build writes `sitemap.xml` from the route set and omits topic and tier filter URLs that have no claims. A record URL carries a `lastmod` date from the newest `accessed` date among that record's sources. A collection URL takes the newest `accessed` date among its members. Pages with no record, such as the calculators, privacy, and methodology, use the build date. `robots.txt` points at `https://growth-hormone.com/sitemap.xml`. `llms.txt` at the site root lists the main pages for automated readers.
 
-Claims filters accept more than one topic and more than one tier. Selected values are stored in the `/claims` query string so a filtered view can be shared or reloaded.
+Claims filters accept more than one topic and more than one tier. Selected values are stored in the `/claims` query string so a filtered view can be shared or reloaded. Topic and tier pages contain only their own claims; changing a filter there opens `/claims` with the selection.
 
 The methodology page is [`/methodology`](https://growth-hormone.com/methodology).
 
