@@ -30,7 +30,7 @@ const evidence=['velocity-endpoint','velocity-miss','somavaratan-development'].m
   </section>
   <section data-group="trial">
     <h2>Studies that stopped</h2>
-    <p>All terminated or withdrawn studies in the <a href="/trials">Trials Observatory</a>. Enrollment counts are not counts of people treated.</p>
+    <p>All terminated or withdrawn studies in the <a href="/trials">Trials Observatory</a>. Enrollment counts are not counts of people treated. <a href="/trials?collection=Stopped+development+studies">Compare the eight latest additions →</a></p>
     {studyFiles.map(t=><article id={t.id} data-file>
       <div class="stamp">{t.status} · {t.reason}</div>
       <h3><a href={`/trials/${t.id}`}>{t.intervention}</a></h3>

@@ -1938,5 +1938,555 @@
     "limits": "US regulatory status in the dated warning; not a statement about every secretagogue.",
     "topic": "regulation",
     "tier": "reference"
+  },
+  {
+    "id": "nct00074529-endpoint",
+    "topic": "trials",
+    "statement": "NCT00074529 lists cognitive function over twelve months among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00074529"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00074529"
+  },
+  {
+    "id": "nct00116129-endpoint",
+    "topic": "trials",
+    "statement": "NCT00116129 lists fibromyalgia symptoms on the Fibromyalgia Impact Questionnaire among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00116129"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00116129"
+  },
+  {
+    "id": "nct00395291-endpoint",
+    "topic": "trials",
+    "statement": "NCT00395291 lists change in IGF-1 after 30 days among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00395291"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00395291"
+  },
+  {
+    "id": "nct00608023-endpoint",
+    "topic": "trials",
+    "statement": "NCT00608023 lists fasting glucose and oral glucose tolerance at week 52 among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00608023"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00608023"
+  },
+  {
+    "id": "nct00622193-endpoint",
+    "topic": "trials",
+    "statement": "NCT00622193 lists handgrip strength and body weight among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00622193"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00622193"
+  },
+  {
+    "id": "nct02012556-endpoint",
+    "topic": "trials",
+    "statement": "NCT02012556 lists tesamorelin exposure and peak plasma concentration among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02012556"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-02012556"
+  },
+  {
+    "id": "nct00850564-endpoint",
+    "topic": "trials",
+    "statement": "NCT00850564 lists average overnight GH concentration among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00850564"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00850564"
+  },
+  {
+    "id": "nct01263717-endpoint",
+    "topic": "trials",
+    "statement": "NCT01263717 lists liver fat and visceral fat among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01263717"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01263717"
+  },
+  {
+    "id": "nct01387282-endpoint",
+    "topic": "trials",
+    "statement": "NCT01387282 lists changes in lean mass and handgrip strength among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01387282"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01387282"
+  },
+  {
+    "id": "nct01387269-endpoint",
+    "topic": "trials",
+    "statement": "NCT01387269 lists changes in lean mass and handgrip strength among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01387269"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01387269"
+  },
+  {
+    "id": "nct01395914-endpoint",
+    "topic": "trials",
+    "statement": "NCT01395914 lists the proportion of participants experiencing treatment-emergent adverse events among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01395914"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01395914"
+  },
+  {
+    "id": "nct01614990-endpoint",
+    "topic": "trials",
+    "statement": "NCT01614990 lists changes in body weight, IGF-1 and quality of life among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01614990"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01614990"
+  },
+  {
+    "id": "nct00501514-endpoint",
+    "topic": "trials",
+    "statement": "NCT00501514 lists peak oxygen uptake during exercise testing among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00501514"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00501514"
+  },
+  {
+    "id": "nct00813189-endpoint",
+    "topic": "trials",
+    "statement": "NCT00813189 lists a composite of muscle strength changes among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00813189"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00813189"
+  },
+  {
+    "id": "nct00817440-endpoint",
+    "topic": "trials",
+    "statement": "NCT00817440 lists GH and insulin signaling pathways among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00817440"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00817440"
+  },
+  {
+    "id": "nct01853566-endpoint",
+    "topic": "trials",
+    "statement": "NCT01853566 lists muscle strength after GH replacement among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01853566"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01853566"
+  },
+  {
+    "id": "nct02420353-endpoint",
+    "topic": "trials",
+    "statement": "NCT02420353 lists knee extension strength 26 weeks after surgery among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02420353"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-02420353"
+  },
+  {
+    "id": "nct04079010-endpoint",
+    "topic": "trials",
+    "statement": "NCT04079010 lists strength among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct04079010"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-04079010"
+  },
+  {
+    "id": "nct05958056-endpoint",
+    "topic": "trials",
+    "statement": "NCT05958056 lists GH and blood lactate during a resistance exercise study among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct05958056"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-05958056"
+  },
+  {
+    "id": "nct05391620-endpoint",
+    "topic": "trials",
+    "statement": "NCT05391620 lists changes in lactate and GH during cardiac rehabilitation among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct05391620"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-05391620"
+  },
+  {
+    "id": "nct07893613-endpoint",
+    "topic": "trials",
+    "statement": "NCT07893613 lists GH and aerobic capacity during exercise training among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct07893613"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-07893613"
+  },
+  {
+    "id": "nct07398248-endpoint",
+    "topic": "trials",
+    "statement": "NCT07398248 lists change in fasting serum GH during a training study among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct07398248"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-07398248"
+  },
+  {
+    "id": "nct01518036-endpoint",
+    "topic": "trials",
+    "statement": "NCT01518036 lists final height in centimeters among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01518036"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01518036"
+  },
+  {
+    "id": "nct00191113-endpoint",
+    "topic": "trials",
+    "statement": "NCT00191113 lists height standard deviation score among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00191113"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00191113"
+  },
+  {
+    "id": "nct01518062-endpoint",
+    "topic": "trials",
+    "statement": "NCT01518062 lists final height among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01518062"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01518062"
+  },
+  {
+    "id": "nct01697644-endpoint",
+    "topic": "trials",
+    "statement": "NCT01697644 lists childhood linear growth and final height among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01697644"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01697644"
+  },
+  {
+    "id": "nct01066052-endpoint",
+    "topic": "trials",
+    "statement": "NCT01066052 lists height standard deviation score at year four among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01066052"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01066052"
+  },
+  {
+    "id": "nct01734486-endpoint",
+    "topic": "trials",
+    "statement": "NCT01734486 lists height gain in standard deviation units among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01734486"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01734486"
+  },
+  {
+    "id": "nct00184691-endpoint",
+    "topic": "trials",
+    "statement": "NCT00184691 lists height relative to age and bone maturation among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00184691"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00184691"
+  },
+  {
+    "id": "nct01734447-endpoint",
+    "topic": "trials",
+    "statement": "NCT01734447 lists glucose tolerance following growth treatment among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01734447"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-01734447"
+  },
+  {
+    "id": "nct00262249-endpoint",
+    "topic": "trials",
+    "statement": "NCT00262249 lists change in height standard deviation score among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00262249"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00262249"
+  },
+  {
+    "id": "nct00184756-endpoint",
+    "topic": "trials",
+    "statement": "NCT00184756 lists height in children born small for gestational age among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00184756"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00184756"
+  },
+  {
+    "id": "nct00781547-endpoint",
+    "topic": "trials",
+    "statement": "NCT00781547 lists glucose tolerance among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00781547"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00781547"
+  },
+  {
+    "id": "nct00100698-endpoint",
+    "topic": "trials",
+    "statement": "NCT00100698 lists change in visceral fat area among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00100698"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00100698"
+  },
+  {
+    "id": "nct00082628-endpoint",
+    "topic": "trials",
+    "statement": "NCT00082628 lists change in visceral fat area at week twelve among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00082628"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00082628"
+  },
+  {
+    "id": "nct00131378-endpoint",
+    "topic": "trials",
+    "statement": "NCT00131378 lists abdominal fat and high-sensitivity C-reactive protein among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00131378"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00131378"
+  },
+  {
+    "id": "nct00355784-endpoint",
+    "topic": "trials",
+    "statement": "NCT00355784 lists average GH concentration over 24 hours among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00355784"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00355784"
+  },
+  {
+    "id": "nct00476879-endpoint",
+    "topic": "trials",
+    "statement": "NCT00476879 lists liver lipid content and insulin sensitivity during fasting among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00476879"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00476879"
+  },
+  {
+    "id": "nct00553852-endpoint",
+    "topic": "trials",
+    "statement": "NCT00553852 lists changes in body fat percentage among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00553852"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00553852"
+  },
+  {
+    "id": "nct00568568-endpoint",
+    "topic": "trials",
+    "statement": "NCT00568568 lists muscle SOCS activity and insulin resistance among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00568568"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-00568568"
+  },
+  {
+    "id": "nct02726542-endpoint",
+    "topic": "trials",
+    "statement": "NCT02726542 lists change in the fraction of liver tissue composed of fat among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02726542"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-02726542"
+  },
+  {
+    "id": "nct02217345-endpoint",
+    "topic": "trials",
+    "statement": "NCT02217345 lists change in liver lipid content over six months among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02217345"
+    ],
+    "limits": "Registered outcome, not a finding. Completion does not establish that the endpoint was met.",
+    "trial_id": "nct-02217345"
+  },
+  {
+    "id": "nct00742157-endpoint",
+    "topic": "trials",
+    "statement": "NCT00742157 lists reduction in weekly parenteral nutrition at six months among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00742157"
+    ],
+    "limits": "Registered outcome, not a finding. Early termination can limit assessment.",
+    "trial_id": "nct-00742157"
+  },
+  {
+    "id": "nct01067352-endpoint",
+    "topic": "trials",
+    "statement": "NCT01067352 lists the association between gene expression and catch-up growth among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01067352"
+    ],
+    "limits": "Registered outcome, not a finding. Early termination can limit assessment.",
+    "trial_id": "nct-01067352"
+  },
+  {
+    "id": "nct00511329-endpoint",
+    "topic": "trials",
+    "statement": "NCT00511329 lists height and weight z-scores among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00511329"
+    ],
+    "limits": "Registered outcome, not a finding. Early termination can limit assessment.",
+    "trial_id": "nct-00511329"
+  },
+  {
+    "id": "nct00572156-endpoint",
+    "topic": "trials",
+    "statement": "NCT00572156 lists height velocity among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00572156"
+    ],
+    "limits": "Registered outcome, not a finding. Early termination can limit assessment.",
+    "trial_id": "nct-00572156"
+  },
+  {
+    "id": "nct00625872-endpoint",
+    "topic": "trials",
+    "statement": "NCT00625872 lists change in standardized peak jump power among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00625872"
+    ],
+    "limits": "Registered outcome, not a finding. Early termination can limit assessment.",
+    "trial_id": "nct-00625872"
+  },
+  {
+    "id": "nct00737113-endpoint",
+    "topic": "trials",
+    "statement": "NCT00737113 lists safety of recombinant GH after cord blood transplantation among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00737113"
+    ],
+    "limits": "Registered outcome, not a finding. Early termination can limit assessment.",
+    "trial_id": "nct-00737113"
+  },
+  {
+    "id": "nct00803179-endpoint",
+    "topic": "trials",
+    "statement": "NCT00803179 lists weight change in adults with cystic fibrosis among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00803179"
+    ],
+    "limits": "Registered outcome, not a finding. Early termination can limit assessment.",
+    "trial_id": "nct-00803179"
+  },
+  {
+    "id": "nct01614171-endpoint",
+    "topic": "trials",
+    "statement": "NCT01614171 lists bone quality assessed by peripheral quantitative CT among its planned primary measures.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01614171"
+    ],
+    "limits": "Registered outcome, not a finding. The study was withdrawn before enrollment.",
+    "trial_id": "nct-01614171"
   }
 ]

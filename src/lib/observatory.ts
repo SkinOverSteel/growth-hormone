@@ -18,6 +18,7 @@ export function missingBreakdown(rows:Trial[]){
   return counts;
 }
 export function relatedBrands(text:string){
-  const names=text.toLowerCase().split(/[^a-z0-9]+/);
-  return products.filter(p=>names.includes(p.brand.toLowerCase()));
+  // Match a full formulation before testing the shorter standalone brand.
+  const names=text.toLowerCase().replace(/\bnutropin\s*(aq|depot)\b/g,'nutropin$1').split(/[^a-z0-9]+/);
+  return products.filter(p=>names.includes(compact(p.brand)));
 }

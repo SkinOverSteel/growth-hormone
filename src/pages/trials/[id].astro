@@ -13,11 +13,13 @@ export const getStaticPaths = (() =>
     props: { trial },
   }))) satisfies GetStaticPaths;
 
+import collections from '../../lib/collections.json';
 import registry from '../../lib/registry.json';
 import {relatedBrands} from '../../lib/observatory';
 const { trial } = Astro.props;
 const snapshot=registry.records[trial.id as keyof typeof registry.records];
 const source = getSource(trial.source);
+const group=Object.entries(collections).find(([,ids])=>ids.includes(trial.id))?.[0];
 const linkedClaims = claimsForTrial(trial.id);
 ---
 
@@ -29,7 +31,7 @@ const linkedClaims = claimsForTrial(trial.id);
   searchTitle={trial.title}
   searchType="Trial"
 >
-  <p class="muted"><a href="/trials">Trials</a></p>
+  <p class="muted"><a href="/trials">Trials</a>{group && <> · <a href={`/trials?${new URLSearchParams({collection:group})}`}>{group}</a></>}</p>
   <h1>{trial.title}</h1>
   <p class="mono">{trial.id}</p>
   {['terminated','withdrawn'].includes(trial.status) && <p><a href={`/archive/gh-graveyard#${trial.id}`}>Why this study stopped →</a></p>}

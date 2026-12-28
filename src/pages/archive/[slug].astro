@@ -34,6 +34,7 @@ const next=research ? features.find(x=>x.slug==='hgh-doping-files') : features[(
   {f.parts.some(p=>p.records.some(c=>c.contextOnly)) && <p class="muted">Archive notes provide historical context. They are separate from the tiered claims database.</p>}
   <ol>{cited.map(s=><li id={`source-${s.id}`}><a href={s.url}>{s.title}</a> · {s.publisher} · {s.contextOnly ? <small>Archive document · checked {s.accessed}</small> : <a href={`/sources/${s.id}`}>Record</a>}</li>)}</ol>
   {cards.length>0 ? <p><a href="/axis">Explore the GH–IGF-1 axis →</a></p> : f.products.length>0 ? <><h2>Related products</h2><nav>{f.products.map(id=><a href={`/products/${id}`}>{getProduct(id)!.brand}</a>)}</nav></> : <><h2>Explore the study records</h2><p><a href="/trials?collection=Aging+and+GH+secretion">Aging and GH secretion →</a> These related registry studies include releasing hormones and other interventions. They are not the original Rudman cohort.</p></>}
+  {(sport || research) && <p>Related studies: <a href={sport ? '/trials?collection=Athletic+performance+and+exercise' : '/trials?collection=GH+secretagogues+and+releasing+hormones'}>{sport ? 'Athletic performance and exercise' : 'GH secretagogues and releasing hormones'} →</a> These are separate registry records, not necessarily the studies described above.</p>}
   {next && <p>Read next: <a href={`/archive/${next.slug}`}>{next.title} →</a></p>}
 </BaseLayout>
 <style>

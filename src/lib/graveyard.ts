@@ -2,6 +2,14 @@ import { getClaim, products, trials } from './data';
 
 export const program = { id:'somavaratan', source:'versartis-q2-2018' };
 const notes: Record<string,[string,string,string?]> = {
+  'nct-00742157':["Recruitment", "The short bowel study enrolled five people. The registry attributes its closure to insufficient enrollment."],
+  'nct-01067352':["Recruitment", "The team reported difficulty enrolling children for the study of gene expression and catch-up growth."],
+  'nct-00511329':["Investigator departure", "The principal investigator left the institution. The record does not attribute closure to the children’s response."],
+  'nct-00572156':["Strategy", "The sponsor cited strategic reasons for stopping this combination study. The entry does not say that either medicine failed."],
+  'nct-00625872':["Recruitment", "The sponsor reported insufficient recruitment and explicitly ruled out a safety reason for the stop."],
+  'nct-00737113':["Recruitment", "Low accrual ended the cord blood transplant study. Its planned safety assessment is not itself a safety finding."],
+  'nct-00803179':["Recruitment and follow-up", "The registry cites poor enrollment and loss to follow-up in this cystic fibrosis study."],
+  'nct-01614171':["Funding", "Funding never arrived. The study was withdrawn with no participants, so there was no treatment comparison."],
   'nct-01909479':['Extension only','The main MOD-4023 study finished. The sponsor said it had enough safety data and ended the long-term extension. A termination flag applies to the record as a whole.','nct01909479-extension'],
   'nct-02092077':['Business decision','The TV-1106 sponsor gave a business reason. That tells us why this study stopped, not whether the compound worked.','nct02092077-why-stopped'],
   'nct-00630487':['Recruitment','Nine people enrolled. None were randomized or received somatropin. The detailed description attributes the stop to recruitment, not safety.','nct00630487-recruitment'],

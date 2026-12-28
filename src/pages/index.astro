@@ -7,7 +7,7 @@ import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import { TIERS } from "../types/data";
 import { TIER_DEFINITIONS } from "../lib/tiers";
-import { claims, newestSourceAccessed, products, sources } from "../lib/data";
+import { trials, claims, newestSourceAccessed, products, sources } from "../lib/data";
 import { formatAccessed } from "../lib/format";
 import { datasetLd, medicalWebPageLd } from "../lib/seo";
 
@@ -64,7 +64,7 @@ const description = "An independent, one-person reference on human growth hormon
         <a class="chapter" href="/axis">The GH/IGF-1 axis <span>Interactive diagram</span></a>
         <a class="chapter" href="/molecule">The molecule <span>Fold &amp; sequence</span></a>
         <a class="chapter" href="/assays">Laboratory testing <span>GH &amp; IGF-1 assays</span></a>
-        <a class="chapter" href="/trials">Trials Observatory <span>Study timeline</span></a>
+        <a class="chapter" href="/trials">Trials Observatory <span>{trials.length} studies</span></a>
         <a class="chapter" href="/calculators">Calculators <span>Local arithmetic</span></a>
       </section>
     </div>
