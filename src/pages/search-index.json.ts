@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
   const entries = [
     { type:'History', title:'The GH Graveyard', url:'/archive/gh-graveyard', text:'Somavaratan, VELOCITY, terminated studies and discontinued products.' },
     { type:'History', title:'Historical archive', url:'/archive',text:'US growth hormone history and regulatory documents.' },
-    ...features.map(f=>({type:'History',title:f.title,url:`/archive/${f.slug}`,text:`${f.era} · ${f.deck}`,keywords:f.parts.map(p=>p.heading+' '+p.text).join(' ')})),
+    ...features.map(f=>({type:'History',title:f.title,url:`/archive/${f.slug}`,text:`${f.era} · ${f.deck}`,keywords:f.parts.map(p=>`${p.date} ${p.heading} ${p.text}`).join(' ')})),
     { type:'Registry',title:'Missing Results Index',url:'/trials/results/none',text:'Selected trials without registry results.' },
     { type: "Science", title: "GH/IGF-1 axis", url: "/axis", text: "Interactive diagram of pituitary signals, liver and feedback in adults." },
     { type: "Reference", title: "Research notes and updates", url: "/updates", text: "Publication history and source checks." },

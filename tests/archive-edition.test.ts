@@ -2,7 +2,7 @@ import {it, expect} from 'vitest';
 import {archiveSource,features} from '../src/lib/archive';
 import {getProduct} from '../src/lib/data';
 import {readFileSync} from 'node:fs';
-const paths=['billion-dollar-height-industry','hgh-black-market','recombinant-revolution'];
+const paths=['hgh-doping-files','secretagogue-boom','billion-dollar-height-industry','hgh-black-market','recombinant-revolution'];
 it.each(paths)('resolves primary records, products and routes for %s',slug=>{
  const story=features.find(x=>x.slug===slug)!;
  expect(story).toBeDefined();

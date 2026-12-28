@@ -1,6 +1,13 @@
 {
   "documents": [
     {
+      "id": "baumann-detection-2012",
+      "title": "Growth hormone doping in sports: a critical review of use and detection strategies",
+      "publisher": "Endocrine Reviews",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22368183",
+      "accessed": "2026-12-27"
+    },
+    {
       "id": "lee-iss-2006",
       "title": "Lee et al. Estimated cost-effectiveness of growth hormone therapy for idiopathic short stature (2006)",
       "publisher": "Archives of Pediatrics & Adolescent Medicine",
@@ -44,6 +51,14 @@
     }
   ],
   "notes": [
+    {
+      "id": "gh-test-methods",
+      "statement": "Baumann’s 2012 review distinguishes testing the mixture of GH forms from measuring downstream markers of GH activity.",
+      "sources": [
+        "baumann-detection-2012"
+      ],
+      "limits": "Historical review of detection approaches, not an adjudication of any athlete’s case."
+    },
     {
       "id": "iss-incremental-cost",
       "statement": "A 2006 decision model estimated $99,959 in additional costs per child for an average additional 1.9 inches of adult height compared with no treatment.",

@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { features } from '../../lib/archive';
 ---
-<BaseLayout title="Growth hormone historical archive" description="Documented histories of US growth hormone, from the pituitary hormone program to withdrawn and renamed products." indexSearch searchType="History">
-  <p class="mono muted">US HISTORY / DOCUMENTS</p>
+<BaseLayout title="Growth hormone historical archive" description="Growth hormone history through Olympic sanctions, clinical trials, regulatory decisions and the records of the pituitary hormone program." indexSearch searchType="History">
+  <p class="mono muted">HISTORY / DOCUMENTS</p>
   <h1>Historical archive</h1>
   <p>Follow one story across several records. I’ve paired each chapter with the documents behind it so you can check the dates, names and limits of the evidence.</p>
-  {features.slice(3).map((f,i)=><article>
-    <span class="mono">File {String(i+4).padStart(2,'0')} · {f.era}</span>
+  {features.slice(3).reverse().map((f,i)=><article>
+    <span class="mono">File {String(features.length-i).padStart(2,'0')} · {f.era}</span>
     <h2><a href={`/archive/${f.slug}`}>{f.title} →</a></h2>
     <p>{f.deck}</p>
   </article>)}
