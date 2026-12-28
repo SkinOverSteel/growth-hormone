@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {files,labels,auditDate} from '../../lib/disclosures';
+const groups=Object.entries(labels).map(([key,title])=>({key,title,count:files.filter(f=>f.kind===key).length}));
+const ordered=groups.flatMap(g=>files.filter(f=>f.kind===g.key));
+---
+<BaseLayout title="The Unpublished Files" description="Where did the evidence go? Trace 54 growth hormone studies without posted ClinicalTrials.gov results to journal articles, EU reports, sponsor disclosures and unresolved leads." indexSearch searchType="History" printPage>
+  <a href="/archive">Historical archive</a> · <span class="mono muted">Reviewed {auditDate}</span>
+  <h1>The Unpublished Files</h1>
+  <p class="lead">I looked for 54 studies with no results posted on ClinicalTrials.gov. I found 12 named in journal articles and five more in other public documents. Two never enrolled a single person.</p>
+  <p>Start with the <a href="#nct-02092077">children’s TV-1106 trial</a>. In the US registry, the results field is empty. In Europe, the sponsor explains why the team could draw no efficacy conclusion. Both records describe the same experiment.</p>
+  <p><a href="#audit">Browse the 54 files ↓</a> · <a href="/trials/results/none">Missing Results Index</a></p>
+  <h2>How a paper disappears from a search</h2>
+  <p>Searching PubMed for <a href="#nct-05391620">NCT05391620</a> returned nothing on the review date. Europe PMC found the registration in the methods section of a cardiac rehabilitation paper. The authors compared two exercise routines. GH was one of the measurements. A search limited to GH treatment would have asked the wrong question.</p>
+  <p>The opposite happened with <a href="#nct-00074529">a memory trial</a>. The registry links a paper, but its authors analyzed the placebo group. That paper cannot tell us whether the experimental drug slowed Alzheimer’s disease.</p>
+  <p>Even a perfect identifier match can leave a question open. The <a href="#nct-01225666">MOD-4023 article</a> reports 54 randomized adults. The registration lists 52 enrolled. I kept both counts. And I counted trials rather than papers: one somapacitan article identifies separate <a href="#nct-03186495">kidney</a> and <a href="#nct-03212131">liver</a> studies.</p>
+  <details class="method"><summary>How I matched the records</summary>
+    <p>I took every record without posted results from a curated set of 100 studies. I checked ClinicalTrials.gov result and derived references, then searched each registration number in PubMed and Europe PMC. I followed selected leads by title, investigator, protocol, compound and sponsor, including EU results, conference material, regulatory reviews and SEC filings. I did not search every sponsor archive or contact investigators.</p>
+    <p>Each trial appears once. The first group requires the article to identify the trial and analyze its data, including pooled or secondary analyses. Other public disclosures identify the trial by registration or protocol code. A registry-linked paper is a lead supplied by the registry, not an independently confirmed ID match in this review. A possible match has overlapping details but lacks a verified identifier. Unresolved means I found no convincing match. Zero-enrollment withdrawals are separate.</p>
+    <p>A search hit can be a review or a passing mention. Search totals below are snapshots, not counts of results papers. Live searches can change. This is not a systematic review, a reporting-rate estimate, or an assessment of compliance. No category establishes that all planned outcomes were reported or that someone withheld data.</p>
+  </details>
+  <section id="audit">
+    <h2>Study files</h2>
+    <form hidden id="file-tools" role="search" aria-label="Filter study files">
+      <div class="choices">{groups.map(g=><button type="button" data-group={g.key} aria-pressed="false"><strong>{g.count}</strong>{g.title}</button>)}</div>
+      <div class="tools"><label>Search the files<input type="search" placeholder="Study, NCT, sponsor or PMID" /></label><button type="reset">Show all</button></div>
+      <output aria-live="polite"></output>
+    </form>
+    {ordered.map(f=><article id={f.id} data-kind={f.kind}>
+      <div class="stamp">{f.label} · {f.nct}</div>
+      <h3><a href={`/trials/${f.id}`}>{f.trial.title}</a></h3>
+      <p class="meta">{f.trial.sponsor} · {f.protocol} · {f.trial.status} · {f.trial.enrollment} enrolled</p>
+      <p>{f.note}</p>
+      <div class="links"><a href={`https://clinicaltrials.gov/study/${f.nct}`}>Registry ↗</a>{f.links.map(link=><a href={link.url}>{link.label} ↗</a>)}</div>
+      <details><summary>Repeat the identifier search</summary>
+        <p><a href={`https://pubmed.ncbi.nlm.nih.gov/?term=${f.nct}`}>PubMed</a>: {f.pubmed.length} hits · <a href={`https://europepmc.org/search?query=${f.nct}`}>Europe PMC</a>: {f.europeHits} hits at review.</p>
+        {f.pubmed.length>0 && <div class="links">{f.pubmed.map(p=><a href={`https://pubmed.ncbi.nlm.nih.gov/${p}/`}>PMID {p}</a>)}</div>}
+      </details>
+      <a class="back" href="#audit">Back to filters ↑</a>
+    </article>)}
+  </section>
+</BaseLayout>
+<script>
+  const form=document.querySelector<HTMLFormElement>('#file-tools')!;
+  const box=form.querySelector('input')!;
+  const buttons=form.querySelectorAll<HTMLButtonElement>('[data-group]');
+  const norm=(v:string)=>v.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const rows=Array.from(document.querySelectorAll<HTMLElement>('article[data-kind]'),el=>({el,text:norm(el.textContent||'')}));
+  let kind='';
+  function filter(){
+    const q=norm(box.value);let count=0;
+    for(const {el,text} of rows){
+      el.hidden=!!(kind && kind!==el.dataset.kind)||!text.includes(q);
+      if(!el.hidden)count++;
+    }
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===kind)));
+    form.querySelector('output')!.textContent=count?`Showing ${count} of ${rows.length} files`:'No matches. Choose Show all or try a different search.';
+  }
+  buttons.forEach(b=>b.onclick=()=>{kind=kind===b.dataset.group?'':b.dataset.group!;filter()});
+  box.oninput=filter;form.onreset=()=>{kind='';setTimeout(filter)};
+  function reveal(){
+    const target=document.getElementById(location.hash.slice(1));
+    if(target?.matches('article[data-kind]') && target.hidden){kind='';box.value='';filter();target.scrollIntoView()}
+  }
+  window.addEventListener('hashchange',reveal);
+  form.hidden=false;filter();reveal();
+</script>
+<style>
+.lead{font:1.35rem/1.5 var(--font-display)}p{line-height:1.7;margin:.8rem 0}h2{margin:2rem 0 .8rem}summary,button{cursor:pointer}summary,.stamp{color:var(--teal)}.method{border-block:1px solid var(--border);padding:1rem 0;margin:1.5rem 0}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.choices strong{display:block;font:2rem var(--font-display);color:var(--accent)}button,input{font:inherit;border:1px solid var(--border);padding:.7rem;background:var(--surface);color:var(--fg);min-height:44px}button{text-align:left;font-size:.95rem}button:hover,button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 -3px var(--teal)}.tools,.links{display:flex;gap:.6rem 1rem;flex-wrap:wrap;align-items:end}.tools{margin:1rem 0}label{flex:1;min-width:12rem}input{display:block;width:100%;min-width:0;margin-top:.4rem}article{padding:1.7rem 0;border-top:1px solid var(--border);overflow-wrap:anywhere;margin-top:1rem}article:target{border-top:3px solid var(--accent)}article,section{scroll-margin-top:1rem}.stamp,.meta,output,.links,.back,article summary{font-size:.9rem}.meta,output,.back{color:var(--muted)}.stamp{font-family:var(--font-mono)}h3{margin:.5rem 0;font:1.4rem/1.3 var(--font-display)}h3 a{color:var(--fg)}article details{margin:1rem 0}article[hidden]{display:none}@media(max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{#file-tools,.back{display:none}article[hidden]{display:block}}
+</style>
