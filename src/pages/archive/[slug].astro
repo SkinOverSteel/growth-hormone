@@ -5,11 +5,25 @@ import {getProduct} from '../../lib/data';
 export const getStaticPaths = () => features.map(feature => ({ params: { slug: feature.slug }, props: { feature } }));
 const {feature:f}=Astro.props;
 const cited=[...new Set(f.parts.flatMap(p=>p.records.flatMap(c=>c.sources)))].map(archiveSource);
-const next=features[(features.findIndex(x=>x.slug===f.slug)+1)%features.length];
+const sport=f.slug==='hgh-doping-files';
+const research=f.slug==='secretagogue-boom';
+const cards=sport ? [
+  ['Bigger?', 'Lean mass ↑', 'Extracellular water', 'wingate-water'],
+  ['Faster?', '+3.9%', 'Cycle work, not speed', 'wingate-work'],
+  ['Stronger?', 'Dead lift', 'No significant gain', 'wingate-strength']
+] : research ? [
+  ['Paper · assigned','123','62 on MK-0677, 61 on placebo','fracture-performance'],
+  ['Registry · enrolled','83','NCT00128115 · actual','fracture-enrollment']
+] : [];
+const next=research ? features.find(x=>x.slug==='hgh-doping-files') : features[(features.findIndex(x=>x.slug===f.slug)+1)%features.length];
 ---
 <BaseLayout title={f.title} description={f.deck} indexSearch searchType="History" printPage>
   <a href="/archive">Historical archive</a> · <span class="mono muted">{f.era}</span>
   <h1>{f.title}</h1><p class="intro">{f.deck}</p>
+  {cards.length>0 && <aside aria-label="Compare evidence">
+    <strong>{sport?'Bigger, faster, stronger?':'Why the counts differ remains unresolved'}</strong>
+    <div class="score">{cards.map(([label,value,note,id])=><a href={`/claims/${id}`}><span class="mono">{label}</span><b>{value}</b>{note} ↗</a>)}</div>
+  </aside>}
   <nav aria-label="Jump to a historical record">{f.parts.map((part,i)=><a href={`#event-${i}`}>{part.date}</a>)}</nav>
   {f.parts.map((part,i)=><section id={`event-${i}`}>
     <div class="mono">{part.date}</div><h2>{part.heading}</h2>
@@ -19,9 +33,17 @@ const next=features[(features.findIndex(x=>x.slug===f.slug)+1)%features.length];
   <h2>Source documents</h2>
   {f.parts.some(p=>p.records.some(c=>c.contextOnly)) && <p class="muted">Archive notes provide historical context. They are separate from the tiered claims database.</p>}
   <ol>{cited.map(s=><li id={`source-${s.id}`}><a href={s.url}>{s.title}</a> · {s.publisher} · {s.contextOnly ? <small>Archive document · checked {s.accessed}</small> : <a href={`/sources/${s.id}`}>Record</a>}</li>)}</ol>
-  {f.products.length>0 ? <><h2>Related products</h2><nav>{f.products.map(id=><a href={`/products/${id}`}>{getProduct(id)!.brand}</a>)}</nav></> : <><h2>Explore the study records</h2><p><a href="/trials?collection=Aging+and+GH+secretion">Aging and GH secretion →</a> These related registry studies include releasing hormones and other interventions. They are not the original Rudman cohort.</p></>}
+  {cards.length>0 ? <p><a href="/axis">Explore the GH–IGF-1 axis →</a></p> : f.products.length>0 ? <><h2>Related products</h2><nav>{f.products.map(id=><a href={`/products/${id}`}>{getProduct(id)!.brand}</a>)}</nav></> : <><h2>Explore the study records</h2><p><a href="/trials?collection=Aging+and+GH+secretion">Aging and GH secretion →</a> These related registry studies include releasing hormones and other interventions. They are not the original Rudman cohort.</p></>}
   {next && <p>Read next: <a href={`/archive/${next.slug}`}>{next.title} →</a></p>}
 </BaseLayout>
 <style>
+aside{margin:1.6rem 0 0;border-top:2px solid var(--teal);padding-top:1rem}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1px;background:var(--border);margin-top:.7rem}
+.score a{padding:1rem;background:color-mix(in srgb,var(--bg) 94%,var(--teal));text-decoration:none;font-size:.95rem;color:var(--fg)}
+.score a:hover,.score a:focus-visible{box-shadow:inset 0 0 0 2px var(--teal)}
+.score span{font-size:.78rem;color:var(--teal);text-transform:uppercase}
+.score b{display:block;font-size:1.65rem;margin:.25rem 0;color:var(--accent)}
+@media(max-width:520px){.score a{padding:.75rem}.score b{display:inline;margin-left:.75rem;font-size:1.25rem}.score b:after{content:'';display:block}}
+
 .intro{font-size:1.2rem;color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:.8rem 1.25rem;padding-block:1.5rem}section{border-left:1px solid var(--border);position:relative;padding:0 0 2.3rem 1.4rem;margin-left:.4rem;scroll-margin:1rem}section:before{content:'';position:absolute;left:-.32rem;top:.35rem;width:.6rem;height:.6rem;background:var(--teal);border-radius:50%}section div,summary{color:var(--teal);font-size:.9rem}section p{line-height:1.8;font-size:1.08rem}h2{margin:.65rem 0}summary{margin-top:.75rem;cursor:pointer}li{margin-bottom:.8rem;overflow-wrap:anywhere}small{color:var(--muted)}li:target{outline:1px solid var(--teal)}
 </style>

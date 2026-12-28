@@ -1,7 +1,7 @@
 """Run with python tests/archive_browser.py https://growth-hormone.com"""
 import sys
 from playwright.sync_api import sync_playwright
-stories = [('Cuttler','billion-dollar-height-industry'),('Segredo','hgh-black-market'),('Kabi','recombinant-revolution')]
+stories = [('Pettigrew','hgh-doping-files'),('ibutamoren','secretagogue-boom'),('Cuttler','billion-dollar-height-industry'),('Segredo','hgh-black-market'),('Kabi','recombinant-revolution')]
 base=sys.argv[1]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome')
@@ -18,6 +18,17 @@ with sync_playwright() as pw:
             page.locator(f'#hero-search-results a[href="{path}"]').click()
             page.wait_for_url(base+path)
             assert page.locator('main h1').count()==1
+            if term in ('Pettigrew','ibutamoren'):
+                cards=page.locator('main .score a')
+                assert cards.count()==(3 if term=='Pettigrew' else 2)
+                for card in cards.all():
+                    target=card.get_attribute('href')
+                    card.click()
+                    page.wait_for_url(base+target)
+                    assert page.locator('main h1').count()==1
+                    page.go_back()
+                    page.wait_for_url(base+path)
+                assert 'Rudman' not in page.locator('main').inner_text()
             assert page.locator('main details').count()>=5
             for s in page.locator('main summary').all(): s.click()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

@@ -12,7 +12,7 @@ interface Group {
 }
 
 function normalize(value: string) {
-  return value.toLowerCase().replace(/\b(igf|nct)[\s-]+(?=\d)/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
+  return value.toLowerCase().replace(/\b(igf|nct|mk|cjc)[\s-]+(?=\d)/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 // Keep searchable claim limits and raw record identifiers out of the preview.

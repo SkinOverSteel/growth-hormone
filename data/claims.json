@@ -1758,5 +1758,185 @@
       "hrf-genentech-1990"
     ],
     "limits": "Disposition in this appeal, not the final outcome of every patent dispute."
+  },
+  {
+    "id": "pettigrew-admission",
+    "statement": "USADA reported that Antonio Pettigrew acknowledged using both EPO and human growth hormone from about January 1997 through 2003.",
+    "sources": [
+      "usada-pettigrew-2008"
+    ],
+    "limits": "An admission involving two substances, not a positive GH test at the Sydney Games.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "pettigrew-medal",
+    "statement": "Pettigrew voluntarily surrendered his Sydney Olympic 4 × 400 m gold medal, according to USADA.",
+    "sources": [
+      "usada-pettigrew-2008"
+    ],
+    "limits": "Individual surrender; the release also documents two years of ineligibility starting June 3, 2008.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "wada-athens-london",
+    "statement": "WADA described a second GH test introduced before London 2012 to complement the test used since Athens 2004.",
+    "sources": [
+      "wada-gh-2012"
+    ],
+    "limits": "WADA’s September 2012 statement, not a specification for current testing.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "wada-paralympics",
+    "statement": "WADA reported sanctions involving two Paralympic athletes under the newer GH test in September 2012.",
+    "sources": [
+      "wada-gh-2012"
+    ],
+    "limits": "The statement gives no prevalence estimate.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "wingate-work",
+    "statement": "Meinhardt and colleagues reported a 0.71 kJ increase in sprint work with GH versus placebo (95% CI 0.10 to 1.32 kJ).",
+    "sources": [
+      "meinhardt-sport-2010"
+    ],
+    "limits": "Combined analysis of men and women in a 96-person recreational athlete trial; the difference was absent six weeks after stopping.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "wingate-strength",
+    "statement": "The recreational athlete trial found no significant GH improvement in dead lift, jump height or its endurance measure.",
+    "sources": [
+      "meinhardt-sport-2010"
+    ],
+    "limits": "The study assessed sprint work separately; lack of statistical significance does not establish equivalence.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "wingate-water",
+    "statement": "The investigators attributed the lean mass increase with GH to greater extracellular water.",
+    "sources": [
+      "meinhardt-sport-2010"
+    ],
+    "limits": "Body composition in this trial, not a measurement of new contractile tissue.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "wada-releasing-factors",
+    "statement": "WADA lists CJC-1295, sermorelin and ibutamoren under GH releasing factors in section S2.2.4.",
+    "sources": [
+      "wada-list-s2"
+    ],
+    "limits": "Sport rules as accessed; not a determination of medical approval or efficacy.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "cjc-biomarkers",
+    "statement": "Two short placebo-controlled trials of CJC-1295 in healthy adults documented increases in GH and IGF-I concentrations.",
+    "sources": [
+      "teichman-cjc-2006"
+    ],
+    "limits": "Adults aged 21–61; endocrine measurements do not establish strength or recovery benefits.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "nass-mass",
+    "statement": "At one year, mean fat-free mass rose 1.1 kg with MK-677 and fell 0.5 kg with placebo.",
+    "sources": [
+      "nass-mk677-2008"
+    ],
+    "limits": "Trial of 65 healthy adults aged 60–81; fat-free mass includes water.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "nass-function",
+    "statement": "The MK-677 investigators did not observe an accompanying improvement in strength or function.",
+    "sources": [
+      "nass-mk677-2008"
+    ],
+    "limits": "The study lacked sufficient statistical power to evaluate functional endpoints definitively.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "fracture-performance",
+    "statement": "The hip-fracture paper reported improved gait speed with MK-0677 but no improvement on most functional measures.",
+    "sources": [
+      "adunsky-fracture-2011"
+    ],
+    "limits": "Older hip-fracture patients; the paper reports 123 participants and cites NCT00128115.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "fracture-signal",
+    "statement": "Adunsky and colleagues attributed early termination to a congestive heart failure signal in a small number of patients.",
+    "sources": [
+      "adunsky-fracture-2011"
+    ],
+    "limits": "A safety signal in the hip-fracture study, not a causal estimate for other populations.",
+    "topic": "trials",
+    "tier": "clinical"
+  },
+  {
+    "id": "fracture-enrollment",
+    "statement": "ClinicalTrials.gov records actual enrollment of 83 in NCT00128115.",
+    "sources": [
+      "registry-0677-032"
+    ],
+    "limits": "Terminated study 0677-032. The registry entry does not explain why the paper citing this ID reports 123.",
+    "topic": "trials",
+    "tier": "reference"
+  },
+  {
+    "id": "geref-withdrawal",
+    "statement": "In 2013 FDA determined that the specified Geref sermorelin acetate injections had not been withdrawn from sale for safety or effectiveness reasons.",
+    "sources": [
+      "geref-determination-2013"
+    ],
+    "limits": "US determination for the presentations named in the notice only.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "cjc-fda-safety",
+    "statement": "FDA identifies serious events associated with CJC-1295, including increased heart rate and a systemic vasodilatory reaction.",
+    "sources": [
+      "fda-cjc-compounding"
+    ],
+    "limits": "Compounding safety assessment; limited clinical data and no incidence estimate.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "ikids-undisclosed",
+    "statement": "FDA laboratory testing found undeclared ibutamoren in Agebox iKids Growth Day Formula.",
+    "sources": [
+      "fda-ikids-2025"
+    ],
+    "limits": "September 2025 warning for this named product, not a survey of products marketed for growth.",
+    "topic": "regulation",
+    "tier": "reference"
+  },
+  {
+    "id": "ibutamoren-status",
+    "statement": "FDA described ibutamoren (MK-677) as an unapproved active ingredient in its 2025 consumer warning.",
+    "sources": [
+      "fda-ikids-2025"
+    ],
+    "limits": "US regulatory status in the dated warning; not a statement about every secretagogue.",
+    "topic": "regulation",
+    "tier": "reference"
   }
 ]

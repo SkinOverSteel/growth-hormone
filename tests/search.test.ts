@@ -3,6 +3,13 @@ import { GET } from "../src/pages/search-index.json";
 
 const entries = await (await GET({} as Parameters<typeof GET>[0])).json();
 
+it('finds the investigation from compact and hyphenated MK codes', async () => {
+  const { search } = await import('../src/lib/search');
+  for (const term of ['MK677','MK-0677','CJC1295']) {
+    expect(search(entries,term).flatMap(g=>g.items.map(i=>i.url))).toContain('/archive/secretagogue-boom');
+  }
+});
+
 it("groups compact matches across punctuation variants and ranks trial IDs first", async () => {
   const { search } = await import("../src/lib/search");
   expect(search(entries, "NCT02092077")[0].items[0].url).toBe("/trials/nct-02092077");

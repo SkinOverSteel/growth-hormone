@@ -6,6 +6,9 @@ This site renders the data layer in the growth-hormone repository. It does not s
 
 ## Main pages
 
+- [The HGH Doping Files](https://growth-hormone.com/archive/hgh-doping-files)
+- [The Secretagogue Boom](https://growth-hormone.com/archive/secretagogue-boom)
+
 - [The Billion-Dollar Height Industry](https://growth-hormone.com/archive/billion-dollar-height-industry)
 - [The HGH Black Market Files](https://growth-hormone.com/archive/hgh-black-market)
 - [The Recombinant Revolution](https://growth-hormone.com/archive/recombinant-revolution)
