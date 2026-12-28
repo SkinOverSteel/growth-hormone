@@ -29,8 +29,8 @@ const dates = [...new Set(sources.map(s=>s.accessed))].sort().reverse();
     const group=sources.filter(s=>s.accessed===date);
     return <details><summary><time datetime={date}>{date}</time> · {group.length} {group.length===1?'source':'sources'}</summary><ul>{group.map(s=><li><a href={`/sources/${s.id}`}>{s.title}</a> · {s.publisher}</li>)}</ul></details>
   })}
-  <h2 id="publisher">Independent publisher</h2>
-  <p>I maintain this reference as a solo project. My aim is to make it possible to check a statement against its source without having to take my word for it. I separate study findings, registry entries and regulatory decisions, and keep limitations beside the claims they qualify.</p>
+  <h2 id="about">About this reference</h2>
+  <p>This independent reference is built so that any statement can be checked against its source. Study findings, registry entries and regulatory decisions are kept separate, and limitations sit beside the claims they qualify.</p>
   <p>This is an educational publication, not a clinical service or a product catalogue for sale. Read the <a href="/methodology">editorial method</a> and <a href="/privacy">privacy policy</a>.</p>
 </BaseLayout>
 <style>

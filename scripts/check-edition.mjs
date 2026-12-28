@@ -6,7 +6,7 @@ for (const page of ['axis', 'updates']) {
   assert.ok(html('').includes(`href="/${page}"`));
   assert.ok(readFileSync('dist/sitemap.xml','utf8').includes(`/${page}</loc>`));
 }
-assert.match(html(''), /one-person reference/i);
+assert.match(html(''), /independent reference/i);
 assert.match(html(''), /href="\/products#compare"/);
 assert.match(html('claims/'), /data-copy-claim/);
 assert.match(html('updates/'), /ghd-replacement-qol/);
