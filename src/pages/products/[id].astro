@@ -35,6 +35,7 @@ const cited = uniqueSources([product.label_source, ...related.flatMap((claim) =>
 >
   <p class="muted"><a href="/products">Products</a></p>
   <h1>{product.brand}</h1>
+  {product.status!=='listed' && <p><a href={`/archive/gh-graveyard#${product.id}`}>The GH Graveyard · Historical status and source</a></p>}
   <dl>
     <dt>Nonproprietary name</dt>
     <dd class="mono">{product.nonproprietary_name}</dd>

@@ -1575,5 +1575,68 @@
       "liu-aging-2007"
     ],
     "limits": "Healthy older adults; not a review of replacement for diagnosed GH deficiency."
+  },
+  {
+    "id": "velocity-endpoint",
+    "topic": "trials",
+    "statement": "VELOCITY compared somavaratan with daily recombinant GH in children. Its primary endpoint was height velocity at 12 months.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02339090"
+    ],
+    "limits": "Pediatric study NCT02339090; not the adult somavaratan study."
+  },
+  {
+    "id": "velocity-miss",
+    "topic": "trials",
+    "statement": "Versartis reported in September 2017 that the pediatric phase 3 VELOCITY trial missed its primary noninferiority endpoint.",
+    "tier": "reference",
+    "sources": [
+      "versartis-q2-2018"
+    ],
+    "limits": "Sponsor report; failure to establish noninferiority does not establish absence of an effect."
+  },
+  {
+    "id": "somavaratan-development",
+    "topic": "trials",
+    "statement": "In its 2018 quarterly filing, Versartis said its somavaratan trials had ended and it did not intend to develop the drug further.",
+    "tier": "reference",
+    "sources": [
+      "versartis-q2-2018"
+    ],
+    "limits": "The company’s position at the time of the filing, not a regulatory finding."
+  },
+  {
+    "id": "nct00555009-recruitment",
+    "topic": "trials",
+    "statement": "The sponsor attributed termination to difficulty recruiting eligible participants and explicitly ruled out safety concerns as the reason.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00555009"
+    ],
+    "limits": "NCT00555009 detailed description, not a general safety assessment.",
+    "trial_id": "nct-00555009"
+  },
+  {
+    "id": "nct00630487-recruitment",
+    "topic": "trials",
+    "statement": "Nine people enrolled, but none were randomized or treated with somatropin before recruitment problems ended the study.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00630487"
+    ],
+    "limits": "NCT00630487 detailed description.",
+    "trial_id": "nct-00630487"
+  },
+  {
+    "id": "nct01909479-extension",
+    "topic": "trials",
+    "statement": "The sponsor says the main study finished and the long-term open-label extension stopped because sufficient safety data had been collected.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01909479"
+    ],
+    "limits": "NCT01909479; this describes the sponsor’s reason, not a safety conclusion.",
+    "trial_id": "nct-01909479"
   }
 ]
