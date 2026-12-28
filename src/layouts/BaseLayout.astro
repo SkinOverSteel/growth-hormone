@@ -3,8 +3,6 @@ import Analytics from "@vercel/analytics/astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import TierBadge from "../components/TierBadge.astro";
-import { newestSourceAccessed } from "../lib/data";
-import { formatAccessed } from "../lib/format";
 import { NAV_GROUPS, PRIMARY_LINKS, UTILITY_LINKS, isCurrentPath } from "../lib/nav";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, canonicalUrl, jsonLdGraph } from "../lib/seo";
 import { TIERS } from "../types/data";
@@ -36,7 +34,6 @@ const {
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = canonicalUrl(canonicalPath ?? path, canonicalSearch);
 const pageTitle = `${title} · growth-hormone`;
-const lastReview = newestSourceAccessed();
 const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
 ---
 
@@ -112,11 +109,7 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
-            <p class="footer-position">An independent, one-person reference on human growth hormone. <a href="/updates#publisher">About the publisher</a></p>
-            <p class="footer-review muted">
-              Last data review:{" "}
-              <time class="figure" datetime={lastReview}>{formatAccessed(lastReview)}</time>
-            </p>
+            <p class="footer-position">An independent reference on human growth hormone. <a href="/updates#about">About this reference</a></p>
           </div>
           {
             NAV_GROUPS.map((group) => (
