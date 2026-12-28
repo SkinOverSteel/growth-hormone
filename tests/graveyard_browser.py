@@ -14,15 +14,20 @@ with sync_playwright() as pw:
         page.locator('#hero-search-results a[href="/archive/gh-graveyard"]').click()
         page.locator('#find-file').wait_for()
         items=page.locator('[data-file]:visible')
-        assert items.count()==21
+        assert items.count()==29
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        for tag,count in [('program',1),('product',10),('trial',10)]:
+        for tag,count in [('program',1),('product',10),('trial',18)]:
             page.locator(f'[data-filter="{tag}"]').click()
             assert items.count()==count
         box=page.locator('#find-file')
-        for query,n in [('recruitment',4),('NCT01909479',1),('junkxyz',0)]:
+        for query,n in [('recruitment',9),('NCT01909479',1),('junkxyz',0)]:
             box.fill(query)
             assert items.count()==n,(query,items.count())
+        box.fill('NCT01614171')
+        items.first.get_by_text('Study file').click()
+        page.locator('a[href="/archive/gh-graveyard#nct-01614171"]').click()
+        page.locator('#nct-01614171:target').wait_for()
+        page.locator('[data-filter="trial"]').click()
         box.fill('MOD-4023')
         items.first.get_by_text('Study file').click()
         page.locator('a[href="/archive/gh-graveyard#nct-01909479"]').click()

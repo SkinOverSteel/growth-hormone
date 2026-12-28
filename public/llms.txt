@@ -18,7 +18,12 @@ This site renders the data layer in the growth-hormone repository. It does not s
 - [The Great HGH Anti-Aging Experiment](https://growth-hormone.com/archive/hgh-anti-aging): Rudman, functional outcomes, advertising and the 2007 systematic review.
 
 - [Historical Archive](https://growth-hormone.com/archive): US product and public program histories.
-- [Trials Observatory](https://growth-hormone.com/trials): Study timeline, sponsor and enrollment filters.
+- [Trials Observatory](https://growth-hormone.com/trials): 100 selected study records with registry results, enrollment and planned outcomes.
+- [GH secretagogues and releasing hormones](https://growth-hormone.com/trials?collection=GH+secretagogues+and+releasing+hormones)
+- [Athletic performance and exercise](https://growth-hormone.com/trials?collection=Athletic+performance+and+exercise)
+- [Pediatric growth](https://growth-hormone.com/trials?collection=Pediatric+growth)
+- [Metabolic outcomes](https://growth-hormone.com/trials?collection=Metabolic+outcomes)
+- [Stopped development studies](https://growth-hormone.com/trials?collection=Stopped+development+studies)
 - [Missing Results Index](https://growth-hormone.com/trials/results/none): No registry posting does not mean unpublished.
 
 - [GH/IGF-1 axis](https://growth-hormone.com/axis): Interactive diagram with sources.

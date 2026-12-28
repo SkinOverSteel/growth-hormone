@@ -395,6 +395,444 @@
     "nct-02526420": {
       "updated": "2022-07-26",
       "papers": []
+    },
+    "nct-00074529": {
+      "updated": "2015-07-24",
+      "papers": [
+        {
+          "pmid": "19949163",
+          "citation": "Sevigny JJ, Peng Y, Liu L, Lines CR. Item analysis of ADAS-Cog: effect of baseline cognitive impairment in a clinical AD trial. Am J Alzheimers Dis Other Demen. 2010 Mar;25(2):119-24. doi: 10.1177/1533317509350298."
+        }
+      ]
+    },
+    "nct-00116129": {
+      "updated": "2012-08-06",
+      "papers": []
+    },
+    "nct-00395291": {
+      "updated": "2017-02-20",
+      "papers": []
+    },
+    "nct-00608023": {
+      "updated": "2022-09-30",
+      "papers": [
+        {
+          "pmid": "28832410",
+          "citation": "Fourman LT, Czerwonka N, Feldpausch MN, Weiss J, Mamputu JC, Falutz J, Morin J, Marsolais C, Stanley TL, Grinspoon SK. Visceral fat reduction with tesamorelin is associated with improved liver enzymes in HIV. AIDS. 2017 Oct 23;31(16):2253-2259. doi: 10.1097/QAD.0000000000001614."
+        },
+        {
+          "pmid": "22495074",
+          "citation": "Stanley TL, Falutz J, Marsolais C, Morin J, Soulban G, Mamputu JC, Assaad H, Turner R, Grinspoon SK. Reduction in visceral adiposity is associated with an improved metabolic profile in HIV-infected patients receiving tesamorelin. Clin Infect Dis. 2012 Jun;54(11):1642-51. doi: 10.1093/cid/cis251. Epub 2012 Apr 10."
+        },
+        {
+          "pmid": "20554713",
+          "citation": "Falutz J, Mamputu JC, Potvin D, Moyle G, Soulban G, Loughrey H, Marsolais C, Turner R, Grinspoon S. Effects of tesamorelin (TH9507), a growth hormone-releasing factor analog, in human immunodeficiency virus-infected patients with excess abdominal fat: a pooled analysis of two multicenter, double-blind placebo-controlled phase 3 trials with safety extension data. J Clin Endocrinol Metab. 2010 Sep;95(9):4291-304. doi: 10.1210/jc.2010-0490. Epub 2010 Jun 16."
+        },
+        {
+          "pmid": "20101189",
+          "citation": "Falutz J, Potvin D, Mamputu JC, Assaad H, Zoltowska M, Michaud SE, Berger D, Somero M, Moyle G, Brown S, Martorell C, Turner R, Grinspoon S. Effects of tesamorelin, a growth hormone-releasing factor, in HIV-infected patients with abdominal fat accumulation: a randomized placebo-controlled trial with a safety extension. J Acquir Immune Defic Syndr. 2010 Mar;53(3):311-22. doi: 10.1097/QAI.0b013e3181cbdaff."
+        }
+      ]
+    },
+    "nct-00622193": {
+      "updated": "2017-04-14",
+      "papers": []
+    },
+    "nct-02012556": {
+      "updated": "2013-12-16",
+      "papers": []
+    },
+    "nct-00850564": {
+      "updated": "2011-04-19",
+      "papers": [
+        {
+          "pmid": "20943777",
+          "citation": "Stanley TL, Chen CY, Branch KL, Makimura H, Grinspoon SK. Effects of a growth hormone-releasing hormone analog on endogenous GH pulsatility and insulin sensitivity in healthy men. J Clin Endocrinol Metab. 2011 Jan;96(1):150-8. doi: 10.1210/jc.2010-1587. Epub 2010 Oct 13."
+        },
+        {
+          "pmid": "21531600",
+          "citation": "Makimura H, Stanley TL, Chen CY, Branch KL, Grinspoon SK. Relationship of adiponectin to endogenous GH pulse secretion parameters in response to stimulation with a growth hormone releasing factor. Growth Horm IGF Res. 2011 Jun;21(3):155-9. doi: 10.1016/j.ghir.2011.03.009. Epub 2011 Apr 30."
+        }
+      ]
+    },
+    "nct-01263717": {
+      "updated": "2017-10-30",
+      "papers": [
+        {
+          "pmid": "25038357",
+          "citation": "Stanley TL, Feldpausch MN, Oh J, Branch KL, Lee H, Torriani M, Grinspoon SK. Effect of tesamorelin on visceral fat and liver fat in HIV-infected patients with abdominal fat accumulation: a randomized clinical trial. JAMA. 2014 Jul 23-30;312(4):380-9. doi: 10.1001/jama.2014.8334."
+        },
+        {
+          "pmid": "29031905",
+          "citation": "Braun LR, Feldpausch MN, Czerwonka N, Torriani M, Grinspoon SK, Stanley TL. Fibroblast growth factor 21 decreases after liver fat reduction via growth hormone augmentation. Growth Horm IGF Res. 2017 Dec;37:1-6. doi: 10.1016/j.ghir.2017.10.002. Epub 2017 Oct 7."
+        }
+      ]
+    },
+    "nct-01387282": {
+      "updated": "2017-10-27",
+      "papers": [
+        {
+          "pmid": "39992021",
+          "citation": "Laird BJA, Skipworth R, Bonomi PD, Fallon M, Kaasa S, Giorgino R, McMillan DC, Currow DC. Anamorelin Efficacy in Non-Small-Cell Lung Cancer Patients With Cachexia: Insights From ROMANA 1 and ROMANA 2. J Cachexia Sarcopenia Muscle. 2025 Feb;16(1):e13732. doi: 10.1002/jcsm.13732."
+        },
+        {
+          "pmid": "28472437",
+          "citation": "Currow D, Temel JS, Abernethy A, Milanowski J, Friend J, Fearon KC. ROMANA 3: a phase 3 safety extension study of anamorelin in advanced non-small-cell lung cancer (NSCLC) patients with cachexia. Ann Oncol. 2017 Aug 1;28(8):1949-1956. doi: 10.1093/annonc/mdx192."
+        },
+        {
+          "pmid": "26906526",
+          "citation": "Temel JS, Abernethy AP, Currow DC, Friend J, Duus EM, Yan Y, Fearon KC. Anamorelin in patients with non-small-cell lung cancer and cachexia (ROMANA 1 and ROMANA 2): results from two randomised, double-blind, phase 3 trials. Lancet Oncol. 2016 Apr;17(4):519-531. doi: 10.1016/S1470-2045(15)00558-6. Epub 2016 Feb 20."
+        },
+        {
+          "pmid": "25351456",
+          "citation": "Salsman JM, Beaumont JL, Wortman K, Yan Y, Friend J, Cella D. Brief versions of the FACIT-fatigue and FAACT subscales for patients with non-small cell lung cancer cachexia. Support Care Cancer. 2015 May;23(5):1355-64. doi: 10.1007/s00520-014-2484-9. Epub 2014 Oct 29."
+        }
+      ]
+    },
+    "nct-01387269": {
+      "updated": "2017-10-27",
+      "papers": [
+        {
+          "pmid": "39992021",
+          "citation": "Laird BJA, Skipworth R, Bonomi PD, Fallon M, Kaasa S, Giorgino R, McMillan DC, Currow DC. Anamorelin Efficacy in Non-Small-Cell Lung Cancer Patients With Cachexia: Insights From ROMANA 1 and ROMANA 2. J Cachexia Sarcopenia Muscle. 2025 Feb;16(1):e13732. doi: 10.1002/jcsm.13732."
+        },
+        {
+          "pmid": "28472437",
+          "citation": "Currow D, Temel JS, Abernethy A, Milanowski J, Friend J, Fearon KC. ROMANA 3: a phase 3 safety extension study of anamorelin in advanced non-small-cell lung cancer (NSCLC) patients with cachexia. Ann Oncol. 2017 Aug 1;28(8):1949-1956. doi: 10.1093/annonc/mdx192."
+        },
+        {
+          "pmid": "26906526",
+          "citation": "Temel JS, Abernethy AP, Currow DC, Friend J, Duus EM, Yan Y, Fearon KC. Anamorelin in patients with non-small-cell lung cancer and cachexia (ROMANA 1 and ROMANA 2): results from two randomised, double-blind, phase 3 trials. Lancet Oncol. 2016 Apr;17(4):519-531. doi: 10.1016/S1470-2045(15)00558-6. Epub 2016 Feb 20."
+        }
+      ]
+    },
+    "nct-01395914": {
+      "updated": "2017-09-14",
+      "papers": [
+        {
+          "pmid": "28472437",
+          "citation": "Currow D, Temel JS, Abernethy A, Milanowski J, Friend J, Fearon KC. ROMANA 3: a phase 3 safety extension study of anamorelin in advanced non-small-cell lung cancer (NSCLC) patients with cachexia. Ann Oncol. 2017 Aug 1;28(8):1949-1956. doi: 10.1093/annonc/mdx192."
+        }
+      ]
+    },
+    "nct-01614990": {
+      "updated": "2024-03-20",
+      "papers": [
+        {
+          "pmid": "36860137",
+          "citation": "Herodes M, Anderson LJ, Shober S, Schur EA, Graf SA, Ammer N, Salas R, Marcelli M, Garcia JM. Pilot clinical trial of macimorelin to assess safety and efficacy in patients with cancer cachexia. J Cachexia Sarcopenia Muscle. 2023 Apr;14(2):835-846. doi: 10.1002/jcsm.13191. Epub 2023 Mar 1."
+        },
+        {
+          "pmid": "29575771",
+          "citation": "Maldonado M, Molfese DL, Viswanath H, Curtis K, Jones A, Hayes TG, Marcelli M, Mediwala S, Baldwin P, Garcia JM, Salas R. The habenula as a novel link between the homeostatic and hedonic pathways in cancer-associated weight loss: a pilot study. J Cachexia Sarcopenia Muscle. 2018 Jun;9(3):497-504. doi: 10.1002/jcsm.12286. Epub 2018 Mar 25."
+        }
+      ]
+    },
+    "nct-00501514": {
+      "updated": "2009-01-29",
+      "papers": []
+    },
+    "nct-00813189": {
+      "updated": "2015-05-05",
+      "papers": []
+    },
+    "nct-00817440": {
+      "updated": "2011-01-11",
+      "papers": []
+    },
+    "nct-01853566": {
+      "updated": "2014-09-03",
+      "papers": [
+        {
+          "pmid": "24382963",
+          "citation": "Tavares AB, Micmacher E, Biesek S, Assumpcao R, Redorat R, Veloso U, Vaisman M, Farinatti PT, Conceicao F. Effects of Growth Hormone Administration on Muscle Strength in Men over 50 Years Old. Int J Endocrinol. 2013;2013:942030. doi: 10.1155/2013/942030. Epub 2013 Dec 8."
+        }
+      ]
+    },
+    "nct-02420353": {
+      "updated": "2020-01-06",
+      "papers": [
+        {
+          "pmid": "32452208",
+          "citation": "Mendias CL, Enselman ERS, Olszewski AM, Gumucio JP, Edon DL, Konnaris MA, Carpenter JE, Awan TM, Jacobson JA, Gagnier JJ, Barkan AL, Bedi A. The Use of Recombinant Human Growth Hormone to Protect Against Muscle Weakness in Patients Undergoing Anterior Cruciate Ligament Reconstruction: A Pilot, Randomized Placebo-Controlled Trial. Am J Sports Med. 2020 Jul;48(8):1916-1928. doi: 10.1177/0363546520920591. Epub 2020 May 26."
+        }
+      ]
+    },
+    "nct-04079010": {
+      "updated": "2020-04-02",
+      "papers": []
+    },
+    "nct-05958056": {
+      "updated": "2023-08-16",
+      "papers": []
+    },
+    "nct-05391620": {
+      "updated": "2024-02-14",
+      "papers": []
+    },
+    "nct-07893613": {
+      "updated": "2026-10-26",
+      "papers": []
+    },
+    "nct-07398248": {
+      "updated": "2026-02-09",
+      "papers": [
+        {
+          "pmid": "42387653",
+          "citation": "Tizar E, Erdogan R. Short-term effects of powerlifting-based training on hormonal, metabolic, and lipid profile markers in male basketball players: a randomized controlled trial. BMC Sports Sci Med Rehabil. 2026 Jul 1. doi: 10.1186/s13102-026-01832-4. Online ahead of print."
+        }
+      ]
+    },
+    "nct-01518036": {
+      "updated": "2017-02-28",
+      "papers": []
+    },
+    "nct-00191113": {
+      "updated": "2010-01-27",
+      "papers": [
+        {
+          "pmid": "16757526",
+          "citation": "Hamelin CE, Anglin G, Quigley CA, Deal CL. Genomic imprinting in Turner syndrome: effects on response to growth hormone and on risk of sensorineural hearing loss. J Clin Endocrinol Metab. 2006 Aug;91(8):3002-10. doi: 10.1210/jc.2006-0490. Epub 2006 Jun 6."
+        },
+        {
+          "pmid": "15784709",
+          "citation": "Stephure DK; Canadian Growth Hormone Advisory Committee. Impact of growth hormone supplementation on adult height in turner syndrome: results of the Canadian randomized controlled trial. J Clin Endocrinol Metab. 2005 Jun;90(6):3360-6. doi: 10.1210/jc.2004-2187. Epub 2005 Mar 22."
+        },
+        {
+          "pmid": "21619701",
+          "citation": "Taback SP, Van Vliet G. Health-related quality of life of young adults with Turner syndrome following a long-term randomized controlled trial of recombinant human growth hormone. BMC Pediatr. 2011 May 29;11:49. doi: 10.1186/1471-2431-11-49."
+        }
+      ]
+    },
+    "nct-01518062": {
+      "updated": "2017-01-18",
+      "papers": [
+        {
+          "pmid": "8923853",
+          "citation": "van Teunenbroek A, de Muinck Keizer-Schrama SM, Stijnen T, Jansen M, Otten BJ, Delemarre-van de Waal HA, Vulsma T, Wit JM, Rouwe CW, Reeser HM, Gosen JJ, Rongen-Westerlaken C, Drop SL. Yearly stepwise increments of the growth hormone dose results in a better growth response after four years in girls with Turner syndrome. Dutch Working Group on Growth Hormone. J Clin Endocrinol Metab. 1996 Nov;81(11):4013-21. doi: 10.1210/jcem.81.11.8923853."
+        },
+        {
+          "pmid": "10599729",
+          "citation": "Sas TC, Gerver WJ, de Bruin R, Stijnen T, de Muinck Keizer-Schrama SM, Cole TJ, van Teunenbroek A, Drop SL. Body proportions during long-term growth hormone treatment in girls with Turner syndrome participating in a randomized dose-response trial. J Clin Endocrinol Metab. 1999 Dec;84(12):4622-8. doi: 10.1210/jcem.84.12.6225."
+        },
+        {
+          "pmid": "10518081",
+          "citation": "Sas TC, Cromme-Dijkhuis AH, de Muinck Keizer-Schrama SM, Stijnen T, van Teunenbroek A, Drop SL. The effects of long-term growth hormone treatment on cardiac left ventricular dimensions and blood pressure in girls with Turner's syndrome. Dutch Working Group on Growth Hormone. J Pediatr. 1999 Oct;135(4):470-6. doi: 10.1016/s0022-3476(99)70170-8."
+        },
+        {
+          "pmid": "12466334",
+          "citation": "Van Pareren YK, De Muinck Keizer-Schrama SM, Stijnen T, Sas TC, Drop SL. Effect of discontinuation of long-term growth hormone treatment on carbohydrate metabolism and risk factors for cardiovascular disease in girls with Turner syndrome. J Clin Endocrinol Metab. 2002 Dec;87(12):5442-8. doi: 10.1210/jc.2002-020789."
+        },
+        {
+          "pmid": "12629094",
+          "citation": "van Pareren YK, de Muinck Keizer-Schrama SM, Stijnen T, Sas TC, Jansen M, Otten BJ, Hoorweg-Nijman JJ, Vulsma T, Stokvis-Brantsma WH, Rouwe CW, Reeser HM, Gerver WJ, Gosen JJ, Rongen-Westerlaken C, Drop SL. Final height in girls with turner syndrome after long-term growth hormone treatment in three dosages and low dose estrogens. J Clin Endocrinol Metab. 2003 Mar;88(3):1119-25. doi: 10.1210/jc.2002-021171."
+        },
+        {
+          "pmid": "15900109",
+          "citation": "van Pareren YK, Duivenvoorden HJ, Slijper FM, Koot HM, Drop SL, de Muinck Keizer-Schrama SM. Psychosocial functioning after discontinuation of long-term growth hormone treatment in girls with Turner syndrome. Horm Res. 2005;63(5):238-44. doi: 10.1159/000085841. Epub 2005 May 17."
+        },
+        {
+          "pmid": "10599727",
+          "citation": "Sas TC, de Muinck Keizer-Schrama SM, Stijnen T, Jansen M, Otten BJ, Hoorweg-Nijman JJ, Vulsma T, Massa GG, Rouwe CW, Reeser HM, Gerver WJ, Gosen JJ, Rongen-Westerlaken C, Drop SL. Normalization of height in girls with Turner syndrome after long-term growth hormone treatment: results of a randomized dose-response trial. J Clin Endocrinol Metab. 1999 Dec;84(12):4607-12. doi: 10.1210/jcem.84.12.6241."
+        }
+      ]
+    },
+    "nct-01697644": {
+      "updated": "2017-01-18",
+      "papers": [
+        {
+          "pmid": "14671164",
+          "citation": "Boonstra V, van Pareren Y, Mulder P, Hokken-Koelega A. Puberty in growth hormone-treated children born small for gestational age (SGA). J Clin Endocrinol Metab. 2003 Dec;88(12):5753-8. doi: 10.1210/jc.2003-030512."
+        },
+        {
+          "pmid": "10487666",
+          "citation": "Sas T, de Waal W, Mulder P, Houdijk M, Jansen M, Reeser M, Hokken-Koelega A. Growth hormone treatment in children with short stature born small for gestational age: 5-year results of a randomized, double-blind, dose-response trial. J Clin Endocrinol Metab. 1999 Sep;84(9):3064-70. doi: 10.1210/jcem.84.9.5942."
+        },
+        {
+          "pmid": "11061539",
+          "citation": "Sas T, Mulder P, Hokken-Koelega A. Body composition, blood pressure, and lipid metabolism before and during long-term growth hormone (GH) treatment in children with short stature born small for gestational age either with or without GH deficiency. J Clin Endocrinol Metab. 2000 Oct;85(10):3786-92. doi: 10.1210/jcem.85.10.6917."
+        },
+        {
+          "pmid": "11155088",
+          "citation": "Sas TC, Gerver WJ, De Bruin R, Mulder PG, Cole TJ, De Waal W, Hokken-Koelega AC. Body proportions during 6 years of GH treatment in children with short stature born small for gestational age participating in a randomised, double-blind, dose-response trial. Clin Endocrinol (Oxf). 2000 Dec;53(6):675-81. doi: 10.1046/j.1365-2265.2000.01155.x."
+        },
+        {
+          "pmid": "11207640",
+          "citation": "Sas T, Mulder P, Aanstoot HJ, Houdijk M, Jansen M, Reeser M, Hokken-Koelega A. Carbohydrate metabolism during long-term growth hormone treatment in children with short stature born small for gestational age. Clin Endocrinol (Oxf). 2001 Feb;54(2):243-51. doi: 10.1046/j.1365-2265.2001.01178.x."
+        },
+        {
+          "pmid": "12915640",
+          "citation": "Van Pareren Y, Mulder P, Houdijk M, Jansen M, Reeser M, Hokken-Koelega A. Adult height after long-term, continuous growth hormone (GH) treatment in short children born small for gestational age: results of a randomized, double-blind, dose-response GH trial. J Clin Endocrinol Metab. 2003 Aug;88(8):3584-90. doi: 10.1210/jc.2002-021172."
+        },
+        {
+          "pmid": "12519875",
+          "citation": "van Pareren Y, Mulder P, Houdijk M, Jansen M, Reeser M, Hokken-Koelega A. Effect of discontinuation of growth hormone treatment on risk factors for cardiovascular disease in adolescents born small for gestational age. J Clin Endocrinol Metab. 2003 Jan;88(1):347-53. doi: 10.1210/jc.2002-020458."
+        }
+      ]
+    },
+    "nct-01066052": {
+      "updated": "2018-12-14",
+      "papers": [
+        {
+          "pmid": "21398400",
+          "citation": "Linglart A, Cabrol S, Berlier P, Stuckens C, Wagner K, de Kerdanet M, Limoni C, Carel JC, Chaussain JL; French Collaborative Young Turner Study Group. Growth hormone treatment before the age of 4 years prevents short stature in young girls with Turner syndrome. Eur J Endocrinol. 2011 Jun;164(6):891-7. doi: 10.1530/EJE-10-1048. Epub 2011 Mar 11."
+        }
+      ]
+    },
+    "nct-01734486": {
+      "updated": "2017-02-28",
+      "papers": []
+    },
+    "nct-00184691": {
+      "updated": "2017-01-18",
+      "papers": [
+        {
+          "pmid": "17536000",
+          "citation": "Argente J, Gracia R, Ibanez L, Oliver A, Borrajo E, Vela A, Lopez-Siguero JP, Moreno ML, Rodriguez-Hierro F; Spanish SGA Working Group. Improvement in growth after two years of growth hormone therapy in very young children born small for gestational age and without spontaneous catch-up growth: results of a multicenter, controlled, randomized, open clinical trial. J Clin Endocrinol Metab. 2007 Aug;92(8):3095-101. doi: 10.1210/jc.2007-0078. Epub 2007 May 29."
+        }
+      ]
+    },
+    "nct-01734447": {
+      "updated": "2017-02-28",
+      "papers": []
+    },
+    "nct-00262249": {
+      "updated": "2017-01-18",
+      "papers": [
+        {
+          "pmid": "17356043",
+          "citation": "Cohen P, Rogol AD, Howard CP, Bright GM, Kappelgaard AM, Rosenfeld RG; American Norditropin Study Group. Insulin growth factor-based dosing of growth hormone therapy in children: a randomized, controlled study. J Clin Endocrinol Metab. 2007 Jul;92(7):2480-6. doi: 10.1210/jc.2007-0204. Epub 2007 Mar 13."
+        }
+      ]
+    },
+    "nct-00184756": {
+      "updated": "2017-01-13",
+      "papers": []
+    },
+    "nct-00781547": {
+      "updated": "2008-10-29",
+      "papers": []
+    },
+    "nct-00100698": {
+      "updated": "2010-07-27",
+      "papers": [
+        {
+          "pmid": "18677023",
+          "citation": "Lo J, You SM, Canavan B, Liebau J, Beltrani G, Koutkia P, Hemphill L, Lee H, Grinspoon S. Low-dose physiological growth hormone in patients with HIV and abdominal fat accumulation: a randomized controlled trial. JAMA. 2008 Aug 6;300(5):509-19. doi: 10.1001/jama.300.5.509."
+        }
+      ]
+    },
+    "nct-00082628": {
+      "updated": "2018-07-20",
+      "papers": []
+    },
+    "nct-00131378": {
+      "updated": "2016-03-11",
+      "papers": [
+        {
+          "pmid": "29679919",
+          "citation": "Dichtel LE, Bjerre M, Schorr M, Bredella MA, Gerweck AV, Russell BM, Frystyk J, Miller KK. The effect of growth hormone on bioactive IGF in overweight/obese women. Growth Horm IGF Res. 2018 Jun;40:20-27. doi: 10.1016/j.ghir.2018.03.003. Epub 2018 Mar 10."
+        },
+        {
+          "pmid": "28628810",
+          "citation": "Bredella MA, Karastergiou K, Bos SA, Gerweck AV, Torriani M, Fried SK, Miller KK. GH administration decreases subcutaneous abdominal adipocyte size in men with abdominal obesity. Growth Horm IGF Res. 2017 Aug;35:17-20. doi: 10.1016/j.ghir.2017.06.001. Epub 2017 Jun 12."
+        },
+        {
+          "pmid": "26663235",
+          "citation": "Bove RM, White CC, Gerweck AV, Mancuso SM, Bredella MA, Sherman JC, Miller KK. Effect of growth hormone on cognitive function in young women with abdominal obesity. Clin Endocrinol (Oxf). 2016 Apr;84(4):635-7. doi: 10.1111/cen.12996. Epub 2016 Feb 2. No abstract available."
+        },
+        {
+          "pmid": "25210883",
+          "citation": "Dichtel LE, Yuen KC, Bredella MA, Gerweck AV, Russell BM, Riccio AD, Gurel MH, Sluss PM, Biller BM, Miller KK. Overweight/Obese adults with pituitary disorders require lower peak growth hormone cutoff values on glucagon stimulation testing to avoid overdiagnosis of growth hormone deficiency. J Clin Endocrinol Metab. 2014 Dec;99(12):4712-9. doi: 10.1210/jc.2014-2830."
+        },
+        {
+          "pmid": "24508386",
+          "citation": "Bredella MA, Gerweck AV, Barber LA, Breggia A, Rosen CJ, Torriani M, Miller KK. Effects of growth hormone administration for 6 months on bone turnover and bone marrow fat in obese premenopausal women. Bone. 2014 May;62:29-35. doi: 10.1016/j.bone.2014.01.022. Epub 2014 Feb 5."
+        },
+        {
+          "pmid": "23146135",
+          "citation": "Lin E, Bredella MA, Gerweck AV, Landa M, Schoenfeld D, Utz AL, Miller KK. Effects of growth hormone withdrawal in obese premenopausal women. Clin Endocrinol (Oxf). 2013 Jun;78(6):914-9. doi: 10.1111/cen.12102."
+        },
+        {
+          "pmid": "22275471",
+          "citation": "Bredella MA, Lin E, Brick DJ, Gerweck AV, Harrington LM, Torriani M, Thomas BJ, Schoenfeld DA, Breggia A, Rosen CJ, Hemphill LC, Wu Z, Rifai N, Utz AL, Miller KK. Effects of GH in women with abdominal adiposity: a 6-month randomized, double-blind, placebo-controlled trial. Eur J Endocrinol. 2012 Apr;166(4):601-11. doi: 10.1530/EJE-11-1068. Epub 2012 Jan 24."
+        }
+      ]
+    },
+    "nct-00355784": {
+      "updated": "2016-01-01",
+      "papers": []
+    },
+    "nct-00476879": {
+      "updated": "2008-08-12",
+      "papers": [
+        {
+          "pmid": "19820031",
+          "citation": "Moller L, Norrelund H, Jessen N, Flyvbjerg A, Pedersen SB, Gaylinn BD, Liu J, Thorner MO, Moller N, Lunde Jorgensen JO. Impact of growth hormone receptor blockade on substrate metabolism during fasting in healthy subjects. J Clin Endocrinol Metab. 2009 Nov;94(11):4524-32. doi: 10.1210/jc.2009-0381. Epub 2009 Oct 9."
+        }
+      ]
+    },
+    "nct-00553852": {
+      "updated": "2008-03-28",
+      "papers": [
+        {
+          "pmid": "16840832",
+          "citation": "Savastano S, Di Somma C, Belfiore A, Guida B, Orio F Jr, Rota F, Savanelli MC, Cascella T, Mentone A, Angrisani L, Lombardi G, Colao A. Growth hormone status in morbidly obese subjects and correlation with body composition. J Endocrinol Invest. 2006 Jun;29(6):536-43. doi: 10.1007/BF03344144."
+        },
+        {
+          "pmid": "19066295",
+          "citation": "Savastano S, Di Somma C, Angrisani L, Orio F, Longobardi S, Lombardi G, Colao A. Growth hormone treatment prevents loss of lean mass after bariatric surgery in morbidly obese patients: results of a pilot, open, prospective, randomized, controlled study. J Clin Endocrinol Metab. 2009 Mar;94(3):817-26. doi: 10.1210/jc.2008-1476. Epub 2008 Dec 9."
+        }
+      ]
+    },
+    "nct-00568568": {
+      "updated": "2013-01-21",
+      "papers": []
+    },
+    "nct-02726542": {
+      "updated": "2022-09-07",
+      "papers": []
+    },
+    "nct-02217345": {
+      "updated": "2022-11-22",
+      "papers": []
+    },
+    "nct-00742157": {
+      "updated": "2023-09-08",
+      "papers": []
+    },
+    "nct-01067352": {
+      "updated": "2013-12-27",
+      "papers": []
+    },
+    "nct-00511329": {
+      "updated": "2018-04-12",
+      "papers": []
+    },
+    "nct-00572156": {
+      "updated": "2023-03-30",
+      "papers": []
+    },
+    "nct-00625872": {
+      "updated": "2012-02-29",
+      "papers": []
+    },
+    "nct-00737113": {
+      "updated": "2014-03-20",
+      "papers": []
+    },
+    "nct-00803179": {
+      "updated": "2025-12-02",
+      "papers": [
+        {
+          "pmid": "34424546",
+          "citation": "Thaker V, Carter B, Putman M. Recombinant growth hormone therapy for cystic fibrosis in children and young adults. Cochrane Database Syst Rev. 2021 Aug 23;8(8):CD008901. doi: 10.1002/14651858.CD008901.pub5."
+        }
+      ]
+    },
+    "nct-01614171": {
+      "updated": "2022-04-08",
+      "papers": []
     }
   }
 }

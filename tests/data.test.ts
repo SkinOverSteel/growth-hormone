@@ -129,8 +129,8 @@ describe("joins", () => {
     );
     expect(filterClaims(claims, { topic: "assays" }).length).toBeGreaterThan(0);
     expect(filterClaims(claims, { topic: "trials" }).length).toBeGreaterThan(0);
-    expect(trials).toHaveLength(50);
-    expect(new Set(trials.map(t=>t.id)).size).toBe(50);
+    expect(trials).toHaveLength(100);
+    expect(new Set(trials.map(t=>t.id)).size).toBe(100);
     for (const trial of trials) expect(claimsForTrial(trial.id).length).toBeGreaterThan(0);
     expect(claimsForTrial("nct-02092077").length).toBeGreaterThan(0);
     expect(filterClaims(claims, { tier: "third_party" }).length).toBeGreaterThan(0);

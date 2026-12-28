@@ -810,5 +810,355 @@
     "publisher": "FDA",
     "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/agebox-ikids-growth-day-formula-may-be-harmful-due-hidden-ingredient",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00074529",
+    "title": "Study of MK0677 for the Treatment of Alzheimer's Disease (0677-030)(COMPLETED) (NCT00074529)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00074529",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00116129",
+    "title": "Efficacy and Safety of an Oral Growth Hormone Drug in the Treatment of Fibromyalgia (NCT00116129)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00116129",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00395291",
+    "title": "Growth Hormone Secretagogue MK-0677 Effect on IGF-1 Levels in ESRD Patients (NCT00395291)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00395291",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00608023",
+    "title": "TH9507 Extension Study in Patients With HIV-Associated Lipodystrophy (NCT00608023)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00608023",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00622193",
+    "title": "Dose Range Study of Anamorelin in Patients With Non-small Cell Lung Cancer (NCT00622193)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00622193",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct02012556",
+    "title": "Pharmacokinetic and Pharmacodynamic Study of TH9507, a Growth Hormone-Releasing Factor Analog, in HIV Positive Patients (NCT02012556)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT02012556",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00850564",
+    "title": "Effect of Short Term Growth Hormone Releasing Hormone in Healthy Men (NCT00850564)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00850564",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01263717",
+    "title": "Effects of Growth Hormone Releasing Hormone in HIV (NCT01263717)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01263717",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01387282",
+    "title": "Safety and Efficacy of Anamorelin HCl in Patients With Non-Small Cell Lung Cancer-Cachexia (ROMANA 2) (NCT01387282)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01387282",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01387269",
+    "title": "Safety and Efficacy of Anamorelin HCl in Patients With Non-Small Cell Lung Cancer-Cachexia (ROMANA 1) (NCT01387269)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01387269",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01395914",
+    "title": "Anamorelin HCl in the Treatment of Non-Small Cell Lung Cancer-Cachexia (NSCLC-C): An Extension Study (ROMANA 3) (NCT01395914)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01395914",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01614990",
+    "title": "Pilot Clinical Trial of Repeated Doses of Macimorelin to Assess Safety and Efficacy in Patients With Cancer Cachexia (NCT01614990)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01614990",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00501514",
+    "title": "Effects of Growth Hormone on Exercise Capacity (NCT00501514)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00501514",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00813189",
+    "title": "Efficacy Study of Recombinant Growth Hormone on Muscle Function in Children Long-term Treated With Glucocorticoid (NCT00813189)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00813189",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00817440",
+    "title": "Effects of Fasting and Exercise on Insulin and GH Signaltransduction in Muscle and Fat (NCT00817440)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00817440",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01853566",
+    "title": "Effects of Growth Hormone Administration on Muscle Strength and Body Composition in Men Over 50 Years Old (NCT01853566)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01853566",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct02420353",
+    "title": "Evaluation of rGH Therapy to Prevent Muscle Atrophy in Patients With ACL Tears (NCT02420353)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT02420353",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct04079010",
+    "title": "The Effect of Blood Flow Restriction With and Without Arginine on Physical Performance and Growth Hormone (NCT04079010)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT04079010",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct05958056",
+    "title": "Low Load Resistance Exercises With Blood Flow Restriction Versus High Load Resistance Exercises (NCT05958056)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT05958056",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct05391620",
+    "title": "The Effect of the 3/7 vs 3X9 Method in Resistance Training on Metabolic Stress in Cardiac Rehabilitation (NCT05391620)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT05391620",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct07893613",
+    "title": "Effects of Chronic Exercise on Hormonal and Mineral Biomarkers in Male University Students (NCT07893613)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT07893613",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct07398248",
+    "title": "Effects of Powerlifting-Based Training in Athletes (NCT07398248)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT07398248",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01518036",
+    "title": "Use of Somatropin in Turner Syndrome (NCT01518036)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01518036",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00191113",
+    "title": "Somatropin Treatment to Final Height in Turner Syndrome (NCT00191113)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00191113",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01518062",
+    "title": "Safety of Somatropin and Induction of Puberty With 17-beta-oestradiol in Girls With Turner Syndrome (NCT01518062)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01518062",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01697644",
+    "title": "Growth Hormone Treatment of Children Diagnosed of Intrauterine Growth Retardation (NCT01697644)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01697644",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01066052",
+    "title": "Growth Hormone Treatment for the Prevention of Short Stature in Young Girls With Turner Syndrome Before the Age of 4 Years (NCT01066052)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01066052",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01734486",
+    "title": "Growth Response in Girls With Turner Syndrome (NCT01734486)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01734486",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00184691",
+    "title": "Growth Hormone Treatment of Children Born With Retarded Intrauterine Growth at Age 2-5 Years (NCT00184691)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00184691",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01734447",
+    "title": "Long Term Effect of Somatropin in Subjects With Intrauterine Growth Retardation (NCT01734447)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01734447",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00262249",
+    "title": "Effect of Growth Hormone in Children With Growth Hormone Deficiency (NCT00262249)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00262249",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00184756",
+    "title": "Efficacy on Height in SGA Children Treated With Growth Hormone (NCT00184756)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00184756",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00781547",
+    "title": "Growth Hormone Treatment in Men With High Risk of Developing Type 2 Diabetes Mellitus (NCT00781547)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00781547",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00100698",
+    "title": "Physiologic Growth Hormone Effects in HIV Lipodystrophy (NCT00100698)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00100698",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00082628",
+    "title": "Treatment of Abnormal Adipose Tissue Accumulation in Human Immunodeficiency Virus (HIV) Patients (NCT00082628)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00082628",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00131378",
+    "title": "Growth Hormone, Cardiovascular Risk, and Visceral Adiposity (NCT00131378)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00131378",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00355784",
+    "title": "Growth Hormone as a Determinant of Weight Regulation (NCT00355784)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00355784",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00476879",
+    "title": "Growth Hormone During Fasting.Signaltransduktion in Muscle and Adipose Tissue and Changes in Intrahepatic Lipid Content (NCT00476879)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00476879",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00553852",
+    "title": "Replacement GH Therapy After Bariatric Surgery in Patients With Very Severe Obesity (NCT00553852)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00553852",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00568568",
+    "title": "Metabolic Studies- Interactions Between GH and Insulin in GHDA (NCT00568568)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00568568",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct02726542",
+    "title": "Augmenting Growth Hormone to Ameliorate Nonalcoholic Fatty Liver Disease in Adolescents (NCT02726542)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT02726542",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct02217345",
+    "title": "Growth Hormone and Intrahepatic Lipid Content in Patients With Nonalcoholic Fatty Liver Disease (NCT02217345)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT02217345",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00742157",
+    "title": "Evaluate the Efficacy and Safety Growth Hormone, Glutamine and Diet in Patients With Short Bowel Syndrome (SBS) (NCT00742157)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00742157",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01067352",
+    "title": "A Trial to Evaluate the Correlation Between Spontaneous Catch-up Growth, Clinical Response to Saizen (Recombinant Human Growth Hormone, r-hGH) and Gene Expression Profiling in Children Small for Gestational Age (SGA) (NCT01067352)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01067352",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00511329",
+    "title": "Growth Hormone in Children With Juvenile Rheumatoid Arthritis (JRA) and With Crohn's Disease (NCT00511329)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00511329",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00572156",
+    "title": "rhGH and rhIGF-1 Combination Therapy in Children With Short Stature Associated With IGF-1 Deficiency (NCT00572156)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00572156",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00625872",
+    "title": "Neuromuscular Changes In Small For Gestational Age Children During Somatropin Therapy (NCT00625872)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00625872",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00737113",
+    "title": "Recombinant Human Growth Hormone (RH-GH) For Accelerating Immune Reconstitution Post Unrelated Cord Blood Transplant (NCT00737113)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00737113",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct00803179",
+    "title": "Growth Hormone Therapy for Wasting in Cystic Fibrosis (NCT00803179)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT00803179",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct01614171",
+    "title": "Growth Hormone for Osteoporosis Pseudoglioma Syndrome (NCT01614171)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT01614171",
+    "accessed": "2026-12-27"
   }
 ]

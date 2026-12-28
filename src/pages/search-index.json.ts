@@ -1,3 +1,4 @@
+import collections from "../lib/collections.json";
 import { features } from "../lib/archive";
 import type { APIRoute } from "astro";
 import { claims, moleculeClaims, products, sources, trials } from "../lib/data";
@@ -53,6 +54,7 @@ export const GET: APIRoute = () => {
       url: "/trials",
       text: "Registered growth hormone and IGF-1 trials from ClinicalTrials.gov records.",
     },
+    ...Object.entries(collections).map(([name,ids])=>({type:'Trials',title:name,url:`/trials?${new URLSearchParams({collection:name})}`,text:`${ids.length} studies in the Trials Observatory`})),
     ...products.map((product) => ({
       type: "Product",
       title: product.brand,
