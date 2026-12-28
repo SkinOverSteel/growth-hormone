@@ -677,5 +677,61 @@
     "publisher": "ClinicalTrials.gov, US National Library of Medicine",
     "url": "https://clinicaltrials.gov/study/NCT02339090",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "humatrope-iss-2003",
+    "title": "Humatrope supplemental approval letter, NDA 19-640/S-033 (July 25, 2003)",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2003/19640se1-033ltr.pdf",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "doj-segredo-2010",
+    "title": "Miami prescription drug diverter sentenced to 70 months in prison (2010)",
+    "publisher": "US Attorney’s Office, Southern District of Florida",
+    "url": "https://www.justice.gov/archive/usao/fls/PressReleases/2010/100218-01.html",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "doj-blum-2008",
+    "title": "Distributor of human growth hormone pleads guilty (2008)",
+    "publisher": "US Attorney’s Office, District of Maryland",
+    "url": "https://www.justice.gov/archive/usao/md/news/archive/DistributorofHumanGrowthHormonePleadsGuilty.html",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "doj-dnp-2012",
+    "title": "Company and president plead guilty to illegal distribution (2012)",
+    "publisher": "US Attorney’s Office, Central District of California",
+    "url": "https://www.justice.gov/archive/usao/cac/Pressroom/2012/120.html",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "humatrope-label-2003",
+    "title": "Humatrope prescribing information, 2003 edition",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2003/19640se1-033_humatropen_lbl.pdf",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "cuttler-2009",
+    "title": "Cuttler et al. Patient, physician, and consumer drivers: referrals for short stature and access to specialty drugs (2009)",
+    "publisher": "Medical Care",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19543124",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "grimberg-claims-2019",
+    "title": "US growth hormone use in the idiopathic short stature era: trends in insurer payments and patient financial burden (2019)",
+    "publisher": "Journal of the Endocrine Society",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31637343",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "hrf-genentech-1990",
+    "title": "Hormone Research Foundation, Inc. v. Genentech, Inc., 904 F.2d 1558 (1990)",
+    "publisher": "US Court of Appeals for the Federal Circuit via CourtListener",
+    "url": "https://www.courtlistener.com/opinion/542929/hormone-research-foundation-inc-v-genentech-inc",
+    "accessed": "2026-12-27"
   }
 ]

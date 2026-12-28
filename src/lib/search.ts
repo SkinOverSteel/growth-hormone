@@ -3,6 +3,7 @@ export interface SearchEntry {
   url: string;
   type: string;
   text: string;
+  keywords?: string;
 }
 
 interface Group {
@@ -25,6 +26,7 @@ function context({ type, text, title, url }: SearchEntry) {
     case "Molecule": return "Human growth hormone structure and isoforms";
     case "Assays": return "GH and IGF-1 measurement and standards";
     case "Trials": return "Registered growth hormone and IGF-1 studies";
+    case "History": return text.includes(' · ') ? `Archive feature · ${text.split(' · ')[0]}` : text;
     default: return text;
   }
 }
@@ -38,7 +40,7 @@ export function search(entries: SearchEntry[], query: string): Group[] {
   const matches = entries.flatMap(entry => {
     const title = normalize(entry.title);
     const id = normalize(entry.url.split("/").pop()!);
-    const words = normalize(`${entry.title} ${entry.type} ${entry.text} ${id}`).split(" ");
+    const words = normalize(`${entry.title} ${entry.type} ${entry.text} ${id} ${entry.keywords ?? ''}`).split(" ");
     if (!terms.every(term => words.some(word => word.startsWith(term)))) return [];
     const score = title === key || id === key ? 5 : title.startsWith(key) ? 4 :
       entry.type === "Product" && normalize(entry.text).includes(key) ? 3 :

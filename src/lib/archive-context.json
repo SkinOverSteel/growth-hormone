@@ -1,0 +1,128 @@
+{
+  "documents": [
+    {
+      "id": "lee-iss-2006",
+      "title": "Lee et al. Estimated cost-effectiveness of growth hormone therapy for idiopathic short stature (2006)",
+      "publisher": "Archives of Pediatrics & Adolescent Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16520445",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "goeddel-1979",
+      "title": "Goeddel et al. Direct expression of a DNA sequence coding for human growth hormone (1979)",
+      "publisher": "Nature",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/386136/",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "roberts-testimony",
+      "title": "Rick Roberts: testimony on counterfeit medicine",
+      "publisher": "US Senate Special Committee on Aging",
+      "url": "https://www.aging.senate.gov/download/?id=6FF8250A-888D-4B42-B3A2-02F8EF2AFAD0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "charatan-2001",
+      "title": "Charatan. Fake prescription drugs are flooding the United States (2001)",
+      "publisher": "BMJ",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1120516/",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "grimberg-allen-2017",
+      "title": "Grimberg and Allen. Growth hormone treatment for growth hormone deficiency and idiopathic short stature (2017)",
+      "publisher": "Current Opinion in Pediatrics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28525404/",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "genentech-approval",
+      "title": "The Approval: Genentech’s account of bringing Protropin to market",
+      "publisher": "Genentech",
+      "url": "https://www.gene.com/stories/the-approval",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "notes": [
+    {
+      "id": "iss-incremental-cost",
+      "statement": "A 2006 decision model estimated $99,959 in additional costs per child for an average additional 1.9 inches of adult height compared with no treatment.",
+      "sources": [
+        "lee-iss-2006"
+      ],
+      "limits": "Modeled ten-year-old prepubertal boys over five treatment years. Not a current price or a predicted individual response."
+    },
+    {
+      "id": "iss-budget-scenario",
+      "statement": "Cuttler and colleagues described potential spending above $11 billion annually in the context of more than 585,000 potentially eligible US children.",
+      "sources": [
+        "cuttler-2009"
+      ],
+      "limits": "Background estimate in a 2009 referral study. Not observed expenditures, sales or revenue."
+    },
+    {
+      "id": "iss-industry-review",
+      "statement": "Grimberg and Allen described how manufacturer-supported safety monitoring also facilitated research into wider uses of GH.",
+      "sources": [
+        "grimberg-allen-2017"
+      ],
+      "limits": "Authors’ historical interpretation, not a finding of misconduct."
+    },
+    {
+      "id": "iss-shared-decisions",
+      "statement": "A 2017 review of Pediatric Endocrine Society guidance described shared decision-making for idiopathic short stature and variable responses, including nonresponse.",
+      "sources": [
+        "grimberg-allen-2017"
+      ],
+      "limits": "Guideline commentary, not an individual treatment recommendation."
+    },
+    {
+      "id": "roberts-serostim",
+      "statement": "In Senate testimony, Rick Roberts recalled noticing differences in his Serostim supply in late 2000.",
+      "sources": [
+        "roberts-testimony"
+      ],
+      "limits": "A patient account, not a chemical analysis of the product."
+    },
+    {
+      "id": "counterfeit-report-2001",
+      "statement": "In 2001 the BMJ reported counterfeit products bearing the Serostim and Nutropin names in US pharmacy distribution.",
+      "sources": [
+        "charatan-2001"
+      ],
+      "limits": "Contemporary news report. It does not estimate present prevalence."
+    },
+    {
+      "id": "goeddel-publication",
+      "statement": "Goeddel and colleagues published their report on recombinant human growth hormone in Nature on October 18, 1979.",
+      "sources": [
+        "goeddel-1979"
+      ],
+      "limits": "Research publication, not a marketing authorization."
+    },
+    {
+      "id": "kabi-us-rights",
+      "statement": "Genentech describes a deal with Swedish supplier Kabi that reserved US marketing rights for Genentech.",
+      "sources": [
+        "genentech-approval"
+      ],
+      "limits": "Company retrospective, not the underlying contract."
+    },
+    {
+      "id": "protropin-company-date",
+      "statement": "Genentech’s retrospective dates its receipt of FDA approval for Protropin to October 18, 1985.",
+      "sources": [
+        "genentech-approval"
+      ],
+      "limits": "The FDA list records initial approval on October 17. The sources do not explain the discrepancy."
+    },
+    {
+      "id": "protropin-production-end",
+      "statement": "Genentech says production of Protropin ceased in 2004.",
+      "sources": [
+        "genentech-approval"
+      ],
+      "limits": "Manufacturing milestone, distinct from formal withdrawal of approval."
+    }
+  ]
+}

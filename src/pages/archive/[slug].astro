@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import {features} from '../../lib/archive';
-import {getProduct,uniqueSources} from '../../lib/data';
+import {archiveSource,features} from '../../lib/archive';
+import {getProduct} from '../../lib/data';
 export const getStaticPaths = () => features.map(feature => ({ params: { slug: feature.slug }, props: { feature } }));
 const {feature:f}=Astro.props;
-const cited=uniqueSources(f.parts.flatMap(p=>p.records.flatMap(c=>c.sources)));
-const next=features.find(other=>other.slug!==f.slug);
+const cited=[...new Set(f.parts.flatMap(p=>p.records.flatMap(c=>c.sources)))].map(archiveSource);
+const next=features[(features.findIndex(x=>x.slug===f.slug)+1)%features.length];
 ---
 <BaseLayout title={f.title} description={f.deck} indexSearch searchType="History" printPage>
   <a href="/archive">Historical archive</a> · <span class="mono muted">{f.era}</span>
@@ -14,10 +14,11 @@ const next=features.find(other=>other.slug!==f.slug);
   {f.parts.map((part,i)=><section id={`event-${i}`}>
     <div class="mono">{part.date}</div><h2>{part.heading}</h2>
     <p>{part.text} {Array.from(new Set(part.records.flatMap(c=>c.sources))).map(id=><a href={`#source-${id}`} aria-label={cited.find(s=>s.id===id)?.title}>[{cited.findIndex(s=>s.id===id)+1}] </a>)}</p>
-    <details><summary>Check the evidence ({part.records.length})</summary><ul>{part.records.map(c=><li><a href={`/claims/${c.id}`}>{c.statement}</a>{c.limits && <small> {c.limits}</small>}</li>)}</ul></details>
+    <details><summary>Check the evidence ({part.records.length})</summary><ul>{part.records.map(c=><li>{c.contextOnly ? <><strong>Archive note: </strong>{c.statement} <a href={`#source-${c.sources[0]}`}>Document</a></> : <a href={`/claims/${c.id}`}>{c.statement}</a>}{c.limits && <small> {c.limits}</small>}</li>)}</ul></details>
   </section>)}
   <h2>Source documents</h2>
-  <ol>{cited.map(s=><li id={`source-${s.id}`}><a href={s.url}>{s.title}</a> · {s.publisher} · <a href={`/sources/${s.id}`}>Record</a></li>)}</ol>
+  {f.parts.some(p=>p.records.some(c=>c.contextOnly)) && <p class="muted">Archive notes provide historical context. They are separate from the tiered claims database.</p>}
+  <ol>{cited.map(s=><li id={`source-${s.id}`}><a href={s.url}>{s.title}</a> · {s.publisher} · {s.contextOnly ? <small>Archive document · checked {s.accessed}</small> : <a href={`/sources/${s.id}`}>Record</a>}</li>)}</ol>
   {f.products.length>0 ? <><h2>Related products</h2><nav>{f.products.map(id=><a href={`/products/${id}`}>{getProduct(id)!.brand}</a>)}</nav></> : <><h2>Explore the study records</h2><p><a href="/trials?collection=Aging+and+GH+secretion">Aging and GH secretion →</a> These related registry studies include releasing hormones and other interventions. They are not the original Rudman cohort.</p></>}
   {next && <p>Read next: <a href={`/archive/${next.slug}`}>{next.title} →</a></p>}
 </BaseLayout>
