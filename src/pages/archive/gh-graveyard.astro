@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getSource,getClaim} from '../../lib/data';
+import {studyFiles,productFiles,program} from '../../lib/graveyard';
+const filters=[['all','All records',1+studyFiles.length+productFiles.length],['program','Development',1],['trial','Studies',studyFiles.length],['product','Products & supply',productFiles.length]];
+const evidence=['velocity-endpoint','velocity-miss','somavaratan-development'].map(id=>getClaim(id)!);
+---
+<BaseLayout title="The GH Graveyard" description="Why growth hormone studies stopped, which products disappeared and what the somavaratan trial actually missed. A source-linked archive." indexSearch searchType="History" printPage>
+  <a href="/archive">Historical archive</a> · <span class="mono">Case files</span>
+  <h1>The GH Graveyard</h1>
+  <p class="lead">One trial finished and missed its target. Another carries a termination flag even though the main study finished. Here’s what actually ended.</p>
+  <p>I separate development decisions, study closures and changes to US product records. A missing results posting alone never qualifies a study for this archive.</p>
+  <div id="tools" hidden>
+    <div role="group" aria-label="Type of record">{filters.map(([k,label,count])=><button type="button" data-filter={k} aria-pressed={k==='all'?'true':'false'}>{label} · {count}</button>)}</div>
+    <label for="find-file">Search by name, study ID or reason</label>
+    <input type="search" id="find-file" placeholder="Try recruitment, Nutropin or MOD-4023"/>
+    <output aria-live="polite"></output>
+  </div>
+  <section data-group="program">
+    <h2>When a program ends</h2>
+    <article id={program.id} data-file>
+      <div class="stamp">2017–2018 · Development halted</div>
+      <h3>Somavaratan: the completed trial that missed</h3>
+      <p>The pediatric <a href={getSource('ctgov-nct02339090').url}>VELOCITY trial (NCT02339090)</a> is marked completed. It compared somavaratan with daily recombinant growth hormone. The question was how fast children grew over twelve months.</p>
+      <p>In September 2017, Versartis reported that the trial missed its primary noninferiority endpoint. In plain terms, the study did not establish that somavaratan came close enough to the daily comparator under the trial’s rules. That does not tell us the children failed to grow.</p>
+      <p>In its <a href={getSource(program.source).url}>2018 quarterly filing</a>, Versartis said it did not believe the existing data would support a successful application. It cited the cost and delay of further development, reported that the trials had ended and said it did not plan to continue. That was the company’s assessment, not an FDA rejection.</p>
+      <p class="muted">Different cohort: <a href="/trials/nct-02526420">the adult somavaratan study</a> is not VELOCITY.</p>
+      <details><summary>Check the three findings</summary><ul>{evidence.map(c=><li><a href={`/claims/${c.id}`}>{c.statement}</a></li>)}</ul></details>
+    </article>
+  </section>
+  <section data-group="trial">
+    <h2>Studies that stopped</h2>
+    <p>All terminated or withdrawn studies in the <a href="/trials">Trials Observatory</a>. Enrollment counts are not counts of people treated.</p>
+    {studyFiles.map(t=><article id={t.id} data-file>
+      <div class="stamp">{t.status} · {t.reason}</div>
+      <h3><a href={`/trials/${t.id}`}>{t.intervention}</a></h3>
+      <p class="muted">{t.title}</p><p>{t.note}</p>
+      <div class="meta">Enrolled: {t.enrollment} · {t.results_posted?'Registry results posted':'No registry results posted'}</div>
+      <div class="links"><a href={getSource(t.source).url}>{t.id.replace('-','').toUpperCase()} ↗</a><a href={`/trials/${t.id}`}>Study file</a>{t.claim && <a href={`/claims/${t.claim}`}>Evidence</a>}</div>
+    </article>)}
+  </section>
+  <section data-group="product">
+    <h2>Products and public supply</h2>
+    <p>An approval withdrawal has an effective date. A discontinued listing alone does not give a final sale date or a safety explanation. The public distribution program has its own history.</p>
+    {productFiles.map(p=><article id={p.id} data-file>
+      <div class="stamp">{p.reason}</div><h3><a href={`/products/${p.id}`}>{p.brand}</a></h3>
+      <p>{p.claim.statement}</p>
+      <div class="links"><a href={getSource(p.source).url}>Source document ↗</a><a href={`/claims/${p.claim.id}`}>Evidence</a><a href={`/products/${p.id}`}>Product record</a></div>
+    </article>)}
+  </section>
+  <h2>Further reading</h2><p><a href="/archive/withdrawn-or-discontinued">Where did the old brands go?</a> · <a href="/archive/1985">The year the supply stopped</a> · <a href="/products/history">Regulatory timeline</a></p>
+</BaseLayout>
+<script>
+ const tools=document.querySelector<HTMLElement>('#tools')!;
+ const input=tools.querySelector('input')!;
+ const buttons=tools.querySelectorAll<HTMLButtonElement>('button');
+ const normalize=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+ let group='all';
+ function filter(){
+   let n=0;
+   document.querySelectorAll<HTMLElement>('[data-group]').forEach(section=>{
+     let visible=0;
+     section.querySelectorAll<HTMLElement>('[data-file]').forEach(file=>{
+       file.hidden=(group!=='all' && group!==section.dataset.group)||!normalize(file.textContent||'').includes(normalize(input.value));
+       if(!file.hidden)visible++;
+     });
+     section.hidden=!visible;n+=visible;
+   });
+   tools.querySelector('output')!.textContent=n?`${n} matching ${n===1?'record':'records'}`:'No matches. Clear the search or select All records.';
+ }
+ buttons.forEach(b=>b.onclick=()=>{
+   group=b.dataset.filter!;
+   buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter();
+ });
+ input.oninput=filter;tools.hidden=false;filter();
+</script>
+<style>
+.lead{font:500 1.5rem/1.4 var(--font-display);margin:1rem 0}#tools{padding:1rem 0;border-block:1px solid var(--border);margin:1.6rem 0}#tools div,.links{display:flex;flex-wrap:wrap;gap:.5rem 1rem}button,input{background:var(--surface);padding:.55rem .7rem;min-height:44px;border:1px solid var(--border);color:var(--fg);font-size:1rem}button,summary{cursor:pointer}button[aria-pressed=true]{background:var(--fg);color:var(--bg)}label,output{display:block;font-size:.9rem;margin:.8rem 0 .25rem}input{width:100%}h2{margin:2rem 0 1rem}article{border-top:1px solid var(--border);padding:1.5rem 0;scroll-margin:1rem;overflow-wrap:anywhere}article:target{border-color:var(--accent)}.stamp{font:.82rem var(--font-mono);text-transform:uppercase;color:var(--teal);letter-spacing:.06em}h3{font:500 1.65rem/1.25 var(--font-display);margin:.55rem 0}h3 a{color:var(--fg)}article p{margin:.6rem 0;line-height:1.65}.meta,.links,.muted{font-size:.91rem}.links{margin-top:.65rem}summary{color:var(--accent)}@media print{#tools{display:none}}
+</style>

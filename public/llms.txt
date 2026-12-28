@@ -6,6 +6,8 @@ This site renders the data layer in the growth-hormone repository. It does not s
 
 ## Main pages
 
+- [The GH Graveyard](https://growth-hormone.com/archive/gh-graveyard): Development decisions, closed studies and historical US product records, with sources.
+
 - [The Great HGH Anti-Aging Experiment](https://growth-hormone.com/archive/hgh-anti-aging): Rudman, functional outcomes, advertising and the 2007 systematic review.
 
 - [Historical Archive](https://growth-hormone.com/archive): US product and public program histories.

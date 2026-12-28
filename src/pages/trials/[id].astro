@@ -32,6 +32,8 @@ const linkedClaims = claimsForTrial(trial.id);
   <p class="muted"><a href="/trials">Trials</a></p>
   <h1>{trial.title}</h1>
   <p class="mono">{trial.id}</p>
+  {['terminated','withdrawn'].includes(trial.status) && <p><a href={`/archive/gh-graveyard#${trial.id}`}>Why this study stopped →</a></p>}
+  {trial.id==='nct-02526420' && <p><a href="/archive/gh-graveyard#somavaratan">Read about the separate pediatric VELOCITY trial and the sponsor’s decision →</a></p>}
   <div class="scope-banner">
     Registry status is not a finding about efficacy or safety.
   </div>

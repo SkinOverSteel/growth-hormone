@@ -663,5 +663,19 @@
     "publisher": "Federal Trade Commission",
     "url": "https://www.ftc.gov/news-events/news/press-releases/2005/06/ftc-targets-bogus-anti-aging-claims-pills-sprays-promising-human-growth-hormone-benefits",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "versartis-q2-2018",
+    "title": "Versartis, Inc. Form 10-Q for the quarter ended June 30, 2018, Management’s Discussion and Analysis",
+    "publisher": "Versartis, Inc. via SEC EDGAR",
+    "url": "https://www.sec.gov/Archives/edgar/data/1513818/000156459018020488/vsar-10q_20180630.htm",
+    "accessed": "2026-12-27"
+  },
+  {
+    "id": "ctgov-nct02339090",
+    "title": "VELOCITY: Long-Acting Growth Hormone in Children Compared to Daily rhGH (NCT02339090)",
+    "publisher": "ClinicalTrials.gov, US National Library of Medicine",
+    "url": "https://clinicaltrials.gov/study/NCT02339090",
+    "accessed": "2026-12-27"
   }
 ]
