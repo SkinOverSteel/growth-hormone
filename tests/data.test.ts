@@ -129,7 +129,9 @@ describe("joins", () => {
     );
     expect(filterClaims(claims, { topic: "assays" }).length).toBeGreaterThan(0);
     expect(filterClaims(claims, { topic: "trials" }).length).toBeGreaterThan(0);
-    expect(trials).toHaveLength(7);
+    expect(trials).toHaveLength(50);
+    expect(new Set(trials.map(t=>t.id)).size).toBe(50);
+    for (const trial of trials) expect(claimsForTrial(trial.id).length).toBeGreaterThan(0);
     expect(claimsForTrial("nct-02092077").length).toBeGreaterThan(0);
     expect(filterClaims(claims, { tier: "third_party" }).length).toBeGreaterThan(0);
     expect(filterClaims(claims, { tier: "preclinical" })).toEqual([]);
@@ -179,7 +181,7 @@ describe("joins", () => {
 describe("freshness", () => {
   it("derives lastmod from the newest accessed date among a record's sources", () => {
     expect(newestAccessed(["uniprot-p01241"])).toBe("2026-12-24");
-    expect(newestSourceAccessed()).toBe("2026-12-26");
+    expect(newestSourceAccessed()).toBe("2026-12-27");
     expect(lastmodForSources(["uniprot-p01241"])).toBe("2026-12-24");
     expect(lastmodForSources([], "2026-01-01")).toBe("2026-01-01");
     expect(buildDate(new Date("2026-12-24T22:00:00Z"))).toBe("2026-12-24");

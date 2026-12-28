@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "records": {
     "nct-02092077": {
       "updated": "2021-11-09",
@@ -36,6 +36,364 @@
     },
     "nct-00125190": {
       "updated": "2020-07-27",
+      "papers": []
+    },
+    "nct-00527046": {
+      "updated": "2012-02-02",
+      "papers": [
+        {
+          "pmid": "19174493",
+          "citation": "White HK, Petrie CD, Landschulz W, MacLean D, Taylor A, Lyles K, Wei JY, Hoffman AR, Salvatori R, Ettinger MP, Morey MC, Blackman MR, Merriam GR; Capromorelin Study Group. Effects of an oral growth hormone secretagogue in older adults. J Clin Endocrinol Metab. 2009 Apr;94(4):1198-206. doi: 10.1210/jc.2008-0632. Epub 2009 Jan 27."
+        }
+      ]
+    },
+    "nct-00309855": {
+      "updated": "2012-07-31",
+      "papers": []
+    },
+    "nct-00257712": {
+      "updated": "2013-12-19",
+      "papers": [
+        {
+          "pmid": "23689947",
+          "citation": "Friedman SD, Baker LD, Borson S, Jensen JE, Barsness SM, Craft S, Merriam GR, Otto RK, Novotny EJ, Vitiello MV. Growth hormone-releasing hormone effects on brain gamma-aminobutyric acid levels in mild cognitive impairment and healthy aging. JAMA Neurol. 2013 Jul;70(7):883-90. doi: 10.1001/jamaneurol.2013.1425."
+        },
+        {
+          "pmid": "22869065",
+          "citation": "Baker LD, Barsness SM, Borson S, Merriam GR, Friedman SD, Craft S, Vitiello MV. Effects of growth hormone-releasing hormone on cognitive function in adults with mild cognitive impairment and healthy older adults: results of a controlled trial. Arch Neurol. 2012 Nov;69(11):1420-9. doi: 10.1001/archneurol.2012.1970."
+        }
+      ]
+    },
+    "nct-00807365": {
+      "updated": "2017-04-27",
+      "papers": []
+    },
+    "nct-01410799": {
+      "updated": "2019-05-24",
+      "papers": []
+    },
+    "nct-02240043": {
+      "updated": "2014-09-15",
+      "papers": [
+        {
+          "pmid": "25481820",
+          "citation": "Tavares AB, Seixas-da-Silva IA, Silvestre DH, Paixao CM Jr, Vaisman M, Conceicao FL. Potential risks of glucagon stimulation test in elderly people. Growth Horm IGF Res. 2015 Feb;25(1):53-6. doi: 10.1016/j.ghir.2014.11.002. Epub 2014 Nov 29."
+        }
+      ]
+    },
+    "nct-01247675": {
+      "updated": "2026-07-08",
+      "papers": []
+    },
+    "nct-01514500": {
+      "updated": "2020-12-24",
+      "papers": [
+        {
+          "pmid": "29671202",
+          "citation": "Juul RV, Rasmussen MH, Agerso H, Overgaard RV. Pharmacokinetics and Pharmacodynamics of Once-Weekly Somapacitan in Children and Adults: Supporting Dosing Rationales with a Model-Based Analysis of Three Phase I Trials. Clin Pharmacokinet. 2019 Jan;58(1):63-75. doi: 10.1007/s40262-018-0662-5."
+        },
+        {
+          "pmid": "25013997",
+          "citation": "Rasmussen MH, Olsen MW, Alifrangis L, Klim S, Suntum M. A reversible albumin-binding growth hormone derivative is well tolerated and possesses a potential once-weekly treatment profile. J Clin Endocrinol Metab. 2014 Oct;99(10):E1819-29. doi: 10.1210/jc.2014-1702. Epub 2014 Jul 11."
+        }
+      ]
+    },
+    "nct-01706783": {
+      "updated": "2020-12-24",
+      "papers": [
+        {
+          "pmid": "33864240",
+          "citation": "Papathanasiou T, Agerso H, Damholt BB, Hojby Rasmussen M, Kildemoes RJ. Population Pharmacokinetics and Pharmacodynamics of Once-Daily Growth Hormone Norditropin(R) in Children and Adults. Clin Pharmacokinet. 2021 Sep;60(9):1217-1226. doi: 10.1007/s40262-021-01011-3. Epub 2021 Apr 17."
+        },
+        {
+          "pmid": "29671202",
+          "citation": "Juul RV, Rasmussen MH, Agerso H, Overgaard RV. Pharmacokinetics and Pharmacodynamics of Once-Weekly Somapacitan in Children and Adults: Supporting Dosing Rationales with a Model-Based Analysis of Three Phase I Trials. Clin Pharmacokinet. 2019 Jan;58(1):63-75. doi: 10.1007/s40262-018-0662-5."
+        },
+        {
+          "pmid": "26727076",
+          "citation": "Rasmussen MH, Janukonyte J, Klose M, Marina D, Tanvig M, Nielsen LF, Hoybye C, Andersen M, Feldt-Rasmussen U, Christiansen JS. Reversible Albumin-Binding GH Possesses a Potential Once-Weekly Treatment Profile in Adult Growth Hormone Deficiency. J Clin Endocrinol Metab. 2016 Mar;101(3):988-98. doi: 10.1210/jc.2015-1991. Epub 2016 Jan 4."
+        }
+      ]
+    },
+    "nct-01973244": {
+      "updated": "2020-12-24",
+      "papers": [
+        {
+          "pmid": "42369274",
+          "citation": "Desrochers J, Backeljauw P, Hojby M, Juul Kildemoes R, Linglart A, Mori J, Leisegang RF. Model-based somapacitan dosing and IGF-I response in children born SGA or with ISS, Noonan or Turner syndromes. J Endocr Soc. 2026 Jun 4;10(7):bvag124. doi: 10.1210/jendso/bvag124. eCollection 2026 Jul."
+        },
+        {
+          "pmid": "33864240",
+          "citation": "Papathanasiou T, Agerso H, Damholt BB, Hojby Rasmussen M, Kildemoes RJ. Population Pharmacokinetics and Pharmacodynamics of Once-Daily Growth Hormone Norditropin(R) in Children and Adults. Clin Pharmacokinet. 2021 Sep;60(9):1217-1226. doi: 10.1007/s40262-021-01011-3. Epub 2021 Apr 17."
+        },
+        {
+          "pmid": "29671202",
+          "citation": "Juul RV, Rasmussen MH, Agerso H, Overgaard RV. Pharmacokinetics and Pharmacodynamics of Once-Weekly Somapacitan in Children and Adults: Supporting Dosing Rationales with a Model-Based Analysis of Three Phase I Trials. Clin Pharmacokinet. 2019 Jan;58(1):63-75. doi: 10.1007/s40262-018-0662-5."
+        },
+        {
+          "pmid": "28656605",
+          "citation": "Battelino T, Rasmussen MH, De Schepper J, Zuckerman-Levin N, Gucev Z, Savendahl L; NN8640-4042 Study Group. Somapacitan, a once-weekly reversible albumin-binding GH derivative, in children with GH deficiency: A randomized dose-escalation trial. Clin Endocrinol (Oxf). 2017 Oct;87(4):350-358. doi: 10.1111/cen.13409. Epub 2017 Aug 8."
+        }
+      ]
+    },
+    "nct-02229851": {
+      "updated": "2020-11-23",
+      "papers": [
+        {
+          "pmid": "32022863",
+          "citation": "Johannsson G, Gordon MB, Hojby Rasmussen M, Hakonsson IH, Karges W, Svaerke C, Tahara S, Takano K, Biller BMK. Once-weekly Somapacitan is Effective and Well Tolerated in Adults with GH Deficiency: A Randomized Phase 3 Trial. J Clin Endocrinol Metab. 2020 Apr 1;105(4):e1358-76. doi: 10.1210/clinem/dgaa049."
+        },
+        {
+          "pmid": "39991735",
+          "citation": "Otsuka F, Rasmussen MH, Endo T, Svaerke C, Tahara S, Johannsson G. Efficacy in Japanese adults with growth hormone deficiency receiving weekly somapacitan or daily growth hormone: results from phase 3 REAL 1 trial. Front Endocrinol (Lausanne). 2025 Feb 7;16:1534891. doi: 10.3389/fendo.2025.1534891. eCollection 2025."
+        },
+        {
+          "pmid": "36380045",
+          "citation": "Takahashi Y, Biller BMK, Fukuoka H, Ho KKY, Rasmussen MH, Nedjatian N, Svaerke C, Yuen KCJ, Johannsson G. Weekly somapacitan had no adverse effects on glucose metabolism in adults with growth hormone deficiency. Pituitary. 2023 Feb;26(1):57-72. doi: 10.1007/s11102-022-01283-3. Epub 2022 Nov 15."
+        }
+      ]
+    },
+    "nct-02382939": {
+      "updated": "2020-07-09",
+      "papers": [
+        {
+          "pmid": "36380045",
+          "citation": "Takahashi Y, Biller BMK, Fukuoka H, Ho KKY, Rasmussen MH, Nedjatian N, Svaerke C, Yuen KCJ, Johannsson G. Weekly somapacitan had no adverse effects on glucose metabolism in adults with growth hormone deficiency. Pituitary. 2023 Feb;26(1):57-72. doi: 10.1007/s11102-022-01283-3. Epub 2022 Nov 15."
+        }
+      ]
+    },
+    "nct-02616562": {
+      "updated": "2026-01-16",
+      "papers": [
+        {
+          "pmid": "36995872",
+          "citation": "Savendahl L, Battelino T, Hojby Rasmussen M, Brod M, Rohrich S, Saenger P, Horikawa R. Weekly Somapacitan in GH Deficiency: 4-Year Efficacy, Safety, and Treatment/Disease Burden Results From REAL 3. J Clin Endocrinol Metab. 2023 Sep 18;108(10):2569-2578. doi: 10.1210/clinem/dgad183."
+        },
+        {
+          "pmid": "34964458",
+          "citation": "Savendahl L, Battelino T, Hojby Rasmussen M, Brod M, Saenger P, Horikawa R. Effective GH Replacement With Once-weekly Somapacitan vs Daily GH in Children with GHD: 3-year Results From REAL 3. J Clin Endocrinol Metab. 2022 Apr 19;107(5):1357-1367. doi: 10.1210/clinem/dgab928."
+        },
+        {
+          "pmid": "31917835",
+          "citation": "Savendahl L, Battelino T, Brod M, Hojby Rasmussen M, Horikawa R, Juul RV, Saenger P; REAL 3 study group. Once-Weekly Somapacitan vs Daily GH in Children With GH Deficiency: Results From a Randomized Phase 2 Trial. J Clin Endocrinol Metab. 2020 Apr 1;105(4):e1847-61. doi: 10.1210/clinem/dgz310."
+        }
+      ]
+    },
+    "nct-02968004": {
+      "updated": "2025-07-20",
+      "papers": [
+        {
+          "pmid": "38717038",
+          "citation": "Gomez R, Khadilkar V, Shembalkar J, Chu DM, Ko CW, Wajnrajch MP, Wang R. Post hoc subgroup analysis of Asian children with paediatric GHD from the global phase 3 efficacy and safety study of once-weekly somatrogon vs. once-daily somatropin. J Pediatr Endocrinol Metab. 2024 May 9;37(6):525-531. doi: 10.1515/jpem-2023-0512. Print 2024 Jun 25."
+        },
+        {
+          "pmid": "38053515",
+          "citation": "Loftus J, Quitmann J, Valluri SR. Health-related quality of life in pre-pubertal children with pediatric growth hormone deficiency: 12-month results from a phase 3 clinical trial of once-weekly somatrogon versus once-daily somatropin. Curr Med Res Opin. 2024 Feb;40(2):175-184. doi: 10.1080/03007995.2023.2290623. Epub 2024 Jan 24."
+        },
+        {
+          "pmid": "37955005",
+          "citation": "Gomez R, Lamoureux R, Turner-Bowker DM, Loftus J, Maghnie M, Miller BS, Polak M, Yaworsky A. Physician experience with once-weekly somatrogon versus once-daily rhGH regimen in pediatric patients with growth hormone deficiency: a cross-sectional survey of physicians from the global phase 3 study. Front Endocrinol (Lausanne). 2023 Oct 17;14:1254424. doi: 10.3389/fendo.2023.1254424. eCollection 2023."
+        },
+        {
+          "pmid": "35405011",
+          "citation": "Deal CL, Steelman J, Vlachopapadopoulou E, Stawerska R, Silverman LA, Phillip M, Kim HS, Ko C, Malievskiy O, Cara JF, Roland CL, Taylor CT, Valluri SR, Wajnrajch MP, Pastrak A, Miller BS. Efficacy and Safety of Weekly Somatrogon vs Daily Somatropin in Children With Growth Hormone Deficiency: A Phase 3 Study. J Clin Endocrinol Metab. 2022 Jun 16;107(7):e2717-e2728. doi: 10.1210/clinem/dgac220."
+        }
+      ]
+    },
+    "nct-02781727": {
+      "updated": "2026-07-07",
+      "papers": [
+        {
+          "pmid": "34272849",
+          "citation": "Thornton PS, Maniatis AK, Aghajanova E, Chertok E, Vlachopapadopoulou E, Lin Z, Song W, Christoffersen ED, Breinholt VM, Kovalenko T, Giorgadze E, Korpal-Szczyrska M, Hofman PL, Karpf DB, Shu AD, Beckert M. Weekly Lonapegsomatropin in Treatment-Naive Children With Growth Hormone Deficiency: The Phase 3 heiGHt Trial. J Clin Endocrinol Metab. 2021 Oct 21;106(11):3184-3195. doi: 10.1210/clinem/dgab529."
+        }
+      ]
+    },
+    "nct-03075644": {
+      "updated": "2020-11-23",
+      "papers": [
+        {
+          "pmid": "32603494",
+          "citation": "Otsuka F, Takahashi Y, Tahara S, Ogawa Y, Hojby Rasmussen M, Takano K. Similar safety and efficacy in previously treated adults with growth hormone deficiency randomized to once-weekly somapacitan or daily growth hormone. Clin Endocrinol (Oxf). 2020 Nov;93(5):620-628. doi: 10.1111/cen.14273. Epub 2020 Aug 14."
+        },
+        {
+          "pmid": "36380045",
+          "citation": "Takahashi Y, Biller BMK, Fukuoka H, Ho KKY, Rasmussen MH, Nedjatian N, Svaerke C, Yuen KCJ, Johannsson G. Weekly somapacitan had no adverse effects on glucose metabolism in adults with growth hormone deficiency. Pituitary. 2023 Feb;26(1):57-72. doi: 10.1007/s11102-022-01283-3. Epub 2022 Nov 15."
+        }
+      ]
+    },
+    "nct-03186495": {
+      "updated": "2020-04-17",
+      "papers": [
+        {
+          "pmid": "33754315",
+          "citation": "Bentz Damholt B, Dombernowsky SL, Dahl Bendtsen M, Bisgaard C, Hojby Rasmussen M. Effect of Kidney or Hepatic Impairment on the Pharmacokinetics and Pharmacodynamics of Somapacitan: Two Open-Label, Parallel-Group Trials. Clin Pharmacokinet. 2021 Aug;60(8):1015-1027. doi: 10.1007/s40262-021-00990-7. Epub 2021 Mar 23."
+        }
+      ]
+    },
+    "nct-03212131": {
+      "updated": "2019-05-24",
+      "papers": [
+        {
+          "pmid": "33754315",
+          "citation": "Bentz Damholt B, Dombernowsky SL, Dahl Bendtsen M, Bisgaard C, Hojby Rasmussen M. Effect of Kidney or Hepatic Impairment on the Pharmacokinetics and Pharmacodynamics of Somapacitan: Two Open-Label, Parallel-Group Trials. Clin Pharmacokinet. 2021 Aug;60(8):1015-1027. doi: 10.1007/s40262-021-00990-7. Epub 2021 Mar 23."
+        }
+      ]
+    },
+    "nct-03305016": {
+      "updated": "2026-07-07",
+      "papers": []
+    },
+    "nct-03874013": {
+      "updated": "2021-08-12",
+      "papers": [
+        {
+          "pmid": "41183961",
+          "citation": "Horikawa R, Tanaka T, Hasegawa Y, Yorifuji T, Ng D, Rosenfeld RG, Hoshino Y, Okayama A, Ebata N, Hosoi M, Nakamuta S, Gomez R, Pastrak A, Castellanos O. Efficacy and safety of once-weekly somatrogon following up to 4 years of treatment in Japanese children with growth hormone deficiency: results from an open-label extension of a phase 3 study. Endocr J. 2026 Jan 6;73(1):21-32. doi: 10.1507/endocrj.EJ24-0625. Epub 2025 Oct 31."
+        }
+      ]
+    },
+    "nct-03344458": {
+      "updated": "2026-07-07",
+      "papers": [
+        {
+          "pmid": "35428884",
+          "citation": "Maniatis AK, Casella SJ, Nadgir UM, Hofman PL, Saenger P, Chertock ED, Aghajanova EM, Korpal-Szczyrska M, Vlachopapadopoulou E, Malievskiy O, Chaychenko T, Cappa M, Song W, Mao M, Mygind PH, Smith AR, Chessler SD, Komirenko AS, Beckert M, Shu AD, Thornton PS. Safety and Efficacy of Lonapegsomatropin in Children With Growth Hormone Deficiency: enliGHten Trial 2-Year Results. J Clin Endocrinol Metab. 2022 Jun 16;107(7):e2680-e2689. doi: 10.1210/clinem/dgac217."
+        }
+      ]
+    },
+    "nct-03831880": {
+      "updated": "2021-10-14",
+      "papers": []
+    },
+    "nct-03905850": {
+      "updated": "2019-08-06",
+      "papers": [
+        {
+          "pmid": "38969919",
+          "citation": "Dombernowsky SL, Damholt BB, Hojby Rasmussen M, Svaerke C, Kildemoes RJ. Investigating the Bioavailability and Insulin-like Growth Factor-I Release of Two Different Strengths of Somapacitan: A Randomised, Double-Blind Crossover Trial. Clin Pharmacokinet. 2024 Jul;63(7):1015-1024. doi: 10.1007/s40262-024-01395-y. Epub 2024 Jul 5."
+        }
+      ]
+    },
+    "nct-03811535": {
+      "updated": "2026-10-22",
+      "papers": [
+        {
+          "pmid": "40400262",
+          "citation": "Miller BS, Blair JC, Rasmussen MH, Frystyk J, Lemminger AK, Maniatis A, Mori J, Bottcher V, Kim HS, Polak M, Horikawa R. Efficacy, safety, and insulin-like growth factor I of weekly somapacitan in children with growth hormone deficiency: 3-year results from REAL4. Eur J Endocrinol. 2025 Apr 30;192(5):651-661. doi: 10.1093/ejendo/lvaf096."
+        },
+        {
+          "pmid": "38368603",
+          "citation": "Mori J, Ohata Y, Fujisawa Y, Sato Y, Rohrich S, Rasmussen MH, Bang RB, Horikawa R. Effective growth hormone replacement with once-weekly somapacitan in Japanese children with growth hormone deficiency: Results from REAL4, a phase 3 clinical trial. Clin Endocrinol (Oxf). 2024 Apr;100(4):389-398. doi: 10.1111/cen.15025. Epub 2024 Feb 18."
+        },
+        {
+          "pmid": "38066644",
+          "citation": "Garner T, Clayton P, Hojby M, Murray P, Stevens A. Gene Expression Signatures Predict First-Year Response to Somapacitan Treatment in Children With Growth Hormone Deficiency. J Clin Endocrinol Metab. 2024 Apr 19;109(5):1214-1221. doi: 10.1210/clinem/dgad717."
+        },
+        {
+          "pmid": "37406251",
+          "citation": "Miller BS, Blair JC, Rasmussen MH, Maniatis A, Mori J, Bottcher V, Kim HS, Bang RB, Polak M, Horikawa R. Effective GH Replacement With Somapacitan in Children With GHD: REAL4 2-year Results and After Switch From Daily GH. J Clin Endocrinol Metab. 2023 Nov 17;108(12):3090-3099. doi: 10.1210/clinem/dgad394."
+        },
+        {
+          "pmid": "36062966",
+          "citation": "Miller BS, Blair JC, Rasmussen MH, Maniatis A, Kildemoes RJ, Mori J, Polak M, Bang RB, Bottcher V, Stagi S, Horikawa R. Weekly Somapacitan is Effective and Well Tolerated in Children With GH Deficiency: The Randomized Phase 3 REAL4 Trial. J Clin Endocrinol Metab. 2022 Nov 25;107(12):3378-3388. doi: 10.1210/clinem/dgac513."
+        }
+      ]
+    },
+    "nct-04615273": {
+      "updated": "2026-07-07",
+      "papers": []
+    },
+    "nct-04970654": {
+      "updated": "2026-01-06",
+      "papers": []
+    },
+    "nct-05171855": {
+      "updated": "2026-07-07",
+      "papers": []
+    },
+    "nct-00570011": {
+      "updated": "2007-12-11",
+      "papers": []
+    },
+    "nct-01562834": {
+      "updated": "2024-02-28",
+      "papers": []
+    },
+    "nct-00490191": {
+      "updated": "2007-06-22",
+      "papers": []
+    },
+    "nct-00184678": {
+      "updated": "2017-01-13",
+      "papers": []
+    },
+    "nct-00519558": {
+      "updated": "2017-02-28",
+      "papers": [
+        {
+          "pmid": "18395480",
+          "citation": "Chihara K, Kato Y, Shimatsu A, Tanaka T, Kohno H. Efficacy and safety of individualized growth hormone treatment in adult Japanese patients with growth hormone deficiency. Growth Horm IGF Res. 2008 Oct;18(5):394-403. doi: 10.1016/j.ghir.2008.02.002. Epub 2008 Apr 18."
+        }
+      ]
+    },
+    "nct-00929799": {
+      "updated": "2009-06-30",
+      "papers": [
+        {
+          "pmid": "20372873",
+          "citation": "Arafat AM, Mohlig M, Weickert MO, Schofl C, Spranger J, Pfeiffer AF. Improved insulin sensitivity, preserved beta cell function and improved whole-body glucose metabolism after low-dose growth hormone replacement therapy in adults with severe growth hormone deficiency: a pilot study. Diabetologia. 2010 Jul;53(7):1304-13. doi: 10.1007/s00125-010-1738-4. Epub 2010 Apr 6."
+        }
+      ]
+    },
+    "nct-00517062": {
+      "updated": "2012-05-03",
+      "papers": [
+        {
+          "pmid": "25013996",
+          "citation": "Yuen KC, Roberts CT Jr, Frystyk J, Rooney WD, Pollaro JR, Klopfenstein BJ, Purnell JQ. Short-term, low-dose GH therapy improves insulin sensitivity without modifying cortisol metabolism and ectopic fat accumulation in adults with GH deficiency. J Clin Endocrinol Metab. 2014 Oct;99(10):E1862-9. doi: 10.1210/jc.2014-1532. Epub 2014 Jul 11."
+        }
+      ]
+    },
+    "nct-00720902": {
+      "updated": "2022-11-16",
+      "papers": []
+    },
+    "nct-00555009": {
+      "updated": "2010-06-02",
+      "papers": []
+    },
+    "nct-00646815": {
+      "updated": "2009-10-22",
+      "papers": []
+    },
+    "nct-00630487": {
+      "updated": "2013-03-04",
+      "papers": []
+    },
+    "nct-01811576": {
+      "updated": "2021-12-10",
+      "papers": []
+    },
+    "nct-01909479": {
+      "updated": "2022-08-12",
+      "papers": [
+        {
+          "pmid": "41879875",
+          "citation": "Fleseriu M, Biller BMK, Webb SM, Strasburger CJ, Georgescu CE, Bidlingmaier M, Wang C, Baciu I, Casanueva FF, Gilis-Januszewska A, Hart G, Manners A, Choe J, Bar-Ilan A, Carlsson M, Torre D, Taylor CT, Yuen KCJ. Efficacy and safety of once-weekly somatrogon in adults with growth hormone deficiency: a randomized phase 3 study. Pituitary. 2026 Mar 25;29(2):59. doi: 10.1007/s11102-026-01661-1."
+        }
+      ]
+    },
+    "nct-00294619": {
+      "updated": "2012-10-05",
+      "papers": []
+    },
+    "nct-01225666": {
+      "updated": "2019-10-08",
+      "papers": []
+    },
+    "nct-02526420": {
+      "updated": "2022-07-26",
       "papers": []
     }
   }

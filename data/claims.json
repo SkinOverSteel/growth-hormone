@@ -1042,5 +1042,538 @@
       "endotext-gh-adults-2025"
     ],
     "limits": "Normal adult human physiology"
+  },
+  {
+    "id": "nct00527046-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00527046.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00527046"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00527046"
+  },
+  {
+    "id": "nct00309855-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00309855.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00309855"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00309855"
+  },
+  {
+    "id": "nct00257712-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00257712.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00257712"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00257712"
+  },
+  {
+    "id": "nct00807365-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT00807365.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00807365"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00807365"
+  },
+  {
+    "id": "nct01410799-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT01410799.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01410799"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01410799"
+  },
+  {
+    "id": "nct02240043-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT02240043.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02240043"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-02240043"
+  },
+  {
+    "id": "nct01247675-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT01247675.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01247675"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01247675"
+  },
+  {
+    "id": "nct01514500-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT01514500.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01514500"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01514500"
+  },
+  {
+    "id": "nct01706783-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT01706783.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01706783"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01706783"
+  },
+  {
+    "id": "nct01973244-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT01973244.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01973244"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01973244"
+  },
+  {
+    "id": "nct02229851-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT02229851.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02229851"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-02229851"
+  },
+  {
+    "id": "nct02382939-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT02382939.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02382939"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-02382939"
+  },
+  {
+    "id": "nct02616562-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT02616562.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02616562"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-02616562"
+  },
+  {
+    "id": "nct02968004-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT02968004.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02968004"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-02968004"
+  },
+  {
+    "id": "nct02781727-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT02781727.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02781727"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-02781727"
+  },
+  {
+    "id": "nct03075644-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT03075644.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03075644"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03075644"
+  },
+  {
+    "id": "nct03186495-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT03186495.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03186495"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03186495"
+  },
+  {
+    "id": "nct03212131-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT03212131.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03212131"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03212131"
+  },
+  {
+    "id": "nct03305016-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT03305016.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03305016"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03305016"
+  },
+  {
+    "id": "nct03874013-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT03874013.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03874013"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03874013"
+  },
+  {
+    "id": "nct03344458-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT03344458.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03344458"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03344458"
+  },
+  {
+    "id": "nct03831880-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT03831880.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03831880"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03831880"
+  },
+  {
+    "id": "nct03905850-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT03905850.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03905850"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03905850"
+  },
+  {
+    "id": "nct03811535-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT03811535.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct03811535"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-03811535"
+  },
+  {
+    "id": "nct04615273-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT04615273.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct04615273"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-04615273"
+  },
+  {
+    "id": "nct04970654-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT04970654.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct04970654"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-04970654"
+  },
+  {
+    "id": "nct05171855-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT05171855.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct05171855"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-05171855"
+  },
+  {
+    "id": "nct00570011-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00570011.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00570011"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00570011"
+  },
+  {
+    "id": "nct01562834-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT01562834.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01562834"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01562834"
+  },
+  {
+    "id": "nct00490191-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00490191.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00490191"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00490191"
+  },
+  {
+    "id": "nct00184678-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00184678.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00184678"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00184678"
+  },
+  {
+    "id": "nct00519558-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00519558.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00519558"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00519558"
+  },
+  {
+    "id": "nct00929799-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00929799.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00929799"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00929799"
+  },
+  {
+    "id": "nct00517062-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00517062.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00517062"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00517062"
+  },
+  {
+    "id": "nct00720902-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT00720902.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00720902"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00720902"
+  },
+  {
+    "id": "nct00555009-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT00555009.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00555009"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00555009"
+  },
+  {
+    "id": "nct00646815-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00646815.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00646815"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00646815"
+  },
+  {
+    "id": "nct00630487-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT00630487.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00630487"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00630487"
+  },
+  {
+    "id": "nct01811576-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT01811576.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01811576"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01811576"
+  },
+  {
+    "id": "nct01909479-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows posted results for NCT01909479.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01909479"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01909479"
+  },
+  {
+    "id": "nct00294619-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT00294619.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct00294619"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-00294619"
+  },
+  {
+    "id": "nct01225666-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT01225666.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct01225666"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-01225666"
+  },
+  {
+    "id": "nct02526420-results-status",
+    "topic": "trials",
+    "statement": "ClinicalTrials.gov shows no posted results for NCT02526420.",
+    "tier": "reference",
+    "sources": [
+      "ctgov-nct02526420"
+    ],
+    "limits": "Registry snapshot, 2026-12-27; not a journal publication search or a finding about efficacy.",
+    "trial_id": "nct-02526420"
+  },
+  {
+    "id": "rudman-population",
+    "topic": "trials",
+    "statement": "Rudman and colleagues studied 21 healthy men aged 61–81 with low IGF-I; 12 received injected GH and nine received no treatment.",
+    "tier": "clinical",
+    "sources": [
+      "rudman-1990"
+    ],
+    "limits": "Six months of observation followed by six months of treatment; no placebo injections."
+  },
+  {
+    "id": "rudman-composition",
+    "topic": "trials",
+    "statement": "The treated group gained 8.8% in lean body mass and lost 14.4% in adipose tissue mass over six months.",
+    "tier": "clinical",
+    "sources": [
+      "rudman-1990"
+    ],
+    "limits": "Within-group changes, not measures of strength, lifespan or years of aging reversed."
+  },
+  {
+    "id": "papadakis-function",
+    "topic": "trials",
+    "statement": "In a double-blind trial of 52 older men, GH increased lean mass relative to placebo without significant differences in knee strength, grip strength or systemic endurance.",
+    "tier": "clinical",
+    "sources": [
+      "papadakis-1996"
+    ],
+    "limits": "Six months; healthy men older than 69 with low IGF-1 and well-preserved function."
+  },
+  {
+    "id": "ftc-advertising",
+    "topic": "regulation",
+    "statement": "In 2005 the FTC announced a settlement over allegations that supplement and spray ads claimed benefits attributed to prescription HGH injections.",
+    "tier": "reference",
+    "sources": [
+      "ftc-hgh-2005"
+    ],
+    "limits": "US enforcement action concerning specific advertisements, not a trial of prescription GH."
+  },
+  {
+    "id": "liu-aging-composition",
+    "topic": "trials",
+    "statement": "In a systematic review of healthy older adults, GH recipients gained 2.1 kg of lean mass and lost 2.1 kg of fat on average relative to controls, with no significant change in weight.",
+    "tier": "clinical",
+    "sources": [
+      "liu-aging-2007"
+    ],
+    "limits": "31 articles covering 18 distinct study populations. Most studies were small."
+  },
+  {
+    "id": "liu-aging-harms",
+    "topic": "trials",
+    "statement": "The review found higher rates of soft tissue swelling, joint pain, carpal tunnel syndrome and gynecomastia with GH.",
+    "tier": "clinical",
+    "sources": [
+      "liu-aging-2007"
+    ],
+    "limits": "Healthy older adults; not a review of replacement for diagnosed GH deficiency."
   }
 ]

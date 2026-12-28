@@ -18,7 +18,7 @@ const next=features.find(other=>other.slug!==f.slug);
   </section>)}
   <h2>Source documents</h2>
   <ol>{cited.map(s=><li id={`source-${s.id}`}><a href={s.url}>{s.title}</a> · {s.publisher} · <a href={`/sources/${s.id}`}>Record</a></li>)}</ol>
-  <h2>Related products</h2><nav>{f.products.map(id=><a href={`/products/${id}`}>{getProduct(id)!.brand}</a>)}</nav>
+  {f.products.length>0 ? <><h2>Related products</h2><nav>{f.products.map(id=><a href={`/products/${id}`}>{getProduct(id)!.brand}</a>)}</nav></> : <><h2>Explore the study records</h2><p><a href="/trials?collection=Aging+and+GH+secretion">Aging and GH secretion →</a> These related registry studies include releasing hormones and other interventions. They are not the original Rudman cohort.</p></>}
   {next && <p>Read next: <a href={`/archive/${next.slug}`}>{next.title} →</a></p>}
 </BaseLayout>
 <style>

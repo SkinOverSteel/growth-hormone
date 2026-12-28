@@ -3,6 +3,7 @@ import { trials,getSource } from '../lib/data';
 import { formatTrialPhase, formatTrialStatus } from '../lib/format';
 import {missingBreakdown,relatedBrands} from '../lib/observatory';
 import registry from '../lib/registry.json';
+import collections from '../lib/collections.json';
 interface Props { posted?:boolean }
 const {posted}=Astro.props;
 const rows=trials.filter(t=>posted===undefined||t.results_posted===posted).sort((a,b)=>a.start_date.localeCompare(b.start_date));
@@ -21,7 +22,12 @@ const last=Math.max(...trials.map(t=>year(t.completion_date||t.start_date)));
     {[[undefined,'All studies',trials.length,'/trials'],[true,'Results posted',yes,'/trials/results/posted'],[false,'Missing Results Index',trials.length-yes,'/trials/results/none']].map(([flag,label,count,url])=><a href={String(url)} aria-current={flag===posted?'page':undefined}><b>{count}</b> {label}</a>)}
   </nav>
   {posted!==true && <aside><strong>No registry results posted:</strong> {Object.entries(gaps).map(([status,count])=>`${count} ${status.replaceAll('_',' ')}`).join(' · ')}. These counts cover the full collection. A missing posting does not establish that a study went unpublished, failed or violated a reporting rule.</aside>}
+  <details><summary>How I selected these studies</summary>
+    <p>I kept the original seven records and added 43 interventional studies from ClinicalTrials.gov. I selected completed or terminated records with actual enrollment reported, including studies with and without posted results. Each new record appears in one editorial collection, even when topics overlap. The seven original studies remain in the all-studies view.</p>
+    <p>The aging collection includes studies of hormone secretion and releasing hormones. These are not all trials of injected GH. Development studies include healthy volunteers. These selections cannot establish a reporting rate for the field. <a href="/archive/hgh-anti-aging">Read the Rudman investigation →</a></p>
+  </details>
   <form hidden id="trial-tools">
+    <label>Featured collection<select name="collection"><option value="">All collections</option>{Object.entries(collections).map(([name,ids])=><option value={name}>{name} ({rows.filter(t=>ids.includes(t.id)).length})</option>)}</select></label>
     <label>Intervention, title or ID<input name="query" type="search" placeholder="e.g. Genotropin"/></label>
     {fields.map(k=><label>{k[0].toUpperCase()+k.slice(1)}<select name={k}><option value="">All</option>{[...new Set(rows.map(t=>t[k]))].sort().map(x=><option value={x}>{k==='phase'?formatTrialPhase(x as typeof trials[number]['phase']):x.replaceAll('_',' ')}</option>)}</select></label>)}
     <label>Min. enrollment<input type="number" min="0" name="min"/></label><label>Max. enrollment<input type="number" min="0" name="max"/></label>
@@ -56,9 +62,22 @@ const last=Math.max(...trials.map(t=>year(t.completion_date||t.start_date)));
     document.querySelectorAll<HTMLElement>('#studies article').forEach(el=>el.hidden=!ids.has(el.dataset.id!));
     document.getElementById('found')!.textContent=ids.size?`Showing ${ids.size} of ${rows.length} studies by start date.`:'No matching studies. Clear filters to see all studies in this view.';
   }
-  form.hidden=false;form.oninput=apply;form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(apply);apply();
+  const collection=form.querySelector<HTMLSelectElement>('[name=collection]')!;
+  const initial=new URLSearchParams(location.search).get('collection');
+  if(initial && [...collection.options].some(o=>o.value===initial)) collection.value=initial;
+  function syncCollection(){
+    const url=new URL(location.href);
+    if(collection.value)url.searchParams.set('collection',collection.value);
+    else url.searchParams.delete('collection');
+    history.replaceState(null,'',url);
+    document.querySelectorAll<HTMLAnchorElement>('.observatory nav a').forEach(a=>a.search=url.search);
+    apply();
+  }
+  form.hidden=false;form.oninput=apply;collection.onchange=syncCollection;
+  form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(syncCollection);syncCollection();
 </script>
 <style>
+details{margin-top:1rem}summary{cursor:pointer;color:var(--teal)}details p{margin-top:.6rem}article>div{min-width:0}
 .observatory{max-width:1140px;margin:auto}.mono,.note{font-size:.85rem}nav,form:not([hidden]),article:not([hidden]){display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}nav{margin:1.8rem 0 1rem}nav a{padding:1rem;border-top:2px solid var(--border);color:var(--fg)}nav a[aria-current]{border-color:var(--accent);background:var(--surface)}b{display:block;font:500 2.6rem var(--font-display);color:var(--accent)}aside{max-width:82ch;line-height:1.6}form:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr));padding:1rem 0;margin:1rem 0;border-block:1px solid var(--border);align-items:end}label{font-size:.85rem;min-width:0}input,select,button{display:block;width:100%;min-width:0;height:44px;background:var(--surface);color:var(--fg);border:1px solid var(--border);padding:.5rem;margin-top:.3rem;font-size:1rem}button{color:var(--accent);cursor:pointer}article:not([hidden]){grid-template-columns:1.5fr 1fr;padding:1.6rem 0;border-top:1px solid var(--border);font-size:.93rem;gap:3rem;overflow-wrap:anywhere}h3{margin:.45rem 0;font:500 1.35rem/1.3 var(--font-display)}h3 a{color:var(--fg)}h3 a:hover{text-decoration:underline}.track{position:relative;height:10px;background:var(--border);margin:1rem 0}.track i{position:absolute;height:100%;background:var(--teal);border-radius:8px}.note{margin:.3rem 0 1rem}article p{margin:.35rem 0}
 @media(max-width:760px){nav{gap:.3rem}nav a{font-size:.83rem;padding:.4rem}b{font-size:2rem}form:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}article:not([hidden]){grid-template-columns:1fr;gap:.7rem}}
 </style>
