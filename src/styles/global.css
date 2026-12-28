@@ -368,20 +368,14 @@ kbd {
 }
 
 .footer-position,
-.footer-review,
 .footer-disclaimer,
 .footer-meta {
   max-width: none;
 }
 
 .footer-position {
-  margin: 0 0 0.65rem;
-  color: var(--fg);
-}
-
-.footer-review {
   margin: 0;
-  font-size: 0.95rem;
+  color: var(--fg);
 }
 
 .footer-heading {

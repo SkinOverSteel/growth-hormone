@@ -8,17 +8,15 @@ import TierBadge from "../components/TierBadge.astro";
 import { TIERS } from "../types/data";
 import { TIER_DEFINITIONS } from "../lib/tiers";
 import { trials, claims, newestSourceAccessed, products, sources } from "../lib/data";
-import { formatAccessed } from "../lib/format";
 import { datasetLd, medicalWebPageLd } from "../lib/seo";
 
-const lastReview = newestSourceAccessed();
 const featured = claims.find(c => c.id === 'gh-single-measure-adult')!;
 const entries = [
   { href: "/products", label: "Products", count: products.length, note: "US records, including discontinued and historical" },
   { href: "/claims", label: "Claims", count: claims.length, note: "Single statements, each with a tier" },
   { href: "/sources", label: "Sources", count: sources.length, note: "Every source the records cite" },
 ];
-const description = "An independent, one-person reference on human growth hormone and the GH/IGF-1 axis.";
+const description = "An independent reference on human growth hormone and the GH/IGF-1 axis.";
 ---
 
 <BaseLayout wide
@@ -29,7 +27,7 @@ const description = "An independent, one-person reference on human growth hormon
       name: "Growth hormone, sourced",
       description,
       path: "/",
-      lastReviewed: lastReview,
+      lastReviewed: newestSourceAccessed(),
     }),
     datasetLd({
       name: "Growth hormone reference data",
@@ -50,7 +48,6 @@ const description = "An independent, one-person reference on human growth hormon
     </div>
     <nav aria-label="Reference collections" class="register">
       {entries.map(e=><a href={e.href} title={e.note}><span>{e.count}</span> {e.label} <small aria-hidden="true">↗</small></a>)}
-      <a href="/updates" class="review">Last data review <time datetime={lastReview}>{formatAccessed(lastReview)}</time></a>
     </nav>
     <div class="spread">
       <section>
@@ -91,7 +88,7 @@ const description = "An independent, one-person reference on human growth hormon
       </section>
       <section>
         <h2>About the publication</h2>
-        <p>This is an independent, one-person reference. I publish the sources and limits alongside each finding so you can check the evidence yourself.</p>
+        <p>This is an independent reference. Sources and limits appear alongside each finding so you can check the evidence yourself.</p>
         <a href="/updates">Research notes &amp; change history →</a>
         <h2 id="disclaimer">Scope &amp; disclaimer</h2>
         <Prose><p>For education, not medical or legal advice. This site does not sell, source or recommend products and has no affiliation with a manufacturer or agency. Dosing protocols, vendors and prices are outside its scope. Product names belong to their respective owners.</p></Prose>
@@ -111,7 +108,6 @@ const description = "An independent, one-person reference on human growth hormon
   .register a,.chapter{display:flex;align-items:baseline;gap:.55rem;color:var(--fg)}
   .register span{font:500 2rem var(--font-display);color:var(--accent)}
   .register small{color:var(--muted)}
-  .register .review{margin-left:auto;font-size:.86rem;color:var(--muted)}
   time{font-family:var(--font-mono)}
   .spread{align-items:start;padding-block:3rem}
   h2{font-size:clamp(1.65rem,2.45vw,2.25rem);margin:1.2rem 0}
@@ -122,6 +118,6 @@ const description = "An independent, one-person reference on human growth hormon
   .archive{padding:clamp(1rem,3vw,2.8rem);background:color-mix(in srgb,var(--teal) 7%,var(--bg));border-block:1px solid var(--border)}
   .archive div{display:flex;gap:1rem 2rem;flex-wrap:wrap;margin-top:1.25rem}
   .notes{font-size:.94rem;line-height:1.65}.notes p,.notes dl{margin-bottom:1rem}.notes dl{grid-template-columns:auto 1fr}
-  @media(max-width:850px){.front,.spread{grid-template-columns:1fr;gap:2rem;padding-block:1.2rem 2rem}.intro,.plate{max-width:560px}.register{flex-wrap:wrap;gap:1rem;justify-content:space-between}.register .review{width:100%;margin:0}.register small{display:none}.register a{gap:.35rem;font-size:.9rem}.register span{font-size:1.6rem}.chapter{font-size:1.25rem}.notes{gap:.6rem}}
+  @media(max-width:850px){.front,.spread{grid-template-columns:1fr;gap:2rem;padding-block:1.2rem 2rem}.intro,.plate{max-width:560px}.register{flex-wrap:wrap;gap:1rem;justify-content:space-between}.register small{display:none}.register a{gap:.35rem;font-size:.9rem}.register span{font-size:1.6rem}.chapter{font-size:1.25rem}.notes{gap:.6rem}}
   @media(max-width:380px){.register{gap:.5rem}.register a{font-size:.81rem}.register span{font-size:1.25rem}h1{font-size:2.6rem}}
 </style>
