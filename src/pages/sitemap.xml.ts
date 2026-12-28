@@ -43,6 +43,7 @@ const tierPaths = TIERS.flatMap((tier) => {
 const entries: SitemapEntry[] = [
   staticEntry("/archive"),
   staticEntry("/archive/1985"),
+  staticEntry("/archive/hgh-anti-aging"),
   staticEntry("/archive/withdrawn-or-discontinued"),
   staticEntry("/axis"),
   staticEntry("/updates"),

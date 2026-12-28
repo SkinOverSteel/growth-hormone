@@ -6,6 +6,8 @@ This site renders the data layer in the growth-hormone repository. It does not s
 
 ## Main pages
 
+- [The Great HGH Anti-Aging Experiment](https://growth-hormone.com/archive/hgh-anti-aging): Rudman, functional outcomes, advertising and the 2007 systematic review.
+
 - [Historical Archive](https://growth-hormone.com/archive): US product and public program histories.
 - [Trials Observatory](https://growth-hormone.com/trials): Study timeline, sponsor and enrollment filters.
 - [Missing Results Index](https://growth-hormone.com/trials/results/none): No registry posting does not mean unpublished.

@@ -1,10 +1,12 @@
 import type { Trial } from '../types/data';
 import products from '../../data/products.json';
+import collections from './collections.json';
 
 const compact = (s:string) => s.toLowerCase().replace(/[^a-z0-9]/g,'');
 export function selectTrials(rows:Trial[], filters:Record<string,string>){
   const {query='',min='',max=''}=filters;
   return rows.filter(t=>
+    (!filters.collection || collections[filters.collection as keyof typeof collections]?.includes(t.id)) &&
     (['condition','phase','sponsor','status'] as const).every(k=>!filters[k]||filters[k]===t[k]) &&
     (!min||t.enrollment>=Number(min)) && (!max||t.enrollment<=Number(max)) &&
     compact([t.id,t.title,t.intervention].join(' ')).includes(compact(query))
@@ -16,6 +18,6 @@ export function missingBreakdown(rows:Trial[]){
   return counts;
 }
 export function relatedBrands(text:string){
-  const names=text.split(';').map(x=>x.split('(')[0].trim().toLowerCase());
+  const names=text.toLowerCase().split(/[^a-z0-9]+/);
   return products.filter(p=>names.includes(p.brand.toLowerCase()));
 }

@@ -20,6 +20,8 @@ with sync_playwright() as playwright:
     page.get_by_role('combobox', name='Status').select_option('withdrawn')
     assert rows.count() == 0
     page.get_by_role('button', name='Clear filters').click()
+    from playwright.sync_api import expect
+    expect(rows).to_have_count(len(records))
     assert rows.count() == len(records)
     page.set_viewport_size({'width': 1280, 'height': 800})
     assert rows.count() == len(records)
