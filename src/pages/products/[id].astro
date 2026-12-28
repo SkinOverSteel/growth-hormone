@@ -15,7 +15,11 @@ export const getStaticPaths = (() =>
     props: { product },
   }))) satisfies GetStaticPaths;
 
+import {trials} from '../../lib/data';
+import {features} from '../../lib/archive';
+import {relatedBrands} from '../../lib/observatory';
 const { product } = Astro.props;
+const studies=trials.filter(t=>relatedBrands(t.intervention).some(p=>p.id===product.id));
 const source = getSource(product.label_source);
 const related = claimsForProduct(product);
 const cited = uniqueSources([product.label_source, ...related.flatMap((claim) => claim.sources)]);
@@ -83,4 +87,6 @@ const cited = uniqueSources([product.label_source, ...related.flatMap((claim) =>
 
   <CitationFootnote sources={cited} />
   {related.length > 0 && <TierFootnote />}
+  {features.filter(f=>f.products.includes(product.id)).map(f=><p>Historical archive: <a href={`/archive/${f.slug}`}>{f.title}</a></p>)}
+  {studies.length>0 && <section><h2>Trials naming this brand</h2><ul>{studies.map(t=><li><a href={`/trials/${t.id}`}>{t.title}</a></li>)}</ul></section>}
 </BaseLayout>

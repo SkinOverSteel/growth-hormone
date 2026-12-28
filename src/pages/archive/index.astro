@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { features } from '../../lib/archive';
+---
+<BaseLayout title="Growth hormone historical archive" description="Documented histories of US growth hormone, from the pituitary hormone program to withdrawn and renamed products." indexSearch searchType="History">
+  <p class="mono muted">US HISTORY / DOCUMENTS</p>
+  <h1>Historical archive</h1>
+  <p>Follow one story across several records. I’ve paired each chapter with the documents behind it so you can check the dates, names and limits of the evidence.</p>
+  {features.map((f,i)=><article>
+    <span class="mono">File 0{i+1} · {f.era}</span>
+    <h2><a href={`/archive/${f.slug}`}>{f.title} →</a></h2>
+    <p>{f.deck}</p>
+  </article>)}
+  <p>Browse by date in the <a href="/products/history">regulatory timeline</a> or follow individual studies in the <a href="/trials">Trials Observatory</a>.</p>
+</BaseLayout>
+<style>article{margin:2rem 0;padding:1.6rem 0 0;border-top:1px solid var(--border)}span{color:var(--teal);font-size:.85rem}h2{margin:.65rem 0}h2 a{color:var(--fg)}h2 a:hover{color:var(--accent)}</style>

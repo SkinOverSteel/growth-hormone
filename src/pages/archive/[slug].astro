@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {features} from '../../lib/archive';
+import {getProduct,uniqueSources} from '../../lib/data';
+export const getStaticPaths = () => features.map(feature => ({ params: { slug: feature.slug }, props: { feature } }));
+const {feature:f}=Astro.props;
+const cited=uniqueSources(f.parts.flatMap(p=>p.records.flatMap(c=>c.sources)));
+const next=features.find(other=>other.slug!==f.slug);
+---
+<BaseLayout title={f.title} description={f.deck} indexSearch searchType="History" printPage>
+  <a href="/archive">Historical archive</a> · <span class="mono muted">{f.era}</span>
+  <h1>{f.title}</h1><p class="intro">{f.deck}</p>
+  <nav aria-label="Jump to a historical record">{f.parts.map((part,i)=><a href={`#event-${i}`}>{part.date}</a>)}</nav>
+  {f.parts.map((part,i)=><section id={`event-${i}`}>
+    <div class="mono">{part.date}</div><h2>{part.heading}</h2>
+    <p>{part.text} {Array.from(new Set(part.records.flatMap(c=>c.sources))).map(id=><a href={`#source-${id}`} aria-label={cited.find(s=>s.id===id)?.title}>[{cited.findIndex(s=>s.id===id)+1}] </a>)}</p>
+    <details><summary>Check the evidence ({part.records.length})</summary><ul>{part.records.map(c=><li><a href={`/claims/${c.id}`}>{c.statement}</a>{c.limits && <small> {c.limits}</small>}</li>)}</ul></details>
+  </section>)}
+  <h2>Source documents</h2>
+  <ol>{cited.map(s=><li id={`source-${s.id}`}><a href={s.url}>{s.title}</a> · {s.publisher} · <a href={`/sources/${s.id}`}>Record</a></li>)}</ol>
+  <h2>Related products</h2><nav>{f.products.map(id=><a href={`/products/${id}`}>{getProduct(id)!.brand}</a>)}</nav>
+  {next && <p>Read next: <a href={`/archive/${next.slug}`}>{next.title} →</a></p>}
+</BaseLayout>
+<style>
+.intro{font-size:1.2rem;color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:.8rem 1.25rem;padding-block:1.5rem}section{border-left:1px solid var(--border);position:relative;padding:0 0 2.3rem 1.4rem;margin-left:.4rem;scroll-margin:1rem}section:before{content:'';position:absolute;left:-.32rem;top:.35rem;width:.6rem;height:.6rem;background:var(--teal);border-radius:50%}section div,summary{color:var(--teal);font-size:.9rem}section p{line-height:1.8;font-size:1.08rem}h2{margin:.65rem 0}summary{margin-top:.75rem;cursor:pointer}li{margin-bottom:.8rem;overflow-wrap:anywhere}small{color:var(--muted)}li:target{outline:1px solid var(--teal)}
+</style>

@@ -6,6 +6,10 @@ This site renders the data layer in the growth-hormone repository. It does not s
 
 ## Main pages
 
+- [Historical Archive](https://growth-hormone.com/archive): US product and public program histories.
+- [Trials Observatory](https://growth-hormone.com/trials): Study timeline, sponsor and enrollment filters.
+- [Missing Results Index](https://growth-hormone.com/trials/results/none): No registry posting does not mean unpublished.
+
 - [GH/IGF-1 axis](https://growth-hormone.com/axis): Interactive diagram with sources.
 - [Updates](https://growth-hormone.com/updates): Research notes and publication history.
 - [Compare products](https://growth-hormone.com/products#compare): Compare US records side by side.
