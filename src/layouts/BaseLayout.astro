@@ -5,7 +5,7 @@ import ThemeToggle from "../components/ThemeToggle.astro";
 import TierBadge from "../components/TierBadge.astro";
 import { newestSourceAccessed } from "../lib/data";
 import { formatAccessed } from "../lib/format";
-import { HOME_LINK, NAV_GROUPS, UTILITY_LINKS, isCurrentPath } from "../lib/nav";
+import { NAV_GROUPS, PRIMARY_LINKS, UTILITY_LINKS, isCurrentPath } from "../lib/nav";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, canonicalUrl, jsonLdGraph } from "../lib/seo";
 import { TIERS } from "../types/data";
 import "../styles/global.css";
@@ -91,37 +91,22 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
     <header class="site-header" data-pagefind-ignore>
       <div class="header-bar">
         <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
-        <SiteSearch />
-        <ThemeToggle />
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Primary">
+          <ul>
+            {
+              PRIMARY_LINKS.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrentPath(path, item.href) ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <SiteSearch />
       </div>
-      <nav class="nav" id="site-nav" aria-label="Primary">
-        <a
-          class="nav-home"
-          href={HOME_LINK.href}
-          aria-current={isCurrentPath(path, HOME_LINK.href) ? "page" : undefined}
-        >
-          {HOME_LINK.label}
-        </a>
-        {
-          NAV_GROUPS.map((group) => (
-            <div class="nav-group">
-              <p class="nav-group-label" id={`nav-${group.id}`}>
-                {group.label}
-              </p>
-              <ul class="nav-group-links" aria-labelledby={`nav-${group.id}`}>
-                {group.links.map((item) => (
-                  <li>
-                    <a href={item.href} aria-current={isCurrentPath(path, item.href) ? "page" : undefined}>
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </nav>
     </header>
     <main
       class:list={["page", wide && "page-wide"]}
@@ -209,7 +194,10 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
             }
           </ul>
         </div>
-        <p class="muted footer-meta">no server-side records · nothing installed</p>
+        <div class="footer-meta muted">
+          <p>no server-side records · nothing installed</p>
+          <ThemeToggle />
+        </div>
         <p class="muted footer-disclaimer" id="footer-disclaimer">
           This is an educational reference, not medical or legal advice. It does not sell, source, or
           recommend products, and it is not affiliated with any manufacturer or agency. Product names

@@ -333,7 +333,6 @@ kbd {
 }
 
 .header-bar,
-.nav,
 .footer-inner {
   width: min(100% - 2rem, 1180px);
   margin-inline: auto;
@@ -344,7 +343,7 @@ kbd {
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   align-items: center;
-  padding-block: 0.95rem 0.7rem;
+  padding-block: 0.7rem;
 }
 
 .site-footer {
@@ -417,16 +416,14 @@ kbd {
 }
 
 .footer-col a,
-.nav a,
-.nav-home {
+.nav a {
   color: var(--fg);
   text-decoration: none;
   font-weight: 400;
 }
 
 .footer-col a[aria-current="page"],
-.nav a[aria-current="page"],
-.nav-home[aria-current="page"] {
+.nav a[aria-current="page"] {
   font-weight: 500;
   color: var(--accent);
 }
@@ -457,41 +454,62 @@ kbd {
   margin-top: 0.55rem;
 }
 
-.nav {
+.footer-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem 1.35rem;
-  align-items: flex-end;
-  padding-block: 0 0.9rem;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.nav-home {
-  padding-bottom: 0.1rem;
-}
-
-.nav-group {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.nav-group-label {
+.footer-meta p {
   margin: 0;
-  max-width: none;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
-.nav-group-links {
+.theme-choice {
+  display: none;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+/* The choice needs scripts. Without them the page follows the system setting. */
+:root[data-js] .theme-choice {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.85rem;
+}
+
+.theme-choice button {
+  min-height: 2rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.theme-choice button:hover {
+  color: var(--accent);
+}
+
+.theme-choice button[aria-pressed="true"] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1.35rem;
   list-style: none;
   margin: 0;
   padding: 0;
   max-width: none;
+}
+
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
 }
 
 .brand {
@@ -533,8 +551,8 @@ kbd {
   }
 }
 
-@media (max-width: 640px) {
-  /* One row holds the name, search, and menu. The search field, links, and theme button follow. */
+@media (max-width: 800px) {
+  /* One row holds the name, search, and menu. The search field and links follow. */
   .site-header {
     display: flex;
     flex-wrap: wrap;
@@ -552,46 +570,40 @@ kbd {
     font-size: 1.4rem;
   }
 
-  .header-bar .theme-toggle {
-    order: 6;
-    min-height: 2.75rem;
-  }
-
   .menu-toggle {
     order: 3;
     min-height: 2.75rem;
   }
 
   .nav {
-    display: grid;
     order: 5;
-    gap: 0.75rem;
     width: 100%;
-    padding-block: 0.35rem;
+  }
+
+  .nav ul {
+    flex-wrap: wrap;
+    gap: 0 1.35rem;
   }
 
   .nav a {
     display: inline-block;
-    padding-block: 0.45rem;
+    padding-block: 0.6rem;
   }
 
   :root[data-js] .menu-toggle {
     display: block;
   }
 
-  :root[data-js] .site-header:not([data-menu-open]) .nav,
-  :root[data-js] .site-header:not([data-menu-open]) .theme-toggle {
+  :root[data-js] .site-header:not([data-menu-open]) .nav {
     display: none;
   }
 
-  .nav-home {
-    padding-bottom: 0;
+  :root[data-js] .nav ul {
+    display: grid;
   }
+}
 
-  .nav-group {
-    min-width: 0;
-  }
-
+@media (max-width: 640px) {
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -1005,10 +1017,6 @@ button,
   overflow-wrap: anywhere;
 }
 
-.theme-toggle {
-  margin-left: 0;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -1103,11 +1111,6 @@ button,
   max-width: 100%;
 }
 
-.theme-toggle {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
 .site-search-results {
   position: absolute;
   right: 0;
@@ -1159,7 +1162,29 @@ button,
   color: var(--muted);
 }
 
-@media (max-width: 640px) {
+@media (min-width: 801px) {
+  /* The field opens below the icon, so the links never move. */
+  .header-bar .site-search {
+    position: relative;
+  }
+
+  .header-bar .site-search-field {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 6;
+    width: 22rem;
+    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .header-bar .site-search-input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 800px) {
   /* The icon stays in the top row, and the field opens on a row of its own. */
   .site-search {
     display: contents;

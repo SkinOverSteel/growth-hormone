@@ -20,7 +20,8 @@ In scope, because they render existing records:
 - Privacy page, which states what the site measures and what it stores in the browser
 - Trials table and trial pages, which render `data/trials.json` and the linked `trials` claims
 - Header search, which opens from the search icon and indexes Products, Claims, Sources, Molecule, Assays, and Trials
-- Primary navigation grouped as Reference (Products, Claims, Sources), Science (Molecule, Assays, Trials), and Tools (Calculators)
+- Header navigation with five links: Products, Claims, Trials, Archive, and Calculators. The footer lists every section, grouped as Reference, Science, and Tools
+- Theme choice in the footer (Auto, Light, Dark). Auto clears the stored choice and follows the system setting
 
 Presentational only, with no new data files:
 
