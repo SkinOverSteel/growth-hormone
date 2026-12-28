@@ -48,6 +48,7 @@ const entries: SitemapEntry[] = [
   staticEntry("/archive/hgh-black-market"),
   staticEntry("/archive/recombinant-revolution"),
   staticEntry("/archive/gh-graveyard"),
+  staticEntry("/archive/unpublished-files"),
   staticEntry("/archive/1985"),
   staticEntry("/archive/hgh-anti-aging"),
   staticEntry("/archive/withdrawn-or-discontinued"),

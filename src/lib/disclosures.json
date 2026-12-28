@@ -1,0 +1,817 @@
+[
+  {
+    "id": "nct-02092077",
+    "protocol": "TV1106-IMM-20001",
+    "kind": "public",
+    "note": "The EU results page names this pediatric TV-1106 trial. Teva explains that no child completed the study as planned and that the early stop limited efficacy analysis. A public report can document why a question went unanswered.",
+    "links": [
+      {
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-004468-69/results",
+        "label": "EU results · 2013-004468-69"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-01698944",
+    "protocol": "GHDADULT-1112",
+    "kind": "open",
+    "note": "Recruitment stopped at seven. A report would need to match this cardiovascular protocol, not just involve adults receiving somatropin.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00432263",
+    "protocol": "A6281274",
+    "kind": "zero",
+    "note": "The traumatic brain injury study was withdrawn with zero participants. There was no enrolled cohort from which to estimate a treatment effect.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00600808",
+    "protocol": "BPLG-003",
+    "kind": "possible",
+    "note": "The LB03002 paper describes four pediatric groups totaling 51 and reports height velocity. The population and size fit, but I could not confirm the protocol identifier in the abstract.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22162481/",
+        "label": "Possible match · 22162481"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-03309891",
+    "protocol": "GX-H9-003",
+    "kind": "public",
+    "note": "The GX-H9 poster prints this NCT number and presents height velocity and safety data. A conference poster is a public disclosure, not a full journal report.",
+    "links": [
+      {
+        "url": "https://abstracts.eurospe.org/hrp/0089/eposters/hrp0089rfc4.5_eposter.pdf",
+        "label": "GX-H9 conference poster · PDF"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00527046",
+    "protocol": "A257-102",
+    "kind": "linked",
+    "note": "The registry links a capromorelin trial. Its abstract reports 395 randomized versus 396 enrolled in the registry. Randomization and enrollment need not have identical counts.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19174493/",
+        "label": "Registry reference · 19174493"
+      }
+    ],
+    "pubmed": [
+      "19174493"
+    ],
+    "europeHits": 2
+  },
+  {
+    "id": "nct-00309855",
+    "protocol": "319-03",
+    "kind": "possible",
+    "note": "A study of testosterone, dutasteride and anastrozole in 42 older men overlaps this 80-person protocol. It may cover a subset; I could not establish that link.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19088159/",
+        "label": "Possible match · 19088159"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00257712",
+    "protocol": "28287-K",
+    "kind": "journal",
+    "note": "The cognitive study names this trial and describes 152 participants, while the registry lists 151. A separate brain chemistry analysis cites the same ID. Counting articles would double-count the trial.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22869065/",
+        "label": "ID in paper · 22869065"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23689947/",
+        "label": "Registry reference · 23689947"
+      }
+    ],
+    "pubmed": [
+      "23689947",
+      "22869065"
+    ],
+    "europeHits": 3
+  },
+  {
+    "id": "nct-02240043",
+    "protocol": "185/09",
+    "kind": "linked",
+    "note": "The registry links a glucagon test safety analysis of 42 older adults. This record lists 48 enrolled. A safety analysis need not include everyone enrolled or cover the secretion endpoint.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25481820/",
+        "label": "Registry reference · 25481820"
+      }
+    ],
+    "pubmed": [
+      "25481820"
+    ],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01514500",
+    "protocol": "NN8640-3915",
+    "kind": "journal",
+    "note": "The pooled analysis names three registrations including this healthy-volunteer study. The first-dose paper describes 105 healthy men. The pooled model is not a substitute for the complete safety table.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29671202/",
+        "label": "ID in paper · 29671202"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25013997/",
+        "label": "Registry reference · 25013997"
+      }
+    ],
+    "pubmed": [
+      "29671202",
+      "25013997"
+    ],
+    "europeHits": 3
+  },
+  {
+    "id": "nct-01706783",
+    "protocol": "NN8640-3947",
+    "kind": "journal",
+    "note": "The pooled analysis explicitly includes this adult trial. The associated study paper describes 34 adults, compared with 35 enrolled here. I have not assumed the counts represent the same stage.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29671202/",
+        "label": "ID in paper · 29671202"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33864240/",
+        "label": "Registry reference · 33864240"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26727076/",
+        "label": "Registry reference · 26727076"
+      }
+    ],
+    "pubmed": [
+      "33864240",
+      "29671202",
+      "26727076"
+    ],
+    "europeHits": 5
+  },
+  {
+    "id": "nct-01973244",
+    "protocol": "NN8640-4042",
+    "kind": "journal",
+    "note": "The pediatric somapacitan paper names the trial. The EU register also carries a results page for NN8640-4042. Later modeling papers reuse data and are not new trials.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28656605/",
+        "label": "ID in paper · 28656605"
+      },
+      {
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-000013-20/results",
+        "label": "EU results · 2013-000013-20"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42369274/",
+        "label": "Registry reference · 42369274"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33864240/",
+        "label": "Registry reference · 33864240"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29671202/",
+        "label": "Registry reference · 29671202"
+      }
+    ],
+    "pubmed": [
+      "42369274",
+      "37818403",
+      "33864240",
+      "29671202",
+      "28656605"
+    ],
+    "europeHits": 12
+  },
+  {
+    "id": "nct-03186495",
+    "protocol": "NN8640-4297",
+    "kind": "journal",
+    "note": "One paper identifies this as the kidney study and reports drug exposure. It also covers a separate liver study; the participants should not be pooled by default.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33754315/",
+        "label": "ID in paper · 33754315"
+      }
+    ],
+    "pubmed": [
+      "33754315"
+    ],
+    "europeHits": 2
+  },
+  {
+    "id": "nct-03212131",
+    "protocol": "NN8640-4298",
+    "kind": "journal",
+    "note": "The paper explicitly identifies this as the hepatic impairment study. Its companion kidney trial has a different registration even though both appear in one publication.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33754315/",
+        "label": "ID in paper · 33754315"
+      }
+    ],
+    "pubmed": [
+      "33754315"
+    ],
+    "europeHits": 2
+  },
+  {
+    "id": "nct-03905850",
+    "protocol": "NN8640-4491",
+    "kind": "journal",
+    "note": "The bioavailability report names the registration and describes 33 participants. It evaluates two strengths of somapacitan, not two groups of patients with different diseases.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38969919/",
+        "label": "ID in paper · 38969919"
+      }
+    ],
+    "pubmed": [
+      "38969919"
+    ],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-00570011",
+    "protocol": "822",
+    "kind": "open",
+    "note": "The trial compared two somatropin regimens using blood clotting and fibrinolysis markers. I could not tie a report to this specific six-month protocol.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01562834",
+    "protocol": "GHDADULT/F/1/F",
+    "kind": "open",
+    "note": "I could not match a report to this French study of left ventricular mass in 22 adults. Other cardiac GH studies used different groups or endpoints.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00490191",
+    "protocol": "2073",
+    "kind": "possible",
+    "note": "A 32-week comparison of fixed and individualized treatment randomized 387 adults and measured body fat. The design and count fit; I could not confirm the trial ID from the abstract.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15240596/",
+        "label": "Possible match · 15240596"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00184678",
+    "protocol": "GHLIQUID-1369",
+    "kind": "possible",
+    "note": "The paper credits the 1369 transition study group and reports bone density in 160 young adults. The registry code ends in 1369 and lists 161 enrolled. I kept this as a lead, not an exact ID match.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19324976/",
+        "label": "Possible match · 19324976"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00519558",
+    "protocol": "GHLIQUID-1518",
+    "kind": "linked",
+    "note": "The registry points to a Japanese adult GH study reporting a blinded comparison followed by an extension. The two stages have different denominators.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18395480/",
+        "label": "Registry reference · 18395480"
+      }
+    ],
+    "pubmed": [
+      "18395480"
+    ],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00929799",
+    "protocol": "NRA 6280012",
+    "kind": "linked",
+    "note": "The linked report describes six adults with severe deficiency and measures insulin sensitivity. Both details fit, but I did not verify every registered outcome.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20372873/",
+        "label": "Registry reference · 20372873"
+      }
+    ],
+    "pubmed": [
+      "20372873"
+    ],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00517062",
+    "protocol": "IRB1844",
+    "kind": "linked",
+    "note": "The linked paper describes 17 randomized adults. This record lists 16 enrolled. I retained the registry link without treating the two numbers as interchangeable.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25013996/",
+        "label": "Registry reference · 25013996"
+      }
+    ],
+    "pubmed": [
+      "25013996"
+    ],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-00646815",
+    "protocol": "LM2008",
+    "kind": "open",
+    "note": "Several Aarhus studies measured insulin sensitivity. I could not assign a paper to this specific 24-person Genotropin study from its topic or institution alone.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01811576",
+    "protocol": "TV1106-GHD-201",
+    "kind": "public",
+    "note": "The EU register explicitly identifies the adult TV-1106 trial and publishes endpoint tables. It is separate from the pediatric study of the same compound.",
+    "links": [
+      {
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2012-004975-37/results",
+        "label": "EU results · 2012-004975-37"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00294619",
+    "protocol": "BPLG-005",
+    "kind": "possible",
+    "note": "A weekly GH paper describes a 26-week placebo comparison but reports 152 randomized, versus 147 enrolled here. The duration alone cannot establish a match.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21411551/",
+        "label": "Possible match · 21411551"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01225666",
+    "protocol": "CP-4-003",
+    "kind": "journal",
+    "note": "The article explicitly identifies this MOD-4023 trial. Its abstract describes 54 randomized adults; the registry lists 52 enrolled. The identifier is clear, but the counts remain unresolved.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27932411/",
+        "label": "ID in paper · 27932411"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 2
+  },
+  {
+    "id": "nct-02526420",
+    "protocol": "15VR7",
+    "kind": "public",
+    "note": "Versartis identifies the adult VITAL study in an SEC exhibit summarizing conference findings. The company’s report is distinct from peer review and from the pediatric VELOCITY trial.",
+    "links": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1513818/000156459017005893/vsar-ex991_6.htm",
+        "label": "Versartis · SEC exhibit"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-00074529",
+    "protocol": "0677-030",
+    "kind": "linked",
+    "note": "The registry links a post hoc analysis of cognitive test items using placebo data. That cannot establish the drug effect. A separate MK-677 paper reports 563 randomized, versus 512 enrolled here; I did not merge the cohorts.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19015485/",
+        "label": "Different count · unconfirmed · 19015485"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19949163/",
+        "label": "Registry reference · 19949163"
+      }
+    ],
+    "pubmed": [
+      "19949163"
+    ],
+    "europeHits": 2
+  },
+  {
+    "id": "nct-00116129",
+    "protocol": "MK-0677/FM",
+    "kind": "open",
+    "note": "I could not verify a report for this fibromyalgia trial. Trials of the same compound in Alzheimer’s disease or hip fracture are not substitutes.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00622193",
+    "protocol": "ST-ANAM-207",
+    "kind": "public",
+    "note": "The European Medicines Agency names protocol ST-ANAM-207 in a pooled safety assessment. That documents use of the study in a review, not a standalone report of grip strength and weight.",
+    "links": [
+      {
+        "url": "https://www.ema.europa.eu/en/documents/assessment-report/adlumiz-epar-refusal-public-assessment-report_en.pdf",
+        "label": "EMA assessment · PDF"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 3
+  },
+  {
+    "id": "nct-02012556",
+    "protocol": "TH9507-CTR-1015",
+    "kind": "open",
+    "note": "The FDA review discusses several other tesamorelin protocols. I could not verify a result for CTR-1015, the specific Canadian exposure study, from those references.",
+    "links": [
+      {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2010/022505Orig1s000ClinPharmR.pdf",
+        "label": "FDA review · related protocols only"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00501514",
+    "protocol": "CTN 96-0870-001",
+    "kind": "journal",
+    "note": "The paper identifies this Naples trial in its methods and describes 22 patients with heart failure. Exercise testing in these patients is not an athletic performance study in healthy volunteers.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17698902/",
+        "label": "ID in paper · 17698902"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00813189",
+    "protocol": "2004/64",
+    "kind": "possible",
+    "note": "The paper describes 30 children on glucocorticoids and an early versus delayed start six months apart. The design matches closely, but I could not verify the NCT number in the abstract.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23626006/",
+        "label": "Possible match · 23626006"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00817440",
+    "protocol": "16.12.2008",
+    "kind": "possible",
+    "note": "An Aarhus paper describes eight healthy men, fasting, exercise and muscle signaling. Those features fit; the abstract does not establish a unique registration match.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20534752/",
+        "label": "Possible match · 20534752"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01853566",
+    "protocol": "GH and men",
+    "kind": "journal",
+    "note": "The article names the trial. Fourteen men entered the comparison and 13 completed it. The registry lists 13. Reporting both stages explains why two counts appear in the paper.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24382963/",
+        "label": "ID in paper · 24382963"
+      }
+    ],
+    "pubmed": [
+      "24382963"
+    ],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-04079010",
+    "protocol": "57",
+    "kind": "open",
+    "note": "A listing of the protocol is not a report of strength outcomes. I could not verify a result for this specific blood-flow restriction and arginine comparison.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-05958056",
+    "protocol": "4/2019",
+    "kind": "open",
+    "note": "I found no confirmed report for this 22-person resistance exercise study. The registered measurements include GH and lactate, not administration of GH.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-05391620",
+    "protocol": "2020276",
+    "kind": "journal",
+    "note": "The article names this registration in its full text. It describes 11 people with heart failure and 13 with coronary disease; the registry lists 25 enrolled. An abstract-only search would miss the identifier.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38137812/",
+        "label": "ID in paper · 38137812"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10743906/",
+        "label": "Full text · Methods"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-07893613",
+    "protocol": "Exercise-Hormone-Males",
+    "kind": "open",
+    "note": "I could not verify a publication for this university exercise study. Its recent completion makes a negative search particularly hard to interpret.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-07398248",
+    "protocol": "E-31679287-663.05-523405",
+    "kind": "journal",
+    "note": "The training paper names this NCT number and describes 30 male basketball players. Growth hormone was a blood measurement, not the intervention.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42387653/",
+        "label": "ID in paper · 42387653"
+      }
+    ],
+    "pubmed": [
+      "42387653"
+    ],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-01518036",
+    "protocol": "GHTUR/BPD/1",
+    "kind": "open",
+    "note": "The 57-person Turner syndrome study uses protocol GHTUR/BPD/1. I did not transfer articles from the similar but separately registered puberty study.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01518062",
+    "protocol": "GHTUR/BPD/5-13",
+    "kind": "linked",
+    "note": "The registry links several articles, including a final-height report on 60 girls. The registry lists 65 enrolled. Other articles address different outcomes in related populations.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8923853/",
+        "label": "Registry reference · 8923853"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10599729/",
+        "label": "Registry reference · 10599729"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10518081/",
+        "label": "Registry reference · 10518081"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12466334/",
+        "label": "Registry reference · 12466334"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12629094/",
+        "label": "Registry reference · 12629094"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15900109/",
+        "label": "Registry reference · 15900109"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10599727/",
+        "label": "Registry reference · 10599727"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01697644",
+    "protocol": "GHRETARD/NL/21",
+    "kind": "linked",
+    "note": "The registry links follow-ups on puberty, metabolism and height. The adult-height paper describes 54 children, not all 75 enrolled in this record.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14671164/",
+        "label": "Registry reference · 14671164"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10487666/",
+        "label": "Registry reference · 10487666"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11061539/",
+        "label": "Registry reference · 11061539"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11155088/",
+        "label": "Registry reference · 11155088"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11207640/",
+        "label": "Registry reference · 11207640"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12915640/",
+        "label": "Registry reference · 12915640"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12519875/",
+        "label": "Registry reference · 12519875"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01734486",
+    "protocol": "GHTUR/F/3",
+    "kind": "open",
+    "note": "I could not confirm a publication for this French Turner syndrome study. A matching diagnosis is not enough to assign another group’s final-height paper.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00184691",
+    "protocol": "GHRETARD-1106",
+    "kind": "linked",
+    "note": "The linked Spanish study compares two years of treatment with a delayed start in young children born small for gestational age. It is not a follow-up of every growth study in this collection.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17536000/",
+        "label": "Registry reference · 17536000"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-01734447",
+    "protocol": "GHRETARD/F/2/F",
+    "kind": "open",
+    "note": "This French record centers on glucose tolerance. Papers linked to the Dutch growth study do not resolve whether this separate cohort was reported.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00262249",
+    "protocol": "HGH-2051",
+    "kind": "linked",
+    "note": "The registry links an IGF-I guided study describing 172 randomized children. The registry lists 173 enrolled. I retained both descriptions without inferring a missing participant.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17356043/",
+        "label": "Registry reference · 17356043"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00184756",
+    "protocol": "GHLIQUID-1424",
+    "kind": "possible",
+    "note": "A European study reports 151 children born small for gestational age and compares height over two years. The count and design fit, but I did not confirm the precise protocol ID in the abstract.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19039237/",
+        "label": "Possible match · 19039237"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00781547",
+    "protocol": "GHNIDDM",
+    "kind": "open",
+    "note": "I could not verify a glucose tolerance report for this particular Gothenburg cohort. Earlier publications on abdominal obesity are not necessarily the same experiment.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00476879",
+    "protocol": "090600-deleted",
+    "kind": "linked",
+    "note": "The linked crossover study involves ten healthy men and examines receptor blockade during fasting. It does not establish clinical benefit in patients with liver disease.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19820031/",
+        "label": "Registry reference · 19820031"
+      }
+    ],
+    "pubmed": [
+      "19820031"
+    ],
+    "europeHits": 1
+  },
+  {
+    "id": "nct-00553852",
+    "protocol": "NeuroendoUnit-5",
+    "kind": "linked",
+    "note": "The registry lists two publications. The treatment paper describes 24 women after bariatric surgery; the other examines associations with body composition. They answer different questions.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16840832/",
+        "label": "Registry reference · 16840832"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19066295/",
+        "label": "Registry reference · 19066295"
+      }
+    ],
+    "pubmed": [
+      "19066295"
+    ],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00568568",
+    "protocol": "M-20070176",
+    "kind": "possible",
+    "note": "The Aarhus crossover paper describes eight men, insulin sensitivity and muscle SOCS measurements over six hours. I could not confirm this specific registration in the paper abstract.",
+    "links": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21613350/",
+        "label": "Possible match · 21613350"
+      }
+    ],
+    "pubmed": [],
+    "europeHits": 0
+  },
+  {
+    "id": "nct-00737113",
+    "protocol": "Pro00001910",
+    "kind": "open",
+    "note": "Enrollment stopped at 14. Reviews discussing immune recovery after transplantation do not establish that this particular cord blood trial reported its safety endpoint.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 3
+  },
+  {
+    "id": "nct-01614171",
+    "protocol": "HP-00053014",
+    "kind": "zero",
+    "note": "The registry says the study was never funded. No participants enrolled. Its proposed bone measurements should not be read as patient results.",
+    "links": [],
+    "pubmed": [],
+    "europeHits": 0
+  }
+]

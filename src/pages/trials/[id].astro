@@ -15,8 +15,10 @@ export const getStaticPaths = (() =>
 
 import collections from '../../lib/collections.json';
 import registry from '../../lib/registry.json';
+import {files} from '../../lib/disclosures';
 import {relatedBrands} from '../../lib/observatory';
 const { trial } = Astro.props;
+const disclosure=files.find(file=>file.id===trial.id);
 const snapshot=registry.records[trial.id as keyof typeof registry.records];
 const source = getSource(trial.source);
 const group=Object.entries(collections).find(([,ids])=>ids.includes(trial.id))?.[0];
@@ -85,9 +87,10 @@ const linkedClaims = claimsForTrial(trial.id);
   }
 
   <h2>Registry &amp; publications</h2>
+  {disclosure && <p><strong>{disclosure.label}</strong> · <a href={`/archive/unpublished-files#${trial.id}`}>See the publication search and supporting documents →</a></p>}
   <p><a href={source.url}>ClinicalTrials.gov</a> · Last update posted {snapshot.updated} · Status checked {registry.checked}</p>
   <p>Registry results and journal articles are separate records. These PubMed links come from the registry’s results or derived references, not a systematic literature review.</p>
-  {snapshot.papers.length ? <ul>{snapshot.papers.map(p=><li><a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`}>{p.citation}</a></li>)}</ul> : <p>No linked papers in those fields. Publication status is undetermined.</p>}
+  {snapshot.papers.length ? <ul>{snapshot.papers.map(p=><li><a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`}>{p.citation}</a></li>)}</ul> : <p>No linked papers in those registry fields.</p>}
   {relatedBrands(trial.intervention).map(p=><p><a href={`/products/${p.id}`}>Named product: {p.brand} →</a></p>)}
   <h2>Claims</h2>
   <div class="stack">

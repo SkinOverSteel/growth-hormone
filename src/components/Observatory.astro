@@ -35,6 +35,7 @@ const last=Math.max(...trials.map(t=>year(t.completion_date||t.start_date)));
       <strong>{group.name}</strong><span>{group.total} studies · {group.posted} with posted results</span>
     </a>)}</div>
   </details>
+  {posted!==true && <p>Where else were findings reported? <a href="/archive/unpublished-files">The Unpublished Files →</a></p>}
   <p>Why did studies stop? <a href="/archive/gh-graveyard">Explore The GH Graveyard →</a></p>
   <details><summary>How I selected these studies</summary>
     <p>I kept the original seven records and selected interventional studies from ClinicalTrials.gov with a recorded start date, actual enrollment (including zero) and a GH-related intervention or measurement. I included completed, terminated and withdrawn records without selecting for posted results. I excluded unrelated growth factors and duplicate registry IDs. Each new record appears in one editorial collection, even when topics overlap. The seven original studies remain in the all-studies view.</p>

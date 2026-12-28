@@ -5,6 +5,10 @@ import { features } from '../../lib/archive';
 <BaseLayout title="Growth hormone historical archive" description="Growth hormone history through Olympic sanctions, clinical trials, regulatory decisions and the records of the pituitary hormone program." indexSearch searchType="History">
   <p class="mono muted">HISTORY / DOCUMENTS</p>
   <h1>Historical archive</h1>
+  <article><span class="mono">Investigation · 54 registry records</span>
+    <h2><a href="/archive/unpublished-files">The Unpublished Files →</a></h2>
+    <p>A blank results tab led to a journal, a European registry and a filing with the SEC. Trace the documents study by study.</p>
+  </article>
   <p>Follow one story across several records. I’ve paired each chapter with the documents behind it so you can check the dates, names and limits of the evidence.</p>
   {features.slice(3).reverse().map((f,i)=><article>
     <span class="mono">File {String(features.length-i).padStart(2,'0')} · {f.era}</span>
