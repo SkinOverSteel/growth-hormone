@@ -17,7 +17,7 @@ const cards=sport ? [
 ] : [];
 const next=research ? features.find(x=>x.slug==='hgh-doping-files') : features[(features.findIndex(x=>x.slug===f.slug)+1)%features.length];
 ---
-<BaseLayout title={f.title} description={f.deck} indexSearch searchType="History" printPage>
+<BaseLayout title={f.title} description={f.deck} printPage>
   <a href="/archive">Historical archive</a> · <span class="mono muted">{f.era}</span>
   <h1>{f.title}</h1><p class="intro">{f.deck}</p>
   {cards.length>0 && <aside aria-label="Compare evidence">

@@ -4,7 +4,7 @@ import {files,labels,auditDate} from '../../lib/disclosures';
 const groups=Object.entries(labels).map(([key,title])=>({key,title,count:files.filter(f=>f.kind===key).length}));
 const ordered=groups.flatMap(g=>files.filter(f=>f.kind===g.key));
 ---
-<BaseLayout title="The Unpublished Files" description="Where did the evidence go? Trace 54 growth hormone studies without posted ClinicalTrials.gov results to journal articles, EU reports, sponsor disclosures and unresolved leads." indexSearch searchType="History" printPage>
+<BaseLayout title="The Unpublished Files" description="Where did the evidence go? Trace 54 growth hormone studies without posted ClinicalTrials.gov results to journal articles, EU reports, sponsor disclosures and unresolved leads." printPage>
   <a href="/archive">Historical archive</a> · <span class="mono muted">Reviewed {auditDate}</span>
   <h1>The Unpublished Files</h1>
   <p class="lead">I looked for 54 studies with no results posted on ClinicalTrials.gov. I found 12 named in journal articles and five more in other public documents. Two never enrolled a single person.</p>

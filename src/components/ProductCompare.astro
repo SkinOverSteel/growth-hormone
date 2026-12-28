@@ -3,7 +3,7 @@ import type { Product } from "../types/data";
 interface Props { products: Product[] }
 const choices = [...Astro.props.products].sort((a, b) => a.brand.localeCompare(b.brand));
 ---
-<section id="compare" tabindex="-1" aria-labelledby="compare-title" data-pagefind-ignore>
+<section id="compare" tabindex="-1" aria-labelledby="compare-title">
   <h2 id="compare-title">Compare products</h2>
   <p class="muted">Choose two different brands from the full list. An em dash means the record has no value for that field.</p>
   <noscript>Enable JavaScript for side-by-side comparison or use the product records above.</noscript>

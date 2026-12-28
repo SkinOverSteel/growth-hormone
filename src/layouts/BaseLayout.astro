@@ -19,9 +19,6 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   analytics?: boolean;
   ogImage?: string;
-  indexSearch?: boolean;
-  searchTitle?: string;
-  searchType?: string;
   printPage?: boolean;
 }
 
@@ -34,21 +31,17 @@ const {
   jsonLd,
   analytics = true,
   ogImage = OG_IMAGE,
-  indexSearch = false,
-  searchTitle,
-  searchType,
   printPage = false,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = canonicalUrl(canonicalPath ?? path, canonicalSearch);
 const pageTitle = `${title} · growth-hormone`;
-const resultTitle = searchTitle ?? title;
 const lastReview = newestSourceAccessed();
 const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
 ---
 
 <!doctype html>
-<html lang="en" data-pagefind-ignore={indexSearch ? undefined : true}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,7 +81,7 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
   </head>
   <body class:list={[printPage && "print-page"]}>
     <a class="skip" href="#content">Skip to content</a>
-    <header class="site-header" data-pagefind-ignore>
+    <header class="site-header">
       <div class="header-bar">
         <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -111,19 +104,10 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
     <main
       class:list={["page", wide && "page-wide"]}
       id="content"
-      data-pagefind-body={indexSearch ? true : undefined}
     >
-      {
-        indexSearch && (
-          <>
-            <span class="visually-hidden" data-pagefind-meta="title">{resultTitle}</span>
-            {searchType && <span class="visually-hidden" data-pagefind-meta="type">{searchType}</span>}
-          </>
-        )
-      }
       <slot />
     </main>
-    <footer class="site-footer" data-pagefind-ignore>
+    <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-grid">
           <div class="footer-brand">

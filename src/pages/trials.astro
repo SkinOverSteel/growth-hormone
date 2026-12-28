@@ -4,6 +4,6 @@ import Observatory from '../components/Observatory.astro';
 import {datasetLd} from '../lib/seo';
 const description='Compare selected GH and IGF-1 trials by sponsor, phase, enrollment, study dates and registry results.';
 ---
-<BaseLayout title="Trials Observatory" description={description} wide indexSearch searchType="Trials" jsonLd={datasetLd({name:'Trials Observatory',description,path:'/trials'})}>
+<BaseLayout title="Trials Observatory" description={description} wide jsonLd={datasetLd({name:'Trials Observatory',description,path:'/trials'})}>
   <Observatory />
 </BaseLayout>

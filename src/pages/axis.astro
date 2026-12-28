@@ -23,7 +23,7 @@ const cited = uniqueSources(stages.flatMap(stage => stage.claims.flatMap(claim =
 const numbers = new Map(cited.map((source, i) => [source.id, i + 1]));
 ---
 
-<BaseLayout title={title} description={description} indexSearch searchTitle={title} searchType="Physiology"
+<BaseLayout title={title} description={description}
   jsonLd={medicalWebPageLd({ name: title, description, path: "/axis", lastReviewed: newestAccessed(cited.map(source => source.id)) })}>
   <h1>{title}</h1>
   <div class="scope-banner">

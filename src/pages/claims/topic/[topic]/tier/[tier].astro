@@ -22,9 +22,6 @@ const { topic, tier } = Astro.props as { topic: Topic; tier: Tier };
 <BaseLayout
   title={`Claims · ${formatTopic(topic)} · ${TIER_LABELS[tier]}`}
   description={`Growth hormone claims filtered to topic ${formatTopic(topic)} and the ${TIER_LABELS[tier]} tier.`}
-  indexSearch
-  searchTitle={`Claims · ${formatTopic(topic)} · ${TIER_LABELS[tier]}`}
-  searchType="Claims"
   printPage
 >
   <h1>Claims</h1>

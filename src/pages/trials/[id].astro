@@ -29,9 +29,6 @@ const linkedClaims = claimsForTrial(trial.id);
   title={trial.id}
   description={trial.title}
   wide
-  indexSearch
-  searchTitle={trial.title}
-  searchType="Trial"
 >
   <p class="muted"><a href="/trials">Trials</a>{group && <> · <a href={`/trials?${new URLSearchParams({collection:group})}`}>{group}</a></>}</p>
   <h1>{trial.title}</h1>
