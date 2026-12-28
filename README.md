@@ -19,7 +19,7 @@ This repository holds the data behind [growth-hormone.com](https://growth-hormon
 
 ## Check the data
 
-Requires Node 20 or later. Checking the data needs nothing to install:
+Requires Node 22.23.4 or later. Checking the data needs nothing to install:
 
 ```sh
 npm run validate
