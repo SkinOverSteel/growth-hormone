@@ -42,6 +42,12 @@ export const molecularPages = [
     keywords: "IGFBP-1 IGFBP-2 IGFBP-3 IGFBP-4 IGFBP-5 IGFBP-6 IGFBP1 IGFBP2 IGFBP3 IGFBP4 IGFBP5 IGFBP6 insulin-like growth factor binding proteins IGF-2 ALS PAPP-A RGD ternary complex",
   },
   {
+    url: "/molecule/structures",
+    title: "3D structural explorer",
+    text: "Rotate GH with its receptor, IGF-1 and IGF-2. Inspect chains and contacts.",
+    keywords: "3D structure viewer protein PDB 3HHR 1GZR 1IGL interface alpha carbon coordinates",
+  },
+  {
     url: "/molecule/plate",
     title: "Printable structural plate",
     text: "Helix ranges, cysteine pairs and precursor numbering.",

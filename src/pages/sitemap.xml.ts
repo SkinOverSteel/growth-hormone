@@ -1,3 +1,4 @@
+import { structureSources } from "../lib/structureRecords";
 import { igfPath, igfSources } from "../lib/igfComparison";
 import { igfbpSources } from "../lib/igfbp";
 import { axisSources } from "../lib/axis";
@@ -73,6 +74,7 @@ const entries: SitemapEntry[] = [
   entry("/sources", sources.map((source) => source.id)),
   entry(signalingPath, signalingSources),
   entry(architecturePath, architectureSources),
+  entry("/molecule/structures", structureSources),
   staticEntry("/molecule/plate"),
   staticEntry("/molecule/191-vs-192"),
   entry("/molecule/variants", ["uniprot-p01241"]),
