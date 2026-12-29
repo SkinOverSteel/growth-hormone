@@ -34,6 +34,10 @@ npm run build
 
 `npm run build`, `astro check`, `vitest run`, and `npm run validate` are the checks for the site.
 
+## Evidence monitor
+
+After `npm ci`, run `npm run evidence` to build the site and generate the private local review queue. Use `npm run evidence -- --offline` to check review dates without contacting publishers. The weekly GitHub workflow publishes counts only. See the [editorial review guide](docs/evidence-monitor.md).
+
 ## Scope
 
 **Covered:** the molecule, approved products, laboratory assays, clinical trials, and regulatory history.
@@ -51,7 +55,7 @@ npm run build
 - [x] Website
 - [ ] Renderer consolidation
 - [ ] Evidence breadth beyond assay methodology
-- [ ] Per-record freshness
+- [x] Citation monitoring and per-record review dates
 - [ ] First efficacy claims
 
 ## Contributing

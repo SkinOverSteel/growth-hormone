@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { inventory, assess, type Baseline, type Check, type Target } from "./evidence-model.ts";
@@ -75,5 +75,20 @@ if(!aggregate){
   save(offline?"dates.json":"queue.json",{summary,queue});
 }
 console.log("Evidence summary "+JSON.stringify(summary));
+if (aggregate && process.env.GITHUB_STEP_SUMMARY) {
+  const lines=[
+    "## Evidence check",
+    "",
+    `${summary.records} source records · ${summary.urls} unique URLs · ${summary.needsReview} to review`,
+    "",
+    "| Signal | Count |",
+    "| --- | ---: |",
+    ...Object.entries(counts).sort().map(([key,total])=>"| "+key+" | "+total+" |"),
+    "",
+    "Counts may overlap. Run npm run evidence locally for a private queue.",
+    "",
+  ];
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n"));
+}
 // Infrastructure failures should not masquerade as a complete check.
 if (!offline && !counts.reachable) process.exitCode=1;
