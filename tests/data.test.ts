@@ -158,6 +158,7 @@ describe("joins", () => {
       "structure-1hgu",
       "structure-1a22",
       "structure-2gf1",
+      "ghr-topology",
     ]);
   });
 

@@ -59,6 +59,7 @@ const inspect = (id:string,n:number) => `/molecule/structures?entry=${id}&chain=
   <h2>How contacts are counted</h2>
   <p>We count a GH–receptor residue pair once if any two non-hydrogen atoms, one from each residue, are within 4.5 Å in the deposited coordinates. A single GH position can have several partners. The B-chain filters compare contact presence at matching GH positions and exclude missing GH coordinates.</p>
   <p>Coordinates come from <a href={getSource(sources[0]).url}>3HHR</a> and <a href={getSource(sources[1]).url}>1A22</a>. Missing receptor atoms can hide contacts. Contact counts alone cannot measure binding strength.</p>
+  <p><a href="/molecule/receptor">Explore the full receptor and its sequence numbering →</a></p>
   <MolecularNav />
   <CitationFootnote sources={uniqueSources(sources)} />
 </BaseLayout>

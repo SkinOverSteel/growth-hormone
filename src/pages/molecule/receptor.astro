@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { medicalWebPageLd } from "../../lib/seo";
+import { newestAccessed, uniqueSources, getClaim } from "../../lib/data";
+import { regions, features, sequence } from "../../lib/receptor";
+
+const title = "Growth hormone receptor architecture";
+const description = "Explore the human GHR sequence from hormone binding to JAK2. Convert precursor and mature positions and locate the membrane helix and Box 1 motif.";
+const sources = ["uniprot-p10912","rcsb-3hhr","rcsb-1a22","gh-gene-regulation"];
+const range = (start:number,end:number) => start<=18 ? "Removed" : (start-18)+"–"+(end-18);
+---
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/receptor",lastReviewed:newestAccessed(sources)})}>
+  <ScienceHeading section="Structural biology" title={title}>
+    Growth hormone binds outside the cell. JAK2 acts inside it. Follow the single receptor chain that connects those two events.
+  </ScienceHeading>
+  <section id="ghr-map" aria-label="Human GHR residue locator">
+    <div class="line"><strong>P10912 · Human GHR</strong><span>638 precursor residues</span></div>
+    <div class="scale" aria-hidden="true">
+      {regions.map(r=><span style={`width:${100*(r.end-r.start+1)/sequence.length}%`}></span>)}
+      <i hidden></i>
+    </div>
+    <div class="line"><span>1</span><span>Precursor position</span><span>638</span></div>
+    <div class="controls" hidden>
+      <label>Numbering
+        <select><option>Precursor</option><option>Mature chain</option></select>
+      </label>
+      <label>Residue <input type="number" value="297" min="1" max="638" required/></label>
+      <input type="range" min="1" max="638" value="297" aria-label="Selected position"/>
+      <output aria-live="polite"></output>
+    </div>
+  </section>
+  <div class="regions">
+    {regions.map(r=><article>
+      <h2>{r.label}</h2>
+      <strong>{r.start}–{r.end}</strong> · {r.end-r.start+1} residues
+      <p>Mature chain · {range(r.start,r.end)}</p>
+      <p>{r.note}</p>
+    </article>)}
+  </div>
+  <p>Bar widths represent residue counts. UniProt predicts these boundaries for the canonical human receptor. <a href="/claims/ghr-topology">Review the evidence</a>.</p>
+  <h2>Landmarks along the chain</h2>
+  <table>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Precursor</th><th scope="col">Mature</th></tr></thead>
+    <tbody>{features.map(f=><tr><th scope="row">{f.label}</th><td>{f.start}–{f.end}</td><td>{range(f.start,f.end)}</td></tr>)}</tbody>
+  </table>
+  <p>Box 1 lies within the broader JAK2 binding region. UniProt assigns both features by similarity to another species. The fibronectin type III annotation comes from a sequence prediction.</p>
+  <h2>Where the crystal structures stop</h2>
+  <p>{getClaim("ghr-complex")!.statement} The G120R complex in 1A22 contains one extracellular receptor domain. Both structures show contacts outside the cell. Neither shows the membrane helix or the cytoplasmic tail.</p>
+  <p>The <a href="/molecule/contacts">contact map</a> keeps the authors’ receptor numbers for each structure. Use the locator above for the human reference sequence only. For example, G120R refers to position 120 on the hormone itself.</p>
+  <h2>Inside the cell</h2>
+  <p>{getClaim("ghr-jak2")!.statement} {getClaim("ghr-stat5")!.statement}</p>
+  <p><a href="/molecule/signaling">Follow the JAK2–STAT5 pathway →</a></p>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(sources)} />
+</BaseLayout>
+<script>
+  import { locate, sequence } from "../../lib/receptor";
+  const root = document.querySelector("#ghr-map")!;
+  const mode = root.querySelector("select")!;
+  const field = root.querySelector<HTMLInputElement>("input[type=number]")!;
+  const slider = root.querySelector<HTMLInputElement>("input[type=range]")!;
+  const marker = root.querySelector("i")!;
+  const result = root.querySelector("output")!;
+  function update() {
+    const hit = locate(field.valueAsNumber,mode.selectedIndex===1);
+    marker.hidden = !hit;
+    if (!hit) {
+      result.value = "Enter a whole number from 1 to "+field.max+".";
+      return;
+    }
+    slider.value = field.value;
+    marker.style.left = (hit.precursor-.5)*100/sequence.length+"%";
+    result.value = [hit.letter+hit.precursor+" (precursor)",hit.mature ? "Mature "+hit.mature : "Removed",hit.region,...hit.features].join(" · ");
+  }
+  mode.onchange = () => {
+    const mature = mode.selectedIndex===1;
+    field.max = slider.max = String(sequence.length-(mature ? 18 : 0));
+    field.value = String(Math.max(1,slider.valueAsNumber+(mature ? -18 : 18)));
+    update();
+  };
+  field.oninput = update;
+  slider.oninput = () => { field.value=slider.value; update(); };
+  root.querySelector<HTMLElement>(".controls")!.hidden = false;
+  update();
+</script>
+<style>
+  #ghr-map { background:#10242c; color:#f2fafb; padding:clamp(1rem,3vw,2rem); margin-block:2rem; font-variant-numeric:tabular-nums; }
+  .line,.controls:not([hidden]) { display:flex; gap:.75rem; justify-content:space-between; flex-wrap:wrap; align-items:center; }
+  .scale { position:relative; display:flex; height:2.25rem; margin-block:1.25rem; }
+  .scale i { position:absolute; top:-.5rem; bottom:-.5rem; width:2px; background:white; outline:1px solid #10242c; transform:translateX(-50%); }
+  .scale span,article { --ink:#b7c5cf; }
+  .scale span { background:var(--ink); }
+  .scale span:nth-child(2),article:nth-child(2) { --ink:#62e1cf; }
+  .scale span:nth-child(3),article:nth-child(3) { --ink:#ffbc72; }
+  .scale span:nth-child(4),article:nth-child(4) { --ink:#99bbff; }
+  .controls { margin-top:1.5rem; }
+  input,select { font:inherit; padding:.45rem; color:#10242c; background:white; border:0; }
+  input[type=number] { width:5rem; }
+  input[type=range] { flex:1 1 12rem; padding:0; accent-color:#62e1cf; min-width:0; }
+  output { width:100%; color:#62e1cf; }
+  .regions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1.25rem; }
+  .regions article { border-top:.35rem solid var(--ink); }
+  article h2 { font-size:1.2rem; margin:1rem 0; }
+  table { width:100%; text-align:left; font-variant-numeric:tabular-nums; }
+  td,th { padding:.55rem .15rem; border-bottom:1px solid; }
+  [hidden] { display:none !important; }
+  @media (max-width:480px) { table { font-size:.84rem; } }
+  @media print { .controls:not([hidden]),.scale i { display:none; } }
+</style>
