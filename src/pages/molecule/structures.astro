@@ -18,12 +18,27 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
     Rotate the GH–receptor complex or inspect either insulin-like growth factor. Each trace follows the alpha carbons recorded in an experimental structure.
   </ScienceHeading>
   <div class="viewer">
+    <div class="model">
     <div class="stage">
       <div class="stamp" id="stamp">3HHR</div>
       <svg viewBox="0 0 500 500" role="img" aria-label="GH chain A between receptor domains B and C">
         {initial.map(({a,b,depth}) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={a.chain === "A" ? "var(--hormone)" : a.chain === "B" ? "var(--first)" : "var(--second)"} stroke-width="6" stroke-linecap="round" opacity={.8 + depth * .2}/>)}
       </svg>
       <canvas hidden width="1000" height="1000" tabindex="0" aria-label="Rotate the structure with the arrow keys" aria-describedby="instructions readout"></canvas>
+    </div>
+    <section class="inspect" hidden aria-label="Residue inspector">
+      <div class="selectors">
+        <label>Chain<select id="inspect-chain"></select></label>
+        <label>Residue<select id="residue"></select></label>
+      </div>
+      <div id="selection" aria-live="polite"></div>
+      <div id="partners"></div>
+      <div class="references">
+        <a id="position-link">Residue link</a>
+        <a id="sequence-link">GH sequence</a>
+        <a id="source-link">Structure record</a>
+      </div>
+    </section>
     </div>
     <div class="controls" hidden>
       <label for="entry">Experimental structure</label>
@@ -37,7 +52,7 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
       </fieldset>
       <label class="check" id="interface"><input type="checkbox" id="contacts" /> Highlight interface residues</label>
       <output id="readout" aria-live="polite"></output>
-      <p id="instructions">Drag to rotate or focus the structure and use arrow keys. Use + and − to zoom, or Home to reset.</p>
+      <p id="instructions">Select a trace point or choose a residue below the model. Drag to rotate or focus the structure and use arrow keys. Use + and − to zoom, or Home to reset.</p>
       <div class="tools">
         {["Left","Right","Up","Down","Zoom out","Zoom in","Reset"].map((name,i) =>
           <button type="button" data-action={name} aria-label={name} title={name}>{["←","→","↑","↓","−","+","Reset"][i]}</button>
@@ -46,7 +61,7 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
       <a id="record" href="#3HHR">Structure notes ↓</a>
     </div>
   </div>
-  <p class="guide">Gaps mark missing coordinates. The view fits each selection independently, so screen size cannot be used to compare molecular size. Letters follow the authors’ chain IDs.</p>
+  <p class="guide">A white ring marks the selected alpha carbon. Select a linked residue to show its chain. Contact lists include hidden chains. Gaps mark missing coordinates. The view fits each selection independently, so screen size cannot be used to compare molecular size. Letters follow the authors’ chain IDs.</p>
   <details>
     <summary>How the interface is marked</summary>
     <p>With GH and at least one receptor chain visible, amber dots mark residues where a non-hydrogen atom lies within 4.5 Å of a non-hydrogen atom on the opposing chain. The dots sit on the alpha carbons. Proximity alone cannot establish a chemical bond or binding strength.</p>
@@ -72,6 +87,15 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
 </script>
 <style>
   .viewer { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(18rem,1fr); gap:clamp(1rem,4vw,3rem); align-items:start; border-block:1px solid var(--fg); padding-block:1.25rem; }
+  .model { min-width:0; }
+  .inspect { margin:1rem 0; }
+  .selectors { display:grid; grid-template-columns:1fr 1.4fr; gap:.75rem; }
+  .selectors label { min-width:0; font:.8rem var(--font-mono); color:var(--teal); }
+  #selection { line-height:1.5; margin:.6rem 0; }
+  #partners { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; font-size:.9rem; }
+  #partners :global(button) { background:var(--bg); border:1px solid var(--border); min-height:44px; padding:0 .65rem; color:var(--teal); cursor:pointer; font:inherit; }
+  .references { display:flex; flex-wrap:wrap; gap:0 1rem; font-size:.9rem; }
+  .references a:not([hidden]) { display:inline-flex; align-items:center; min-height:44px; }
   .stage { position:relative; background:#10242c; --hormone:#62e1cf; --first:#f1e7cf; --second:#89b9fb; }
   .stamp { position:absolute; left:1rem; top:1rem; pointer-events:none; color:white; font:.8rem var(--font-mono); letter-spacing:.12em; }
   svg, canvas { width:100%; vertical-align:middle; aspect-ratio:1; }

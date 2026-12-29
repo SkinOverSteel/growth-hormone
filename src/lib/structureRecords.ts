@@ -14,3 +14,8 @@ export const structures = [
 ] as const;
 export type Entry = typeof structures[number]["id"];
 export const structureSources = structures.map(s => "rcsb-" + s.id.toLowerCase());
+
+export const igfBonds = {
+  "1GZR": [[6, 48], [18, 61], [47, 52]],
+  "1IGL": [[9, 47], [21, 60], [46, 51]],
+} as const;

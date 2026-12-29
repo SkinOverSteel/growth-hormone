@@ -1,3 +1,4 @@
+import { igfBonds } from "./structureRecords";
 import { getClaim } from "./data";
 import { proteins } from "./igfbp";
 
@@ -10,10 +11,10 @@ function requireClaim(id: string) {
 }
 
 export const factors = [
-  { name: "IGF-1", length: 70, bonds: [[6, 48], [18, 61], [47, 52]],
+  { name: "IGF-1", length: 70, bonds: igfBonds["1GZR"],
     pdb: "1GZR", method: "X-ray diffraction", chain: requireClaim("igf1-chain"),
     development: requireClaim("igf1-development") },
-  { name: "IGF-2", length: 67, bonds: [[9, 47], [21, 60], [46, 51]],
+  { name: "IGF-2", length: 67, bonds: igfBonds["1IGL"],
     pdb: "1IGL", method: "Solution NMR", chain: requireClaim("igf2-chain"),
     development: requireClaim("igf2-development") },
 ] as const;
