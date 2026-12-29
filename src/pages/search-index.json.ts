@@ -3,6 +3,7 @@ import { regionsOfAxis } from "../lib/axis";
 import { molecularPages } from "../lib/molecularPages";
 import collections from "../lib/collections.json";
 import { features } from "../lib/archive";
+import { milestones, timelinePath, timelineTitle, topics } from "../lib/scientificTimeline";
 import type { APIRoute } from "astro";
 import { claims, moleculeClaims, products, sources, trials } from "../lib/data";
 
@@ -14,6 +15,12 @@ export const GET: APIRoute = () => {
     {type:'History',title:'The Unpublished Files',url:'/archive/unpublished-files',text:'Missing results, journal articles, PubMed and sponsor disclosures.'},
     { type:'History', title:'The GH Graveyard', url:'/archive/gh-graveyard', text:'Somavaratan, VELOCITY, terminated studies and discontinued products.' },
     { type:'History', title:'Historical archive', url:'/archive',text:'US growth hormone history and regulatory documents.' },
+    {
+      type:"History",title:timelineTitle,url:timelinePath,
+      text:"1956–2020 · GH publications, approvals and assay standards.",
+      keywords:"growth hormone research history "+milestones.map(m=>
+        [m.year,topics[m.topic],m.title,m.finding,m.source.label].join(" ")).join(" "),
+    },
     ...features.map(f=>({type:'History',title:f.title,url:`/archive/${f.slug}`,text:`${f.era} · ${f.deck}`,keywords:f.parts.map(p=>`${p.date} ${p.heading} ${p.text}`).join(' ')})),
     { type:'Registry',title:'Missing Results Index',url:'/trials/results/none',text:'Selected trials without registry results.' },
     {
