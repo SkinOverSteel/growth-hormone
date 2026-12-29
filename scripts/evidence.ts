@@ -1,0 +1,79 @@
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { setTimeout as wait } from "node:timers/promises";
+import { inventory, assess, type Baseline, type Check, type Target } from "./evidence-model.ts";
+import { inspect } from "./evidence-probe.ts";
+
+const args=process.argv.slice(2);
+if (args.some(arg=>!["--aggregate","--offline"].includes(arg))) throw Error("Unknown monitor option");
+const aggregate=args.includes("--aggregate");
+const offline=args.includes("--offline");
+const directory=".editorial";
+const snapshot=join(directory,"validators.json");
+const baseline:Baseline=existsSync(snapshot) ? JSON.parse(readFileSync(snapshot,"utf8")) : {};
+const checkedAt=new Date().toISOString();
+const today=checkedAt.slice(0,10);
+const targets=inventory(process.cwd(),"dist");
+
+function save(name:string,value:unknown) {
+  const file=join(directory,name);
+  writeFileSync(file+".tmp",JSON.stringify(value,null,2)+"\n",{mode:0o600});
+  renameSync(file+".tmp",file);
+}
+
+// Space requests per hostname, including redirects and retries. Back off for
+// the rest of this scan if a host asks us to slow down.
+const next=new Map<string,number>();
+const paused=new Set<string>();
+async function send(url:URL) {
+  const host=url.hostname;
+  const start=Math.max(Date.now(),next.get(host)??0);
+  next.set(host,start+(host==="clinicaltrials.gov"?650:1000));
+  await wait(Math.max(0,start-Date.now()));
+  if (paused.has(host)) return new Response(null,{status:429});
+  const response=await fetch(url,{
+    redirect:"manual", signal:AbortSignal.timeout(10000),
+    headers:{"user-agent":"GrowthHormoneReference/1.0 (+https://growth-hormone.com/updates)"},
+  });
+  if (response.status===429 || (response.status===503 && response.headers.has("retry-after"))) paused.add(host);
+  return response;
+}
+
+const counts:Record<string,number>={};
+const queue:{target:Target;check?:Check;reasons:string[]}[]=[];
+const byHost=new Map<string,Target[]>();
+for(const target of targets){
+  const host=new URL(target.url).hostname;
+  if (!byHost.has(host)) byHost.set(host,[]);
+  byHost.get(host)!.push(target);
+}
+const batches=[...byHost.values()].sort((a,b)=>b.length-a.length);
+async function worker(){
+  for(let batch=batches.shift();batch;batch=batches.shift()){
+    for(const target of batch){
+      const check=offline?undefined:await inspect(target,send);
+      const reasons=assess(target,check??{state:"reachable"},today,baseline);
+      if (check?.state==="reachable" && check.revision) counts.withValidator=(counts.withValidator??0)+1;
+      if (check?.state==="reachable") counts.reachable=(counts.reachable??0)+1;
+      for(const reason of reasons) counts[reason]=(counts[reason]??0)+1;
+      if (reasons.length) queue.push({target,check,reasons});
+    }
+  }
+}
+await Promise.all(Array.from({length:6},worker));
+const summary={
+  checkedAt,offline,records:targets.reduce((n,t)=>n+t.sources.length,0),
+  urls:targets.length,renderedOnly:targets.filter(t=>!t.sources.length).length,
+  needsReview:queue.length,counts,
+};
+mkdirSync(directory,{recursive:true,mode:0o700});
+if(!offline) save("validators.json",baseline);
+if(!aggregate){
+  const priority=(reasons:string[])=>reasons.includes("missing") ? 0 :
+    reasons.some(s=>s.startsWith("trial-") || s==="revision-signal" || s==="registry-updated") ? 1 : 2;
+  queue.sort((a,b)=>priority(a.reasons)-priority(b.reasons)||a.target.url.localeCompare(b.target.url));
+  save(offline?"dates.json":"queue.json",{summary,queue});
+}
+console.log("Evidence summary "+JSON.stringify(summary));
+// Infrastructure failures should not masquerade as a complete check.
+if (!offline && !counts.reachable) process.exitCode=1;

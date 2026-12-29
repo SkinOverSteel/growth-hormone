@@ -15,7 +15,8 @@
     "check": "astro check",
     "test": "vitest run",
     "validate": "node scripts/validate.mjs",
-    "linkcheck": "node scripts/linkcheck.mjs"
+    "linkcheck": "node scripts/linkcheck.mjs",
+    "evidence": "npm run build && node --experimental-strip-types scripts/evidence.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^6.0.1",
