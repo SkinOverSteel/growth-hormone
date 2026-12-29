@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { architectures, architecturePath } from "../../lib/architectures";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClaimCard from "../../components/ClaimCard.astro";
 import CitationFootnote from "../../components/CitationFootnote.astro";
@@ -32,6 +33,9 @@ const cited = uniqueSources([product.label_source, ...related.flatMap((claim) =>
 >
   <p class="muted"><a href="/products">Products</a></p>
   <h1>{product.brand}</h1>
+  {architectures.some(a => a.id === product.id) && (
+    <p><a href={`${architecturePath}#${product.id}`}>View molecular design and compare structures →</a></p>
+  )}
   {product.status!=='listed' && <p><a href={`/archive/gh-graveyard#${product.id}`}>The GH Graveyard · Historical status and source</a></p>}
   <dl>
     <dt>Nonproprietary name</dt>

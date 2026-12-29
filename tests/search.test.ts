@@ -48,3 +48,14 @@ it("finds both comparisons without displacing the exact brand record", async () 
   expect(pages("printable plate")).toContain("/molecule/plate");
   expect(search(entries,"Protropin")[0].label).toBe("Products");
 });
+
+it('finds the architecture comparison while preserving brand matches', async () => {
+  const { search } = await import('../src/lib/search');
+  for (const term of ['Ngenla','Skytrofa','Sogroya','somapacitan','peptide fusion','albumin binding']) {
+    const groups = search(entries, term);
+    expect(groups.find(g => g.label === 'Pages')?.items.map(i => i.url)).toContain('/molecule/products');
+    if (['Ngenla','Skytrofa','Sogroya'].includes(term)) {
+      expect(groups[0].items[0].url).toBe('/products/' + term.toLowerCase());
+    }
+  }
+});

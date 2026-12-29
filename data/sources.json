@@ -1202,5 +1202,12 @@
     "publisher": "US Food and Drug Administration",
     "url": "https://www.fda.gov/media/85017/download",
     "accessed": "2026-12-28"
+  },
+  {
+    "id": "ema-ngenla-info",
+    "title": "Ngenla: European product information, p. 10",
+    "publisher": "European Medicines Agency",
+    "url": "https://www.ema.europa.eu/en/documents/product-information/ngenla-epar-product-information_en.pdf",
+    "accessed": "2026-12-28"
   }
 ]
