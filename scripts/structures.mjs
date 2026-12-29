@@ -4,6 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
+/** @typedef {{names: Record<string, string>, contacts: Record<string, string[]>}} Annotations */
+/** @param {string} id @param {string} pdb @param {Annotations | null} annotations */
 export function extract(id, pdb, annotations = null) {
   const atoms = pdb.split('ENDMDL')[0].split(/\r?\n/)
     .filter(l => l.startsWith('ATOM  ') && ' A'.includes(l[16]) && l.slice(76,78).trim() !== 'H')
@@ -43,6 +45,7 @@ export function extract(id, pdb, annotations = null) {
   ]);
 }
 
+/** @param {string} id @param {Annotations | null} annotations */
 export async function download(id, annotations = null) {
   const response = await fetch('https://files.rcsb.org/download/' + id + '.pdb', { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw Error(id + ' HTTP ' + response.status);
