@@ -2,105 +2,113 @@
 import ScienceHeading from "../components/ScienceHeading.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
-import { getClaim, newestAccessed, uniqueSources } from "../lib/data";
+import { newestAccessed, uniqueSources } from "../lib/data";
 import { medicalWebPageLd } from "../lib/seo";
+import { axisTitle as title, regionsOfAxis, axisSources } from "../lib/axis";
 
-const title = "GH/IGF-1 axis";
-const description = "Trace growth hormone release, IGF-1 production and negative feedback in an interactive diagram of adult human physiology.";
-const stages = [
-  { name: "Hypothalamus", signal: "GHRH stimulates GH release; somatostatin inhibits it", ids: ["axis-ghrh", "axis-somatostatin"] },
-  { name: "Anterior pituitary", signal: "Pulses of growth hormone (GH)", ids: ["axis-gh-pulses"] },
-  { name: "Liver and other tissues", signal: "Production of insulin-like growth factor 1 (IGF-1)", ids: ["axis-igf1-production"] },
-  { name: "Negative feedback", signal: "IGF-1 signals back to the hypothalamus and pituitary", ids: ["axis-igf1-feedback"] },
-].map(({ name, signal, ids }) => ({
-  name, signal,
-  claims: ids.map((id) => {
-    const claim = getClaim(id);
-    if (!claim) throw new Error(`Missing axis claim: ${id}`);
-    return claim;
-  }),
-}));
-const cited = uniqueSources(stages.flatMap(stage => stage.claims.flatMap(claim => claim.sources)));
+const description = "Trace growth hormone pulses from the pituitary to the liver and other tissues. Explore local IGF-1, binding proteins and the feedback loop in adults.";
+const cited = uniqueSources(axisSources);
 const numbers = new Map(cited.map((source, i) => [source.id, i + 1]));
 ---
-
-<BaseLayout title={title} description={description}
-  jsonLd={medicalWebPageLd({ name: title, description, path: "/axis", lastReviewed: newestAccessed(cited.map(source => source.id)) })}>
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({ name: title, description, path: "/axis", lastReviewed: newestAccessed(axisSources) })}>
   <ScienceHeading section="Human physiology" title={title}>
-    Trace the release of <a href="/molecule">growth hormone</a>, the production of IGF-1 and the feedback signal that returns to the hypothalamus and pituitary.
+    What happens after the pituitary releases <a href="/molecule">growth hormone</a>?
+    Follow the signal to the liver and other tissues, then trace how insulin-like growth factor 1 (IGF-1) feeds back to the brain and pituitary.
   </ScienceHeading>
   <div class="scope-banner">
-    This diagram shows one feedback loop in normal adult human physiology. It does not predict hormone levels or interpret lab results.
+    This diagram shows selected pathways in normal adult physiology. It does not predict hormone levels or interpret lab results.
   </div>
-  <figure>
-    <figcaption id="axis-caption">
-      Follow the arrows down, then trace the dashed line back to the first two stages.
-      Open any stage for its explanation and evidence.
-    </figcaption>
-    <ol aria-labelledby="axis-caption" role="list">
-      {stages.map((stage, i) => (
-        <li>
-          <details open={i === 0}>
-            <summary>
-              <span class="step" aria-hidden="true">0{i + 1}</span>
-              <span>{stage.name}<span class="signal">{stage.signal}</span></span>
-              <span class="toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="evidence">
-              {stage.claims.map(claim => (
-                <p>
-                  {claim.statement}{" "}
-                  {claim.sources.map(id => (
-                    <a class="figure" href={`/sources/${id}`} aria-label={`Source ${numbers.get(id)}: ${id}`}>[{numbers.get(id)}]</a>
-                  ))}{" "}
-                  <a class="record" href={`/claims/${claim.id}`} aria-label={`Claim record: ${claim.id}`}>Claim record</a>
-                </p>
-              ))}
-            </div>
-          </details>
-          {i < 2 && <span class="return" aria-hidden="true"></span>}
-        </li>
+  <div class="atlas">
+    <figure id="map" tabindex="-1">
+      <svg viewBox="0 0 370 536" role="group" aria-labelledby="map-title map-desc">
+        <title id="map-title">Growth hormone release and IGF-1 feedback</title>
+        <desc id="map-desc">The pituitary sends GH to the liver and other tissues. Circulating IGF-1 feeds back to the hypothalamus and pituitary. Each region links to its evidence.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0 0L7 3.5L0 7Z" fill="var(--teal)" />
+          </marker>
+        </defs>
+        <g stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#arrow)">
+          <path d="M172 80V108"/>
+          <path d="M172 184V203H85V222"/>
+          <path d="M172 203H262V222"/>
+          <path d="M85 298V340"/>
+          <path d="M99 416V451"/>
+        </g>
+        <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4">
+          <path d="M288 491H360V44H295M360 148H295"/>
+        </g>
+        <path stroke="var(--accent)" stroke-width="3" d="M295 35V53M295 139V157"/>
+        {regionsOfAxis.map(({ id, name, signal, number, x, y, width }) => (
+          <a href={'#' + id} aria-label={number + ' ' + name + ', ' + signal}>
+            <rect x={x} y={y} width={width} height="72" rx="5"/>
+            <g text-anchor="middle">
+              <text x={x + width / 2} y={y + 16} class="index">{number}</text>
+              <text x={x + width / 2} y={y + 39} class="name">{name}</text>
+              <text x={x + width / 2} y={y + 59}>{signal}</text>
+            </g>
+          </a>
+        ))}
+      </svg>
+      <figcaption>Select a region to read its evidence. Solid arrows trace the signal. The dashed line returns to the two sites where IGF-1 reduces GH release.</figcaption>
+    </figure>
+    <div>
+      {regionsOfAxis.map(({id, name, number, claims}) => (
+        <section id={id} tabindex="-1">
+          <h2><span class="index">{number}</span> {name}</h2>
+          {claims.map(claim => (
+            <p>
+              {claim.statement}{" "}
+              {claim.sources.map(key => (
+                <a class="figure" href={`/sources/${key}`} aria-label={`Source ${numbers.get(key)}: ${key}`}>[{numbers.get(key)}]</a>
+              ))}{" "}
+              <a class="record" href={`/claims/${claim.id}`} aria-label={`Claim record: ${claim.id}`}>Claim record</a>
+            </p>
+          ))}
+          {id === "transport" && (
+            <details>
+              <summary>What makes a ternary complex?</summary>
+              <dl>
+                <dt>IGF-1</dt><dd>The hormone being carried</dd>
+                <dt>IGFBP-3</dt><dd>The protein that binds IGF-1</dd>
+                <dt>ALS</dt><dd>The subunit that stabilizes the pair</dd>
+              </dl>
+            </details>
+          )}
+          {id === "tissues" && <a href="/molecule/signaling">Follow GH receptor signaling inside the cell →</a>}
+          <a class="back" href="#map">↑ Back to diagram</a>
+        </section>
       ))}
-    </ol>
-  </figure>
+    </div>
+  </div>
   <p>Explore the <a href="/molecule">GH molecule</a> or read about <a href="/assays">GH and IGF-1 assays</a>.</p>
   <CitationFootnote sources={cited} />
 </BaseLayout>
 
 <style>
-  figure { margin-block: 1.5rem 2rem; }
-  figcaption { color: var(--muted); font-size: .9375rem; }
-  ol { --loop: clamp(1.25rem, 5vw, 2.75rem); margin-top: 1.25rem; padding: 0; list-style: none; }
-  li { position: relative; padding-right: var(--loop); }
-  li:not(:last-child) { padding-bottom: 2rem; }
-  li:not(:last-child)::after {
-    content: '↓'; position: absolute; bottom: 0; left: calc(50% - var(--loop) / 2);
-    transform: translateX(-50%); color: var(--accent); line-height: 2rem; font-size: 1.4rem;
+  .atlas { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr); align-items:start; gap:clamp(2rem,5vw,5rem); margin-block:2rem; }
+  figure { margin:0 auto; width:100%; max-width:26rem; scroll-margin-top:5rem; }
+  svg { display:block; width:100%; font:14px var(--font-ui); fill:var(--fg); }
+  rect { stroke:var(--teal); fill:var(--surface); }
+  svg a:is(:hover,:focus-visible) rect { stroke:var(--accent); stroke-width:3; }
+  .name { font:500 19px var(--font-display); }
+  .index { color:var(--teal); fill:var(--teal); font:500 .85rem var(--font-mono); }
+  figcaption { font:.92rem/1.5 var(--font-ui); color:var(--muted); margin-top:.75rem; }
+  section { border-top:1px solid var(--fg); padding:1rem .5rem 1.5rem; scroll-margin-top:5rem; break-inside:avoid; }
+  section:target { box-shadow:inset 4px 0 var(--accent); padding-left:1rem; }
+  h2 { margin:0; font-size:clamp(1.6rem,3vw,2.1rem); }
+  p { line-height:1.65; margin:.75rem 0; }
+  .record, .back { font-size:.85rem; white-space:nowrap; }
+  .back { display:block; width:fit-content; padding:.7rem 0; }
+  summary { color:var(--teal); padding:.75rem 0; cursor:pointer; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:.6rem 1rem; margin:.5rem 0; }
+  dt { font-family:var(--font-mono); }
+  dd { margin:0; }
+  @media screen and (min-width:50rem) and (min-height:50rem) {
+    figure { position:sticky; top:4rem; max-width:min(26rem,53vh); }
+    .back { display:none; }
   }
-  li::before {
-    content: ''; position: absolute; right: 0; width: var(--loop); inset-block: 0;
-    border-right: 2px dashed var(--accent); pointer-events: none;
-  }
-  li:first-child::before { top: 2rem; border-top: 2px dashed var(--accent); border-top-right-radius: .6rem; }
-  li:nth-child(2)::before { background: repeating-linear-gradient(to right, var(--accent) 0 5px, transparent 5px 9px) 0 2rem / 100% 2px no-repeat; }
-  li:last-child::before { height: 2rem; border-bottom: 2px dashed var(--accent); border-bottom-right-radius: .6rem; }
-  .return { position: absolute; top: calc(2rem - 4px); right: calc(var(--loop) - 10px); border: 5px solid transparent; border-right: 9px solid var(--accent); }
-  details { border-block: 1px solid var(--border); }
-  details[open] { border-top-color: var(--fg); background: var(--surface); }
-  summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-  summary { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; padding: 1rem; cursor: pointer; font: 500 1.4rem/1.2 var(--font-display); }
-  summary::-webkit-details-marker { display: none; }
-  .step, .toggle { color: var(--accent); font: 500 .875rem/1.6rem var(--font-mono); }
-  .toggle::before { content: '+'; font-size: 1.25rem; }
-  details[open] .toggle::before { content: '−'; }
-  .signal { display: block; color: var(--muted); margin-top: .25rem; font: 400 .9rem/1.5 var(--font-ui); }
-  .evidence { border-left: 2px solid var(--teal); margin: 0 1rem 1rem; padding-left: 1rem; line-height: 1.65; }
-  .evidence p { margin: 0; }
-  .evidence p + p { margin-top: .8rem; }
-  .record { font-size: .85rem; white-space: nowrap; }
-  @media (max-width: 26rem) {
-    summary { padding: .85rem .65rem; gap: .45rem; font-size: 1.2rem; }
-    .step { display: none; }
-    summary { grid-template-columns: 1fr auto; }
-  }
+  @media (max-width:49.99rem) { .atlas { grid-template-columns:1fr; } }
+  @media print { .atlas { display:block; } figure { max-width:18rem; break-inside:avoid; } .back { display:none; } }
 </style>

@@ -1,3 +1,4 @@
+import { axisTitle, regionsOfAxis } from "../lib/axis";
 import { molecularPages } from "../lib/molecularPages";
 import collections from "../lib/collections.json";
 import { features } from "../lib/archive";
@@ -14,7 +15,13 @@ export const GET: APIRoute = () => {
     { type:'History', title:'Historical archive', url:'/archive',text:'US growth hormone history and regulatory documents.' },
     ...features.map(f=>({type:'History',title:f.title,url:`/archive/${f.slug}`,text:`${f.era} · ${f.deck}`,keywords:f.parts.map(p=>`${p.date} ${p.heading} ${p.text}`).join(' ')})),
     { type:'Registry',title:'Missing Results Index',url:'/trials/results/none',text:'Selected trials without registry results.' },
-    { type: "Science", title: "GH/IGF-1 axis", url: "/axis", text: "Interactive diagram of pituitary signals, liver and feedback in adults." },
+    {
+      type: "Science", title: axisTitle, url: "/axis",
+      text: "Explore GH pulses, tissue responses, circulating IGF-1 and negative feedback.",
+      keywords: "IGFBP3 IGF1 ternary complex " + regionsOfAxis.map(region =>
+        [region.name, region.signal, ...region.claims.map(claim => claim.statement)].join(" ")
+      ).join(" "),
+    },
     { type: "Reference", title: "Research notes and updates", url: "/updates", text: "Publication history and source checks." },
     { type: "Reference", title: "Regulatory timeline", url: "/products/history", text: "Withdrawn and discontinued US products." },
     { type: "Tool", title: "Compare products", url: "/products#compare", text: "US product records side by side." },

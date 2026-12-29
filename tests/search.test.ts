@@ -67,3 +67,11 @@ it('finds the receptor pathway by structure and signaling proteins', async () =>
     expect(pages?.items.map(item => item.url)).toContain('/molecule/signaling');
   }
 });
+
+it('finds the endocrine atlas by tissue, signal and carrier', async () => {
+  const { search } = await import('../src/lib/search');
+  for (const term of ['GH pulses', 'IGFBP-3', 'IGFBP3', 'somatostatin', 'paracrine', 'ternary complex']) {
+    const pages = search(entries, term).find(group => group.label === 'Pages');
+    expect(pages?.items.map(item => item.url)).toContain('/axis');
+  }
+});
