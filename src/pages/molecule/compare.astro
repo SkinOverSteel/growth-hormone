@@ -85,6 +85,7 @@ const actions = ["Left","Right","Up","Down","Zoom out","Zoom in"];
     {Object.entries(igfBonds).map(([id,pairs]) => <p class="method">{id} · {pairs.map(pair => pair.join("–")).join(" / ")}</p>)}
     <p>For 1IGL against 1GZR, the root-mean-square deviation of {anchorRmsd.toFixed(2)} Å describes these six positions only. The two experiments used different methods. The fit cannot establish whole-chain similarity, molecular motion or binding strength.</p>
   </details>
+  <p><a href="/molecule/contacts">Compare GH receptor contact fingerprints →</a></p>
   <p><a href="/molecule/ensemble">Explore all 20 IGF-2 models in the NMR ensemble →</a></p>
   <MolecularNav />
   <CitationFootnote sources={uniqueSources(structureSources)} />

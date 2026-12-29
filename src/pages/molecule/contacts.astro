@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { medicalWebPageLd } from "../../lib/seo";
+import { newestAccessed, uniqueSources, getSource } from "../../lib/data";
+import { tracks, rows, groups } from "../../lib/contactMap";
+
+const title = "Receptor contact fingerprints";
+const description = "Compare GH positions that contact two receptor chains in 3HHR and one receptor chain in the G120R complex 1A22.";
+const sources = ["rcsb-3hhr","rcsb-1a22"];
+const inspect = (id:string,n:number) => `/molecule/structures?entry=${id}&chain=A&residue=${n}`;
+---
+<BaseLayout wide title={title} description={description}
+  jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/contacts",lastReviewed:newestAccessed(sources)})}>
+  <ScienceHeading section="Structural biology" title={title}>
+    Follow the 191 positions of growth hormone across three receptor interfaces. Each strip shows which positions touch one receptor chain.
+  </ScienceHeading>
+  <figure>
+    {tracks.map(({id,chain,cells,positions,pairs})=>
+      <div class="track">
+        <div class="line"><strong>{id} · {chain}</strong><span>{positions} GH positions · {pairs} pairs</span></div>
+        <svg viewBox="0 0 191 10" preserveAspectRatio="none" aria-hidden="true">
+          {cells.map((cell,i)=>cell.partners.length ?
+            <rect x={i} width=".85" y="0" height="10" fill="currentColor"/> :
+            !cell.resolved && <rect x={i} width=".85" y="3" height="4" fill="#ffbc72"/>)}
+        </svg>
+      </div>)}
+    <div class="line"><span>1</span><span>GH position</span><span>191</span></div>
+    <figcaption>Full bars mark contacts. Short amber bars mark missing GH coordinates. A blank position has no recorded contact with that chain.</figcaption>
+  </figure>
+  <h2>What changes at position 120?</h2>
+  <p>In <a href={inspect("3HHR",120)}>3HHR, Gly120</a> contacts residue 104 on receptor C. In <a href={inspect("1A22",120)}>1A22, Arg120</a> has no recorded contact with receptor B. The G120R complex has no second receptor chain, so this comparison cannot isolate the effect of the substitution.</p>
+  <p><a href="/molecule/compare?left=3HHR&right=1A22">Compare the complexes in 3D →</a></p>
+  <h2>Receptor partners by GH position</h2>
+  <p>Choose a GH residue to open its 3D view. Receptor labels use each entry’s original numbering. A dash means no recorded contact. “Gap” means the GH position lacks coordinates.</p>
+  <div id="fingerprint">
+    <div class="filters" hidden>
+      <label>Show <select>{groups.map(([value,label])=><option value={value}>{label}</option>)}</select></label>
+      <output aria-live="polite"></output>
+    </div>
+    <table>
+      <thead><tr><th scope="col">GH</th>{tracks.map(t=><th scope="col">{t.id}<br/>Chain {t.chain}</th>)}</tr></thead>
+      <tbody>
+        {rows.map(row=>
+          <tr data-groups={groups.filter(([key])=>key==="all" || row[key]).map(([key])=>key).join(" ")} class:list={{variant:row.n===120}}>
+            <th scope="row">{row.n}</th>
+            {row.cells.map(cell=><td>
+              {cell.resolved ? <>
+                <a href={inspect(cell.id,row.n)} aria-label={`Inspect ${cell.id} ${cell.name} ${row.n}`}>{cell.name}{row.n}</a>
+                <span>{cell.partners.length ? cell.partners.map(p=>p.key).join(" · ") : "—"}</span>
+              </> : "Gap"}
+            </td>)}
+          </tr>)}
+      </tbody>
+    </table>
+  </div>
+  <h2>How contacts are counted</h2>
+  <p>We count a GH–receptor residue pair once if any two non-hydrogen atoms, one from each residue, are within 4.5 Å in the deposited coordinates. A single GH position can have several partners. The B-chain filters compare contact presence at matching GH positions and exclude missing GH coordinates.</p>
+  <p>Coordinates come from <a href={getSource(sources[0]).url}>3HHR</a> and <a href={getSource(sources[1]).url}>1A22</a>. Missing receptor atoms can hide contacts. Contact counts alone cannot measure binding strength.</p>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(sources)} />
+</BaseLayout>
+<script>
+  const root = document.querySelector("#fingerprint")!;
+  const filter = root.querySelector("select")!;
+  const entries = root.querySelectorAll<HTMLTableRowElement>("tbody tr");
+  function update() {
+    let count = 0;
+    for (const row of entries) {
+      row.hidden = !row.dataset.groups!.split(" ").includes(filter.value);
+      if (!row.hidden) count++;
+    }
+    root.querySelector("output")!.value = count+" GH positions";
+  }
+  root.querySelector<HTMLElement>(".filters")!.hidden = false;
+  filter.onchange = update;
+  update();
+</script>
+<style>
+  figure { margin:1.5rem 0; background:#10242c; color:#eef8fa; padding:clamp(.85rem,3vw,2rem); font-variant-numeric:tabular-nums; }
+  .line,.filters:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+  .track { color:#62e1cf; margin-bottom:1.2rem; }
+  .track:nth-child(2) { color:#99bbff; }
+  .track:nth-child(3) { color:#e5cdff; }
+  svg { display:block; width:100%; height:2.5rem; background:#ffffff0a; margin-top:.45rem; }
+  figcaption { margin-top:1rem; color:inherit; }
+  select { font:inherit; color:inherit; background:inherit; max-width:100%; padding:.55rem; border:1px solid; }
+  table { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums; margin-block:1rem 2rem; }
+  td,th { border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent); padding:.55rem .25rem; vertical-align:top; }
+  td { width:29%; }
+  td span { display:block; font-size:.9em; }
+  tr.variant { background:color-mix(in srgb,currentColor 8%,transparent); }
+  thead th { background:#10242c; color:white; position:sticky; top:0; }
+  [hidden] { display:none !important; }
+  @media(max-width:540px) { table,.line { font-size:.82rem; } td,th { padding:.45rem .12rem; } }
+</style>
