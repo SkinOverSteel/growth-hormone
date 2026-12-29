@@ -118,3 +118,11 @@ it("finds the comparative viewer by overlay and coverage", async () => {
     expect(pages?.items.map(item => item.url),term).toContain("/molecule/compare");
   }
 });
+
+it("finds structural provenance by file type and method", async () => {
+  const { search } = await import("../src/lib/search");
+  for (const term of ["structural provenance","PDB CSV","NMR models","coordinate gaps","structural downloads"]) {
+    const pages = search(entries,term).find(group => group.label === "Pages");
+    expect(pages?.items.map(item => item.url),term).toContain("/molecule/provenance");
+  }
+});

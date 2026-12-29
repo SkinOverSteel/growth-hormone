@@ -54,6 +54,7 @@ const levels = [24, 134, 57];
               {f.bonds.map(([a,b], i) => <li class={'pair' + (i+1)}>Pair {i+1} · {a}–{b}</li>)}
             </ol>
             <a href={`/molecule/structures?entry=${f.pdb}`}>Rotate {f.name} in 3D</a>
+            <a href={`/molecule/provenance#${f.pdb}`}>Evidence and data</a>
             <a href={getSource("rcsb-" + f.pdb.toLowerCase()).url}>{f.pdb} · {f.method} ↗</a>
             <a href={`/claims/${f.chain.id}`}>Bond evidence</a>
           </figcaption>
