@@ -123,6 +123,11 @@ describe("joins", () => {
       "ghr-pair",
       "ghr-jak2",
       "ghr-stat5",
+      "axis-liver",
+      "axis-local",
+      "axis-lipolysis",
+      "axis-igfbps",
+      "axis-ternary",
     ]);
   });
 

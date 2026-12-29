@@ -1,3 +1,4 @@
+import { axisSources } from "../lib/axis";
 import { signalingPath, signalingSources } from "../lib/signaling";
 import { architecturePath, architectureSources } from "../lib/architectures";
 import type { APIRoute } from "astro";
@@ -54,7 +55,7 @@ const entries: SitemapEntry[] = [
   staticEntry("/archive/1985"),
   staticEntry("/archive/hgh-anti-aging"),
   staticEntry("/archive/withdrawn-or-discontinued"),
-  staticEntry("/axis"),
+  entry("/axis", axisSources),
   staticEntry("/updates"),
   entry("/", sources.map((source) => source.id)),
   entry("/products", products.map((product) => product.label_source)),

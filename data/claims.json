@@ -2688,5 +2688,55 @@
       "gh-gene-regulation"
     ],
     "limits": "A simplified pathway. Which genes respond depends on the cell."
+  },
+  {
+    "id": "axis-liver",
+    "topic": "molecule",
+    "statement": "The liver supplies most of the IGF-1 circulating in adult blood.",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "Other tissues also contribute to circulating IGF-1."
+  },
+  {
+    "id": "axis-local",
+    "topic": "molecule",
+    "statement": "Muscle, bone and fat tissue can produce IGF-1 that acts on the cells that made it (autocrine signaling) or on nearby cells (paracrine signaling).",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "Local actions vary by tissue."
+  },
+  {
+    "id": "axis-lipolysis",
+    "topic": "molecule",
+    "statement": "GH can act directly on fat tissue to stimulate lipolysis, the breakdown of stored fat.",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "This metabolic response depends in part on nutritional state."
+  },
+  {
+    "id": "axis-igfbps",
+    "topic": "molecule",
+    "statement": "Most IGF-1 in blood travels bound to proteins. Six high-affinity IGF-binding proteins (IGFBP-1 through IGFBP-6) help regulate how much IGF-1 remains free.",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "These proteins differ in abundance and function."
+  },
+  {
+    "id": "axis-ternary",
+    "topic": "molecule",
+    "statement": "The acid-labile subunit (ALS) stabilizes the complex of IGF-1 and IGFBP-3. This three-part complex keeps IGF-1 in circulation longer.",
+    "tier": "reference",
+    "sources": [
+      "endotext-gh-adults-2025"
+    ],
+    "limits": "This is one circulating form of IGF-1."
   }
 ]
