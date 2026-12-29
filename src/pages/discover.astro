@@ -31,13 +31,18 @@ const collection = {
         <span>GH / Fold and sequence ↗</span>
       </a>
     </header>
+    <p id="guide-note" hidden>Mark steps as you go. Progress stays in this tab. Share a step link to let someone start there with their own progress.</p>
     <nav class="paths" aria-label="Guided paths">
-      {paths.map((path,i)=><section>
+      {paths.map((path,i)=><section id={"path-"+path.id} data-path={path.id}>
         <p class="label">Path {number(i+1)}</p>
         <h2>{path.question}</h2>
         <ol>{path.steps.map(([url,title],j)=><li>
-          <a href={url}><span aria-hidden="true">{number(j+1)}</span>{title}</a>
+          <a href={url} data-step={url}><span aria-hidden="true">{number(j+1)}</span>{title}<small hidden>Done</small></a>
         </li>)}</ol>
+        <div class="status" hidden>
+          <output aria-live="polite"></output>
+          <button type="button" aria-label={"Reset progress for "+path.question}>Reset</button>
+        </div>
       </section>)}
     </nav>
     <section id="directory" aria-labelledby="directory-title">
@@ -63,6 +68,30 @@ const collection = {
 
 <script>
   import { normalize } from "../lib/search";
+  import { stepUrl, tabProgress } from "../lib/learning";
+  document.querySelector<HTMLElement>("#guide-note")!.hidden=false;
+  for(const group of document.querySelectorAll<HTMLElement>("[data-path]")){
+    const id=group.dataset.path!;
+    const links=[...group.querySelectorAll<HTMLAnchorElement>("[data-step]")];
+    const urls=links.map(link=>link.dataset.step!);
+    const status=group.querySelector<HTMLElement>(".status")!;
+    const reset=status.querySelector("button")!;
+    const refresh=()=>{
+      const state=tabProgress(id,urls);
+      for(const link of links){
+        const url=link.dataset.step!;
+        link.href=stepUrl(url,id);
+        link.querySelector("small")!.hidden=!state.has(url);
+      }
+      status.hidden=false;
+      reset.hidden=!state.count;
+      status.querySelector("output")!.textContent=!state.available?"Storage unavailable":
+        state.next?state.count+" of "+urls.length+" complete":"Path complete";
+    };
+    reset.addEventListener("click",()=>{tabProgress(id,urls).reset();refresh();links[0]!.focus();});
+    window.addEventListener("pageshow",refresh);
+    refresh();
+  }
   const tools=document.querySelector<HTMLElement>("#discovery-tools")!;
   const field=tools.querySelector("input")!;
   const subject=tools.querySelector("select")!;
@@ -112,6 +141,10 @@ const collection = {
     :global(html:not([data-theme=dark])) .dark{display:none}
     :global(html:not([data-theme=dark])) .light{display:block}
   }
+  #guide-note{color:var(--muted);font-size:.94rem;max-width:none}
+  .paths small{margin-left:auto;color:var(--teal)}
+  .status{display:flex;align-items:center;justify-content:space-between;min-height:46px;border-top:1px solid var(--border)}
+  .status button{background:none;margin:0;color:var(--accent);border:0;text-decoration:underline;font-size:.9rem}
   .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:1rem 0 4rem}
   .paths section{border-top:2px solid var(--accent);padding-top:1rem;display:flex;flex-direction:column}
   .paths h2{font-size:1.75rem;margin:.6rem 0 1rem;text-wrap:balance}

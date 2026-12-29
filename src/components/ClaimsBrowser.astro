@@ -242,7 +242,12 @@ const grouped = TOPICS.map((value) => ({
     ensureAllClaimsRendered();
     const topics = selectedValues("topic");
     const tiers = selectedValues("tier");
-    if (push) history.pushState({}, "", queryHref(topics, tiers));
+    if (push) {
+      const url = new URL(queryHref(topics, tiers), location.origin);
+      if (new URLSearchParams(location.search).get("guide") === "evidence")
+        url.searchParams.set("guide","evidence");
+      history.pushState({}, "", url.pathname + url.search);
+    }
 
     let visible = 0;
     for (const node of claimNodes()) {

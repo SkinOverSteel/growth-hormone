@@ -1,0 +1,86 @@
+---
+import { paths } from "../lib/discovery";
+import { stepUrl } from "../lib/learning";
+import { canonicalUrl } from "../lib/seo";
+const { route } = Astro.props as {route:string};
+const path=paths.find(p=>p.steps.some(([url])=>url===route))!;
+const index=path.steps.findIndex(([url])=>url===route);
+const [,title,prompt]=path.steps[index]!;
+const previous=path.steps[index-1];
+const next=path.steps[index+1];
+const home="/discover#path-"+path.id;
+const share=canonicalUrl(stepUrl(route,path.id));
+---
+<aside hidden data-guide={path.id} data-route={route} data-steps={path.steps.map(([url])=>url).join(" ")} aria-label="Guided learning path">
+  <div class="line">
+    <a href={home}>{path.question}</a>
+    <span>Step {index+1} of {path.steps.length}</span>
+  </div>
+  <strong>{title}</strong>
+  <p>{prompt}</p>
+  <div class="line">
+    <label><input type="checkbox" autocomplete="off" /> Mark this step complete</label>
+    <nav aria-label="Learning path steps">
+      {previous && <a href={stepUrl(previous[0],path.id)}>← Previous</a>}
+      <a href={next?stepUrl(next[0],path.id):home}>{next?"Next step →":"Review path →"}</a>
+    </nav>
+  </div>
+  <div class="line">
+    <div class="meter"><progress aria-label="Steps completed" max={path.steps.length} value="0"></progress><output aria-live="polite"></output></div>
+    <button type="button" data-share={share}>Copy step link</button>
+    <input hidden readonly value={share} aria-label="Step link to copy" />
+  </div>
+  <small hidden>Progress is available on this page only because browser storage is unavailable.</small>
+</aside>
+<style>
+  aside{border-block:1px solid var(--teal);background:var(--surface);padding:.75rem 1.1rem;margin:0 0 2rem;font-size:.94rem}
+  .line,nav,label,.meter{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem}
+  .line{justify-content:space-between}
+  .line span,output{font: .81rem var(--font-mono);color:var(--muted)}
+  a,button,label{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+  button{color:var(--accent);text-decoration:underline}
+  strong{font:500 1.6rem/1.2 var(--font-display)}
+  p{margin:.35rem 0}
+  input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--teal)}
+  input[readonly]{width:100%;padding:.5rem}
+  progress{width:6rem;height:.55rem;accent-color:var(--teal)}
+  @media print{aside{display:none}}
+</style>
+<script>
+  import { activeGuide, tabProgress } from "../lib/learning";
+  function mount(panel:HTMLElement){
+    const id=panel.dataset.guide!;
+    if(!activeGuide(location.search,id)) return;
+    const route=panel.dataset.route!;
+    const urls=panel.dataset.steps!.split(" ");
+    const box=panel.querySelector<HTMLInputElement>("input[type=checkbox]")!;
+    const button=panel.querySelector("button")!;
+    let state=tabProgress(id,urls);
+    function render(){
+      box.checked=state.has(route);
+      panel.querySelector("progress")!.value=state.count;
+      panel.querySelector("output")!.textContent=state.count===urls.length?"Path complete":state.count+" of "+urls.length+" complete";
+      panel.querySelector("small")!.hidden=state.available;
+    }
+    box.addEventListener("change",()=>{state.mark(route,box.checked);render();});
+    window.addEventListener("pageshow",event=>{
+      if(event.persisted){state=tabProgress(id,urls);render();}
+    });
+    button.addEventListener("click",async()=>{
+      try {
+        await navigator.clipboard.writeText(button.dataset.share!);
+        button.textContent="Link copied";
+      } catch {
+        const field=panel.querySelector<HTMLInputElement>("input[readonly]")!;
+        field.hidden=false;
+        field.focus();
+        field.select();
+        button.textContent="Copy selected link manually";
+      }
+    });
+    render();
+    panel.hidden=false;
+  }
+  const panel=document.querySelector<HTMLElement>("aside[data-guide]");
+  if(panel) mount(panel);
+</script>
