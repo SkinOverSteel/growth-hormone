@@ -1,10 +1,10 @@
 import { expect, it } from "vitest";
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assess, inventory, type Target, type Baseline } from "../scripts/evidence-model";
-import { inspect, permitted } from "../scripts/evidence-probe";
+import { Deferred, inspect, permitted } from "../scripts/evidence-probe";
 import sources from "../data/sources.json";
 import claims from "../data/claims.json";
 import products from "../data/products.json";
@@ -59,6 +59,7 @@ it("rechecks missing URLs and separates access restrictions, challenges, and out
   expect(recovered.state).toBe("reachable");
   expect(await inspect(example(),async()=>new Response("<title>Just a moment...</title>"))).toMatchObject({state:"restricted"});
   expect(await inspect({...example(),url:url+".pdf"},async()=>new Response("HTML"))).toMatchObject({state:"unexpected"});
+  expect(await inspect(example(),async()=>{throw new Deferred();})).toEqual({state:"deferred"});
   expect(await inspect(example(),async()=>{throw Error("timeout");})).toEqual({state:"transient"});
 });
 
@@ -79,13 +80,15 @@ it("checks registry identity and compares posted results and recruitment status"
   const row=example();
   row.url="https://clinicaltrials.gov/study/NCT02092077";
   row.trials=[{id:"nct-02092077",source:"ref",status:"terminated",results_posted:false}];
-  const probe=(nctId:string)=>inspect(row,async u=>u.pathname.startsWith("/study/")
-    ?new Response("<html>registry</html>"):Response.json({
+  const probe=(nctId:string,status=200)=>inspect(row,async u=>u.pathname.startsWith("/study/")
+    ?new Response("<html>registry</html>",{status}):Response.json({
       protocolSection:{identificationModule:{nctId},statusModule:{
         overallStatus:"COMPLETED",lastUpdatePostDateStruct:{date:"2026-01-10"},
       }},hasResults:true,
     }));
   expect((await probe("NCT02092077")).drift).toEqual(["trial-status","trial-results","registry-updated"]);
+  expect(await probe("NCT02092077",403)).toMatchObject({state:"restricted",registryVerified:true});
+  expect(await probe("NCT02092077",429)).toMatchObject({state:"transient",drift:["registry-deferred"]});
   expect((await probe("NCT00000000")).drift).toEqual(["registry-unverified"]);
 });
 
@@ -101,9 +104,15 @@ it("keeps the queue local and excludes it from an aggregate run",()=>{
     data("data/trials.json",[]);
     data("src/lib/archive-context.json",{documents:[],notes:[]});
     writeFileSync(join(root,"dist/index.html"),'<a href="'+privateUrl+'">Citation</a>');
-    const run=(...args:string[])=>execFileSync(process.execPath,[
-      "--experimental-strip-types",join(process.cwd(),"scripts/evidence.ts"),...args,
-    ],{cwd:root,encoding:"utf8"});
+    const run=(...args:string[])=>{
+      const result=spawnSync(process.execPath,[
+        "--experimental-strip-types",join(process.cwd(),"scripts/evidence.ts"),...args,
+      ],{cwd:root,encoding:"utf8",env:{...process.env,GITHUB_STEP_SUMMARY:""}});
+      // The fixture only contains a disallowed host, so zero live URLs can succeed.
+      expect(result.status,result.stderr).toBe(args.includes("--offline") ? 0 : 1);
+      expect(result.stdout).toContain("Evidence summary");
+      return result.stdout;
+    };
     const path=join(root,".editorial/queue.json");
     expect(run("--aggregate")).not.toMatch(/private-test|example.invalid|test-claim/);
     expect(existsSync(path)).toBe(false);

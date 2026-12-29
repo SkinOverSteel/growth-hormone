@@ -2,7 +2,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeF
 import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { inventory, assess, type Baseline, type Check, type Target } from "./evidence-model.ts";
-import { inspect } from "./evidence-probe.ts";
+import { Deferred, inspect } from "./evidence-probe.ts";
 
 const args=process.argv.slice(2);
 if (args.some(arg=>!["--aggregate","--offline"].includes(arg))) throw Error("Unknown monitor option");
@@ -25,16 +25,25 @@ function save(name:string,value:unknown) {
 // the rest of this scan if a host asks us to slow down.
 const next=new Map<string,number>();
 const paused=new Set<string>();
+const failures=new Map<string,number>();
+const deadline=Date.now()+18*60*1000;
 async function send(url:URL) {
   const host=url.hostname;
+  if (paused.has(host) || Date.now()>=deadline) throw new Deferred();
   const start=Math.max(Date.now(),next.get(host)??0);
   next.set(host,start+(host==="clinicaltrials.gov"?650:1000));
   await wait(Math.max(0,start-Date.now()));
-  if (paused.has(host)) return new Response(null,{status:429});
+  if (paused.has(host) || Date.now()>=deadline) throw new Deferred();
   const response=await fetch(url,{
     redirect:"manual", signal:AbortSignal.timeout(10000),
     headers:{"user-agent":"GrowthHormoneReference/1.0 (+https://growth-hormone.com/updates)"},
+  }).catch(error=>{
+    const count=(failures.get(host)??0)+1;
+    failures.set(host,count);
+    if (count>=4) paused.add(host);
+    throw error;
   });
+  failures.delete(host);
   if (response.status===429 || (response.status===503 && response.headers.has("retry-after"))) paused.add(host);
   return response;
 }
@@ -53,7 +62,12 @@ async function worker(){
     for(const target of batch){
       const check=offline?undefined:await inspect(target,send);
       const reasons=assess(target,check??{state:"reachable"},today,baseline);
-      if (check?.state==="reachable" && check.revision) counts.withValidator=(counts.withValidator??0)+1;
+      if (check?.registryVerified) counts.registryVerified=(counts.registryVerified??0)+1;
+      if (check?.status && check.state==="unexpected") {
+        const key="unexpected-http-"+check.status;
+        counts[key]=(counts[key]??0)+1;
+      }
+      if (check?.revision) counts.withValidator=(counts.withValidator??0)+1;
       if (check?.state==="reachable") counts.reachable=(counts.reachable??0)+1;
       for(const reason of reasons) counts[reason]=(counts[reason]??0)+1;
       if (reasons.length) queue.push({target,check,reasons});
@@ -63,6 +77,7 @@ async function worker(){
 await Promise.all(Array.from({length:6},worker));
 const summary={
   checkedAt,offline,records:targets.reduce((n,t)=>n+t.sources.length,0),
+  registryRecords:targets.filter(t=>/^https:\/\/clinicaltrials\.gov\/study\/NCT\d{8}$/.test(t.url)).length,
   urls:targets.length,renderedOnly:targets.filter(t=>!t.sources.length).length,
   needsReview:queue.length,counts,
 };

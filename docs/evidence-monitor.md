@@ -20,13 +20,14 @@ The inventory combines source records, archive documents and external HTTP links
 | --- | --- |
 | missing | The destination returned 404 or 410 twice. Open the publisher record and verify its identity before changing a citation. |
 | trial-status, trial-results, registry-updated | Compare the NCT record with the local study, its claims and the source access date. A newer registry date may reflect administrative changes. |
-| registry-* | The study page responded but its API record needs verification. Check the identifier before trusting the record. |
+| registry-* | The registry API record needs verification, independent of the HTML link. Check the identifier before trusting the record. |
 | revision-signal | A publisher validator or registry fingerprint changed. Compare the document and claim wording before refreshing a date. |
 | review-due, invalid-date | A source reached 365 days since access or has an invalid or future date. Review it against the underlying claims. |
 | restricted, transient | A service challenged the request, rate limited it, timed out or returned a server error. Retry later or use an ordinary browser. |
+| deferred | The host requested a pause, repeated network failures interrupted the scan, or the 18-minute request budget expired. Recheck later. |
 | manual, unexpected | Review a host outside the HTTPS allowlist, a redirect problem, an empty response or a content mismatch such as HTML in place of a PDF. |
 
-Rows can carry several reasons. The count of distinct URLs requiring review can be lower than the sum of reason counts. A missing page is a review candidate, never an automatic deletion. Review the source and affected statements together. Only an editor should update `accessed`, claim limits or trial data. Run `npm run validate` and the relevant tests after editing.
+The registryVerified count refers to API records with matching identifiers and readable fields. The reachable count covers the original page URLs separately. Rows can carry several reasons. The count of distinct URLs requiring review can be lower than the sum of reason counts. A missing page is a review candidate, never an automatic deletion. Review the source and affected statements together. Only an editor should update `accessed`, claim limits or trial data. Run `npm run validate` and the relevant tests after editing.
 
 ## Revision history and privacy
 

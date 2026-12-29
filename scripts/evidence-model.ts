@@ -72,9 +72,10 @@ export function inventory(root:string, dist:string) {
 }
 
 export type Check = {
-  state:"reachable"|"missing"|"restricted"|"transient"|"unexpected"|"manual";
+  state:"reachable"|"missing"|"restricted"|"transient"|"unexpected"|"manual"|"deferred";
   status?:number;
   destination?:string;
+  registryVerified?:boolean;
   revision?:string;
   drift?:string[];
 };
@@ -92,7 +93,7 @@ export function assess(row:Target, check:Check, today:string, baseline:Baseline)
   const review = digest(JSON.stringify(row.sources.map(s=>[s.id,s.accessed]).sort()));
   const prior = baseline[key];
   // Keep drift visible until an editor changes the recorded review date.
-  if (check.state==="reachable" && check.revision) {
+  if ((check.state==="reachable" || check.registryVerified) && check.revision) {
     const marker = digest(check.revision);
     if (!prior || prior.review!==review) baseline[key]={review,marker};
     else if (prior.marker!==marker) reasons.push("revision-signal");

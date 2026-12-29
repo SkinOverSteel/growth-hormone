@@ -72,6 +72,8 @@ async function prefix(response:Response, limit:number) {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+export class Deferred extends Error {}
+
 type Send = (url:URL)=>Promise<Response>;
 async function request(start:string,send:Send,registry=false):Promise<Check & {body?:string}> {
   let url = new URL(start);
@@ -102,7 +104,7 @@ async function request(start:string,send:Send,registry=false):Promise<Check & {b
       return {state,status,destination,revision,body};
     }
     return {state:"unexpected"};
-  } catch { return {state:"transient"}; }
+  } catch (error) { return {state:error instanceof Deferred ? "deferred" : "transient"}; }
 }
 
 export async function inspect(target:Target, send:Send):Promise<Check> {
@@ -111,7 +113,10 @@ export async function inspect(target:Target, send:Send):Promise<Check> {
     result=await request(target.url,send);
   const {body,...check}=result;
   const match=target.url.match(/^https:\/\/clinicaltrials\.gov\/study\/(NCT\d{8})$/);
-  if (!match || check.state!=="reachable") return check;
+  if (!match) return check;
+  // HTML availability and public API identity are independent signals.
+  if (check.state==="deferred" || check.status===429)
+    return {...check,drift:["registry-deferred"]};
   // The study page can be a generic HTML shell. Check the exact registry record too.
   const api=await request("https://clinicaltrials.gov/api/v2/studies/"+match[1],send,true);
   if (api.state!=="reachable") return {...check,revision:undefined,drift:["registry-"+api.state]};
@@ -126,6 +131,6 @@ export async function inspect(target:Target, send:Send):Promise<Check> {
     if (target.trials.some(t=>t.status!==status.toLowerCase())) drift.push("trial-status");
     if (target.trials.some(t=>t.results_posted!==record.hasResults)) drift.push("trial-results");
     if (target.sources.some(s=>s.accessed<updated)) drift.push("registry-updated");
-    return {...check,revision:JSON.stringify([updated,status,record.hasResults]),drift};
+    return {...check,registryVerified:true,revision:JSON.stringify([updated,status,record.hasResults]),drift};
   } catch { return {...check,revision:undefined,drift:["registry-unverified"]}; }
 }
