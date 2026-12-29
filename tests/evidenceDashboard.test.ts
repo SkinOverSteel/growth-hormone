@@ -1,3 +1,4 @@
+import { reviewState, type Review } from "../scripts/evidence-reviews.ts";
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
 import { appendScan, dashboard } from "../scripts/evidence-dashboard.ts";
@@ -36,4 +37,22 @@ it("compares URLs and safely renders historical and current records",()=>{
   expect(html).not.toMatch(/<img|href="javascript:|secret-marker/);
   const script=html.split("<script>")[1].split("</script>")[0];
   expect(html).toContain("sha256-"+createHash("sha256").update(script).digest("base64"));
+});
+
+it("carries acknowledgments only across continuous matching findings",()=>{
+  const url="https://example.org/test";
+  const finding=row(url);
+  const first=appendScan([],scan(0),[finding]);
+  const same=appendScan(first,scan(1),[finding]);
+  const event:Review={url,scan:scan(0).checkedAt,at:scan(0).checkedAt,action:"acknowledge",note:"Reviewed"};
+  expect(reviewState(same,url,event)).toBe("Acknowledged");
+  const changed=appendScan(first,scan(1),[{...finding,reasons:["missing"]}]);
+  expect(reviewState(changed,url,event)).toBe("Changed");
+  expect(reviewState(appendScan(changed,scan(2),[finding]),url,event)).toBe("Changed");
+  const gap=appendScan(appendScan(first,scan(1),[]),scan(2),[finding]);
+  expect(reviewState(gap,url)).toBe("Recurring");
+  expect(reviewState(gap,url,event)).toBe("Recurring");
+  expect(reviewState(first,url,{...event,action:"resolve"})).toBe("Resolved");
+  expect(reviewState(same,url,{...event,action:"resolve"})).toBe("Recurring");
+  expect(reviewState(same,url,{...event,scan:scan(1).checkedAt,action:"reopen"})).toBe("Open");
 });

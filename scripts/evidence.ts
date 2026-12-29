@@ -1,3 +1,4 @@
+import { readReviews } from "./evidence-reviews.ts";
 import { appendScan, dashboard } from "./evidence-dashboard.ts";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -100,7 +101,7 @@ if(!aggregate){
     const path=join(directory,"history.json");
     const history=appendScan(existsSync(path)?JSON.parse(readFileSync(path,"utf8")):[],summary,queue);
     save("history.json",history);
-    save("dashboard.html",dashboard(history,queue));
+    save("dashboard.html",dashboard(history,queue,readReviews()));
     console.log("Open .editorial/dashboard.html locally for evidence review.");
   }
 }
