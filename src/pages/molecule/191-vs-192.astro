@@ -121,8 +121,7 @@ const timeline = [
     const label = selected.reference === null
       ? 'Somatrem 1 is methionine (M). There is no corresponding residue in somatropin.'
       : `Somatrem ${position} and somatropin ${selected.reference} share the same amino acid (${selected.code}).`;
-    slider.setAttribute('aria-valuetext', label);
-    figure.querySelector('[role=status]')!.textContent = label;
+    updateComparison(position, label);
   }
   slider.addEventListener('input', () => show(slider.valueAsNumber));
   figure.querySelectorAll<HTMLButtonElement>('[data-to]').forEach(button => {
