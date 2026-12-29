@@ -134,7 +134,10 @@ describe("joins", () => {
     for (const trial of trials) expect(claimsForTrial(trial.id).length).toBeGreaterThan(0);
     expect(claimsForTrial("nct-02092077").length).toBeGreaterThan(0);
     expect(filterClaims(claims, { tier: "third_party" }).length).toBeGreaterThan(0);
-    expect(filterClaims(claims, { tier: "preclinical" })).toEqual([]);
+    const preclinical = filterClaims(claims, { tier: "preclinical" });
+    expect(preclinical.map(c => c.id)).toContain("somatrem-purification");
+    expect(preclinical.every(c => c.tier === "preclinical")).toBe(true);
+    expect(filterClaims(filtered, { tier: "preclinical" })).toEqual([]);
   });
 
   it("filters claims by more than one topic or tier", () => {
@@ -181,7 +184,8 @@ describe("joins", () => {
 describe("freshness", () => {
   it("derives lastmod from the newest accessed date among a record's sources", () => {
     expect(newestAccessed(["uniprot-p01241"])).toBe("2026-12-24");
-    expect(newestSourceAccessed()).toBe("2026-12-27");
+    expect(newestSourceAccessed()).toBe(sources.map(s => s.accessed).sort().at(-1));
+    expect(lastmodForSources(["uniprot-p01241", "protropin-review-1985"])).toBe("2026-12-28");
     expect(lastmodForSources(["uniprot-p01241"])).toBe("2026-12-24");
     expect(lastmodForSources([], "2026-01-01")).toBe("2026-01-01");
     expect(buildDate(new Date("2026-12-24T22:00:00Z"))).toBe("2026-12-24");
