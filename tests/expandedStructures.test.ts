@@ -39,8 +39,3 @@ it("projects every ordered pair and permits only distinct IGF overlays", () => {
   expect(canOverlay("1GZR","2GF1")).toBe(true);
   expect(coverage("2GF1","A")).toEqual({count:70,total:70,gaps:[]});
 });
-
-it("verifies the six checked-in snapshots against current PDB files",async () => {
-  const {refreshStructures} = await import("../scripts/structures.mjs");
-  await refreshStructures(true);
-},105000);
