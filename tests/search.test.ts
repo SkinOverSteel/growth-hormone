@@ -35,3 +35,16 @@ it("ranks an exact brand before source mentions and suppresses duplicate destina
   expect(groups[0].items.map(hit => hit.url)).toEqual(["/products/genotropin"]);
   expect(groups[0].items[0].context).toMatch(/^somatropin/i);
 });
+
+it("finds both comparisons without displacing the exact brand record", async () => {
+  const { search } = await import("../src/lib/search");
+  const pages = (query: string) => search(entries, query)
+    .find(group => group.label === "Pages")?.items.map(item => item.url) ?? [];
+  for (const query of ["HGH", "191aa", "192 AA", "191-aa", "somatrem", "Protropin", "HGH 192aa"]) {
+    expect(pages(query)).toContain("/molecule/191-vs-192");
+  }
+  expect(pages("HGH")).toContain("/molecule");
+  expect(pages("20 kDa")).toContain("/molecule/variants");
+  expect(pages("printable plate")).toContain("/molecule/plate");
+  expect(search(entries,"Protropin")[0].label).toBe("Products");
+});

@@ -62,8 +62,9 @@ const description = "Explore the molecular structure, physiology and clinical ev
       <section>
         <h2 class="rubric">Explore the science</h2>
         <a class="chapter" href="/axis">The GH/IGF-1 axis <span>Interactive diagram</span></a>
-        <a class="chapter" href="/molecule">The molecule <span>Fold &amp; sequence</span></a>
-        <a class="chapter" href="/molecule/variants">GH variants <span>22 and 20 kDa</span></a>
+        <a class="chapter" href="/molecule">Molecular atlas <span>Fold &amp; sequence</span></a>
+        <a class="chapter" href="/molecule/variants">Natural variants <span>22 vs. 20 kDa</span></a>
+        <a class="chapter" href="/molecule/191-vs-192">191 vs. 192 amino acids <span>Somatropin &amp; somatrem</span></a>
         <a class="chapter" href="/assays">Laboratory testing <span>GH &amp; IGF-1 assays</span></a>
         <a class="chapter" href="/trials">Trials Observatory <span>{trials.length} studies</span></a>
         <a class="chapter" href="/calculators">Calculators <span>Local arithmetic</span></a>
@@ -150,7 +151,7 @@ const description = "Explore the molecular structure, physiology and clinical ev
   .spread{align-items:start;padding-block:3rem}
   h2{font-size:clamp(1.65rem,2.45vw,2.25rem);margin:1.2rem 0}
   .chapter{font:500 1.45rem var(--font-display);justify-content:space-between;padding:1.15rem 0;border-bottom:1px solid var(--border)}
-  .chapter span{font:400 .85rem var(--font-ui);color:var(--muted);text-align:right}
+  .chapter span{max-width:43%;font:400 .85rem var(--font-ui);color:var(--muted);text-align:right}
   a:hover{text-decoration:underline;color:var(--accent)}
   .more{display:inline-block;margin-top:1.25rem}
   .reading .rubric{display:flex;align-items:center;gap:1rem;margin:0 0 1rem}
