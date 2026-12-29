@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { newestAccessed, uniqueSources, getClaim, getSource } from "../../lib/data";
+import { medicalWebPageLd } from "../../lib/seo";
+
+const title = "Growth hormone binding protein atlas";
+const description = "See how the growth hormone receptor releases GHBP, how free and bound GH differ in blood, and what a human plasma study measured.";
+const [release, plasma, availability, carrier] = ["ghbp-shedding","ghbp-bound","ghbp-availability","igfbp3-role"].map(id=>getClaim(id)!);
+const sources = [...new Set([release,plasma,availability,carrier].flatMap(c=>c.sources))];
+const results = [
+  {label:"Measured",level:"32–59 µg/L",bound:38.8,sd:4.7,method:"The researchers separated free and bound GH in plasma at 37 °C."},
+  {label:"Calculated",level:"Below 7 µg/L",bound:45.5,sd:7.5,method:"The researchers estimated this fraction by adjusting for partial saturation of binding proteins."},
+];
+---
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/ghbp",lastReviewed:newestAccessed(sources)})}>
+  <ScienceHeading section="Signaling and transport" title={title}>
+    A part of the growth hormone receptor can leave the cell surface and still bind GH in blood. What happens to the hormone it carries?
+  </ScienceHeading>
+  <section class="origin">
+    <figure>
+      <svg viewBox="0 0 340 234" role="img" aria-labelledby="ghbp-title ghbp-desc">
+        <title id="ghbp-title">From cell surface receptor to soluble GHBP</title>
+        <desc id="ghbp-desc">A membrane receptor on the left releases its outer segment. On the right, that segment binds growth hormone without the membrane anchor or intracellular tail.</desc>
+        <g fill="none" stroke="#94aeb7">
+          <path d="M12 152H328 M12 162H328"/>
+          <path d="M119 104H205l-6 -5m6 5l-6 5" stroke="white"/>
+          <path d="M62 137H107" stroke="#ffbc72" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M84 132V176l-9 11 15 10-6 13" stroke="#99bbff" stroke-width="5"/>
+        </g>
+        <g fill="#62e1cf">
+          {[84,248].map(x=><g><rect x={x-13} y="65" width="26" height="37" rx="11"/><rect x={x-11} y="104" width="22" height="29" rx="8"/></g>)}
+        </g>
+        <circle cx="278" cy="72" r="18" fill="#ffbc72"/>
+        <g text-anchor="middle" font-size="13" fill="white">
+          <text x="84" y="32">Receptor</text><text x="248" y="32">Soluble GHBP</text>
+          <text x="161" y="91">Cleavage</text><text x="278" y="77" fill="#10242c">GH</text>
+          <text x="245" y="183">Cell membrane</text>
+        </g>
+      </svg>
+      <figcaption>Teal marks the part that binds GH. The dashed line indicates cleavage schematically.</figcaption>
+    </figure>
+    <div>
+      <h2>How GHBP forms</h2>
+      <p>{release.statement}</p>
+      <p>This process is called shedding. The released protein lacks the membrane anchor and the tail that connects the receptor to signaling inside the cell.</p>
+      <a href="/molecule/receptor">Locate these regions on the receptor →</a>
+      <details><summary>Evidence from human cells</summary>
+        <p>Researchers observed soluble receptors in the medium surrounding cultured human IM-9 cells. {release.limits}</p>
+        <a href={"/claims/"+release.id}>Shedding evidence</a>
+      </details>
+    </div>
+  </section>
+  <h2>How much GH travels bound?</h2>
+  <p>Free GH circulates without a binding protein. Bound GH travels in a complex. {plasma.statement}</p>
+  <figure class="study">
+    <div class="key"><strong>Plasma GH</strong><span>Bound</span><span>Free</span></div>
+    {results.map(r=><div class="row">
+      <div class="labels"><strong>{r.label} · {r.level}</strong><span>{r.bound}% bound · {(100-r.bound).toFixed(1)}% free</span></div>
+      <div class="bar" aria-hidden="true"><div style={`width:${r.bound}%`}></div></div>
+      <details><summary>How the authors obtained {r.bound}%</summary>
+        <p>{r.method} The reported standard deviation for the bound fraction was {r.sd} percentage points.</p>
+      </details>
+    </div>)}
+    <figcaption>Free percentages are the remainder after subtracting the bound fraction from 100%. The second bar represents an estimate for lower GH concentrations.</figcaption>
+  </figure>
+  <p>{plasma.limits} <a href={getSource("ghbp-plasma").url}>Read the human plasma study ↗</a></p>
+  <h2>Does more binding mean more signaling?</h2>
+  <p>{availability.statement} {availability.limits} <a href={"/claims/"+availability.id}>Review the evidence</a>.</p>
+  <div class="compare">
+    <div><h3>GHBP carries GH</h3><p>GHBP binds growth hormone itself. To follow the signal from a membrane receptor, see the <a href="/molecule/signaling">JAK2–STAT5 pathway</a>.</p></div>
+    <div><h3>IGFBPs carry IGFs</h3><p>{carrier.statement} <a href="/molecule/igfbp">Compare the six IGF-binding proteins</a>.</p></div>
+  </div>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(sources)} />
+</BaseLayout>
+<style>
+  .origin,.compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,4vw,3rem); margin-block:2rem; }
+  .origin { align-items:center; }
+  .origin h2,.compare h3 { margin-top:0; }
+  .compare > div { border-top:2px solid var(--teal); padding-top:1rem; }
+  figure { margin:0; }
+  svg { display:block; width:100%; background:#10242c; }
+  figcaption { font-size:.9rem; line-height:1.5; margin-top:.75rem; }
+  summary { cursor:pointer; padding-block:.75rem; }
+  .study { background:#10242c; color:#f2fafb; padding:clamp(1rem,3vw,2rem); font-variant-numeric:tabular-nums; }
+  .study figcaption,.study summary,.study p { color:inherit; }
+  .key,.labels { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; }
+  .key strong { margin-right:auto; }
+  .key span::before { content:""; display:inline-block; width:.8em; height:.8em; margin-right:.4em; background:#62e1cf; }
+  .key span:last-child::before,.bar { background:#99bbff; }
+  .labels { justify-content:space-between; }
+  .row { margin-top:1.25rem; border-top:1px solid #57717a; padding-top:1rem; }
+  .bar { margin-top:.75rem; }
+  .bar div { height:1.4rem; background:#62e1cf; border-right:2px solid #10242c; }
+  @media(max-width:740px) { .origin,.compare { grid-template-columns:1fr; } }
+  @media print { .study { color:black; background:white; } .bar { print-color-adjust:exact; } }
+</style>

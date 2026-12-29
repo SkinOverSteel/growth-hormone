@@ -3051,5 +3051,36 @@
       "uniprot-p10912"
     ],
     "limits": "These predicted boundaries use the canonical precursor sequence. The extracellular crystal structures do not establish the membrane or cytoplasmic boundaries."
+  },
+  {
+    "id": "ghbp-shedding",
+    "topic": "molecule",
+    "statement": "In humans, enzymes can cut the growth hormone receptor near the cell surface, releasing its outer portion as soluble high-affinity growth hormone binding protein (GHBP).",
+    "tier": "reference",
+    "sources": [
+      "ghbp-release",
+      "ghbp-review"
+    ],
+    "limits": "The IM-9 study examined cultured human cells. It cannot quantify how much circulating GHBP comes from each tissue."
+  },
+  {
+    "id": "ghbp-bound",
+    "topic": "molecule",
+    "statement": "In six men, researchers measured a mean of 38.8% of plasma GH bound to binding proteins after intravenous GH administration.",
+    "tier": "clinical",
+    "sources": [
+      "ghbp-plasma"
+    ],
+    "limits": "The measurement included high- and low-affinity binding proteins. It does not give a GHBP-specific percentage or a reference range."
+  },
+  {
+    "id": "ghbp-availability",
+    "topic": "molecule",
+    "statement": "GHBP can prolong the time GH stays in circulation and compete with cell-surface receptors for GH.",
+    "tier": "reference",
+    "sources": [
+      "ghbp-review"
+    ],
+    "limits": "These effects can work in opposite directions. GHBP concentration alone cannot predict the strength of a tissue response."
   }
 ]

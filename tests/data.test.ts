@@ -159,6 +159,9 @@ describe("joins", () => {
       "structure-1a22",
       "structure-2gf1",
       "ghr-topology",
+      "ghbp-shedding",
+      "ghbp-bound",
+      "ghbp-availability",
     ]);
   });
 
