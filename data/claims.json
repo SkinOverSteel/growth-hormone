@@ -2488,5 +2488,105 @@
     ],
     "limits": "Registered outcome, not a finding. The study was withdrawn before enrollment.",
     "trial_id": "nct-01614171"
+  },
+  {
+    "id": "somatropin-191",
+    "topic": "products",
+    "statement": "Genotropin contains somatropin with the 191-residue sequence of mature human growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 11"
+  },
+  {
+    "id": "somatrem-192",
+    "topic": "products",
+    "statement": "Protropin contained somatrem, with one methionine before the 191 residues of mature human growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "protropin-review-1985"
+    ],
+    "limits": "Historical US product, NDA 19-107"
+  },
+  {
+    "id": "somatrem-exposure",
+    "topic": "products",
+    "statement": "In a crossover study of 11 healthy men, Genotropin and Somatonorm met the study criterion for comparable total exposure, measured by area under the concentration–time curve.",
+    "tier": "clinical",
+    "sources": [
+      "wilton-1987"
+    ],
+    "limits": "This pharmacokinetic comparison cannot establish comparative allergy rates."
+  },
+  {
+    "id": "somatrem-uk-antibodies",
+    "topic": "products",
+    "statement": "In a one-year UK trial of somatrem in 54 children with growth hormone deficiency, about two thirds developed antibodies to growth hormone and E. coli protein.",
+    "tier": "clinical",
+    "sources": [
+      "somatrem-uk-1987"
+    ],
+    "limits": "Historical paediatric cohort. This proportion describes laboratory findings."
+  },
+  {
+    "id": "somatrem-uk-outcomes",
+    "topic": "products",
+    "statement": "The UK somatrem investigators found no effect of the detected antibodies on growth response.",
+    "tier": "clinical",
+    "sources": [
+      "somatrem-uk-1987"
+    ],
+    "limits": "One year of follow-up in children with growth hormone deficiency."
+  },
+  {
+    "id": "somatrem-purification",
+    "topic": "products",
+    "statement": "In a rhesus monkey model, additional purification steps reduced the immune response to experimental somatrem preparations.",
+    "tier": "preclinical",
+    "sources": [
+      "jones-2002"
+    ],
+    "limits": "Animal model of historical Protropin preparations."
+  },
+  {
+    "id": "genotropin-local-reactions",
+    "topic": "products",
+    "statement": "The Genotropin label reports infrequent injection-site reactions including rash, inflammation and nodules in children with growth hormone deficiency.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US label, section 6.1. These events do not measure the frequency of hives."
+  },
+  {
+    "id": "somatropin-systemic-reactions",
+    "topic": "products",
+    "statement": "The US Genotropin label describes reports of serious systemic allergic reactions to somatropins, including anaphylaxis.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "Postmarketing reports, section 5.6. Frequency cannot be inferred."
+  },
+  {
+    "id": "humatrope-approval-1987",
+    "topic": "regulation",
+    "statement": "FDA records show marketing approval for Humatrope on 8 March 1987 for paediatric growth hormone deficiency.",
+    "tier": "reference",
+    "sources": [
+      "humatrope-approval-1987"
+    ],
+    "limits": "United States, original indication."
+  },
+  {
+    "id": "protein-aggregate-risk",
+    "topic": "products",
+    "statement": "FDA guidance identifies protein aggregation as a factor to consider when assessing immune responses to therapeutic proteins.",
+    "tier": "reference",
+    "sources": [
+      "fda-protein-immunogenicity-2014"
+    ],
+    "limits": "General guidance. It does not establish the cause of a reaction to any individual product."
   }
 ]

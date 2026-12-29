@@ -1160,5 +1160,47 @@
     "publisher": "ClinicalTrials.gov, US National Library of Medicine",
     "url": "https://clinicaltrials.gov/study/NCT01614171",
     "accessed": "2026-12-27"
+  },
+  {
+    "id": "protropin-review-1985",
+    "title": "Protropin (somatrem), NDA 19-107: original review, pharmacology and toxicology, pp. 74–83",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/019107Orig1s000rev.pdf#page=83",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "humatrope-approval-1987",
+    "title": "Humatrope: orphan drug designation and marketing approval",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=11285",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "somatrem-uk-1987",
+    "title": "United Kingdom multicentre clinical trial of somatrem",
+    "publisher": "Archives of Disease in Childhood",
+    "url": "https://adc.bmj.com/content/62/8/776",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "wilton-1987",
+    "title": "Bioequivalence of Genotropin and Somatonorm",
+    "publisher": "Acta Paediatrica Scandinavica Supplement",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3481177/",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "jones-2002",
+    "title": "The use of an animal immunogenicity model in the development of Protropin somatrem (methionyl human growth hormone)",
+    "publisher": "Developments in Biologicals",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12434920/",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "fda-protein-immunogenicity-2014",
+    "title": "Immunogenicity Assessment for Therapeutic Protein Products (2014)",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/media/85017/download",
+    "accessed": "2026-12-28"
   }
 ]

@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScienceHeading from '../../components/ScienceHeading.astro';
+import CitationFootnote from '../../components/CitationFootnote.astro';
+import { getClaim, uniqueSources, newestAccessed } from '../../lib/data';
+import { medicalWebPageLd } from '../../lib/seo';
+import { windowAt, somatrem } from '../../lib/recombinant';
+
+const title = '191 vs. 192 Amino Acid HGH — Somatropin vs. Somatrem';
+const description = 'Compare somatropin and somatrem, inspect the extra methionine and see what human studies say about antibodies and injection-site reactions.';
+const ids = [
+  'somatropin-191', 'somatrem-192', 'somatrem-exposure', 'somatrem-uk-antibodies',
+  'somatrem-uk-outcomes', 'somatrem-purification', 'protein-aggregate-risk',
+  'genotropin-local-reactions', 'somatropin-systemic-reactions',
+  'protropin-approval-1985', 'humatrope-approval-1987', 'protropin-withdrawn',
+];
+const records = ids.map(id => {
+  const claim = getClaim(id);
+  if (!claim) throw new Error(`Missing comparison claim: ${id}`);
+  return claim;
+});
+const sources = uniqueSources([...records.flatMap(c => c.sources), 'uniprot-p01241']);
+const timeline = [
+  ['1985', 'protropin-approval-1985'],
+  ['1987', 'humatrope-approval-1987'],
+  ['2002', 'somatrem-purification'],
+  ['2006', 'protropin-withdrawn'],
+];
+---
+<BaseLayout title={title} description={description}
+  jsonLd={medicalWebPageLd({name:title, description, path:'/molecule/191-vs-192',
+    lastReviewed:newestAccessed(sources.map(s => s.id))})}>
+  <ScienceHeading section="Recombinant growth hormone" title="191 vs. 192 amino acids">
+    Somatrem starts with one extra methionine. The remaining 191 amino acids match somatropin. Can a welt tell you which one you received?
+  </ScienceHeading>
+  <p class="answer"><strong>No.</strong> A skin reaction cannot identify the sequence. The studies below do not establish that welts were more common with somatrem.</p>
+
+  <figure>
+    <figcaption>Sequence alignment <span>From the N-terminus</span></figcaption>
+    <div class="alignment" aria-hidden="true">
+      <div class="names"><span>Somatrem</span><span>Somatropin</span></div>
+      {windowAt(1).map(r => (
+        <div data-cell class:list={{ chosen:r.position === 1 }}>
+          <span><b>{r.code}</b><small>{r.position}</small></span>
+          <span><b>{r.reference ? r.code : '–'}</b><small>{r.reference ?? '–'}</small></span>
+        </div>
+      ))}
+    </div>
+    <p role="status" aria-atomic="true">Somatrem 1 is methionine (M). There is no corresponding residue in somatropin.</p>
+    <div class="controls" hidden>
+      <label for="amino">Somatrem position</label>
+      <input type="range" min="1" max={somatrem.length} id="amino" value="1" />
+      <div class="actions">
+        <button type="button" data-to="1">Extra Met</button>
+        <button type="button" data-to="2">First shared residue</button>
+        <button type="button" data-to="192">Last residue</button>
+      </div>
+    </div>
+    <p class="note">Numbers count from the start of each protein. The dash marks the single gap. The first shared amino acid, phenylalanine (F), is position 2 in somatrem and position 1 in somatropin.</p>
+    <p class="refs"><a href="/claims/somatrem-192">FDA review of Protropin</a> · <a href="/claims/somatropin-191">Genotropin label</a> · <a href="/sources/uniprot-p01241">Human GH sequence</a></p>
+  </figure>
+
+  <section>
+    <h2>What the human studies measured</h2>
+    <h3>Exposure</h3>
+    <p>In a <a href="/claims/somatrem-exposure">crossover study of 11 healthy men</a>, the two products met the study’s equivalence criterion for total exposure. Researchers measured the area under the blood concentration curve. That result does not compare skin reactions.</p>
+    <h3>Antibodies</h3>
+    <p>In a <a href="/claims/somatrem-uk-antibodies">one-year UK trial of somatrem</a>, about two thirds of 54 children developed antibodies to growth hormone and bacterial protein. The authors reported <a href="/claims/somatrem-uk-outcomes">no effect on growth response</a> and no observed adverse effects. There was no somatropin comparison group.</p>
+    <p>The fraction with detectable antibodies is a laboratory result. It cannot be read as the fraction who developed hives.</p>
+  </section>
+
+  <section>
+    <h2>What a welt can tell you</h2>
+    <p>The <a href="/claims/genotropin-local-reactions">Genotropin prescribing information</a> lists infrequent local reactions in children, including rash, inflammation and nodules. Those categories do not give a specific rate for raised, itchy welts.</p>
+    <p>Formulation also matters. <a href="/sources/label-genotropin">Section 11 of the label</a> lists the preservative metacresol in the reusable-pen cartridges. The MiniQuick ingredient list omits it. Both contain somatropin. That difference alone cannot identify the cause of a reaction.</p>
+    <p class="answer"><strong>Safety.</strong> The label also describes <a href="/claims/somatropin-systemic-reactions">serious allergic reactions</a>. Seek prompt medical attention for a suspected allergic reaction. <a href="https://medlineplus.gov/druginfo/meds/a622022.html">Trouble breathing or throat swelling</a> requires emergency care.</p>
+  </section>
+
+  <section>
+    <h2>Did the extra methionine cause the antibodies?</h2>
+    <p>A <a href="/sources/jones-2002">2002 account of Protropin development</a> reported lower immune responses after changes to purification, both in <a href="/claims/somatrem-purification">an animal model</a> and in patients. The author considered subtle changes in a small fraction of the protein more likely than the extra methionine. The precise changes remained unknown.</p>
+    <p>Aggregation occurs when protein molecules associate in groups. <a href="/claims/protein-aggregate-risk">FDA guidance</a> treats it as one factor in assessing immune risk. That general concern cannot establish that aggregates caused an individual welt.</p>
+  </section>
+
+  <section>
+    <h2>US approvals and manufacturing history</h2>
+    <ol>
+      {timeline.map(([year,id]) => (
+        <li><strong>{year}</strong><a href={`/claims/${id}`}>{year === '2002' ? 'Jones publishes an account of purification changes during Protropin development.' : records.find(c => c.id === id)!.statement}</a></li>
+      ))}
+    </ol>
+    <p class="note">A withdrawal date records a regulatory action. It provides no comparison of reaction rates.</p>
+  </section>
+  <nav aria-label="Related comparisons">
+    <a href="/molecule/variants">Natural splice variants · 22 vs. 20 kDa →</a>
+    <a href="/molecule">Explore the 191-residue fold →</a>
+  </nav>
+  <CitationFootnote sources={sources} />
+</BaseLayout>
+
+<script>
+  import { columnAt, windowAt } from '../../lib/recombinant';
+
+  const slider = document.querySelector<HTMLInputElement>('#amino')!;
+  const figure = slider.closest('figure')!;
+  const cells = figure.querySelectorAll<HTMLElement>('[data-cell]');
+  function show(position: number) {
+    const selected = columnAt(position);
+    slider.value = String(position);
+    windowAt(position).forEach(({position:n, code, reference}, i) => {
+      const cell = cells[i];
+      cell.classList.toggle('chosen', n === position);
+      const [upper, lower] = cell.querySelectorAll('span');
+      upper.querySelector('b')!.textContent = code;
+      lower.querySelector('b')!.textContent = reference ? code : '–';
+      upper.querySelector('small')!.textContent = String(n);
+      lower.querySelector('small')!.textContent = String(reference ?? '–');
+    });
+    const label = selected.reference === null
+      ? 'Somatrem 1 is methionine (M). There is no corresponding residue in somatropin.'
+      : `Somatrem ${position} and somatropin ${selected.reference} share the same amino acid (${selected.code}).`;
+    slider.setAttribute('aria-valuetext', label);
+    figure.querySelector('[role=status]')!.textContent = label;
+  }
+  slider.addEventListener('input', () => show(slider.valueAsNumber));
+  figure.querySelectorAll<HTMLButtonElement>('[data-to]').forEach(button => {
+    button.addEventListener('click', () => show(Number(button.dataset.to)));
+  });
+  show(slider.valueAsNumber);
+  figure.querySelector<HTMLElement>('.controls')!.hidden = false;
+</script>
+
+<style>
+  figure,section,nav { border-top:1px solid var(--border); padding-block:1.6rem; }
+  figure { border-top-color:var(--fg); }
+  p { line-height:1.65; margin:0 0 .9rem; }
+  p:last-child { margin-bottom:0; }
+  .answer { border-left:2px solid var(--teal); padding-left:1rem; margin-block:1.2rem; }
+  figcaption,label,.refs { font:500 .83rem/1.5 var(--font-mono); color:var(--teal); }
+  figcaption { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:space-between; }
+  .alignment { display:grid; grid-template-columns:28% repeat(7,minmax(0,1fr)); margin:1rem 0; text-align:center; font:500 1.25rem var(--font-mono); }
+  .alignment span { display:flex; flex-direction:column; justify-content:center; height:4rem; }
+  .alignment span + span { border-top:1px solid var(--border); }
+  small { font-size:.75rem; }
+  .names { text-align:left; font:500 clamp(.78rem,3.5vw,1rem) var(--font-ui); }
+  .chosen { background:var(--accent); color:var(--accent-fg); }
+  [role=status] { font:500 1.25rem/1.45 var(--font-display); }
+  input { display:block; width:100%; height:44px; accent-color:var(--accent); padding:0; }
+  .actions,nav { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
+  button { padding:.5rem .7rem; min-height:44px; cursor:pointer; border:1px solid var(--border); font-size:.9rem; }
+  button:hover { border-color:var(--teal); }
+  :is(button,input):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  .note { color:var(--muted); font-size:.94rem; margin-top:1rem; }
+  h2 { font-size:clamp(1.7rem,4vw,2.25rem); margin:0 0 1rem; text-wrap:balance; }
+  h3 { font-size:1.35rem; margin:1.25rem 0 .5rem; }
+  ol { padding:0; }
+  li { padding:.8rem 0; border-bottom:1px solid var(--border); display:grid; grid-template-columns:4ch 1fr; gap:1.25rem; }
+  li strong { font-family:var(--font-mono); color:var(--teal); }
+  @media print { .controls { display:none; } .chosen { outline:1px solid black; } }
+</style>
