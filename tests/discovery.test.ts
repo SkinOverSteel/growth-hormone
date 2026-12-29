@@ -1,3 +1,4 @@
+import { canonicalUrl } from "../src/lib/seo";
 import { expect, it } from "vitest";
 import { atlasEntries } from "../src/lib/atlas";
 import { hub, paths, resources } from "../src/lib/discovery";
@@ -19,7 +20,7 @@ it("exposes the collection to site search and lists all destinations once in the
   const xml=await (await sitemap({} as never)).text();
   const entries=await (await index({} as never)).json();
   for(const {url} of [hub,...resources]){
-    expect(xml.split(url+"</loc>")).toHaveLength(2);
+    expect(xml.split("<loc>"+canonicalUrl(url)+"</loc>")).toHaveLength(2);
   }
   const hits=search(entries,"scientific discovery hub").flatMap(g=>g.items);
   expect(hits.map(h=>h.url)).toContain(hub.url);
