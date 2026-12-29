@@ -1,0 +1,150 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { groups, hub, paths, resources } from "../lib/discovery";
+import { canonicalUrl, OG_IMAGE_MOLECULE } from "../lib/seo";
+import { normalize } from "../lib/search";
+
+const number = (n:number) => String(n).padStart(2,"0");
+const collection = {
+  "@context":"https://schema.org", "@type":"CollectionPage",
+  name:hub.title, description:hub.text, url:canonicalUrl(hub.url),
+  mainEntity: {
+    "@type":"ItemList", numberOfItems:resources.length,
+    itemListElement:resources.map((r,i)=>({
+      "@type":"ListItem",position:i+1,name:r.title,url:canonicalUrl(r.url),
+    })),
+  },
+};
+---
+<BaseLayout wide title={hub.title+" — Human Growth Hormone"} description={hub.text}
+  jsonLd={collection} ogImage={OG_IMAGE_MOLECULE}>
+  <div class="discovery">
+    <header>
+      <div>
+        <p class="label">Human growth hormone / Research guide</p>
+        <h1>{hub.title}</h1>
+        <p class="lead">Start with a question or browse the full index of molecular models, clinical records and evidence.</p>
+        <a href="#directory">Browse all {resources.length} resources ↓</a>
+      </div>
+      <a class="fold" href="/molecule#explorer" aria-label="Explore the GH fold and sequence">
+        {["dark","light"].map(theme=><img class={theme} width="1273" height="1700" src={"/fold-in-letters-"+theme+".svg"} alt="" />)}
+        <span>GH / Fold and sequence ↗</span>
+      </a>
+    </header>
+    <nav class="paths" aria-label="Guided paths">
+      {paths.map((path,i)=><section>
+        <p class="label">Path {number(i+1)}</p>
+        <h2>{path.question}</h2>
+        <ol>{path.steps.map(([url,title],j)=><li>
+          <a href={url}><span aria-hidden="true">{number(j+1)}</span>{title}</a>
+        </li>)}</ol>
+      </section>)}
+    </nav>
+    <section id="directory" aria-labelledby="directory-title">
+      <h2 id="directory-title">Resource index</h2>
+      <div id="discovery-tools" hidden>
+        <label>Find a resource<input type="search" placeholder="Try IGF-2, 3HHR or somatrem" /></label>
+        <label>Subject<select><option value="">All subjects</option>
+          {groups.map(g=><option>{g.title}</option>)}
+        </select></label>
+        <button type="button">Reset</button>
+        <output aria-live="polite"></output>
+      </div>
+      <p id="no-matches" hidden>No matching resources. Try a shorter term or reset the filters.</p>
+      {groups.map((g,i)=><section class="group" data-subject={g.title}>
+        <h3><span class="label">{number(i+1)}</span>{g.title}</h3>
+        <ul>{g.entries.map(r=><li data-terms={normalize([r.title,r.text,r.keywords,g.title].join(" "))}>
+          <a href={r.url}><strong>{r.title}</strong><span>{r.text}</span><b aria-hidden="true">→</b></a>
+        </li>)}</ul>
+      </section>)}
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { normalize } from "../lib/search";
+  const tools=document.querySelector<HTMLElement>("#discovery-tools")!;
+  const field=tools.querySelector("input")!;
+  const subject=tools.querySelector("select")!;
+  const groups=[...document.querySelectorAll<HTMLElement>("[data-subject]")].map(section=>({
+    section, rows:[...section.querySelectorAll<HTMLElement>("[data-terms]")],
+  }));
+  function update(){
+    const terms=normalize(field.value).split(" ");
+    let count=0;
+    for(const {section,rows} of groups){
+      const selected=!subject.value || subject.value===section.dataset.subject;
+      const before=count;
+      for(const row of rows){
+        row.hidden=!selected || !terms.every(term=>row.dataset.terms!.includes(term));
+        if(!row.hidden) count++;
+      }
+      section.hidden=count===before;
+    }
+    tools.querySelector("output")!.textContent=count+(count===1?" resource":" resources");
+    document.querySelector<HTMLElement>("#no-matches")!.hidden=count>0;
+  }
+  field.addEventListener("input",update);
+  subject.addEventListener("change",update);
+  tools.querySelector("button")!.addEventListener("click",()=>{
+    field.value=subject.value="";
+    update();
+    field.focus();
+  });
+  update();
+  tools.hidden=false;
+</script>
+
+<style>
+  .discovery{max-width:1140px;margin:auto;overflow-wrap:anywhere}
+  [hidden]{display:none!important}
+  header,.group{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2rem;align-items:center;padding:2rem 0}
+  .label,.fold span,.paths span,output{font:500 .77rem/1.5 var(--font-mono);color:var(--teal);letter-spacing:.055em;text-transform:uppercase}
+  h1,h2,h3,strong{font:500 1.5rem/1.1 var(--font-display);margin:0;letter-spacing:-.025em}
+  h1{font-size:clamp(3rem,7.5vw,6.4rem);line-height:.98;margin:1.3rem 0;max-width:14ch;text-wrap:balance}
+  .lead{max-width:50ch;font-size:1.12rem;margin:0 0 1.2rem;color:var(--muted)}
+  .fold{display:grid;justify-items:center;gap:.7rem;text-decoration:none}
+  .fold img{width:auto;height:clamp(12rem,23vw,19rem)}
+  .dark{filter:brightness(1.32)}
+  .light,:global(html[data-theme=light]) .dark{display:none}
+  :global(html[data-theme=light]) .light{display:block}
+  @media(prefers-color-scheme:light){
+    :global(html:not([data-theme=dark])) .dark{display:none}
+    :global(html:not([data-theme=dark])) .light{display:block}
+  }
+  .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:1rem 0 4rem}
+  .paths section{border-top:2px solid var(--accent);padding-top:1rem;display:flex;flex-direction:column}
+  .paths h2{font-size:1.75rem;margin:.6rem 0 1rem;text-wrap:balance}
+  ol,ul{margin:0;padding:0;list-style:none;max-width:none}
+  ol{margin-top:auto}
+  li{margin:0;border-top:1px solid var(--border)}
+  li a{display:flex;align-items:center;gap:1rem;min-height:46px;text-decoration:none;color:var(--fg)}
+  li a:hover,.fold:hover span{color:var(--accent);text-decoration:underline}
+  #directory{scroll-margin-top:1rem}
+  #directory-title{font-size:clamp(2.4rem,5vw,4rem)}
+  #discovery-tools{display:flex;align-items:end;gap:1rem;flex-wrap:wrap;margin:1rem 0 2rem}
+  label{flex:1 1 17rem;min-width:0;font-size:.85rem;color:var(--muted)}
+  input,select,button{display:block;width:100%;height:46px;padding:0 .75rem;margin-top:.35rem;color:var(--fg);background:var(--surface);border:1px solid var(--muted);font-size:1rem}
+  button{width:auto;cursor:pointer}
+  output{padding:.8rem 0;min-width:8rem}
+  .group{grid-template-columns:1fr 2.5fr;align-items:start;border-top:1px solid var(--fg)}
+  h3{font-size:1.8rem}
+  h3 span{display:block;margin-bottom:.65rem}
+  .group li:first-child{border:0}
+  .group a{display:grid;grid-template-columns:1fr 1.4fr auto;padding:1rem 0}
+  .group li:first-child a{padding-top:0}
+  .group a span{font-size:.92rem;color:var(--muted);line-height:1.55}
+  b{color:var(--accent)}
+  @media(max-width:820px){
+    .paths,.group{grid-template-columns:1fr;gap:1.4rem}
+    header{gap:1rem}
+    .paths{margin-bottom:2.5rem}
+  }
+  @media(max-width:580px){
+    header{grid-template-columns:1fr;padding-top:1rem}
+    .fold{display:none}
+    .group a{grid-template-columns:1fr auto;gap:.5rem}
+    .group a span{grid-column:1}
+    b{grid-column:2;grid-row:1}
+  }
+</style>

@@ -11,7 +11,7 @@ interface Group {
   items: { title: string; url: string; context: string }[];
 }
 
-function normalize(value: string) {
+export function normalize(value: string) {
   return value.toLowerCase()
     .replace(/\b(191|192)[\s-]*aa\b/g, "$1aa")
     .replace(/\b(20|22)[\s-]*kda\b/g, "$1kda")

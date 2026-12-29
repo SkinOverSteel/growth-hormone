@@ -11,6 +11,7 @@ export interface NavGroup {
 
 /** Header links. The footer lists every section through NAV_GROUPS. */
 export const PRIMARY_LINKS: NavLink[] = [
+  { href: "/discover", label: "Discover" },
   { href: "/products", label: "Products" },
   { href: "/claims", label: "Claims" },
   { href: "/trials", label: "Trials" },
@@ -34,6 +35,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "science",
     label: "Science",
     links: [
+      { href: "/discover", label: "Discovery hub" },
       { href: "/molecule", label: "Molecule" },
       { href: "/axis", label: "GH/IGF-1 axis" },
       { href: "/assays", label: "Assays" },
