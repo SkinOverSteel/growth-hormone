@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import DrugSchematic from "../../components/DrugSchematic.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { architectures, architecturePath, architectureSources } from "../../lib/architectures";
+import { newestAccessed, uniqueSources } from "../../lib/data";
+import { medicalWebPageLd } from "../../lib/seo";
+
+const title = "Growth hormone products — molecular architecture";
+const description = "Compare the structures of somatropin and somatrem with three long-acting designs. Explore peptide fusion, gradual release and reversible albumin binding.";
+---
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({name:title, description, path:architecturePath, lastReviewed:newestAccessed(architectureSources)})}>
+  <div class="gallery">
+    <ScienceHeading section="Pharmaceutical molecular architecture" title="Five designs for growth hormone">
+      Start with the 191 amino acids of somatropin. Compare the extra methionine in historical somatrem with three approaches to extending hormone action.
+    </ScienceHeading>
+    <p class="guide">The diagrams show how the parts connect. Block widths do not indicate molecular size. The comparison covers structure and release, without ranking clinical outcomes.</p>
+    <form hidden aria-label="Compare two molecular designs">
+      {["First product", "Second product"].map((label, i) => (
+        <label>{label}
+          <select name={i ? "second" : "first"}>
+            {architectures.map(({id, product}, j) => <option value={id} selected={j === (i ? 2 : 0)}>{product.brand}</option>)}
+          </select>
+        </label>
+      ))}
+      <button type="submit">Compare pair</button>
+      <button type="reset">Show all five</button>
+      <output aria-live="polite"></output>
+    </form>
+    <div class="plates">
+      {architectures.map(({id, title: heading, product, findings}, i) => (
+        <article id={id} aria-labelledby={`name-${id}`}>
+          <div class="rubric">0{i+1} · {heading}</div>
+          <h2 id={`name-${id}`}>{product.brand}{product.status === 'withdrawn' && <small>Withdrawn</small>}</h2>
+          <p class="ingredient">{product.nonproprietary_name}</p>
+          <DrugSchematic id={id} />
+          {findings.map(claim => (
+            <p>{claim.statement} <a class="record" href={`/claims/${claim.id}`} aria-label={`Evidence for ${claim.statement}`}>Evidence ↗</a></p>
+          ))}
+          <div class="links">
+            <a href={`/products/${id}`}>Product record</a>
+            {uniqueSources(findings.flatMap(f => f.sources)).map(s =>
+              <a href={s.url} rel="noopener noreferrer">{s.id.startsWith('label-') ? 'US label' : s.id.startsWith('ema-') ? 'EMA information' : s.id.startsWith('fr-') ? 'Withdrawal notice' : 'FDA review'} ↗</a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <MolecularNav />
+    <CitationFootnote sources={uniqueSources(architectureSources)} />
+  </div>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.gallery form')!;
+  const plates = document.querySelector<HTMLElement>('.gallery .plates')!;
+  const cards = [...plates.querySelectorAll('article')];
+  const [first, second] = form.querySelectorAll('select');
+  const feedback = form.querySelector('output')!;
+  function showAll() {
+    for (const card of cards) {
+      card.hidden = false;
+      plates.append(card);
+    }
+    feedback.textContent = 'Showing all five products.';
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (first.value === second.value) {
+      feedback.textContent = 'Choose two different products.';
+      second.focus();
+      return;
+    }
+    for (const card of cards) {
+      card.hidden = card.id !== first.value && card.id !== second.value;
+      if (card.id === first.value) plates.prepend(card);
+    }
+    feedback.textContent = `Comparing ${first.selectedOptions[0].text} and ${second.selectedOptions[0].text}.`;
+  });
+  form.addEventListener('reset', showAll);
+  form.hidden = false;
+</script>
+<style>
+  .gallery { max-width:65rem; margin:auto; }
+  .guide { max-width:68ch; margin-bottom:1.5rem; line-height:1.6; color:var(--muted); }
+  form:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; border-top:1px solid var(--border); padding:1rem 0; }
+  label { flex:1 1 11rem; display:grid; gap:.4rem; font-size:.9rem; }
+  select,button { min-height:44px; cursor:pointer; }
+  button[type=submit] { color:var(--accent-fg); background:var(--accent); }
+  :is(button,select):focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+  output { flex-basis:100%; font-size:.9rem; }
+  output:empty { display:none; }
+  .plates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.8rem 3rem; }
+  article { padding-top:1.2rem; border-top:1px solid var(--fg); scroll-margin-top:2rem; break-inside:avoid; }
+  article:not([hidden]) { display:flex; flex-direction:column; }
+  article :global(svg) { flex:none; }
+  .rubric { font:.78rem/1.5 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--teal); }
+  h2 { font-size:2.2rem; margin:.6rem 0 0; letter-spacing:-.03em; }
+  small { font:500 .85rem var(--font-ui); color:var(--accent); margin-left:.75rem; letter-spacing:0; }
+  article p { line-height:1.6; margin:0 0 .9rem; }
+  .ingredient { color:var(--muted); margin:0; }
+  .record { font-size:.85rem; white-space:nowrap; }
+  .links { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:auto; border-top:1px solid var(--border); }
+  .links a { display:flex; align-items:center; min-height:44px; font-size:.9rem; }
+  @media(max-width:48rem) { .plates { grid-template-columns:minmax(0,1fr); } }
+  @media print { form:not([hidden]) { display:none; } .plates { display:block; } }
+</style>

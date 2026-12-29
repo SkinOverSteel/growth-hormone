@@ -2588,5 +2588,65 @@
       "fda-protein-immunogenicity-2014"
     ],
     "limits": "General guidance. It does not establish the cause of a reaction to any individual product."
+  },
+  {
+    "id": "ngenla-fusion",
+    "topic": "products",
+    "statement": "Somatrogon joins one copy of a peptide to the start of human growth hormone and two copies to the end. The peptide (CTP) comes from the end of the beta chain of human chorionic gonadotropin.",
+    "tier": "reference",
+    "sources": [
+      "label-ngenla"
+    ],
+    "limits": "US prescribing information, section 11."
+  },
+  {
+    "id": "ngenla-duration",
+    "topic": "products",
+    "statement": "The European product information attributes the prolonged half-life of somatrogon to the CTP extensions and their attached sugars (glycosylation).",
+    "tier": "reference",
+    "sources": [
+      "ema-ngenla-info"
+    ],
+    "limits": "European product information, p. 10."
+  },
+  {
+    "id": "skytrofa-carrier",
+    "topic": "products",
+    "statement": "Lonapegsomatropin is a prodrug in which a linker joins somatropin to a methoxypolyethylene glycol (mPEG) carrier.",
+    "tier": "reference",
+    "sources": [
+      "label-skytrofa"
+    ],
+    "limits": "US prescribing information, section 11."
+  },
+  {
+    "id": "skytrofa-release",
+    "topic": "products",
+    "statement": "The linker in lonapegsomatropin gradually cleaves on its own, releasing active somatropin.",
+    "tier": "reference",
+    "sources": [
+      "label-skytrofa"
+    ],
+    "limits": "US prescribing information, section 12.3."
+  },
+  {
+    "id": "sogroya-side-chain",
+    "topic": "products",
+    "statement": "In somapacitan, cysteine replaces leucine at position 101 of the 191-residue protein. An albumin-binding side chain attaches at that site.",
+    "tier": "reference",
+    "sources": [
+      "label-sogroya"
+    ],
+    "limits": "US prescribing information, section 11."
+  },
+  {
+    "id": "sogroya-albumin",
+    "topic": "products",
+    "statement": "Somapacitan binds reversibly to albumin in the body. This slows elimination and extends its duration of action.",
+    "tier": "reference",
+    "sources": [
+      "label-sogroya"
+    ],
+    "limits": "US prescribing information, section 12.3."
   }
 ]

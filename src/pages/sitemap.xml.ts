@@ -1,3 +1,4 @@
+import { architecturePath, architectureSources } from "../lib/architectures";
 import type { APIRoute } from "astro";
 import {
   buildDate,
@@ -64,6 +65,7 @@ const entries: SitemapEntry[] = [
   ),
   entry("/claims", claims.flatMap((claim) => claim.sources)),
   entry("/sources", sources.map((source) => source.id)),
+  entry(architecturePath, architectureSources),
   staticEntry("/molecule/plate"),
   staticEntry("/molecule/191-vs-192"),
   entry("/molecule/variants", ["uniprot-p01241"]),

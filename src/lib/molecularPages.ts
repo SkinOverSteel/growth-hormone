@@ -18,6 +18,12 @@ export const molecularPages = [
     keywords: "HGH human growth hormone 191aa 192aa Protropin recombinant welts antibodies",
   },
   {
+    url: "/molecule/products",
+    title: "Pharmaceutical molecular architecture",
+    text: "Compare five GH designs, from peptide fusion to albumin binding.",
+    keywords: "long acting growth hormone somatropin somatrem somatrogon lonapegsomatropin somapacitan Genotropin Protropin Ngenla Skytrofa Sogroya mPEG linker",
+  },
+  {
     url: "/molecule/plate",
     title: "Printable structural plate",
     text: "Helix ranges, cysteine pairs and precursor numbering.",
