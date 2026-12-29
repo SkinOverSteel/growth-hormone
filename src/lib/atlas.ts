@@ -12,7 +12,7 @@ export const axisPage = {
 const pages = [...molecularPages, axisPage];
 
 const sections = [
-  ["Structure and sequence", ["/molecule/variants", "/molecule/plate"]],
+  ["Structure and sequence", ["/molecule/structures", "/molecule/variants", "/molecule/plate"]],
   ["Recombinant forms", ["/molecule/191-vs-192", "/molecule/products"]],
   ["Signaling and transport", ["/axis", "/molecule/signaling", "/molecule/igf-1-vs-igf-2", "/molecule/igfbp"]],
 ] as const;

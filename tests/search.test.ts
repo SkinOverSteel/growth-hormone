@@ -102,3 +102,11 @@ it("finds the atlas directory without duplicating the axis", async () => {
   }
   expect(entries.filter((item: { url: string }) => item.url === "/axis")).toHaveLength(1);
 });
+
+it("finds the structural explorer by each deposited entry", async () => {
+  const { search } = await import("../src/lib/search");
+  for (const term of ["3D explorer", "3HHR", "1GZR", "1IGL"]) {
+    const pages = search(entries, term).find(group => group.label === "Pages");
+    expect(pages?.items.map(item => item.url), term).toContain("/molecule/structures");
+  }
+});
