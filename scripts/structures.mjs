@@ -13,7 +13,7 @@ export function extract(id, pdb, annotations = null) {
     }));
   if (!atoms.length || atoms.some(a => !a.xyz.every(Number.isFinite))) throw Error('Invalid PDB ' + id);
   const contacts = new Map();
-  if (id === '3HHR') {
+  if (id === '3HHR' || id === '1A22') {
     const receptors = atoms.filter(a => a.chain !== 'A');
     for (const a of atoms.filter(a => a.chain === 'A')) {
       for (const b of receptors) {
@@ -53,7 +53,7 @@ export async function download(id, annotations = null) {
 export async function refreshStructures(checkOnly) {
   const rows = {};
   const records = {};
-  for (const id of ['3HHR','1GZR','1IGL']) {
+  for (const id of ['3HHR','1GZR','1IGL','1HGU','1A22','2GF1']) {
     records[id] = { names: {}, contacts: {} };
     rows[id] = await download(id, records[id]);
   }
