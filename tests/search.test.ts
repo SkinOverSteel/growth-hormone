@@ -126,3 +126,11 @@ it("finds structural provenance by file type and method", async () => {
     expect(pages?.items.map(item => item.url),term).toContain("/molecule/provenance");
   }
 });
+
+it("finds the receptor by accession and motif", async () => {
+  const { search } = await import("../src/lib/search");
+  for (const term of ["P10912","GHR topology","Box 1 motif","GHR","JAK2"]) {
+    const pages = search(entries,term).find(group => group.label === "Pages");
+    expect(pages?.items.map(item => item.url),term).toContain("/molecule/receptor");
+  }
+});

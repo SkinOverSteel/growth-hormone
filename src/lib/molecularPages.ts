@@ -24,6 +24,12 @@ export const molecularPages = [
     keywords: "long acting growth hormone somatropin somatrem somatrogon lonapegsomatropin somapacitan Genotropin Protropin Ngenla Skytrofa Sogroya mPEG linker",
   },
   {
+    url: "/molecule/receptor",
+    title: "Growth hormone receptor architecture",
+    text: "Locate a GHR residue, convert precursor and mature positions and explore the membrane helix and cytoplasmic tail.",
+    keywords: "GHR P10912 topology extracellular transmembrane cytoplasmic domain Box 1 motif JAK2 fibronectin",
+  },
+  {
     url: "/molecule/signaling",
     title: "Receptor binding & signaling atlas",
     text: "Follow growth hormone from receptor binding to JAK2 and STAT5.",

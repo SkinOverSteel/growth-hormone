@@ -3041,5 +3041,15 @@
       "rcsb-2gf1"
     ],
     "limits": "One deposited model cannot describe the full range of conformations in solution."
+  },
+  {
+    "id": "ghr-topology",
+    "topic": "molecule",
+    "statement": "UniProt places the extracellular region of human GHR at precursor positions 19–264, the membrane helix at 265–288 and the cytoplasmic region at 289–638.",
+    "tier": "reference",
+    "sources": [
+      "uniprot-p10912"
+    ],
+    "limits": "These predicted boundaries use the canonical precursor sequence. The extracellular crystal structures do not establish the membrane or cytoplasmic boundaries."
   }
 ]
