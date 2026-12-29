@@ -48,6 +48,12 @@ export const molecularPages = [
     keywords: "3D structure viewer protein PDB 3HHR 1GZR 1IGL interface alpha carbon coordinates residue inspector residue explorer receptor contacts disulfide partners",
   },
   {
+    url: "/molecule/compare",
+    title: "Comparative 3D explorer",
+    text: "Rotate two structures together, overlay the IGFs and compare coordinate coverage.",
+    keywords: "compare 3D overlay side by side alignment cysteine superposition RMSD IGF1 IGF2 GH receptor missing coordinates",
+  },
+  {
     url: "/molecule/plate",
     title: "Printable structural plate",
     text: "Helix ranges, cysteine pairs and precursor numbering.",
