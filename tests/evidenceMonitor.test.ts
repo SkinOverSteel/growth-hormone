@@ -116,12 +116,24 @@ it("keeps the queue local and excludes it from an aggregate run",()=>{
     const path=join(root,".editorial/queue.json");
     expect(run("--aggregate")).not.toMatch(/private-test|example.invalid|test-claim/);
     expect(existsSync(path)).toBe(false);
+    const report=join(root,".editorial/dashboard.html");
+    const history=join(root,".editorial/history.json");
+    expect(existsSync(report)).toBe(false);
+    expect(existsSync(history)).toBe(false);
     expect(run()).not.toContain("test-claim");
     const row=JSON.parse(readFileSync(path,"utf8")).queue[0];
     expect(row.reasons).toEqual(["manual","review-due"]);
     expect(row.target.references).toEqual(["claim/test-claim"]);
     expect(existsSync(join(root,"dist/.editorial"))).toBe(false);
+    const html=readFileSync(report,"utf8");
+    const snapshot=readFileSync(history,"utf8");
+    expect(html).toContain("claim/test-claim");
+    expect(html).toContain("No reachable pages");
+    expect(JSON.parse(snapshot)[0].issues[0].url).toBe(privateUrl);
     run("--offline");
+    run("--aggregate");
+    expect(readFileSync(report,"utf8")).toBe(html);
+    expect(readFileSync(history,"utf8")).toBe(snapshot);
     expect(JSON.parse(readFileSync(path,"utf8")).queue[0]).toEqual(row);
   } finally { rmSync(root,{recursive:true,force:true}); }
 });

@@ -48,3 +48,11 @@ The baseline contains digests of URLs, review metadata and revision markers. It 
 The Evidence monitor workflow runs on Mondays at 09:23 UTC and supports manual dispatch. It uses read-only repository permissions and a separate public cache for validator digests. No queue, response bodies or source-level findings are published. Cache expiry can cause a fresh baseline. A local run has its own baseline and can see different responses from the hosted runner. Keep a persistent local checkout for private comparisons.
 
 The workflow is independent of PR builds and deployments. Source findings are advisory. A failed build, invalid inventory or complete loss of reachability fails the run. The monitor uses up to six workers, spaces requests by host, restricts redirect destinations and pauses a host after rate limiting. It never sends site credentials or modifies published pages.
+
+## Private dashboard
+
+After a local live scan, open `.editorial/dashboard.html` directly in a browser. The file is self-contained. Opening it makes no publisher requests. Follow source links manually to investigate. Search by URL, page, claim or source ID, then narrow by reason and history. Expand a result to compare its flagged dates, HTTP statuses and short validator fingerprints.
+
+The first scan sets the comparison baseline. New and continuing findings compare URLs against the preceding local live queue, even when the reason changed. A URL can disappear because the inventory changed. Confirm the source before closing a review. A scan with zero reachable pages still records a warning and exits unsuccessfully.
+
+`.editorial/history.json` keeps the latest 52 local live scans by UTC timestamp, including totals and flagged URLs with reasons, statuses and hashed markers. It contains no response bodies. Offline date checks and aggregate runs leave both files alone. Past public workflow counts cannot reconstruct private history. Keep this directory private and outside any published build or shared artifact.
