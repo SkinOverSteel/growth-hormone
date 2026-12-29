@@ -9,7 +9,9 @@ export function comparisonUrl(path: string, position: number) {
   return `${path}?position=${position}#compare`;
 }
 
-export function positionSharing(root: HTMLElement, path: string) {
+export function bindComparison(root: HTMLElement, path: string) {
+  const summary = root.querySelector<HTMLElement>("[data-residue-summary]")!;
+  const slider = root.querySelector<HTMLInputElement>('input[type="range"]')!;
   const link = root.querySelector<HTMLAnchorElement>("[data-position-link]")!;
   const button = root.querySelector<HTMLButtonElement>("[data-copy-position]")!;
   const status = root.querySelector<HTMLElement>("[data-copy-status]")!;
@@ -23,7 +25,9 @@ export function positionSharing(root: HTMLElement, path: string) {
       status.textContent = "Use the position link to copy the address.";
     }
   });
-  return (position: number) => {
+  return (position: number, description: string) => {
+    summary.textContent = description;
+    slider.setAttribute("aria-valuetext", description);
     link.href = comparisonUrl(path, position);
     link.textContent = `Position ${position}`;
     status.textContent = "";

@@ -55,7 +55,7 @@ const initial = alignment(end + 1);
         <tr><th scope="row">20 kDa</th><td data-short>32</td><td data-after>58</td></tr>
       </tbody>
     </table>
-    <p role="status" aria-atomic="true">Position 47 in the mature 22 kDa form corresponds to position 32 in the mature 20 kDa form.</p>
+    <p data-residue-summary role="status" aria-atomic="true">Position 47 in the mature 22 kDa form corresponds to position 32 in the mature 20 kDa form.</p>
     <a data-atlas href="/molecule?residue=47&view=sequence#explorer">View residue 47 in the 22 kDa atlas →</a>
   </section>
 
@@ -71,13 +71,13 @@ const initial = alignment(end + 1);
 </BaseLayout>
 
 <script>
-  import { initialPosition, positionSharing } from '../../lib/comparisonLink';
+  import { initialPosition, bindComparison } from '../../lib/comparisonLink';
   import { alignment, compareAt } from '../../lib/variants';
   import { residueLink } from '../../lib/fold';
 
   const root = document.querySelector<HTMLElement>('#compare')!;
   const slider = root.querySelector<HTMLInputElement>('#position')!;
-  const share = positionSharing(root, '/molecule/variants');
+  const updateComparison = bindComparison(root, '/molecule/variants');
   const atlas = root.querySelector<HTMLAnchorElement>('[data-atlas]')!;
   const columns = root.querySelectorAll<HTMLElement>('[data-column]');
   const jumps = root.querySelectorAll<HTMLButtonElement>('[data-jump]');
@@ -85,7 +85,6 @@ const initial = alignment(end + 1);
   function render(position: number) {
     const current = compareAt(position);
     slider.value = String(position);
-    share(position);
     alignment(position).forEach((r, i) => {
       const cell = columns[i];
       cell.classList.toggle('selected', r.position === position);
@@ -101,8 +100,7 @@ const initial = alignment(end + 1);
     root.querySelector('[data-after]')!.textContent = String(current.shortPrecursor ?? 'Absent');
     const summary = `${current.code} at mature position ${position} in the 22 kDa form ` +
       (current.short === null ? 'is absent from the 20 kDa form.' : `corresponds to position ${current.short} in the mature 20 kDa form.`);
-    root.querySelector('[role=status]')!.textContent = summary;
-    slider.setAttribute('aria-valuetext', summary);
+    updateComparison(position, summary);
     atlas.href = residueLink(position, true);
     atlas.textContent = `View residue ${position} in the 22 kDa atlas →`;
   }
@@ -145,7 +143,7 @@ const initial = alignment(end + 1);
   caption { text-align:left; color:var(--teal); margin-bottom:.5rem; }
   th, td { text-align:right; padding:.65rem .25rem; border-bottom:1px solid var(--border); }
   th:first-child { text-align:left; }
-  [role=status] { margin-bottom:.7rem; }
+  [data-residue-summary] { margin-bottom:.7rem; }
   li { margin-top:.7rem; }
   @media print { .controls { display:none; } .selected { color:black; background:white; outline:1px solid black; } }
 </style>
