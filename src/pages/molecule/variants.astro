@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScienceHeading from '../../components/ScienceHeading.astro';
+import { newestAccessed } from '../../lib/data';
+import { medicalWebPageLd } from '../../lib/seo';
+import { alignment, start, end, length22, length20, omitted } from '../../lib/variants';
+
+const title = 'Growth hormone variants — 22 kDa and 20 kDa';
+const description = 'Compare two human growth hormone sequences. Locate the 15 residues absent from the 20 kDa form and follow mature and precursor numbering across the splice.';
+const path = '/molecule/variants';
+const initial = alignment(end + 1);
+---
+<BaseLayout title={title} description={description}
+  jsonLd={medicalWebPageLd({ name:title, description, path, lastReviewed:newestAccessed(['uniprot-p01241']) })}>
+  <ScienceHeading section="Structural biology · GH1" title="Growth hormone variants">
+    The 20 kDa form skips a stretch of 15 amino acids. Residues 31 and 47 of the 22 kDa sequence sit next to each other in the shorter form.
+  </ScienceHeading>
+  <figure>
+    <figcaption>Mature sequences <span>22 kDa reference positions</span></figcaption>
+    <div class="map" style={`--before:${start-1}fr;--gap:${omitted}fr;--after:${length22-end}fr`}>
+      <div class="track-label">22 kDa <span>{length22} residues</span></div>
+      <div class="track" aria-hidden="true"><i></i><i class="segment"></i><i></i></div>
+      <div class="track-label">20 kDa <span>{length20} residues</span></div>
+      <div class="track" aria-hidden="true"><i></i><i class="gap"></i><i></i></div>
+    </div>
+    <p class="note">The gap marks <a href="/claims/gh1-20kda-isoform">positions 32–46</a> in the mature reference, or 58–72 in its precursor. The rows stay aligned to show corresponding residues.</p>
+  </figure>
+
+  <section id="compare" aria-labelledby="inspect-title">
+    <h2 id="inspect-title">Across the splice</h2>
+    <div class="window" aria-hidden="true">
+      <div class="labels"><span>Position</span><span>22 kDa</span><span>20 kDa</span></div>
+      {initial.map(r => (
+        <div data-column class:list={{ selected:r.position === end+1, missing:r.short === null }}>
+          <span>{r.position}</span><span>{r.code}</span><span>{r.short === null ? '–' : r.code}</span>
+        </div>
+      ))}
+    </div>
+    <p class="note">Each letter represents one amino acid. A dash means there is no corresponding residue.</p>
+    <div class="controls" hidden>
+      <label for="position">Select a mature 22 kDa position</label>
+      <input id="position" type="range" min="1" max={length22} value={end + 1} />
+      <div class="jumps" role="group" aria-label="Jump to a splice boundary">
+        { [start - 1, start, end, end + 1].map(n => <button type="button" data-jump={n} aria-label={`Go to reference residue ${n}`}>{n}</button>) }
+      </div>
+    </div>
+    <table>
+      <caption>Position in each sequence</caption>
+      <thead><tr><th scope="col">Form</th><th scope="col">Mature</th><th scope="col">Precursor</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">22 kDa</th><td data-long>47</td><td data-before>73</td></tr>
+        <tr><th scope="row">20 kDa</th><td data-short>32</td><td data-after>58</td></tr>
+      </tbody>
+    </table>
+    <p role="status" aria-atomic="true">Position 47 in the mature 22 kDa form corresponds to position 32 in the mature 20 kDa form.</p>
+    <a data-atlas href="/molecule?residue=47&view=sequence#explorer">View residue 47 in the 22 kDa atlas →</a>
+  </section>
+
+  <section class="evidence">
+    <h2>Numbering and sources</h2>
+    <p>Each mature chain starts at 1. Add <a href="/claims/gh1-mature-191">26 for the signal peptide</a> to obtain its precursor position. The 20 kDa positions are calculated by removing the 15 residues from the reference. This comparison shows sequence only.</p>
+    <ul>
+      <li><a href="https://www.uniprot.org/uniprotkb/P01241/entry#sequences">UniProt P01241</a> · 22 kDa (P01241-1) and 20 kDa (P01241-2), splice annotation VSP_006200.</li>
+      <li><a href="/sources/uniprot-p01241">Source record</a> · <a href="/claims/gh1-20kda-isoform">20 kDa splice variant</a> · <a href="/claims/gh1-precursor-217">Reference precursor</a></li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  import { alignment, compareAt } from '../../lib/variants';
+  import { residueLink } from '../../lib/fold';
+
+  const root = document.querySelector<HTMLElement>('#compare')!;
+  const slider = root.querySelector<HTMLInputElement>('#position')!;
+  const atlas = root.querySelector<HTMLAnchorElement>('[data-atlas]')!;
+  const columns = root.querySelectorAll<HTMLElement>('[data-column]');
+  const jumps = root.querySelectorAll<HTMLButtonElement>('[data-jump]');
+
+  function render(position: number) {
+    const current = compareAt(position);
+    slider.value = String(position);
+    alignment(position).forEach((r, i) => {
+      const cell = columns[i];
+      cell.classList.toggle('selected', r.position === position);
+      cell.classList.toggle('missing', r.short === null);
+      cell.children[0].textContent = String(r.position);
+      cell.children[1].textContent = r.code;
+      cell.children[2].textContent = r.short === null ? '–' : r.code;
+    });
+    jumps.forEach(b => b.setAttribute('aria-current', String(Number(b.dataset.jump) === position)));
+    root.querySelector('[data-long]')!.textContent = String(position);
+    root.querySelector('[data-before]')!.textContent = String(current.precursor);
+    root.querySelector('[data-short]')!.textContent = String(current.short ?? 'Absent');
+    root.querySelector('[data-after]')!.textContent = String(current.shortPrecursor ?? 'Absent');
+    const summary = `${current.code} at mature position ${position} in the 22 kDa form ` +
+      (current.short === null ? 'is absent from the 20 kDa form.' : `corresponds to position ${current.short} in the mature 20 kDa form.`);
+    root.querySelector('[role=status]')!.textContent = summary;
+    slider.setAttribute('aria-valuetext', summary);
+    atlas.href = residueLink(position, true);
+    atlas.textContent = `View residue ${position} in the 22 kDa atlas →`;
+  }
+
+  jumps.forEach(b => b.addEventListener('click', () => render(Number(b.dataset.jump))));
+  slider.addEventListener('input', () => render(slider.valueAsNumber));
+  render(slider.valueAsNumber);
+  root.querySelector<HTMLElement>('.controls')!.hidden = false;
+</script>
+
+<style>
+  figure, section { border-top:1px solid var(--fg); padding:1.25rem 0 1.75rem; }
+  figcaption, .track-label { display:flex; justify-content:space-between; align-items:baseline; gap:.35rem; flex-wrap:wrap; }
+  figcaption, label { color:var(--teal); font:500 .8rem/1.5 var(--font-mono); }
+  .track-label { margin:.9rem 0 .35rem; font:500 1.35rem var(--font-display); }
+  .track-label span { font:.85rem var(--font-mono); color:var(--muted); }
+  .track { display:grid; grid-template-columns:var(--before) var(--gap) var(--after); height:12px; }
+  i { background:var(--teal); }
+  .segment { background:var(--accent); }
+  .gap { background:transparent; border-block:1px dashed var(--accent); }
+  .note, .evidence { font-size:.95rem; line-height:1.6; }
+  .note { margin-top:1rem; color:var(--muted); }
+  h2 { margin:0 0 1rem; font:500 clamp(1.75rem,4vw,2.25rem)/1.15 var(--font-display); }
+  .window { display:grid; grid-template-columns:5em repeat(9,minmax(0,1fr)); font:clamp(.8rem,2.6vw,1.1rem)/1 var(--font-mono); text-align:center; }
+  .window span { display:grid; align-items:center; height:2.25rem; }
+  .window span:first-child, .labels { color:var(--muted); font-size:clamp(.72rem,2vw,.85rem); }
+  .labels { text-align:left; }
+  @media (max-width:370px) { .window span:first-child { font-size:.65rem; } }
+  .missing { color:var(--accent); border-bottom:2px dashed currentColor; }
+  .selected { background:var(--accent); color:var(--accent-fg); outline:1px solid var(--accent); }
+  .selected span:first-child { color:inherit; }
+  .controls { margin-top:1.2rem; }
+  input { display:block; width:100%; height:44px; padding:0; accent-color:var(--accent); }
+  .jumps { display:flex; gap:.5rem; justify-content:center; }
+  button { min-width:44px; min-height:44px; border:1px solid var(--border); font-family:var(--font-mono); cursor:pointer; }
+  button:hover, button[aria-current=true] { border-color:var(--teal); color:var(--teal); }
+  :is(button,input):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  table { width:100%; margin:1.35rem 0 1rem; font-size:.92rem; font-variant-numeric:tabular-nums; }
+  caption { text-align:left; color:var(--teal); margin-bottom:.5rem; }
+  th, td { text-align:right; padding:.65rem .25rem; border-bottom:1px solid var(--border); }
+  th:first-child { text-align:left; }
+  [role=status] { margin-bottom:.7rem; }
+  li { margin-top:.7rem; }
+  @media print { .controls { display:none; } .selected { color:black; background:white; outline:1px solid black; } }
+</style>
