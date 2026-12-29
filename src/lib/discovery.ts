@@ -9,6 +9,13 @@ export const hub = {
   text: "Explore human growth hormone through molecular atlases, interactive 3D structures, physiology diagrams, clinical trials and original sources.",
 };
 
+export const functionAtlas = {
+  title:"Sexual Function Molecular Atlas",
+  url:"/sexual-health/atlas",
+  text:"Trace nitric oxide and cGMP signaling, compare PDE5 activity with inhibition and explore how blood flow changes during an erection.",
+  keywords:"vascular physiology erectile function NO sGC phosphodiesterase smooth muscle calcium GH IGF-1",
+};
+
 type Resource = {url:string; title:string; text:string; keywords?:string};
 export const groups: {title:string; entries:Resource[]}[] = [
   ...atlasSections.map((section,i)=>({
@@ -17,6 +24,7 @@ export const groups: {title:string; entries:Resource[]}[] = [
   })),
   { title:"Measurement and clinical records", entries:[
     healthPage,
+    functionAtlas,
     {url:"/assays",title:"GH and IGF-1 assays",text:"Compare laboratory methods and the limits of individual measurements."},
     {url:"/trials",title:"Trials Observatory",text:"Browse registered studies by condition, intervention and results status.",keywords:"clinical trials NCT"},
     {url:"/products",title:"Product directory",text:"Compare US products and follow links to prescribing information."},
