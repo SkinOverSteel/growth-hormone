@@ -92,6 +92,13 @@ import Prose from "../components/Prose.astro";
       <li>Advertising or social pixels</li>
     </ul>
 
+    <h2>Guided paths</h2>
+    <p>
+      The discovery hub keeps completed steps in sessionStorage for this tab. Reset a path on
+      <a href="/discover">Discover</a> to clear its progress. Step links include a guide name
+      in the query string, which may appear in page analytics. Completion marks stay in your browser.
+    </p>
+
     <h2>Calculators</h2>
     <p>
       Calculator pages do not load Vercel Web Analytics. Calculator inputs are kept in your browser's
