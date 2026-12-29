@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import { connections, nodes, graphSources } from "../../lib/knowledgeGraph";
+import { newestAccessed } from "../../lib/data";
+import { medicalWebPageLd } from "../../lib/seo";
+
+const title = "Scientific knowledge graph";
+const description = "Follow links between growth hormone, IGF-1, IGF-2, receptors, binding proteins, structures, assays and original research. Check the evidence behind each connection.";
+const entries = Object.entries(nodes);
+const kinds = [...new Set(entries.map(([,n])=>n.kind))];
+---
+<BaseLayout wide title={title} description={description}
+  jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/graph",lastReviewed:newestAccessed(graphSources.map(s=>s.id))})}>
+  <ScienceHeading section="Molecular atlas" title={title}>
+    What connects growth hormone to IGF-1? Follow the links from a hormone to its receptors, experimental structures and published studies.
+  </ScienceHeading>
+  <div id="network">
+    <div class="interactive" hidden>
+      <div class="toolbar">
+        <label for="node">Explore</label>
+        <select id="node" autocomplete="off">
+          {kinds.map(kind=><optgroup label={kind}>
+            {entries.filter(([,n])=>n.kind===kind).map(([id,n])=>
+              <option value={id} data-kind={kind} data-href={n.href}>{n.label}</option>)}
+          </optgroup>)}
+        </select>
+        <button class="reset">Back to GH</button>
+        <a href="#evidence">Read evidence ↓</a>
+      </div>
+      <div class="canvas">
+        <div class="stage">
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none"></svg>
+          <a class="hub" href="/molecule"></a>
+          <div class="branches"></div>
+        </div>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="guide">Select a neighbor to explore its connections. Open the highlighted item to visit its reference. Lines indicate a documented relationship. The evidence below explains what each link means.</p>
+    </div>
+    <div class="heading">
+      <h2 id="evidence">Evidence for each link</h2>
+      <output aria-live="polite">{connections.length} connections</output>
+    </div>
+    {connections.map(({from,verb,to,claim,sources})=>(
+      <details data-from={from} data-to={to}>
+        <summary><strong>{nodes[from].label}</strong> {verb} <strong>{nodes[to].label}</strong></summary>
+        <div class="record">
+          <p>{claim.statement}</p>
+          {claim.limits && <p class="scope">{claim.limits}</p>}
+          <a href={"/claims/"+claim.id}>Claim record →</a>
+          <ul>
+            {sources.map(source=><li><a href={source.url}>{source.title} ↗</a><br/><span>{source.publisher}</span></li>)}
+          </ul>
+        </div>
+      </details>
+    ))}
+    <p class="guide">The full graph covers {entries.length} items and {connections.length} selected relationships from {graphSources.length} sources. An absent link does not rule out an interaction.</p>
+    <a href="/archive/scientific-timeline">Explore the scientific evidence timeline →</a>
+  </div>
+  <MolecularNav />
+</BaseLayout>
+<script>
+  import { mountGraph } from "../../lib/graphControls";
+  mountGraph(document.querySelector<HTMLElement>("#network")!);
+</script>
+<style>
+  [hidden] { display:none !important; }
+  #network { max-width:66rem; }
+  .toolbar,.heading { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-block:1rem; }
+  select,button { min-height:44px; font-size:.92rem; }
+  .toolbar a { margin-left:auto; }
+  .reset:disabled { color:var(--muted); cursor:default; }
+  .canvas { background:#10242c; color:#eef8fa; padding:1rem; }
+  .stage { position:relative; height:calc(var(--rows,4) * 5rem); }
+  svg { width:100%; height:100%; position:absolute; inset:0; stroke:#629293; stroke-width:1.5; }
+  svg :global(path.active) { stroke:#ffbc72; stroke-width:3; }
+  .hub,.branches :global(button) {
+    position:absolute; width:28%; max-width:14rem; left:50%; top:50%; transform:translate(-50%,-50%);
+    display:grid; align-content:center; gap:.15rem; text-align:center; padding:.4rem;
+    color:#e7f3f7; background:#19343f; border:1px solid #679295; line-height:1.2; min-height:4rem;
+  }
+  .hub { background:#83dfcf; color:#10242c; border:0; min-height:5rem; text-decoration:none; }
+  .hub::after { content:"↗"; position:absolute; top:.35rem; right:.5rem; }
+  .stage :global(small) { font:500 .72rem/1.25 var(--font-mono); text-transform:uppercase; letter-spacing:.06em; }
+  .stage :global(strong) { font:500 1.12rem/1.12 var(--font-ui); }
+  .hub:hover,.branches :global(button:hover),.stage :global(:focus-visible) { outline:2px solid #ffbc72; outline-offset:2px; }
+  .hint { text-align:center; margin:.6rem 0 0; padding-top:.8rem; border-top:1px solid #50747e; color:#ffbc72; }
+  .guide,.scope,.record span,output { color:var(--muted); font-size:.92rem; }
+  .guide { max-width:76ch; margin:1rem 0; }
+  .heading { justify-content:space-between; margin:2rem 0 0; }
+  h2 { margin:0; scroll-margin-top:1rem; }
+  details { border-bottom:1px solid var(--border); }
+  summary { cursor:pointer; padding:1rem 0; }
+  summary strong { color:var(--teal); }
+  .record { padding:0 0 1rem 1.2rem; max-width:70ch; overflow-wrap:anywhere; }
+  .record p { margin:0 0 .75rem; }
+  .record ul { padding:0; margin:1rem 0 0; list-style:none; }
+  .record li { margin-top:.75rem; }
+  @media(max-width:700px) {
+    .toolbar a { margin-left:0; }
+    .canvas { padding:.8rem; }
+    .stage { height:auto; }
+    svg { display:none; }
+    .hub,.branches :global(button) { position:relative; left:auto !important; top:auto !important; transform:none; width:100%; max-width:none; }
+    .hub { width:64%; margin:auto; min-height:4rem; }
+    .branches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem 1.25rem; padding-top:1.25rem; position:relative; }
+    .branches::before { content:""; position:absolute; left:50%; top:0; bottom:2rem; border-left:1px solid #87aeb4; }
+    .branches :global(button)::before { content:""; position:absolute; top:50%; left:100%; width:calc(.625rem + 2px); border-top:1px solid #87aeb4; }
+    .branches :global(button:nth-child(even))::before { left:auto; right:100%; }
+    .stage :global(strong) { font-size:.94rem; }
+    .stage :global(small) { font-size:.65rem; letter-spacing:0; }
+    .stage :global(button) { overflow-wrap:anywhere; }
+  }
+</style>
