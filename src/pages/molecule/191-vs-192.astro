@@ -48,7 +48,7 @@ const timeline = [
         </div>
       ))}
     </div>
-    <p role="status" aria-atomic="true">Somatrem 1 is methionine (M). There is no corresponding residue in somatropin.</p>
+    <p data-residue-summary role="status" aria-atomic="true">Somatrem 1 is methionine (M). There is no corresponding residue in somatropin.</p>
     <div class="controls" hidden>
       <label for="amino">Somatrem position</label>
       <input type="range" min="1" max={somatrem.length} id="amino" value="1" />
@@ -99,17 +99,16 @@ const timeline = [
 </BaseLayout>
 
 <script>
-  import { initialPosition, positionSharing } from '../../lib/comparisonLink';
+  import { initialPosition, bindComparison } from '../../lib/comparisonLink';
   import { columnAt, windowAt } from '../../lib/recombinant';
 
   const slider = document.querySelector<HTMLInputElement>('#amino')!;
   const figure = slider.closest('figure')!;
-  const share = positionSharing(figure, '/molecule/191-vs-192');
+  const updateComparison = bindComparison(figure, '/molecule/191-vs-192');
   const cells = figure.querySelectorAll<HTMLElement>('[data-cell]');
   function show(position: number) {
     const selected = columnAt(position);
     slider.value = String(position);
-    share(position);
     windowAt(position).forEach(({position:n, code, reference}, i) => {
       const cell = cells[i];
       cell.classList.toggle('chosen', n === position);
@@ -147,7 +146,7 @@ const timeline = [
   small { font-size:.75rem; }
   .names { text-align:left; font:500 clamp(.78rem,3.5vw,1rem) var(--font-ui); }
   .chosen { background:var(--accent); color:var(--accent-fg); }
-  [role=status] { font:500 1.25rem/1.45 var(--font-display); }
+  [data-residue-summary] { font:500 1.25rem/1.45 var(--font-display); }
   input { display:block; width:100%; height:44px; accent-color:var(--accent); padding:0; }
   .actions { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
   button { padding:.5rem .7rem; min-height:44px; cursor:pointer; border:1px solid var(--border); font-size:.9rem; }
