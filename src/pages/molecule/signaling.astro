@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { stages, signalingPath, signalingSources } from "../../lib/signaling";
+import { newestAccessed, uniqueSources } from "../../lib/data";
+import { medicalWebPageLd } from "../../lib/seo";
+
+const title = "Growth hormone receptor binding and signaling atlas";
+const description = "Explore how GH binds two receptor chains and how JAK2 and STAT5 carry a signal to the nucleus. Compare crystal evidence with a model of the pathway.";
+const levels = [61, 199, 295, 423];
+---
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({ name: title, description, path: signalingPath, lastReviewed: newestAccessed(signalingSources) })}>
+  <ScienceHeading section="Receptor binding & signaling atlas" title="From the cell surface to the nucleus">
+    How does a hormone outside a cell change which genes the cell reads? Follow one route through the growth hormone receptor, JAK2 and STAT5.
+  </ScienceHeading>
+  <div class="atlas">
+    <figure>
+      <svg viewBox="0 0 360 514" aria-labelledby="route-title route-desc" role="group">
+        <title id="route-title">Growth hormone signaling pathway</title>
+        <desc id="route-desc">GH contacts two receptor chains that span the membrane. Inside the cell JAK2 activates STAT5, which enters the nucleus. Select a number to read the evidence.</desc>
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M5 117H355" stroke-dasharray="3 4"/>
+          <path d="M5 190H355M5 208H355"/>
+          <path d="M60 506Q163 367 352 479" stroke="var(--teal)" stroke-width="2"/>
+          <path d="M120 63L138 42M204 63L186 42M162 310V356M156 349L162 357L168 349M162 395V465M156 458L162 466L168 458"/>
+        </g>
+        <g fill="var(--teal)">
+          {[112,212].map(x => (
+            <g>
+              <rect x={x-13} y="49" width="26" height="60" rx="13"/>
+              <rect x={x-10} y="126" width="20" height="50" rx="10"/>
+              <path d={`M${x} 101v204`} stroke="var(--teal)" stroke-width="5"/>
+              <circle cx={x} cy="296" r="11"/>
+            </g>
+          ))}
+        </g>
+        <g fill="var(--accent)">
+          <circle cx="162" cy="46" r="30"/>
+          {[137,187].map(x => <rect x={x-23} y="232" width="46" height="37" rx="8"/>)}
+          {[143,181].map(x => <circle cx={x} cy="378" r="19"/>)}
+        </g>
+        <g text-anchor="middle" fill="var(--accent-fg)">
+          <text x="162" y="52" font-size="18">GH</text>
+          {[137,187].map(x => <text x={x} y="255" font-size="13">JAK2</text>)}
+        </g>
+        <g text-anchor="middle" fill="var(--bg)">
+          {[112,212].map(x => <text x={x} y="301">P</text>)}
+        </g>
+        <g fill="currentColor">
+          <text x="243" y="83">GHR</text>
+          <text x="236" y="139">Model below</text>
+          <text x="244" y="182">Membrane</text>
+          <text x="240" y="259">Cytoplasm</text>
+          <text x="222" y="383">STAT5 pair</text>
+          <text x="233" y="489">Nucleus</text>
+        </g>
+        <path d="M97 477q16 24 32 0t32 0t32 0t32 0M97 477q16 -24 32 0t32 0t32 0t32 0" fill="none" stroke="var(--teal)" stroke-width="2"/>
+        {stages.map(({id, number, title: label}, i) => (
+          <a href={'#' + id} aria-label={number + ' ' + label}>
+            <rect x="6" y={levels[i]-23} width="46" height="46" rx="23"/>
+            <text x="29" y={levels[i]+5} text-anchor="middle">{number}</text>
+          </a>
+        ))}
+      </svg>
+      <figcaption>Choose a number to jump to its evidence. The dotted line marks the end of the 3HHR view in this schematic. P marks a phosphate group. Shapes and distances are illustrative.</figcaption>
+    </figure>
+    <div>
+      {stages.map(({id, number, title: heading, claim}) => (
+        <section id={id} tabindex="-1">
+          <span>{number} / {id === 'binding' ? 'Crystal structure · 3HHR' : 'Pathway model'}</span>
+          <h2>{heading}</h2>
+          <p>{claim.statement}</p>
+          <details>
+            <summary>What the evidence covers</summary>
+            <p>{claim.limits}</p>
+            <a href={'/claims/' + claim.id}>Claim record</a> · <a href={uniqueSources(claim.sources)[0].url}>{id === 'binding' ? 'View 3HHR' : 'Read the review'} ↗</a>
+          </details>
+        </section>
+      ))}
+    </div>
+  </div>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(signalingSources)} />
+</BaseLayout>
+<style>
+  .atlas { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 5fr); gap:clamp(2rem,5vw,5rem); align-items:start; }
+  figure { margin:0 auto; max-width:26rem; width:100%; }
+  svg { display:block; width:100%; font:14px var(--font-mono); }
+  svg a rect { fill:var(--bg); stroke:var(--teal); }
+  svg a text { fill:var(--teal); }
+  svg a:is(:hover,:focus) rect { stroke-width:4; stroke:var(--accent); }
+  figcaption { color:var(--muted); font:.9rem/1.5 var(--font-ui); }
+  section { border-top:1px solid var(--fg); padding:1.2rem .5rem 1.65rem; scroll-margin-top:5rem; break-inside:avoid; }
+  section:target { box-shadow:inset 4px 0 var(--accent); padding-left:1rem; }
+  span { font:.78rem var(--font-mono); text-transform:uppercase; letter-spacing:.07em; color:var(--teal); }
+  h2 { font-size:clamp(1.55rem,3vw,2.2rem); margin:.6rem 0; line-height:1.1; }
+  p { line-height:1.6; margin:.5rem 0; }
+  details { font-size:.94rem; }
+  summary { cursor:pointer; color:var(--teal); padding:.75rem 0; }
+  @media screen and (min-width:49rem) and (min-height:48rem) { figure { position:sticky; top:4rem; } }
+  @media (max-width:48rem) { .atlas { grid-template-columns:1fr; } }
+  @media print { .atlas { display:block; } figure { max-width:18rem; break-inside:avoid; } }
+</style>
