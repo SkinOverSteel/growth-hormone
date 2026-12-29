@@ -54,6 +54,12 @@ export const molecularPages = [
     keywords: "compare 3D overlay side by side alignment cysteine superposition RMSD IGF1 IGF2 GH receptor missing coordinates",
   },
   {
+    url: "/molecule/contacts",
+    title: "Receptor contact fingerprints",
+    text: "Compare GH receptor contacts across 3HHR and the G120R variant in 1A22.",
+    keywords: "growth hormone receptor contact map fingerprints GHR interface residue pairs G120R chain B chain C",
+  },
+  {
     url: "/molecule/ensemble",
     title: "IGF-2 NMR ensemble explorer",
     text: "Overlay 20 IGF-2 models and inspect the spread at each residue.",
