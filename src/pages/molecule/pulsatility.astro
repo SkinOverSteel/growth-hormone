@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { newestAccessed, uniqueSources, getClaim } from "../../lib/data";
+import { medicalWebPageLd } from "../../lib/seo";
+import { examples, duration, initial, elapsed, sample } from "../../lib/pulsatility";
+
+const title = "Growth hormone pulsatility explorer";
+const description = "Move a sample across two illustrated GH profiles to explore sleep timing, pituitary pulses, IGF-1 feedback and the limits of a random GH measurement.";
+const [pulse,sleep,sampling,stimulus,inhibition,feedback] = ["axis-gh-pulses","pulse-sleep","pulse-sampling","axis-ghrh","axis-somatostatin","axis-igf1-feedback"].map(id=>getClaim(id)!);
+const sources = [...new Set([pulse,sleep,sampling,stimulus,inhibition,feedback].flatMap(c=>c.sources))];
+const hours = Array.from({length:9},(_,i)=>i);
+---
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/pulsatility",lastReviewed:newestAccessed(sources)})}>
+  <ScienceHeading section="Endocrine physiology" title={title}>
+    {pulse.statement} A blood draw can catch a peak or miss it entirely.
+  </ScienceHeading>
+  <figure id="pulse-chart">
+    <div class="line"><strong>Relative GH in blood</strong><span>Illustration · 8 hours</span></div>
+    <p>Both examples use the same curve. In the second, sleep and the curve start two hours later. The shaded area begins at sleep onset.</p>
+    {examples.map(({label,onset})=>(
+      <div class="plot">
+        <div class="line"><strong>{label} · starts at {onset/60} h</strong><span class="phase">{sample(initial,onset).phase}</span></div>
+        <svg viewBox="-6 0 492 112" role="img" aria-label={label+" example. Larger peak at hour "+(onset/60+1)+", followed by a smaller peak."}>
+          <rect x={onset} y="0" width={duration-onset} height="106" fill="#99bbff" opacity=".12"/>
+          {hours.map(h=><path d={`M${h*60} 0v106`} stroke="#fff" opacity=".18"/>)}
+          <path d={`M${onset} 0v106`} stroke="#99bbff" stroke-dasharray="3 3"/>
+          <polyline points={Array.from({length:duration/3+1},(_,i)=>i*3+","+sample(i*3,onset).y.toFixed(2)).join(" ")} fill="none" stroke="#62e1cf" stroke-width="2.5"/>
+          <line x1={initial} x2={initial} y1="0" y2="106" stroke="#ffbc72" stroke-width="1.5"/>
+          <circle cx={initial} cy={sample(initial,onset).y} r="5" fill="#ffbc72" stroke="#10242c"/>
+        </svg>
+        <div class="hours" aria-hidden="true">{hours.map(h=><span>{h}</span>)}</div>
+      </div>
+    ))}
+    <div class="line"><label for="minute">Sample time from start</label><output for="minute" aria-live="polite">{elapsed(initial)}</output></div>
+    <div class="tools" hidden>
+      <input id="minute" type="range" min="0" max={duration} step="15" value={initial}/>
+      <div class="buttons">
+        <button data-minute="120">Hour 2</button><button data-minute="240">Hour 4</button><button data-minute="330">Hour 5½</button>
+      </div>
+    </div>
+    <figcaption>The amber markers show the same sampling time. Curve heights, spacing and the two-hour shift are illustrative. They do not represent patient measurements or a normal range.</figcaption>
+  </figure>
+  <h2>What one sample misses</h2>
+  <p>At hour 2, the first curve peaks while the second remains low. At hour 4, the pattern reverses. A low reading at one moment can miss a pulse earlier or later.</p>
+  <p>{sampling.statement} <a href={"/claims/"+sampling.id}>Sampling evidence</a> · <a href="/assays">GH and IGF-1 assays</a></p>
+  <h2>What the sleep study found</h2>
+  <p>Researchers monitored sleep and collected blood every 30 minutes over 38 nights. {sleep.statement}</p>
+  <p>The study cannot tell you when an individual’s GH will peak. <a href={"/claims/"+sleep.id}>Study design and limits</a></p>
+  <h2>What regulates release?</h2>
+  <div class="signals">
+    {([[stimulus,"Stimulation"],[inhibition,"Inhibition"],[feedback,"Feedback"]] as const).map(([claim,label])=>(
+      <article><h3>{label}</h3><p>{claim.statement}</p><a href={"/claims/"+claim.id}>{label} evidence</a></article>
+    ))}
+  </div>
+  <p><a href="/axis#map">Trace the GH and IGF-1 feedback loop →</a></p>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(sources)} />
+</BaseLayout>
+<script>
+  import { examples, elapsed, sample } from "../../lib/pulsatility";
+  const chart = document.querySelector("#pulse-chart")!;
+  const slider = chart.querySelector("input")!;
+  const plots = chart.querySelectorAll(".plot");
+  function render() {
+    const minute = slider.valueAsNumber;
+    const labels = examples.map(({onset},i)=>{
+      const {y,phase} = sample(minute,onset);
+      const plot = plots[i];
+      const line = plot.querySelector("line")!;
+      line.setAttribute("x1",slider.value);
+      line.setAttribute("x2",slider.value);
+      const dot = plot.querySelector("circle")!;
+      dot.setAttribute("cx",slider.value);
+      dot.setAttribute("cy",String(y));
+      plot.querySelector(".phase")!.textContent = phase;
+      return examples[i].label+" "+phase;
+    });
+    slider.setAttribute("aria-valuetext",[elapsed(minute),...labels].join(", "));
+    chart.querySelector("output")!.value = elapsed(minute);
+  }
+  slider.oninput = render;
+  chart.querySelectorAll("button").forEach(button=>button.onclick=()=>{
+    slider.value = button.dataset.minute!;
+    render();
+    slider.focus();
+  });
+  render();
+  chart.querySelector<HTMLElement>(".tools")!.hidden = false;
+</script>
+<style>
+  figure { margin:2rem 0; padding:clamp(1rem,3vw,2rem); background:#10242c; color:#f2fafb; font-variant-numeric:tabular-nums; }
+  .line,.hours,.buttons { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+  figure p,figure figcaption,figure strong,figure label { color:inherit; }
+  .plot { border-top:1px solid #54707a; padding-top:1rem; margin-bottom:1.2rem; }
+  .plot strong { color:#99bbff; }
+  .phase,output { color:#ffbc72; }
+  svg { display:block; width:100%; margin-top:.75rem; }
+  .hours { font-size:.85rem; margin-inline:.6%; }
+  input { width:100%; height:44px; accent-color:#ffbc72; margin:0; cursor:pointer; }
+  .buttons { justify-content:start; }
+  button { border:1px solid #99bbff; background:transparent; color:inherit; font:inherit; padding:.5rem .7rem; min-height:44px; cursor:pointer; }
+  button:hover,button:focus-visible { background:#99bbff; color:#10242c; }
+  figcaption { font-size:.9rem; margin-top:1rem; }
+  .signals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.5rem; }
+  article { border-top:2px solid var(--teal); }
+  [hidden] { display:none !important; }
+  @media print { .tools { display:none; } figure { print-color-adjust:exact; break-inside:avoid; } }
+</style>

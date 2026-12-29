@@ -24,6 +24,12 @@ export const molecularPages = [
     keywords: "long acting growth hormone somatropin somatrem somatrogon lonapegsomatropin somapacitan Genotropin Protropin Ngenla Skytrofa Sogroya mPEG linker",
   },
   {
+    url: "/molecule/pulsatility",
+    title: "Growth hormone pulsatility explorer",
+    text: "Compare GH pulses during sleep and see why a single blood sample can miss a peak.",
+    keywords: "GH pulsatility pulsatile secretion deep sleep timing random GH sampling negative feedback",
+  },
+  {
     url: "/molecule/receptor",
     title: "Growth hormone receptor architecture",
     text: "Locate a GHR residue, convert precursor and mature positions and explore the membrane helix and cytoplasmic tail.",

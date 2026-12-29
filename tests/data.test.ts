@@ -162,6 +162,8 @@ describe("joins", () => {
       "ghbp-shedding",
       "ghbp-bound",
       "ghbp-availability",
+      "pulse-sleep",
+      "pulse-sampling",
     ]);
   });
 

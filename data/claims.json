@@ -3082,5 +3082,25 @@
       "ghbp-review"
     ],
     "limits": "These effects can work in opposite directions. GHBP concentration alone cannot predict the strength of a tissue response."
+  },
+  {
+    "id": "pulse-sleep",
+    "topic": "molecule",
+    "statement": "In a study of eight young adults, seven had a GH peak around the onset of deep sleep. When sleep began later, the peak also came later.",
+    "tier": "clinical",
+    "sources": [
+      "gh-sleep-1968"
+    ],
+    "limits": "The researchers studied 38 nights in eight participants. Their findings cannot predict the timing or size of a pulse for an individual."
+  },
+  {
+    "id": "pulse-sampling",
+    "topic": "molecule",
+    "statement": "A single random GH measurement cannot establish growth hormone deficiency in an adult because GH concentrations fluctuate between pulses.",
+    "tier": "clinical",
+    "sources": [
+      "gh-laboratory-review"
+    ],
+    "limits": "This limitation applies to random GH samples. Stimulation tests use a different sampling protocol."
   }
 ]

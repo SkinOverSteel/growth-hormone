@@ -1391,5 +1391,19 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/11327370/",
     "publisher": "PubMed",
     "accessed": "2026-12-29"
+  },
+  {
+    "id": "gh-sleep-1968",
+    "title": "Growth hormone secretion during sleep",
+    "publisher": "Journal of Clinical Investigation",
+    "url": "https://www.jci.org/articles/view/105893",
+    "accessed": "2026-12-29"
+  },
+  {
+    "id": "gh-laboratory-review",
+    "title": "Laboratory investigations in the diagnosis and follow-up of GH-related disorders",
+    "publisher": "PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10522234/",
+    "accessed": "2026-12-29"
   }
 ]
