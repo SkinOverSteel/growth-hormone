@@ -45,7 +45,7 @@ export const molecularPages = [
     url: "/molecule/structures",
     title: "3D structural explorer",
     text: "Rotate GH with its receptor, IGF-1 and IGF-2. Inspect chains and contacts.",
-    keywords: "3D structure viewer protein PDB 3HHR 1GZR 1IGL interface alpha carbon coordinates",
+    keywords: "3D structure viewer protein PDB 3HHR 1GZR 1IGL interface alpha carbon coordinates residue inspector residue explorer receptor contacts disulfide partners",
   },
   {
     url: "/molecule/plate",

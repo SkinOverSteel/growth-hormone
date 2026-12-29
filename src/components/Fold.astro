@@ -45,6 +45,7 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
   {!monograph && (
     <div class="sharing" hidden>
       <a data-permalink href="/molecule">Residue link</a>
+      <a data-structure href="/molecule/structures?entry=3HHR">Inspect in 3D</a>
       <button type="button" data-copy>Copy link</button>
       <small role="status" data-feedback></small>
     </div>
@@ -102,6 +103,8 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     function updateLink() {
       if (!link || !feedback) return;
       link.href = residueLink(range.valueAsNumber, root.classList.contains('sequence'));
+      const structure = root.querySelector<HTMLAnchorElement>('[data-structure]');
+      if (structure) structure.href = `/molecule/structures?entry=3HHR&chain=A&residue=${range.value}`;
       link.textContent = `Residue ${range.value} link`;
       feedback.textContent = '';
     }
