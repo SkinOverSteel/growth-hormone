@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { foldResidues, residueLocation } from '../src/lib/fold';
+import { disulfides, foldResidues, partnerOf, readSelection, residueLink, residueLocation } from '../src/lib/fold';
 
 const artwork = (theme: string) => readFileSync(`public/fold-in-letters-${theme}.svg`, 'utf8');
 
@@ -26,5 +26,32 @@ it('identifies the main helix boundaries in mature numbering', () => {
     expect(residueLocation(start).annotation).toBe(`Helix ${h} · mature ${start}–${end}`);
     expect(residueLocation(start - 1).helix).toBe(0);
     expect(residueLocation(end + 1).helix).toBe(0);
+  }
+});
+
+it('maps both UniProt disulfides to paired mature cysteines', () => {
+  const chain = foldResidues(artwork('light'));
+  expect(disulfides.map(pair => pair.map(n => residueLocation(n).precursor)))
+    .toEqual([[79, 191], [208, 215]]);
+  for (const r of chain) {
+    const partner = partnerOf(r.position);
+    if (r.code === 'C') {
+      expect(chain[partner! - 1].code).toBe('C');
+      expect(partnerOf(partner!)).toBe(r.position);
+    } else expect(partner).toBeUndefined();
+  }
+});
+
+it('round trips every selection in either view and rejects invalid positions', () => {
+  for (const sequence of [false, true]) {
+    for (let position = 1; position <= 191; position++) {
+      const url = new URL(residueLink(position, sequence), 'https://growth-hormone.com');
+      expect(url.pathname).toBe('/molecule');
+      expect(url.hash).toBe('#explorer');
+      expect(readSelection(url.search)).toEqual({ position, sequence });
+    }
+  }
+  for (const value of ['', '0', '-2', '192', '3.5', '0x10', '123abc']) {
+    expect(readSelection('?residue=' + value)).toEqual({ position: 1, sequence: false });
   }
 });

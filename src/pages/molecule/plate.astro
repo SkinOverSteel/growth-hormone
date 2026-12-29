@@ -1,0 +1,87 @@
+---
+import { readFileSync } from 'node:fs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BondOverlay from '../../components/BondOverlay.astro';
+import { disulfides, foldResidues, helices, residueLink, residueLocation } from '../../lib/fold';
+
+const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', 'utf8'));
+---
+<BaseLayout printPage title="Human growth hormone — Structural plate"
+  description="A printable map of mature human growth hormone with helix ranges, disulfide bonds and precursor numbering.">
+  <nav aria-label="Plate controls">
+    <a href="/molecule">← Molecular explorer</a>
+    <button type="button" hidden data-print-plate>Print or save PDF</button>
+  </nav>
+  <article>
+    <p class="label">Structural biology · P01241 · Chain A of 3HHR</p>
+    <h1>Human growth hormone</h1>
+    <div class="layout">
+      <div class="drawing">
+        <img src="/fold-in-letters-light.svg" width="1273" height="1700"
+          alt="Mature human growth hormone drawn with amino acid letters. Rings mark the four cysteines paired in the bond list." />
+        <BondOverlay residues={residues} />
+      </div>
+      <div>
+        <h2>Main α-helices</h2>
+        <p>Ranges use mature numbering.</p>
+        <ol>
+          {helices.map(([start,end], i) => (
+            <li><a href={residueLink(start)}>Helix {i+1}</a> <strong>{start}–{end}</strong></li>
+          ))}
+        </ol>
+        <h2>Disulfide bonds</h2>
+        <p>Dashed lines join paired cysteines.</p>
+        {disulfides.map(([a,b]) => (
+          <div class="bond">
+            <a href={residueLink(a)}>Cys {a}</a> · <a href={residueLink(b)}>Cys {b}</a>
+            <p>Precursor {residueLocation(a).precursor} and {residueLocation(b).precursor}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="notes">
+      <p><strong>Sequence.</strong> Mature residues 1–191 correspond to precursor positions 27–217.
+        <a href="https://www.uniprot.org/uniprotkb/P01241/entry">UniProt P01241</a> · sequence version 2.</p>
+      <p><strong>Structure.</strong> <a href="https://www.rcsb.org/structure/3HHR">PDB 3HHR</a>, chain A, receptor omitted.
+        Positions 148–153 and 191 are estimated. Letters are offset for clarity. The drawing is schematic.</p>
+      <p class="label">growth-hormone.com/molecule/plate</p>
+    </div>
+  </article>
+</BaseLayout>
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('[data-print-plate]');
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  }
+</script>
+<style>
+  nav, li { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+  nav { margin-bottom:2rem; }
+  button { padding:.7rem 1rem; border:1px solid var(--border); cursor:pointer; }
+  .label { font:.8rem/1.5 var(--font-mono); letter-spacing:.06em; color:var(--teal); overflow-wrap:anywhere; }
+  h1 { margin:.65rem 0 1.25rem; font-size:clamp(2.1rem,6vw,3.2rem); letter-spacing:-.035em; }
+  h2 { font-size:1.5rem; margin:0 0 .35rem; }
+  .layout { display:grid; grid-template-columns:1.4fr 1fr; gap:1.5rem; align-items:center; font-size:.9rem; }
+  .drawing { position:relative; background:white; --bond-color:#176b70; }
+  img { display:block; width:100%; height:auto; filter:contrast(1.12) brightness(.84); }
+  ol { padding:0; margin:.65rem 0 1.5rem; }
+  li,.bond { border-top:1px solid var(--border); padding:.5rem 0; }
+  .bond { margin-top:.5rem; }
+  .bond p { color:var(--muted); }
+  .notes { border-top:1px solid var(--fg); padding-top:1rem; margin-top:1.25rem; font-size:.875rem; line-height:1.5; }
+  .notes p + p { margin-top:.5rem; }
+  @media screen and (max-width:640px) {
+    .layout { grid-template-columns:1fr; }
+    .drawing { width:min(100%,360px); margin:auto; }
+  }
+  @media print {
+    nav, :global(.site-footer) { display:none !important; }
+    .label { color:#176b70; }
+    article { break-inside:avoid; }
+    .layout { grid-template-columns:53% 1fr; gap:5mm; font-size:10pt; }
+    h1 { font-size:28pt; margin:2mm 0 4mm; }
+    h2 { font-size:15pt; }
+    .notes { font-size:9pt; margin-top:4mm; padding-top:3mm; }
+  }
+</style>
