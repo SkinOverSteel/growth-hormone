@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, mkdtempSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assess, inventory, type Target, type Baseline } from "../scripts/evidence-model";
-import { Deferred, inspect, permitted } from "../scripts/evidence-probe";
+import { Deferred, inspect, permitted, repeatRevision, verifyPublications } from "../scripts/evidence-probe";
 import sources from "../data/sources.json";
 import claims from "../data/claims.json";
 import products from "../data/products.json";
@@ -124,4 +124,49 @@ it("keeps the queue local and excludes it from an aggregate run",()=>{
     run("--offline");
     expect(JSON.parse(readFileSync(path,"utf8")).queue[0]).toEqual(row);
   } finally { rmSync(root,{recursive:true,force:true}); }
+});
+
+it("keeps a non-authoritative reply separate from a confirmed publication",async()=>{
+  const target={...example(),url:"https://pubmed.ncbi.nlm.nih.gov/1549776/"};
+  const check=await inspect(target,async()=>new Response("Checking your browser",{status:203}));
+  expect(check.state).toBe("restricted");
+  const mismatch=await inspect(target,async()=>new Response("unverified",{status:203}));
+  expect(mismatch.state).toBe("unexpected");
+  const rows=[{target,check},{target:{...target,url:"https://pubmed.ncbi.nlm.nih.gov/2"},check:mismatch}];
+  const total=await verifyPublications(rows,async url=>{
+    expect(url.hostname).toBe("www.ebi.ac.uk");
+    expect(url.searchParams.get("query")).toContain("EXT_ID:1549776");
+    return Response.json({resultList:{result:[
+      {source:"MED",id:"1549776",pmid:"1549776",title:"Human growth hormone"},
+      {source:"PMC",id:"2",pmid:"2",title:"Wrong index"},
+      {source:"MED",id:"2",pmid:"3",title:"Wrong PMID"},
+      {source:"MED",id:"2",pmid:"2",title:" "},
+    ]}});
+  });
+  expect(total).toBe(2);
+  expect(check.publication?.pmid).toBe("1549776");
+  expect(check.status).toBe(203);
+  expect(check.state).toBe("restricted");
+  expect(mismatch.publication).toBeUndefined();
+});
+
+it("deduplicates public identifiers, skips searches and stops on rate limits",async()=>{
+  const rows=Array.from({length:31},(_,i)=>({
+    target:{...example(),url:"https://pubmed.ncbi.nlm.nih.gov/"+(i+1)},
+    check:{state:"unexpected" as const,status:203},
+  }));
+  let calls=0;
+  const total=await verifyPublications([...rows,rows[0],{
+    ...rows[0],target:{...example(),url:"https://pubmed.ncbi.nlm.nih.gov/?term=example"},
+  }],async()=>{calls++;return new Response(null,{status:429});});
+  expect(total).toBe(31);
+  expect(calls).toBe(1);
+});
+
+it("distinguishes reproducible changes from rotating validators and failed retries",async()=>{
+  const first={state:"reachable" as const,revision:"v2"};
+  const response=(etag:string)=>async()=>new Response("document",{headers:{etag}});
+  expect(await repeatRevision(example(),first,response("v2"))).toBe("revision-signal");
+  expect(await repeatRevision(example(),first,response("v3"))).toBe("unstable-validator");
+  expect(await repeatRevision(example(),first,async()=>new Response(null,{status:403}))).toBe("revision-unconfirmed");
 });

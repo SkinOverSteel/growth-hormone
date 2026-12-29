@@ -2,7 +2,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeF
 import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { inventory, assess, type Baseline, type Check, type Target } from "./evidence-model.ts";
-import { Deferred, inspect } from "./evidence-probe.ts";
+import { Deferred, inspect, repeatRevision, verifyPublications } from "./evidence-probe.ts";
 
 const args=process.argv.slice(2);
 if (args.some(arg=>!["--aggregate","--offline"].includes(arg))) throw Error("Unknown monitor option");
@@ -62,9 +62,12 @@ async function worker(){
     for(const target of batch){
       const check=offline?undefined:await inspect(target,send);
       const reasons=assess(target,check??{state:"reachable"},today,baseline);
+      const revision=reasons.indexOf("revision-signal");
+      if (revision>=0 && check && !check.registryVerified)
+        reasons[revision]=await repeatRevision(target,check,send);
       if (check?.registryVerified) counts.registryVerified=(counts.registryVerified??0)+1;
-      if (check?.status && check.state==="unexpected") {
-        const key="unexpected-http-"+check.status;
+      if (check?.status && (check.state==="unexpected" || check.status===203)) {
+        const key="http-"+check.status;
         counts[key]=(counts[key]??0)+1;
       }
       if (check?.revision) counts.withValidator=(counts.withValidator??0)+1;
@@ -74,7 +77,18 @@ async function worker(){
     }
   }
 }
+if (process.env.GITHUB_EVENT_NAME==="pull_request"){
+  const pubs=targets.filter(t=>new URL(t.url).hostname==="pubmed.ncbi.nlm.nih.gov");
+  const cases=pubs.map(target=>({target,check:{state:"unexpected",status:203} as Check}));
+  const eligible=await verifyPublications(cases,send);
+  console.log("Publication coverage",pubs.length,eligible,cases.filter(row=>row.check.publication).length);
+  process.exit(0);
+}
 await Promise.all(Array.from({length:6},worker));
+if (!offline) {
+  counts.publicationIdsEligible=await verifyPublications(queue,send);
+  counts.publicationLinksMatched=queue.filter(row=>row.check?.publication).length;
+}
 const summary={
   checkedAt,offline,records:targets.reduce((n,t)=>n+t.sources.length,0),
   registryRecords:targets.filter(t=>/^https:\/\/clinicaltrials\.gov\/study\/NCT\d{8}$/.test(t.url)).length,
