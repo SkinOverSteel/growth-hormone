@@ -90,6 +90,12 @@ export const molecularPages = [
     keywords: "structural provenance PDB source freshness alpha carbon CSV JSON download resolution X-ray NMR models coverage",
   },
   {
+    url: "/molecule/graph",
+    title: "Scientific knowledge graph",
+    text: "Follow evidence links between hormones, receptors, structures, assays and papers.",
+    keywords: "molecular network relationship map GH IGF-1 IGF-2 connections graph publications",
+  },
+  {
     url: "/molecule/plate",
     title: "Printable structural plate",
     text: "Helix ranges, cysteine pairs and precursor numbering.",
