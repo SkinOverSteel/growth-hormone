@@ -1370,5 +1370,26 @@
     "publisher": "UniProt",
     "url": "https://rest.uniprot.org/uniprotkb/P10912.txt",
     "accessed": "2026-12-29"
+  },
+  {
+    "id": "ghbp-release",
+    "title": "Release of soluble growth hormone receptors from human IM-9 cells by proteolytic cleavage",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8690711/",
+    "publisher": "PubMed",
+    "accessed": "2026-12-29"
+  },
+  {
+    "id": "ghbp-plasma",
+    "title": "Plasma Transport of Human Growth Hormone In Vivo",
+    "url": "https://academic.oup.com/jcem/article-abstract/71/2/470/2652517",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "accessed": "2026-12-29"
+  },
+  {
+    "id": "ghbp-review",
+    "title": "Growth hormone binding protein 2001",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11327370/",
+    "publisher": "PubMed",
+    "accessed": "2026-12-29"
   }
 ]

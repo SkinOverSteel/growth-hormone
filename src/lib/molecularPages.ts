@@ -42,6 +42,12 @@ export const molecularPages = [
     keywords: "IGF1 IGF2 IGF-I IGF-II insulin-like growth factors IGF1R IGF2R IR-A 1GZR 1IGL prenatal postnatal clearance",
   },
   {
+    url: "/molecule/ghbp",
+    title: "Growth hormone binding protein atlas",
+    text: "Trace GHBP from the receptor surface into blood and compare free and bound GH.",
+    keywords: "GHBP growth hormone-binding protein soluble receptor shedding ectodomain plasma transport availability free GH bound GH",
+  },
+  {
     url: "/molecule/igfbp",
     title: "IGF-binding protein atlas",
     text: "Compare six proteins by chain length, IGF binding, tissue RNA and function.",

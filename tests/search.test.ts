@@ -134,3 +134,11 @@ it("finds the receptor by accession and motif", async () => {
     expect(pages?.items.map(item => item.url),term).toContain("/molecule/receptor");
   }
 });
+
+it("finds GHBP separately from the IGF carriers", async () => {
+  const { search } = await import("../src/lib/search");
+  for (const term of ["GHBP", "growth hormone binding protein", "receptor shedding", "bound GH"]) {
+    const pages = search(entries,term).find(group => group.label === "Pages");
+    expect(pages?.items.map(item => item.url),term).toContain("/molecule/ghbp");
+  }
+});
