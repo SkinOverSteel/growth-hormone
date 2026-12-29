@@ -21,11 +21,19 @@ The inventory combines source records, archive documents and external HTTP links
 | missing | The destination returned 404 or 410 twice. Open the publisher record and verify its identity before changing a citation. |
 | trial-status, trial-results, registry-updated | Compare the NCT record with the local study, its claims and the source access date. A newer registry date may reflect administrative changes. |
 | registry-* | The registry API record needs verification, independent of the HTML link. Check the identifier before trusting the record. |
-| revision-signal | A publisher validator or registry fingerprint changed. Compare the document and claim wording before refreshing a date. |
+| revision-signal | A changed publisher validator repeated on a second successful read, or registry metadata changed. Compare the record with the claim. |
+| unstable-validator | Two consecutive reads returned different validators. Inspect the document before treating this as a revision. |
+| revision-unconfirmed | The follow-up request failed or omitted its validator. The baseline is preserved for another attempt. |
 | review-due, invalid-date | A source reached 365 days since access or has an invalid or future date. Review it against the underlying claims. |
 | restricted, transient | A service challenged the request, rate limited it, timed out or returned a server error. Retry later or use an ordinary browser. |
 | deferred | The host requested a pause, repeated network failures interrupted the scan, or the 18-minute request budget expired. Recheck later. |
 | manual, unexpected | Review a host outside the HTTPS allowlist, a redirect problem, an empty response or a content mismatch such as HTML in place of a PDF. |
+
+### Publication cross-checks
+
+When a direct PubMed article URL returns HTTP 203 or 403, the monitor looks up its numeric PMID in Europe PMC. It sends batches of up to 25 public identifiers. Search URLs and unrelated destinations are excluded. A match requires a MED record with matching id and PMID fields and a nonempty title. The local queue includes the matched title and an alternate record link under `check.publication`. Compare the title with the intended reference before relying on the link.
+
+`publicationIdsEligible` counts unique eligible identifiers. `publicationLinksMatched` counts original URLs with a corroborated publication. An alternate record does not certify the original page, verify a scientific assertion or clear the review flag. A failed lookup leaves the original finding intact.
 
 The registryVerified count refers to API records with matching identifiers and readable fields. The reachable count covers the original page URLs separately. Rows can carry several reasons. The count of distinct URLs requiring review can be lower than the sum of reason counts. A missing page is a review candidate, never an automatic deletion. Review the source and affected statements together. Only an editor should update `accessed`, claim limits or trial data. Run `npm run validate` and the relevant tests after editing.
 

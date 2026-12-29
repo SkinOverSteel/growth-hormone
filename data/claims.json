@@ -1763,9 +1763,9 @@
     "id": "pettigrew-admission",
     "statement": "USADA reported that Antonio Pettigrew acknowledged using both EPO and human growth hormone from about January 1997 through 2003.",
     "sources": [
-      "usada-pettigrew-2008"
+      "reuters-pettigrew-2008"
     ],
-    "limits": "An admission involving two substances, not a positive GH test at the Sydney Games.",
+    "limits": "Reuters reported the admission attributed to Pettigrew by USADA. It involved two substances.",
     "topic": "regulation",
     "tier": "reference"
   },
@@ -1773,9 +1773,10 @@
     "id": "pettigrew-medal",
     "statement": "Pettigrew voluntarily surrendered his Sydney Olympic 4 × 400 m gold medal, according to USADA.",
     "sources": [
-      "usada-pettigrew-2008"
+      "usada-pettigrew-2008",
+      "reuters-pettigrew-2008"
     ],
-    "limits": "Individual surrender; the release also documents two years of ineligibility starting June 3, 2008.",
+    "limits": "USADA’s annual report lists a two-year suspension dated June 3, 2008. Reuters identifies the medals surrendered.",
     "topic": "regulation",
     "tier": "reference"
   },

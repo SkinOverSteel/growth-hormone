@@ -77,13 +77,6 @@ async function worker(){
     }
   }
 }
-if (process.env.GITHUB_EVENT_NAME==="pull_request"){
-  const pubs=targets.filter(t=>new URL(t.url).hostname==="pubmed.ncbi.nlm.nih.gov");
-  const cases=pubs.map(target=>({target,check:{state:"unexpected",status:203} as Check}));
-  const eligible=await verifyPublications(cases,send);
-  console.log("Publication coverage",pubs.length,eligible,cases.filter(row=>row.check.publication).length);
-  process.exit(0);
-}
 await Promise.all(Array.from({length:6},worker));
 if (!offline) {
   counts.publicationIdsEligible=await verifyPublications(queue,send);
