@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import { medicalWebPageLd } from "../../lib/seo";
+import { milestones, topics, timelinePath, timelineTitle, timelineList } from "../../lib/scientificTimeline";
+
+const description = "Trace growth hormone research from pituitary extracts to recombinant GH, receptor structures, IGF studies and WHO assay standards through 19 dated records.";
+const period = milestones[0].year+"–"+milestones[milestones.length-1].year;
+---
+<BaseLayout wide printPage title={timelineTitle+" · Growth hormone research"} description={description}
+  jsonLd={[medicalWebPageLd({name:timelineTitle,description,path:timelinePath,lastReviewed:"2026-12-29"}),timelineList]}>
+  <ScienceHeading section={`Research archive / ${period}`} title={timelineTitle}>
+    How did scientists get from isolating growth hormone to seeing how it binds a receptor? Follow the studies and decisions that changed what researchers could measure.
+  </ScienceHeading>
+  <div class="chronology" id="milestones">
+    <nav class="filters" aria-label="Filter timeline by topic" hidden>
+      <button data-filter="all" aria-pressed="true">All topics</button>
+      {Object.entries(topics).map(([key,label])=><button data-filter={key} aria-pressed="false">{label}</button>)}
+    </nav>
+    <div class="caption"><strong>Jump to a year</strong><output aria-live="polite">{milestones.length} milestones</output></div>
+    <nav class="years" aria-label="Years in the timeline">
+      {milestones.map(m=><a href={"#year-"+m.year} data-year={m.year} aria-label={m.year+" · "+m.title}>{m.year}</a>)}
+    </nav>
+    <p class="guide">Years mark publication, FDA approval or adoption of a WHO standard. A structure may enter the Protein Data Bank after its paper appears.</p>
+    <ol>
+      {milestones.map(m=>(
+        <li id={"year-"+m.year} data-topic={m.topic} tabindex="-1">
+          <time datetime={String(m.year)}><a href={"#year-"+m.year} aria-label={"Link to "+m.year}>{m.year}</a></time>
+          <div class="entry">
+            <p class="kind">{topics[m.topic]} <span> / {m.kind}</span></p>
+            <h2>{m.title}</h2>
+            <p>{m.finding}</p>
+            <div class="links">
+              <a href={m.source.url} rel="noopener noreferrer" aria-label={`Source for ${m.year}, ${m.source.label}`}>{m.source.label} ↗</a>
+              <a href={m.related[0]}>{m.related[1]} →</a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <nav class="end" aria-label="Continue exploring">
+      <a href="#milestones">↑ Year index</a>
+      <a href="/archive">Historical archive</a>
+      <a href="/products/history">Regulatory timeline →</a>
+    </nav>
+  </div>
+</BaseLayout>
+<script>
+  import { mountTimeline } from "../../lib/timelineControls";
+  mountTimeline(document.querySelector<HTMLElement>("#milestones")!);
+</script>
+<style>
+  [hidden] { display:none !important; }
+  .chronology { max-width:68rem; scroll-margin-top:2rem; }
+  .filters,.end,.links,.caption { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+  .filters { border-block:1px solid var(--border); padding:1rem 0; }
+  button { padding:.45rem .8rem; min-height:44px; color:var(--fg); background:transparent; font-size:.92rem; }
+  button[aria-pressed=true] { color:var(--bg); background:var(--fg); border-color:var(--fg); }
+  button:hover { border-color:var(--teal); }
+  .caption { justify-content:space-between; padding:1.2rem 0 .65rem; }
+  output,.kind { font:500 .78rem/1.45 var(--font-mono); letter-spacing:.06em; color:var(--teal); text-transform:uppercase; }
+  .years { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.2rem; }
+  .years a { display:grid; place-items:center; min-height:44px; border-top:2px solid var(--teal); background:var(--surface); font:500 .88rem var(--font-mono); color:var(--fg); text-decoration:none; }
+  .years a:hover,.years a:focus-visible { color:var(--bg); background:var(--teal); }
+  .guide { margin:.85rem 0 2rem; font-size:.92rem; color:var(--muted); max-width:78ch; }
+  ol { list-style:none; padding:0; margin:0; }
+  li { display:grid; grid-template-columns:clamp(7rem,18vw,14rem) minmax(0,1fr); margin:0; border-top:1px solid var(--border); scroll-margin-top:1.5rem; break-inside:avoid; }
+  li:target { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 5%,transparent); }
+  time { padding-top:1.6rem; font:500 clamp(2.4rem,6vw,4.4rem)/1 var(--font-display); letter-spacing:-.045em; }
+  time a { color:var(--fg); text-decoration:none; }
+  li:target time a,time a:hover { color:var(--accent); }
+  .entry { padding:1.75rem 1rem 2.35rem clamp(1.5rem,4vw,3rem); border-left:1px solid var(--border); position:relative; }
+  .entry::before { content:""; position:absolute; left:-.34rem; top:2rem; width:.65rem; height:.65rem; border-radius:100%; background:var(--teal); }
+  .kind { margin:0; }
+  .kind span { color:var(--muted); }
+  h2 { margin:.65rem 0; font:500 clamp(1.6rem,3vw,2.2rem)/1.12 var(--font-display); text-wrap:balance; }
+  .entry p:not(.kind) { margin:0; max-width:68ch; }
+  .links,.end { margin-top:1rem; gap:.7rem 1.6rem; font-size:.91rem; }
+  .links a:first-child { color:var(--teal); }
+  .end { padding-top:1rem; border-top:1px solid var(--border); }
+  @media(max-width:720px) { .years { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+  @media(max-width:600px) {
+    li { grid-template-columns:1fr; }
+    time { padding-top:1.4rem; }
+    .entry { padding:.8rem 0 1.65rem; border:0; }
+    .entry::before { display:none; }
+    .links { align-items:start; flex-direction:column; }
+  }
+  @media print { .years,.filters,.end,.caption { display:none; } .entry { padding:1rem; } }
+</style>

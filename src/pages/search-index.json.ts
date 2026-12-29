@@ -3,6 +3,7 @@ import { regionsOfAxis } from "../lib/axis";
 import { molecularPages } from "../lib/molecularPages";
 import collections from "../lib/collections.json";
 import { features } from "../lib/archive";
+import { milestones, timelinePath, timelineTitle, topics } from "../lib/scientificTimeline";
 import type { APIRoute } from "astro";
 import { claims, moleculeClaims, products, sources, trials } from "../lib/data";
 
@@ -38,6 +39,13 @@ export const GET: APIRoute = () => {
       keywords: "assays GH IGF-1 assay explorer calibration reference standards GHBP IGFBP binding proteins laboratory measurement",
       url: "/assays",
       text: assays.map((claim) => claim.statement).join(" "),
+    },
+    // The timeline spans multiple subjects. Keep focused pages first on tied matches.
+    {
+      type:"History",title:timelineTitle,url:timelinePath,
+      text:"1956–2020 · GH publications, approvals and assay standards.",
+      keywords:"growth hormone research history "+milestones.map(m=>
+        [m.year,topics[m.topic],m.title,m.finding,m.source.label].join(" ")).join(" "),
     },
     {
       type: "Products",
