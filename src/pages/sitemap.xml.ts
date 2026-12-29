@@ -65,6 +65,7 @@ const entries: SitemapEntry[] = [
   entry("/claims", claims.flatMap((claim) => claim.sources)),
   entry("/sources", sources.map((source) => source.id)),
   staticEntry("/molecule/plate"),
+  staticEntry("/molecule/191-vs-192"),
   entry("/molecule/variants", ["uniprot-p01241"]),
   entry("/molecule", claims.filter((claim) => claim.topic === "molecule").flatMap((claim) => claim.sources)),
   entry("/assays", claims.filter((claim) => claim.topic === "assays").flatMap((claim) => claim.sources)),
