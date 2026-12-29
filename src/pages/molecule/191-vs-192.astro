@@ -1,4 +1,6 @@
 ---
+import MolecularNav from '../../components/MolecularNav.astro';
+import PositionSharing from '../../components/PositionSharing.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ScienceHeading from '../../components/ScienceHeading.astro';
 import CitationFootnote from '../../components/CitationFootnote.astro';
@@ -35,7 +37,7 @@ const timeline = [
   </ScienceHeading>
   <p class="answer"><strong>No.</strong> A skin reaction cannot identify the sequence. The studies below do not establish that welts were more common with somatrem.</p>
 
-  <figure>
+  <figure id="compare">
     <figcaption>Sequence alignment <span>From the N-terminus</span></figcaption>
     <div class="alignment" aria-hidden="true">
       <div class="names"><span>Somatrem</span><span>Somatropin</span></div>
@@ -55,6 +57,7 @@ const timeline = [
         <button type="button" data-to="2">First shared residue</button>
         <button type="button" data-to="192">Last residue</button>
       </div>
+      <PositionSharing />
     </div>
     <p class="note">Numbers count from the start of each protein. The dash marks the single gap. The first shared amino acid, phenylalanine (F), is position 2 in somatrem and position 1 in somatropin.</p>
     <p class="refs"><a href="/claims/somatrem-192">FDA review of Protropin</a> · <a href="/claims/somatropin-191">Genotropin label</a> · <a href="/sources/uniprot-p01241">Human GH sequence</a></p>
@@ -91,22 +94,22 @@ const timeline = [
     </ol>
     <p class="note">A withdrawal date records a regulatory action. It provides no comparison of reaction rates.</p>
   </section>
-  <nav aria-label="Related comparisons">
-    <a href="/molecule/variants">Natural splice variants · 22 vs. 20 kDa →</a>
-    <a href="/molecule">Explore the 191-residue fold →</a>
-  </nav>
+  <MolecularNav />
   <CitationFootnote sources={sources} />
 </BaseLayout>
 
 <script>
+  import { initialPosition, positionSharing } from '../../lib/comparisonLink';
   import { columnAt, windowAt } from '../../lib/recombinant';
 
   const slider = document.querySelector<HTMLInputElement>('#amino')!;
   const figure = slider.closest('figure')!;
+  const share = positionSharing(figure, '/molecule/191-vs-192');
   const cells = figure.querySelectorAll<HTMLElement>('[data-cell]');
   function show(position: number) {
     const selected = columnAt(position);
     slider.value = String(position);
+    share(position);
     windowAt(position).forEach(({position:n, code, reference}, i) => {
       const cell = cells[i];
       cell.classList.toggle('chosen', n === position);
@@ -126,12 +129,12 @@ const timeline = [
   figure.querySelectorAll<HTMLButtonElement>('[data-to]').forEach(button => {
     button.addEventListener('click', () => show(Number(button.dataset.to)));
   });
-  show(slider.valueAsNumber);
+  show(initialPosition(location.search, Number(slider.max), Number(slider.defaultValue)));
   figure.querySelector<HTMLElement>('.controls')!.hidden = false;
 </script>
 
 <style>
-  figure,section,nav { border-top:1px solid var(--border); padding-block:1.6rem; }
+  figure,section { border-top:1px solid var(--border); padding-block:1.6rem; }
   figure { border-top-color:var(--fg); }
   p { line-height:1.65; margin:0 0 .9rem; }
   p:last-child { margin-bottom:0; }
@@ -146,7 +149,7 @@ const timeline = [
   .chosen { background:var(--accent); color:var(--accent-fg); }
   [role=status] { font:500 1.25rem/1.45 var(--font-display); }
   input { display:block; width:100%; height:44px; accent-color:var(--accent); padding:0; }
-  .actions,nav { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
+  .actions { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
   button { padding:.5rem .7rem; min-height:44px; cursor:pointer; border:1px solid var(--border); font-size:.9rem; }
   button:hover { border-color:var(--teal); }
   :is(button,input):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }

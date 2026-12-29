@@ -1,4 +1,5 @@
 ---
+import MolecularNav from "../components/MolecularNav.astro";
 import ScienceHeading from "../components/ScienceHeading.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
@@ -13,16 +14,16 @@ const cited = uniqueSources(items.flatMap((claim) => claim.sources));
 const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
 import Fold from "../components/Fold.astro";
 
-const description = "Explore the 191 amino acids of mature human growth hormone in sequence and in the folded protein. Compare mature and precursor numbering.";
+const description = "Explore the 191 amino acids of mature human growth hormone in sequence and in the folded protein. Compare splice variants, somatropin and somatrem.";
 ---
 
 <BaseLayout
-  title="Molecule"
+  title="Human growth hormone molecular atlas"
   description={description}
   ogImage={OG_IMAGE_MOLECULE}
   jsonLd={[
     medicalWebPageLd({
-      name: "Molecule",
+      name: "Human growth hormone molecular atlas",
       description,
       path: "/molecule",
       lastReviewed: newestAccessed(cited.map((source) => source.id)),
@@ -37,9 +38,8 @@ const description = "Explore the 191 amino acids of mature human growth hormone 
   <ScienceHeading section="Structural biology" title="The growth hormone molecule">
     Explore the <a href="/claims/gh1-mature-191">191 residues of mature human GH</a>. Switch between the folded protein and its sequence, or follow the signal through the <a href="/axis">GH/IGF-1 axis</a>.
   </ScienceHeading>
+  <MolecularNav />
   <Fold />
-  <p><a href="/molecule/variants">Compare the 22 kDa and 20 kDa sequences →</a></p>
-  <p><a href="/molecule/191-vs-192">Somatropin and somatrem · 191 vs. 192 amino acids →</a></p>
   <h2>Numbering and evidence</h2>
   <Prose>
     <p>

@@ -12,7 +12,10 @@ interface Group {
 }
 
 function normalize(value: string) {
-  return value.toLowerCase().replace(/\b(igf|nct|mk|cjc)[\s-]+(?=\d)/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
+  return value.toLowerCase()
+    .replace(/\b(191|192)[\s-]*aa\b/g, "$1aa")
+    .replace(/\b(20|22)[\s-]*kda\b/g, "$1kda")
+    .replace(/\b(igf|nct|mk|cjc)[\s-]+(?=\d)/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 // Keep searchable claim limits and raw record identifiers out of the preview.
@@ -23,7 +26,6 @@ function context({ type, text, title, url }: SearchEntry) {
     case "Source": return detail.split(" accessed ")[0];
     case "Trial": return url.split("/").pop()!.replace("-", "").toUpperCase();
     case "Claim": return detail.split(" ").slice(0, 2).join(" · ").replace("_", "-") + " evidence";
-    case "Molecule": return "Human growth hormone structure and isoforms";
     case "Assays": return "GH and IGF-1 measurement and standards";
     case "Trials": return "Registered growth hormone and IGF-1 studies";
     case "History": return text.includes(' · ') ? `Archive feature · ${text.split(' · ')[0]}` : text;
@@ -42,7 +44,10 @@ export function search(entries: SearchEntry[], query: string): Group[] {
     const id = normalize(entry.url.split("/").pop()!);
     const words = normalize(`${entry.title} ${entry.type} ${entry.text} ${id} ${entry.keywords ?? ''}`).split(" ");
     if (!terms.every(term => words.some(word => word.startsWith(term)))) return [];
-    const score = title === key || id === key ? 5 : title.startsWith(key) ? 4 :
+    const molecular = entry.url === "/molecule" || entry.url.startsWith("/molecule/");
+    const alias = molecular && /^(hgh|somatrem|protropin|191aa|192aa|20kda|22kda)$/.test(key);
+    const score = title === key || id === key ? 5 :
+      alias ? 4.5 : title.startsWith(key) ? 4 :
       entry.type === "Product" && normalize(entry.text).includes(key) ? 3 :
       title.includes(key) ? 2 : entry.type === "Trial" ? 1 : 0;
     return [{ entry, score }];

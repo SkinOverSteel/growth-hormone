@@ -1,3 +1,4 @@
+import { molecularPages } from "../lib/molecularPages";
 import collections from "../lib/collections.json";
 import { features } from "../lib/archive";
 import type { APIRoute } from "astro";
@@ -17,14 +18,13 @@ export const GET: APIRoute = () => {
     { type: "Reference", title: "Research notes and updates", url: "/updates", text: "Publication history and source checks." },
     { type: "Reference", title: "Regulatory timeline", url: "/products/history", text: "Withdrawn and discontinued US products." },
     { type: "Tool", title: "Compare products", url: "/products#compare", text: "US product records side by side." },
-    {
-      type: "Molecule",
-      title: "Molecule",
-      url: "/molecule",
-      text: moleculeClaims()
-        .map((claim) => claim.statement)
-        .join(" "),
-    },
+    ...molecularPages.map(page => ({
+      ...page,
+      type: "Science",
+      keywords: page.url === "/molecule"
+        ? [page.keywords, ...moleculeClaims().map(c => c.statement)].join(" ")
+        : page.keywords,
+    })),
     {
       type: "Assays",
       title: "Assays",

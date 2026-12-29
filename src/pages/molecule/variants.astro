@@ -1,4 +1,6 @@
 ---
+import MolecularNav from '../../components/MolecularNav.astro';
+import PositionSharing from '../../components/PositionSharing.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ScienceHeading from '../../components/ScienceHeading.astro';
 import { newestAccessed } from '../../lib/data';
@@ -43,6 +45,7 @@ const initial = alignment(end + 1);
       <div class="jumps" role="group" aria-label="Jump to a splice boundary">
         { [start - 1, start, end, end + 1].map(n => <button type="button" data-jump={n} aria-label={`Go to reference residue ${n}`}>{n}</button>) }
       </div>
+      <PositionSharing />
     </div>
     <table>
       <caption>Position in each sequence</caption>
@@ -56,7 +59,7 @@ const initial = alignment(end + 1);
     <a data-atlas href="/molecule?residue=47&view=sequence#explorer">View residue 47 in the 22 kDa atlas →</a>
   </section>
 
-  <p>Looking for the extra methionine? <a href="/molecule/191-vs-192">Compare somatropin and somatrem →</a></p>
+  <MolecularNav />
   <section class="evidence">
     <h2>Numbering and sources</h2>
     <p>Each mature chain starts at 1. Add <a href="/claims/gh1-mature-191">26 for the signal peptide</a> to obtain its precursor position. The 20 kDa positions are calculated by removing the 15 residues from the reference. This comparison shows sequence only.</p>
@@ -68,11 +71,13 @@ const initial = alignment(end + 1);
 </BaseLayout>
 
 <script>
+  import { initialPosition, positionSharing } from '../../lib/comparisonLink';
   import { alignment, compareAt } from '../../lib/variants';
   import { residueLink } from '../../lib/fold';
 
   const root = document.querySelector<HTMLElement>('#compare')!;
   const slider = root.querySelector<HTMLInputElement>('#position')!;
+  const share = positionSharing(root, '/molecule/variants');
   const atlas = root.querySelector<HTMLAnchorElement>('[data-atlas]')!;
   const columns = root.querySelectorAll<HTMLElement>('[data-column]');
   const jumps = root.querySelectorAll<HTMLButtonElement>('[data-jump]');
@@ -80,6 +85,7 @@ const initial = alignment(end + 1);
   function render(position: number) {
     const current = compareAt(position);
     slider.value = String(position);
+    share(position);
     alignment(position).forEach((r, i) => {
       const cell = columns[i];
       cell.classList.toggle('selected', r.position === position);
@@ -103,7 +109,7 @@ const initial = alignment(end + 1);
 
   jumps.forEach(b => b.addEventListener('click', () => render(Number(b.dataset.jump))));
   slider.addEventListener('input', () => render(slider.valueAsNumber));
-  render(slider.valueAsNumber);
+  render(initialPosition(location.search, Number(slider.max), Number(slider.defaultValue)));
   root.querySelector<HTMLElement>('.controls')!.hidden = false;
 </script>
 
@@ -128,6 +134,7 @@ const initial = alignment(end + 1);
   .missing { color:var(--accent); border-bottom:2px dashed currentColor; }
   .selected { background:var(--accent); color:var(--accent-fg); outline:1px solid var(--accent); }
   .selected span:first-child { color:inherit; }
+  [data-atlas] { display:flex; align-items:center; min-height:44px; }
   .controls { margin-top:1.2rem; }
   input { display:block; width:100%; height:44px; padding:0; accent-color:var(--accent); }
   .jumps { display:flex; gap:.5rem; justify-content:center; }

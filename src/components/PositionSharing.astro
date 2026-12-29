@@ -1,0 +1,14 @@
+<div class="share">
+  <a data-position-link></a>
+  <button type="button" data-copy-position>Copy position link</button>
+  <small data-copy-status role="status" aria-atomic="true"></small>
+</div>
+<style>
+  .share { display:flex; flex-wrap:wrap; gap:.25rem .75rem; align-items:center; margin-top:1rem; }
+  a,button { display:inline-flex; align-items:center; min-height:44px; padding:.5rem .6rem; font:500 .87rem/1.4 var(--font-ui); }
+  button { cursor:pointer; border:1px solid var(--border); }
+  button:hover { border-color:var(--teal); }
+  :is(a,button):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  small { color:var(--muted); font-size:.85rem; }
+  small:empty { display:none; }
+</style>
