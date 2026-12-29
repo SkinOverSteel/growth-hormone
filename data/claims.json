@@ -2575,7 +2575,7 @@
     "statement": "FDA records show marketing approval for Humatrope on 8 March 1987 for paediatric growth hormone deficiency.",
     "tier": "reference",
     "sources": [
-      "humatrope-approval-1987"
+      "fda-humatrope-orphan-1987"
     ],
     "limits": "United States, original indication."
   },
