@@ -8,7 +8,7 @@ import TierBadge from "../components/TierBadge.astro";
 import { TIERS } from "../types/data";
 import { TIER_DEFINITIONS } from "../lib/tiers";
 import { trials, claims, newestSourceAccessed, products, sources } from "../lib/data";
-import { datasetLd, medicalWebPageLd } from "../lib/seo";
+import { SITE, datasetLd, medicalWebPageLd } from "../lib/seo";
 
 const featured = claims.find(c => c.id === 'gh-single-measure-adult')!;
 const entries = [
@@ -22,6 +22,8 @@ const description = "Explore the molecular structure, physiology and clinical ev
 
 <BaseLayout wide
   title={title}
+  ogImage={`${SITE}/og-monograph.png`}
+  ogImageAlt="Human Growth Hormone — An Independent Reference. The 191 amino acid letters form the folded hormone, with four main helices in red."
   description={description}
   jsonLd={[
     medicalWebPageLd({
@@ -50,7 +52,7 @@ const description = "Explore the molecular structure, physiology and clinical ev
     <nav aria-label="Reference collections" class="register">
       {entries.map(e=><a href={e.href} title={e.note}><span>{e.count}</span> {e.label} <small aria-hidden="true">↗</small></a>)}
     </nav>
-    <div class="spread">
+    <div class="spread reading">
       <section>
         <p class="rubric">Selected evidence · Assays</p>
         <h2>A single GH measurement</h2>
@@ -58,7 +60,7 @@ const description = "Explore the molecular structure, physiology and clinical ev
         <a class="more" href="/claims">Browse all claims &amp; evidence →</a>
       </section>
       <section>
-        <p class="rubric">Explore the science</p>
+        <h2 class="rubric">Explore the science</h2>
         <a class="chapter" href="/axis">The GH/IGF-1 axis <span>Interactive diagram</span></a>
         <a class="chapter" href="/molecule">The molecule <span>Fold &amp; sequence</span></a>
         <a class="chapter" href="/assays">Laboratory testing <span>GH &amp; IGF-1 assays</span></a>
@@ -66,19 +68,38 @@ const description = "Explore the molecular structure, physiology and clinical ev
         <a class="chapter" href="/calculators">Calculators <span>Local arithmetic</span></a>
       </section>
     </div>
-    <section class="archive">
-      <p class="rubric">Investigation · 54 trials</p>
-      <h2><a href="/archive/unpublished-files">The Unpublished Files</a></h2>
-      <p>Where do trial results go when they’re missing from ClinicalTrials.gov? Follow the paper trail through medical journals, EU records and an SEC filing.</p>
-      <p class="rubric">Sport &amp; science · Bigger, faster, stronger?</p>
-      <h2><a href="/archive/hgh-doping-files">The HGH Doping Files</a></h2>
-      <p>One Olympic gold returned. A 3.9% gain on a bicycle. What can the experiment tell us about the race?</p>
-      <h2><a href="/archive/secretagogue-boom">The Secretagogue Boom</a></h2>
-      <p>MK-677, CJC-1295 and sermorelin. Follow the evidence from blood tests to the stairs of a rehabilitation clinic.</p>
-      <div><a href="/archive/billion-dollar-height-industry">The Billion-Dollar Height Industry →</a></div>
-      <div><a href="/archive/hgh-black-market">The HGH Black Market Files →</a><a href="/archive/recombinant-revolution">The Recombinant Revolution →</a></div>
-      <div><a href="/archive/gh-graveyard">The GH Graveyard →</a><a href="/archive">Read the archive →</a></div>
-      <div><a href="/products#compare">Compare products →</a><a href="/products/history">Regulatory timeline →</a></div>
+    <section class="archive" aria-labelledby="archive-heading">
+      <div class="archive-head">
+        <h2 id="archive-heading">Research archive</h2>
+        <a href="/archive">Read the archive →</a>
+      </div>
+      <div class="features">
+        <article>
+          <p class="rubric">Investigation · 54 trials</p>
+          <h3><a href="/archive/unpublished-files">The Unpublished Files</a></h3>
+          <p>Where do trial results go when they’re missing from ClinicalTrials.gov? Follow the paper trail through medical journals, EU records and an SEC filing.</p>
+        </article>
+        <article>
+          <p class="rubric">Sport &amp; science · Bigger, faster, stronger?</p>
+          <h3><a href="/archive/hgh-doping-files">The HGH Doping Files</a></h3>
+          <p>One Olympic gold returned. A 3.9% gain on a bicycle. What can the experiment tell us about the race?</p>
+        </article>
+        <article>
+          <p class="rubric">Secretagogues</p>
+          <h3><a href="/archive/secretagogue-boom">The Secretagogue Boom</a></h3>
+          <p>MK-677, CJC-1295 and sermorelin. Follow the evidence from blood tests to the stairs of a rehabilitation clinic.</p>
+        </article>
+      </div>
+      <nav class="stories" aria-label="More from the archive">
+        <a href="/archive/billion-dollar-height-industry">The Billion-Dollar Height Industry →</a>
+        <a href="/archive/hgh-black-market">The HGH Black Market Files →</a>
+        <a href="/archive/recombinant-revolution">The Recombinant Revolution →</a>
+        <a href="/archive/gh-graveyard">The GH Graveyard →</a>
+      </nav>
+      <nav class="records" aria-label="Product research">
+        <a href="/products#compare">Compare products →</a>
+        <a href="/products/history">Regulatory timeline →</a>
+      </nav>
     </section>
     <div class="spread notes">
       <section>
@@ -131,8 +152,30 @@ const description = "Explore the molecular structure, physiology and clinical ev
   .chapter span{font:400 .85rem var(--font-ui);color:var(--muted);text-align:right}
   a:hover{text-decoration:underline;color:var(--accent)}
   .more{display:inline-block;margin-top:1.25rem}
-  .archive{padding:clamp(1rem,3vw,2.8rem);background:color-mix(in srgb,var(--teal) 7%,var(--bg));border-block:1px solid var(--border)}
-  .archive div{display:flex;gap:1rem 2rem;flex-wrap:wrap;margin-top:1.25rem}
+  .reading .rubric{display:flex;align-items:center;gap:1rem;margin:0 0 1rem}
+  .reading .rubric::after{content:"";flex:1;border-top:1px solid var(--border)}
+  .reading :global(.evidence .statement){font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.4}
+  .reading :global(.evidence ul){border-left:2px solid var(--teal);padding-left:1rem}
+  .archive{border-block:1px solid var(--fg);padding-block:1.5rem}
+  .archive-head,.records{display:flex;align-items:baseline;flex-wrap:wrap;gap:.75rem 2rem}
+  .archive-head{justify-content:space-between}
+  .archive-head h2{margin:0;font-size:clamp(2.15rem,4vw,3.5rem);letter-spacing:-.035em}
+  .features,.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,5vw,5rem)}
+  .features{margin:1.5rem 0;row-gap:1.5rem}
+  .features article{border-top:1px solid var(--border);padding-top:1.25rem}
+  .features h3{margin:.75rem 0;font-size:clamp(1.6rem,2.3vw,2rem);text-wrap:balance}
+  .features h3 a,.stories a{color:var(--fg)}
+  .features article:first-child{grid-row:span 2}
+  .features article:first-child h3{font-size:clamp(2.25rem,4.5vw,4rem);line-height:1.04;letter-spacing:-.035em}
+  .features article:first-child p:last-child{font:500 1.4rem/1.45 var(--font-display);max-width:38ch}
+  .features p:last-child{line-height:1.65}
+  .stories a{border-top:1px solid var(--border);padding:1rem 0;font:500 1.25rem/1.3 var(--font-display)}
+  .archive a:hover{color:var(--accent)}
+  .records{border-top:1px solid var(--border);padding-top:1.25rem}
+  @media(max-width:850px){
+    .features,.stories{grid-template-columns:minmax(0,1fr)}
+    .features article:first-child{grid-row:auto}
+  }
   .notes{font-size:.94rem;line-height:1.65}.notes p,.notes dl{margin-bottom:1rem}.notes dl{grid-template-columns:auto 1fr}
   @media(max-width:850px){.front,.spread{grid-template-columns:1fr;gap:2rem;padding-block:1.2rem 2rem}.intro,.plate{max-width:560px;width:100%;justify-self:center}.register{flex-wrap:wrap;gap:1rem;justify-content:space-between}.register small{display:none}.register a{gap:.35rem;font-size:.9rem}.register span{font-size:1.6rem}.chapter{font-size:1.25rem}.notes{gap:.6rem}}
   @media(max-width:380px){.register{gap:.5rem}.register a{font-size:.81rem}.register span{font-size:1.25rem}}
