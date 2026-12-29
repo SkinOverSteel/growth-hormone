@@ -35,3 +35,28 @@ export function foldResidues(svg: string) {
     return { code, position, x, y, helix, estimated };
   });
 }
+
+// UniProt P01241 DISULFID 79–191 and 208–215, converted to mature numbering.
+export const disulfides = [[53, 165], [182, 189]] as const;
+
+export function partnerOf(position: number) {
+  for (const [a, b] of disulfides) {
+    if (position === a) return b;
+    if (position === b) return a;
+  }
+  return undefined;
+}
+
+export function residueLink(position: number, sequence = false) {
+  return `/molecule?residue=${position}${sequence ? '&view=sequence' : ''}#explorer`;
+}
+
+export function readSelection(search: string) {
+  const params = new URLSearchParams(search);
+  const value = params.get('residue') ?? '';
+  const position = /^[1-9]\d{0,2}$/.test(value) ? Number(value) : 1;
+  return {
+    position: position <= mature.length ? position : 1,
+    sequence: params.get('view') === 'sequence',
+  };
+}

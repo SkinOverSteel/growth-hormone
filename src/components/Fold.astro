@@ -1,6 +1,7 @@
 ---
 import { readFileSync } from 'node:fs';
-import { foldResidues, helices } from '../lib/fold';
+import BondOverlay from './BondOverlay.astro';
+import { foldResidues, helices, disulfides, residueLink } from '../lib/fold';
 
 interface Props {
   monograph?: boolean;
@@ -9,7 +10,7 @@ interface Props {
 const { monograph = false } = Astro.props;
 const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', 'utf8'));
 ---
-<figure class:list={["gh-fold", { explorer: !monograph }]}>
+<figure id={monograph ? undefined : "explorer"} class:list={["gh-fold", { explorer: !monograph }]}>
   <div class="tools" hidden>
     <div role="group" aria-label="Molecule view">
       <button type="button" data-view="structure" aria-pressed="true">Structure</button>
@@ -25,6 +26,7 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
   </div>
   <div class="drawing" role="img" aria-label="Mature human growth hormone drawn as 191 letters. Four long coils run alongside one another.">
     {['light','dark'].map(theme => <img class={theme} width="1273" height="1700" src={`/fold-in-letters-${theme}.svg`} alt="" />)}
+    {!monograph && <div class="bridges"><BondOverlay residues={residues} /></div>}
     <div class="letters" aria-hidden="true">
       {residues.map(({ code, x, y, helix, estimated }) => (
         <span style={`--x:${((x-163)/1273*100).toFixed(3)}%;--y:${((y-150)/1700*100).toFixed(3)}%`} data-h={helix} data-estimated={estimated || undefined}>{code}</span>
@@ -40,6 +42,13 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     </div>
     {!monograph && <p class="hint">Select a letter or use the slider. Arrow keys move one residue. Home and End jump to the first and last.</p>}
   </div>
+  {!monograph && (
+    <div class="sharing" hidden>
+      <a data-permalink href="/molecule">Residue link</a>
+      <button type="button" data-copy>Copy link</button>
+      <small role="status" data-feedback></small>
+    </div>
+  )}
   <figcaption>
     {monograph ? (
       <div class="identity">
@@ -52,11 +61,24 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     {!monograph && <>Helix ranges use mature numbering for chain A and exclude the shorter helices. </>}
     Shape: <a href="https://www.rcsb.org/structure/3HHR" rel="noopener noreferrer">PDB 3HHR</a>, chain A, receptor omitted.
     Positions 148–153 and 191 are estimated because the structure does not resolve them. Some letters are offset for clarity.
+    {!monograph && <> <a href="/molecule/plate">View printable plate →</a></>}
   </figcaption>
+  {!monograph && (
+    <div class="atlas">
+      <h2>Disulfide bonds</h2>
+      <p>Choose a cysteine to locate its partner. Dashed lines connect the pairs in the folded view. Numbers below refer to the mature chain.</p>
+      {disulfides.map(pair => (
+        <div class="pair">
+          {pair.map(n => <a href={residueLink(n)} data-endpoint={n}>Cys {n}</a>)}
+        </div>
+      ))}
+      <p><a href="/claims/gh1-disulfides">Bond assignments</a> · <a href="/sources/uniprot-p01241">UniProt P01241</a></p>
+    </div>
+  )}
 </figure>
 
 <script>
-  import { residueLocation } from '../lib/fold';
+  import { residueLocation, partnerOf, residueLink, readSelection } from '../lib/fold';
   const names: Record<string, string> = {
     A:'Alanine', C:'Cysteine', D:'Aspartic acid', E:'Glutamic acid', F:'Phenylalanine',
     G:'Glycine', H:'Histidine', I:'Isoleucine', K:'Lysine', L:'Leucine', M:'Methionine',
@@ -72,7 +94,28 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     const buttons = root.querySelectorAll<HTMLButtonElement>('button[data-h]');
     const steps = root.querySelectorAll<HTMLButtonElement>('button[data-step]');
     const explorer = root.classList.contains('explorer');
+    const link = root.querySelector<HTMLAnchorElement>('[data-permalink]');
+    const feedback = root.querySelector<HTMLElement>('[data-feedback]');
+    const endpoints = root.querySelectorAll<HTMLAnchorElement>('[data-endpoint]');
     let active = letters[0];
+
+    function updateLink() {
+      if (!link || !feedback) return;
+      link.href = residueLink(range.valueAsNumber, root.classList.contains('sequence'));
+      link.textContent = `Residue ${range.value} link`;
+      feedback.textContent = '';
+    }
+
+    root.querySelector('[data-copy]')?.addEventListener('click', async () => {
+      if (!link || !feedback) return;
+      const url = link.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (link.href === url) feedback.textContent = 'Copied';
+      } catch {
+        window.prompt('Copy this residue link', url);
+      }
+    });
 
     function highlight(id?: string) {
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.h === id)));
@@ -92,7 +135,11 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
       const detail = explorer
         ? `${names[code]} (${code}) · Mature ${position} · Precursor ${precursor}\n${annotation}`
         : `${position} · ${names[code]} (${code})` + (h !== '0' ? ` · Helix ${h}` : '');
-      const label = detail + (estimated ? ' · Estimated position' : '');
+      const partner = explorer ? partnerOf(position) : undefined;
+      root.querySelector('.partner')?.classList.remove('partner');
+      if (partner) letters[partner - 1].classList.add('partner');
+      endpoints.forEach(a => a.setAttribute('aria-current', String(Number(a.dataset.endpoint) === position)));
+      const label = detail + (partner ? ` · Bond to Cys ${partner} (mature)` : '') + (estimated ? ' · Estimated position' : '');
       steps.forEach(b => {
         const next = position + Number(b.dataset.step);
         b.setAttribute('aria-disabled', String(next < 1 || next > letters.length));
@@ -100,6 +147,7 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
       reading.textContent = label;
       range.value = String(position);
       range.setAttribute('aria-valuetext', label);
+      updateLink();
     }
     range.addEventListener('input', () => inspect(letters[range.valueAsNumber-1]));
     steps.forEach(button => button.addEventListener('click', () => {
@@ -110,19 +158,31 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
       const target = event.target;
       if (target instanceof HTMLElement && letters.includes(target)) inspect(target);
     });
-    views.forEach(button => button.addEventListener('click', () => {
+    function changeView(button: HTMLButtonElement) {
       const sequence = button.dataset.view === 'sequence';
       root.classList.toggle('sequence', sequence);
       drawing.setAttribute('aria-label', sequence ? 'Mature human growth hormone sequence, read left to right.' : 'Folded human growth hormone with four main helices.');
       views.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    }));
+      updateLink();
+    }
+    views.forEach(button => button.addEventListener('click', () => changeView(button)));
     buttons.forEach(button => button.addEventListener('click', () => {
       const on = button.getAttribute('aria-pressed') !== 'true';
       const id = button.dataset.h;
       highlight(on ? id : undefined);
       if (on && active.dataset.h !== id) inspect(letters.find(l => l.dataset.h === id)!);
     }));
-    inspect(active);
+    endpoints.forEach(a => a.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      highlight();
+      inspect(letters[Number(a.dataset.endpoint) - 1]);
+      range.focus({ preventScroll: true });
+      drawing.scrollIntoView({ block: 'center' });
+    }));
+    const initial = readSelection(explorer ? location.search : '');
+    inspect(letters[initial.position - 1]);
+    if (initial.sequence) changeView(views[1]);
     root.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden = false);
   });
 </script>
@@ -168,6 +228,19 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
   .explorer .hint { margin:.4rem auto 1rem; max-width:48ch; color:var(--muted); }
   .explorer figcaption { font-size:.875rem; line-height:1.6; }
   .gh-fold :is(button,input):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  .sequence .bridges { display:none; }
+  .gh-fold .drawing .letters span.partner { outline:2px solid var(--teal); background:var(--bg); color:var(--teal); z-index:1; }
+  .sharing:not([hidden]), .pair { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-bottom:.65rem; }
+  .sharing { justify-content:center; }
+  .sharing button { border:1px solid var(--border); padding-inline:.75rem; }
+  .atlas { margin-top:1.75rem; font-size:.95rem; line-height:1.6; }
+  .atlas h2 { font-size:1.7rem; margin:0 0 .5rem; }
+  .atlas p { margin:.65rem 0; }
+  .pair { border-top:1px solid var(--border); margin:0; justify-content:center; }
+  .pair::before { content:""; width:18%; border-top:2px dashed var(--teal); }
+  .pair a:first-child { order:-1; }
+  .pair a { padding:.8rem .5rem; font:500 .9rem/1.5 var(--font-mono); }
+  .pair a[aria-current=true] { text-decoration:underline; text-underline-offset:.25em; }
   .identity {
     color:var(--fg);
     font:500 .8rem/1.5 var(--font-mono);
