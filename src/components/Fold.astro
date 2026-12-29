@@ -1,6 +1,6 @@
 ---
 import { readFileSync } from 'node:fs';
-import { foldResidues } from '../lib/fold';
+import { foldResidues, helices } from '../lib/fold';
 
 interface Props {
   monograph?: boolean;
@@ -9,7 +9,7 @@ interface Props {
 const { monograph = false } = Astro.props;
 const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', 'utf8'));
 ---
-<figure class="gh-fold">
+<figure class:list={["gh-fold", { explorer: !monograph }]}>
   <div class="tools" hidden>
     <div role="group" aria-label="Molecule view">
       <button type="button" data-view="structure" aria-pressed="true">Structure</button>
@@ -17,7 +17,10 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     </div>
     <div role="group" aria-label="Highlight a main helix">
       Helix
-      {[1,2,3,4].map(h => <button type="button" aria-label={`Helix ${h}`} data-h={h} aria-pressed="false">{h}</button>)}
+      {helices.map(([start, end], i) => (
+        <button type="button" aria-label={`Helix ${i + 1}, mature residues ${start} to ${end}`}
+          data-h={i + 1} aria-pressed="false">{i + 1}</button>
+      ))}
     </div>
   </div>
   <div class="drawing" role="img" aria-label="Mature human growth hormone drawn as 191 letters. Four long coils run alongside one another.">
@@ -29,8 +32,13 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     </div>
   </div>
   <div class="inspect" hidden>
-    <div class="reading"></div>
-    <input type="range" min="1" max="191" value="1" aria-label="Inspect mature residue" />
+    <div class="reading" role="status" aria-atomic="true"></div>
+    <div class="scrubber">
+      {!monograph && <button type="button" data-step="-1" aria-label="Previous residue">←</button>}
+      <input type="range" min="1" max={residues.length} value="1" aria-label="Inspect mature residue" />
+      {!monograph && <button type="button" data-step="1" aria-label="Next residue">→</button>}
+    </div>
+    {!monograph && <p class="hint">Select a letter or use the slider. Arrow keys move one residue. Home and End jump to the first and last.</p>}
   </div>
   <figcaption>
     {monograph ? (
@@ -41,12 +49,14 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
       <>Sequence: <a href="/sources/uniprot-p01241">UniProt P01241</a>, mature residues 1–191. </>
     )}
     Color marks the four main helices.
+    {!monograph && <>Helix ranges use mature numbering for chain A and exclude the shorter helices. </>}
     Shape: <a href="https://www.rcsb.org/structure/3HHR" rel="noopener noreferrer">PDB 3HHR</a>, chain A, receptor omitted.
     Positions 148–153 and 191 are estimated because the structure does not resolve them. Some letters are offset for clarity.
   </figcaption>
 </figure>
 
 <script>
+  import { residueLocation } from '../lib/fold';
   const names: Record<string, string> = {
     A:'Alanine', C:'Cysteine', D:'Aspartic acid', E:'Glutamic acid', F:'Phenylalanine',
     G:'Glycine', H:'Histidine', I:'Isoleucine', K:'Lysine', L:'Leucine', M:'Methionine',
@@ -60,7 +70,16 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     const drawing = root.querySelector('.drawing')!;
     const views = root.querySelectorAll<HTMLButtonElement>('button[data-view]');
     const buttons = root.querySelectorAll<HTMLButtonElement>('button[data-h]');
+    const steps = root.querySelectorAll<HTMLButtonElement>('button[data-step]');
+    const explorer = root.classList.contains('explorer');
     let active = letters[0];
+
+    function highlight(id?: string) {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.h === id)));
+      root.classList.toggle('highlight', !!id);
+      letters.forEach(l => l.classList.toggle('lit', !!id && l.dataset.h === id));
+    }
+
     function inspect(letter: HTMLElement) {
       active.classList.remove('selected');
       active = letter;
@@ -68,16 +87,29 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
       const position = letters.indexOf(letter) + 1;
       const code = letter.textContent!;
       const { h, estimated } = letter.dataset;
-      const label = `${position} · ${names[code]} (${code})` + (h !== '0' ? ` · Helix ${h}` : '') + (estimated ? ' · Estimated position' : '');
+      if (root.classList.contains('highlight') && !letter.classList.contains('lit')) highlight();
+      const { precursor, annotation } = residueLocation(position);
+      const detail = explorer
+        ? `${names[code]} (${code}) · Mature ${position} · Precursor ${precursor}\n${annotation}`
+        : `${position} · ${names[code]} (${code})` + (h !== '0' ? ` · Helix ${h}` : '');
+      const label = detail + (estimated ? ' · Estimated position' : '');
+      steps.forEach(b => {
+        const next = position + Number(b.dataset.step);
+        b.setAttribute('aria-disabled', String(next < 1 || next > letters.length));
+      });
       reading.textContent = label;
       range.value = String(position);
       range.setAttribute('aria-valuetext', label);
     }
     range.addEventListener('input', () => inspect(letters[range.valueAsNumber-1]));
-    for (const letter of letters) {
-      letter.addEventListener('pointermove', () => { if (active !== letter) inspect(letter); });
-      letter.addEventListener('click', () => inspect(letter));
-    }
+    steps.forEach(button => button.addEventListener('click', () => {
+      const next = letters[range.valueAsNumber - 1 + Number(button.dataset.step)];
+      if (next) inspect(next);
+    }));
+    root.querySelector('.letters')!.addEventListener('click', event => {
+      const target = event.target;
+      if (target instanceof HTMLElement && letters.includes(target)) inspect(target);
+    });
     views.forEach(button => button.addEventListener('click', () => {
       const sequence = button.dataset.view === 'sequence';
       root.classList.toggle('sequence', sequence);
@@ -86,11 +118,9 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     }));
     buttons.forEach(button => button.addEventListener('click', () => {
       const on = button.getAttribute('aria-pressed') !== 'true';
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(on && b === button)));
-      root.classList.toggle('highlight', on);
-      const matches = letters.filter(l => l.dataset.h === button.dataset.h);
-      letters.forEach(l => l.classList.toggle('lit', on && matches.includes(l)));
-      if (on) inspect(matches[0]);
+      const id = button.dataset.h;
+      highlight(on ? id : undefined);
+      if (on && active.dataset.h !== id) inspect(letters.find(l => l.dataset.h === id)!);
     }));
     inspect(active);
     root.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden = false);
@@ -109,7 +139,7 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
   /* Lift the dim rear residues while keeping the transparent plate and overlay intact. */
   img.dark { filter:brightness(1.32); }
   img.light { filter:contrast(1.12) brightness(.84); }
-  .light, :global(html[data-theme=light]) .dark, .sequence .drawing img { display:none; }
+  .light, :global(html[data-theme=light]) .dark { display:none; }
   :global(html[data-theme=light]) .light { display:block; }
   @media (prefers-color-scheme:light) {
     :global(html:not([data-theme=dark])) .dark { display:none; }
@@ -124,6 +154,20 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
   .gh-fold .drawing .letters span.selected { color:var(--accent-fg); background:var(--accent); z-index:1; box-shadow:0 0 0 2px var(--bg); }
   .inspect { text-align:center; font-variant-numeric:tabular-nums; }
   input { width:100%; padding:0; height:1.7rem; accent-color:var(--accent); cursor:pointer; }
+  .gh-fold.sequence .drawing img { display:none; }
+  .sequence.highlight .letters span:not(.lit) { color:var(--muted); font-weight:400; }
+  .sequence.highlight .letters span.lit { text-decoration:underline; text-underline-offset:.18em; }
+  .scrubber { display:flex; align-items:center; gap:.75rem; }
+  .scrubber input { min-width:0; }
+  .explorer { margin:1.75rem auto 2.25rem; max-width:36rem; }
+  .explorer .tools { border-block:1px solid var(--border); padding-block:.65rem; gap:.5rem; }
+  .explorer button { min-width:44px; min-height:44px; }
+  .explorer button[aria-disabled=true] { opacity:.5; cursor:default; }
+  .explorer input { height:44px; }
+  .explorer .reading { white-space:pre-line; font:500 .875rem/1.6 var(--font-mono); min-height:3.2em; }
+  .explorer .hint { margin:.4rem auto 1rem; max-width:48ch; color:var(--muted); }
+  .explorer figcaption { font-size:.875rem; line-height:1.6; }
+  .gh-fold :is(button,input):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
   .identity {
     color:var(--fg);
     font:500 .8rem/1.5 var(--font-mono);
