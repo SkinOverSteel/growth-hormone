@@ -2738,5 +2738,196 @@
       "endotext-gh-adults-2025"
     ],
     "limits": "This is one circulating form of IGF-1."
+  },
+  {
+    "id": "igfbp-domains",
+    "topic": "molecule",
+    "statement": "Each of the six IGF-binding proteins has two cysteine-rich ends joined by a variable linker. Disulfide bonds stabilize the two end domains.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-family"
+    ],
+    "limits": "Shared domain organization. Individual domain boundaries vary."
+  },
+  {
+    "id": "igfbp1-profile",
+    "topic": "molecule",
+    "statement": "IGFBP-1 has 234 amino acids in its mature chain. It contains an Arg-Gly-Asp (RGD) motif. The review reports similar affinities for IGF-1 and IGF-2.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-serum"
+    ],
+    "limits": "Qualitative comparison from Table 1. Affinities depend on assay conditions and protein modifications."
+  },
+  {
+    "id": "igfbp1-rna",
+    "topic": "molecule",
+    "statement": "The Human Protein Atlas classifies IGFBP1 RNA as enriched in liver.",
+    "tier": "reference",
+    "sources": [
+      "hpa-igfbp1"
+    ],
+    "limits": "Consensus tissue RNA expression. This classification cannot establish protein abundance in blood."
+  },
+  {
+    "id": "igfbp1-role",
+    "topic": "molecule",
+    "statement": "Insulin reduces IGFBP-1 production in the liver. During nutrient scarcity, IGFBP-1 can limit IGF activity by binding IGFs.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-family"
+    ],
+    "limits": "Selected mechanism. Its contribution varies with biological context."
+  },
+  {
+    "id": "igfbp2-profile",
+    "topic": "molecule",
+    "statement": "IGFBP-2 has 289 amino acids in its mature chain. It contains an Arg-Gly-Asp (RGD) motif. The review reports a preference for IGF-2 over IGF-1.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-serum"
+    ],
+    "limits": "Qualitative comparison from Table 1. Affinities depend on assay conditions and protein modifications."
+  },
+  {
+    "id": "igfbp2-rna",
+    "topic": "molecule",
+    "statement": "The Human Protein Atlas classifies IGFBP2 RNA as enhanced in blood vessel tissue.",
+    "tier": "reference",
+    "sources": [
+      "hpa-igfbp2"
+    ],
+    "limits": "Consensus tissue RNA expression. This classification cannot establish protein abundance in blood."
+  },
+  {
+    "id": "igfbp2-role",
+    "topic": "molecule",
+    "statement": "In cell studies, IGFBP-2 can bind the receptor RPTPβ and strengthen the Akt signal triggered by IGF-1.",
+    "tier": "preclinical",
+    "sources": [
+      "igfbp-family"
+    ],
+    "limits": "Selected mechanism. Its contribution varies with biological context."
+  },
+  {
+    "id": "igfbp3-profile",
+    "topic": "molecule",
+    "statement": "IGFBP-3 has 264 amino acids in its mature chain. It carries N-linked sugars. The review reports similar affinities for IGF-1 and IGF-2.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-serum"
+    ],
+    "limits": "Qualitative comparison from Table 1. Affinities depend on assay conditions and protein modifications."
+  },
+  {
+    "id": "igfbp3-rna",
+    "topic": "molecule",
+    "statement": "The Human Protein Atlas classifies IGFBP3 RNA as enhanced in placenta.",
+    "tier": "reference",
+    "sources": [
+      "hpa-igfbp3"
+    ],
+    "limits": "Consensus tissue RNA expression. This classification cannot establish protein abundance in blood."
+  },
+  {
+    "id": "igfbp3-role",
+    "topic": "molecule",
+    "statement": "IGFBP-3 carries IGF in a circulating complex with the acid-labile subunit (ALS), extending the time IGF stays in blood.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-family"
+    ],
+    "limits": "Selected mechanism. Its contribution varies with biological context."
+  },
+  {
+    "id": "igfbp4-profile",
+    "topic": "molecule",
+    "statement": "IGFBP-4 has 237 amino acids in its mature chain. It has two additional cysteines relative to the usual family pattern. The review reports similar affinities for IGF-1 and IGF-2.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-serum"
+    ],
+    "limits": "Qualitative comparison from Table 1. Affinities depend on assay conditions and protein modifications."
+  },
+  {
+    "id": "igfbp4-rna",
+    "topic": "molecule",
+    "statement": "The Human Protein Atlas classifies IGFBP4 RNA as having low tissue specificity.",
+    "tier": "reference",
+    "sources": [
+      "hpa-igfbp4"
+    ],
+    "limits": "Consensus tissue RNA expression. This classification cannot establish protein abundance in blood."
+  },
+  {
+    "id": "igfbp4-role",
+    "topic": "molecule",
+    "statement": "When IGFBP-4 carries an IGF, the enzyme PAPP-A can cut the binding protein and release the IGF for receptor binding.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-family"
+    ],
+    "limits": "Selected mechanism. Its contribution varies with biological context."
+  },
+  {
+    "id": "igfbp5-profile",
+    "topic": "molecule",
+    "statement": "IGFBP-5 has 252 amino acids in its mature chain. It binds components of the extracellular matrix. The review reports a preference for IGF-2 over IGF-1.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-serum"
+    ],
+    "limits": "Qualitative comparison from Table 1. Affinities depend on assay conditions and protein modifications."
+  },
+  {
+    "id": "igfbp5-rna",
+    "topic": "molecule",
+    "statement": "The Human Protein Atlas classifies IGFBP5 RNA as having low tissue specificity.",
+    "tier": "reference",
+    "sources": [
+      "hpa-igfbp5"
+    ],
+    "limits": "Consensus tissue RNA expression. This classification cannot establish protein abundance in blood."
+  },
+  {
+    "id": "igfbp5-role",
+    "topic": "molecule",
+    "statement": "Binding to components of the extracellular matrix can loosen the grip of IGFBP-5 on IGFs, helping release them near target cells.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-family"
+    ],
+    "limits": "Selected mechanism. Its contribution varies with biological context."
+  },
+  {
+    "id": "igfbp6-profile",
+    "topic": "molecule",
+    "statement": "IGFBP-6 has 216 amino acids in its mature chain. It carries O-linked sugars. The review reports a marked preference for IGF-2 over IGF-1.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-serum",
+      "igfbp-bach"
+    ],
+    "limits": "Qualitative comparison from Table 1. Affinities depend on assay conditions and protein modifications."
+  },
+  {
+    "id": "igfbp6-rna",
+    "topic": "molecule",
+    "statement": "The Human Protein Atlas classifies IGFBP6 RNA as enhanced in blood vessel tissue.",
+    "tier": "reference",
+    "sources": [
+      "hpa-igfbp6"
+    ],
+    "limits": "Consensus tissue RNA expression. This classification cannot establish protein abundance in blood."
+  },
+  {
+    "id": "igfbp6-role",
+    "topic": "molecule",
+    "statement": "IGFBP-6 binds IGF-2 much more strongly than IGF-1 and can inhibit IGF-2 activity.",
+    "tier": "reference",
+    "sources": [
+      "igfbp-bach"
+    ],
+    "limits": "Selected mechanism. Its contribution varies with biological context."
   }
 ]

@@ -30,6 +30,12 @@ export const molecularPages = [
     keywords: "GHR 3HHR STAT5B JAK2 STAT5 signalling receptor dimer phosphorylation nucleus transcription",
   },
   {
+    url: "/molecule/igfbp",
+    title: "IGF-binding protein atlas",
+    text: "Compare six proteins by chain length, IGF binding, tissue RNA and function.",
+    keywords: "IGFBP-1 IGFBP-2 IGFBP-3 IGFBP-4 IGFBP-5 IGFBP-6 IGFBP1 IGFBP2 IGFBP3 IGFBP4 IGFBP5 IGFBP6 insulin-like growth factor binding proteins IGF-2 ALS PAPP-A RGD ternary complex",
+  },
+  {
     url: "/molecule/plate",
     title: "Printable structural plate",
     text: "Helix ranges, cysteine pairs and precursor numbering.",

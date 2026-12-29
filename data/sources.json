@@ -1223,5 +1223,68 @@
     "publisher": "Molecular Endocrinology",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4075164/",
     "accessed": "2026-12-28"
+  },
+  {
+    "id": "igfbp-serum",
+    "title": "Insulin-Like Growth Factor-Binding Proteins in Serum and Other Biological Fluids: Regulation and Functions (Rajaram et al., 1997), Table 1",
+    "publisher": "Endocrine Reviews",
+    "url": "https://academic.oup.com/edrv/article-pdf/18/6/801/8859664/edrv0801.pdf#page=2",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igfbp-family",
+    "title": "IGF-Binding Proteins: Why Do They Exist and Why Are There So Many? (Allard and Duan, 2018)",
+    "publisher": "Frontiers in Endocrinology",
+    "url": "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2018.00117/full",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igfbp-bach",
+    "title": "Insulin-like growth factor binding proteins 4–6 (Bach, 2015)",
+    "publisher": "Best Practice & Research Clinical Endocrinology & Metabolism via PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26522456/",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "hpa-igfbp1",
+    "title": "IGFBP1 tissue expression, consensus RNA specificity",
+    "publisher": "Human Protein Atlas",
+    "url": "https://www.proteinatlas.org/ENSG00000146678-IGFBP1/tissue",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "hpa-igfbp2",
+    "title": "IGFBP2 tissue expression, consensus RNA specificity",
+    "publisher": "Human Protein Atlas",
+    "url": "https://www.proteinatlas.org/ENSG00000115457-IGFBP2/tissue",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "hpa-igfbp3",
+    "title": "IGFBP3 tissue expression, consensus RNA specificity",
+    "publisher": "Human Protein Atlas",
+    "url": "https://www.proteinatlas.org/ENSG00000146674-IGFBP3/tissue",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "hpa-igfbp4",
+    "title": "IGFBP4 tissue expression, consensus RNA specificity",
+    "publisher": "Human Protein Atlas",
+    "url": "https://www.proteinatlas.org/ENSG00000141753-IGFBP4/tissue",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "hpa-igfbp5",
+    "title": "IGFBP5 tissue expression, consensus RNA specificity",
+    "publisher": "Human Protein Atlas",
+    "url": "https://www.proteinatlas.org/ENSG00000115461-IGFBP5/tissue",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "hpa-igfbp6",
+    "title": "IGFBP6 tissue expression, consensus RNA specificity",
+    "publisher": "Human Protein Atlas",
+    "url": "https://www.proteinatlas.org/ENSG00000167779-IGFBP6/tissue",
+    "accessed": "2026-12-28"
   }
 ]
