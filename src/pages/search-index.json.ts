@@ -1,3 +1,4 @@
+import { hub } from "../lib/discovery";
 import { axisPage } from "../lib/atlas";
 import { regionsOfAxis } from "../lib/axis";
 import { molecularPages } from "../lib/molecularPages";
@@ -12,6 +13,7 @@ export const prerender = true;
 export const GET: APIRoute = () => {
   const assays = claims.filter((claim) => claim.topic === "assays");
   const entries = [
+    { ...hub, type: "Science", keywords: "discover directory guided paths explorers" },
     {type:'History',title:'The Unpublished Files',url:'/archive/unpublished-files',text:'Missing results, journal articles, PubMed and sponsor disclosures.'},
     { type:'History', title:'The GH Graveyard', url:'/archive/gh-graveyard', text:'Somavaratan, VELOCITY, terminated studies and discontinued products.' },
     { type:'History', title:'Historical archive', url:'/archive',text:'US growth hormone history and regulatory documents.' },

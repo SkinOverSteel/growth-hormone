@@ -1,3 +1,4 @@
+import { hub, resources } from "../lib/discovery";
 import { structureSources } from "../lib/structureRecords";
 import { igfPath, igfSources } from "../lib/igfComparison";
 import { igfbpSources } from "../lib/igfbp";
@@ -103,6 +104,13 @@ const entries: SitemapEntry[] = [
   ...tierPaths,
   ...topicTierPaths,
 ];
+
+// Preserve source-based dates for known entries and include every discovery destination.
+const listed = new Set(entries.map(item => item.path));
+for (const { url } of [hub, ...resources]) {
+  if (!listed.has(url)) entries.push(staticEntry(url));
+  listed.add(url);
+}
 
 export const prerender = true;
 
