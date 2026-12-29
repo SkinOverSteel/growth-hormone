@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { newestAccessed, uniqueSources, getSource } from "../../lib/data";
+import { factors, receptors, regulation, igfPath, igfSources } from "../../lib/igfComparison";
+import { proteins } from "../../lib/igfbp";
+
+const title = "IGF-1 vs. IGF-2 molecular atlas";
+const description = "Compare the mature chains of IGF-1 and IGF-2, trace three disulfide bonds, and explore receptor binding, clearance and growth before and after birth.";
+// Mature residue 1 starts at the same coordinate on both maps.
+const x = (position: number) => 16 + (position - 1) * 4.6;
+const levels = [24, 134, 57];
+---
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({name: title, description, path: igfPath, lastReviewed: newestAccessed(igfSources)})}>
+  <ScienceHeading section="Insulin-like growth factors" title="IGF-1 vs. IGF-2">
+    {regulation.statement} <a href={`/claims/${regulation.id}`}>Evidence</a>
+    Follow the two growth factors from the <a href="/axis">endocrine axis</a> to their receptors and binding proteins.
+  </ScienceHeading>
+
+  <section aria-labelledby="bonds">
+    <h2 id="bonds">Three bridges in each chain</h2>
+    <p>Each arc joins two cysteines linked by a disulfide bond. Both maps count from the first amino acid of the mature protein on the same scale. Arc height simply separates the pairs.</p>
+    <fieldset>
+      <legend>Show bonds</legend>
+      {["All three", "Pair 1", "Pair 2", "Pair 3"].map((label, index) =>
+        <label><input type="radio" name="bond" value={index} checked={index === 0} />{label}</label>
+      )}
+    </fieldset>
+    <div class="twins">
+      {factors.map(f => (
+        <figure>
+          <h3>{f.name} <span>{f.length} amino acids</span></h3>
+          <svg viewBox="0 0 350 158" aria-hidden="true">
+            <path d={`M16 91H${x(f.length)}`} stroke="currentColor" stroke-width="2"/>
+            {Array.from({length:f.length}, (_, i) =>
+              <path d={`M${x(i+1)} 87v8`} stroke="currentColor" opacity=".45"/>
+            )}
+            <text x="16" y="111">1</text>
+            <text x={x(f.length)} y="111">{f.length}</text>
+            {f.bonds.map(([a,b], i) => (
+              <g class={'pair' + (i+1)}>
+                <path d={`M${x(a)} 91C${x(a)} ${levels[i]} ${x(b)} ${levels[i]} ${x(b)} 91`} fill="none" stroke="currentColor" stroke-width="2"/>
+                {[a,b].map(n => <circle cx={x(n)} cy="91" r="2.25" fill="currentColor"/>)}
+                <text x={(x(a)+x(b))/2} y={i === 1 ? 143 : i === 2 ? 57 : 30}>{a}–{b}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>
+            <ol aria-label={f.name + " cysteine pairs"}>
+              {f.bonds.map(([a,b], i) => <li class={'pair' + (i+1)}>Pair {i+1} · {a}–{b}</li>)}
+            </ol>
+            <a href={getSource("rcsb-" + f.pdb.toLowerCase()).url}>{f.pdb} · {f.method} ↗</a>
+            <a href={`/claims/${f.chain.id}`}>Bond evidence</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="note">These maps show sequence positions. The linked structures use different experimental methods, so they cannot establish how much either protein moves in the body.</p>
+  </section>
+
+  <section aria-labelledby="routes">
+    <h2 id="routes">Which receptor does what?</h2>
+    {receptors.map(r => (
+      <div class="route">
+        <h3>{r.name}<span>{r.role}</span></h3>
+        <p>{r.claim.statement} <a href={`/claims/${r.claim.id}`} aria-label={r.name + " evidence"}>Evidence</a></p>
+      </div>
+    ))}
+  </section>
+
+  <section aria-labelledby="carriers">
+    <h2 id="carriers">How the six binding proteins compare</h2>
+    <p>Each entry compares binding to IGF-1 and IGF-2 within one protein. “Similar” means the review reports comparable affinities. Assay conditions can affect the comparison.</p>
+    <ul>
+      {proteins.map(p => (
+        <li>
+          <a href={`/molecule/igfbp#${p.id}`}>{p.name} →</a>
+          <strong>{p.affinity}</strong>
+          <a href={`/claims/${p.profile.id}`} aria-label={p.name + " binding evidence"}>Evidence</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="growth">
+    <h2 id="growth">Growth before and after birth</h2>
+    <div class="twins">
+      {factors.map(f => (
+        <article>
+          <h3>{f.name} <span>{f.name === "IGF-1" ? "Case report" : "Family study"}</span></h3>
+          <p>{f.development.statement}</p>
+          <p class="note">{f.development.limits}</p>
+          <a href={`/claims/${f.development.id}`}>Study record</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(igfSources)} />
+</BaseLayout>
+
+<style>
+  section { border-top:1px solid var(--fg); margin-top:2.4rem; padding-top:1.25rem; }
+  h2 { font-size:clamp(1.75rem,3.7vw,2.5rem); line-height:1.15; margin:0 0 1rem; }
+  h3 { margin:0; font-size:1.65rem; line-height:1.3; }
+  p { max-width:74ch; line-height:1.6; margin:.75rem 0; }
+  h3 span, legend { display:block; color:var(--teal); font:500 .8rem/1.6 var(--font-mono); text-transform:uppercase; letter-spacing:.04em; }
+  .twins { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.75rem; }
+  fieldset { display:flex; flex-wrap:wrap; gap:.45rem; padding:0; border:0; margin:1.5rem 0; min-width:0; }
+  legend { margin-bottom:.45rem; }
+  label { display:flex; align-items:center; gap:.5rem; min-height:44px; padding:.45rem .8rem; cursor:pointer; border:1px solid var(--border); }
+  label:has(:checked) { border-color:var(--teal); background:var(--surface); }
+  label:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+  input { margin:0; accent-color:var(--teal); }
+  figure, article { margin:0; padding:1.1rem 0; border-top:1px solid var(--border); break-inside:avoid; }
+  svg { width:100%; display:block; }
+  text { font:13px var(--font-mono); text-anchor:middle; fill:currentColor; }
+  .pair1, .pair3 { color:var(--teal); }
+  .pair2 { color:var(--accent); }
+  ol { display:flex; flex-wrap:wrap; gap:.4rem 1rem; font:.82rem/1.6 var(--font-mono); margin:0 0 .8rem; padding:0; list-style:none; }
+  figcaption a { display:inline-block; margin-right:1rem; font-size:.9rem; padding:.5rem 0; }
+  .note { color:var(--muted); font-size:.95rem; }
+  .route { display:grid; grid-template-columns:minmax(10rem,1fr) 3fr; gap:1rem; align-items:center; border-top:1px solid var(--border); padding:.8rem 0; }
+  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; list-style:none; margin:1.5rem 0; padding:0; }
+  ul li { display:grid; gap:.6rem; border-top:1px solid var(--border); padding:1rem 0; align-content:start; }
+  ul a:first-child { font:500 1.35rem var(--font-display); }
+  ul a:last-child { font-size:.9rem; }
+  @media screen {
+    fieldset:has([value="1"]:checked) + .twins :is(.pair2,.pair3),
+    fieldset:has([value="2"]:checked) + .twins :is(.pair1,.pair3),
+    fieldset:has([value="3"]:checked) + .twins :is(.pair1,.pair2) { display:none; }
+  }
+  @supports not selector(:has(*)) { fieldset { display:none; } }
+  @media(max-width:48rem) {
+    .twins, .route { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+    ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media print { fieldset { display:none; } }
+</style>

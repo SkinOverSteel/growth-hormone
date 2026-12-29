@@ -147,6 +147,14 @@ describe("joins", () => {
       "igfbp6-profile",
       "igfbp6-rna",
       "igfbp6-role",
+      "igf1-chain",
+      "igf2-chain",
+      "igf-gh-control",
+      "igf-shared-receptor",
+      "igf-insulin-receptor",
+      "igf-clearance",
+      "igf1-development",
+      "igf2-development",
     ]);
   });
 

@@ -1286,5 +1286,61 @@
     "publisher": "Human Protein Atlas",
     "url": "https://www.proteinatlas.org/ENSG00000167779-IGFBP6/tissue",
     "accessed": "2026-12-28"
+  },
+  {
+    "id": "rcsb-1gzr",
+    "title": "1GZR — Human insulin-like growth factor I, X-ray diffraction",
+    "publisher": "RCSB Protein Data Bank",
+    "url": "https://www.rcsb.org/structure/1GZR",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "rcsb-1igl",
+    "title": "1IGL — Solution structure of human insulin-like growth factor II",
+    "publisher": "RCSB Protein Data Bank",
+    "url": "https://www.rcsb.org/structure/1IGL",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igf1-disulfides",
+    "title": "Direct identification of disulfide bond linkages in human insulin-like growth factor I (1989)",
+    "publisher": "Journal of Biochemistry via PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2628430/",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igf2-disulfides",
+    "title": "Altered affinity of insulin-like growth factor II for receptors and IGF-binding proteins (Oh et al., 1991), p. 250",
+    "publisher": "Biochemical Journal",
+    "url": "https://portlandpress.com/biochemj/article-pdf/278/1/249/603479/bj2780249.pdf#page=2",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igf-ligands",
+    "title": "Insulin-like growth factors: Ligands, binding proteins, and receptors",
+    "publisher": "PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8513159/",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igf-receptors",
+    "title": "IGF2: Epigenetic regulation and role in development and disease, Figure 2",
+    "publisher": "PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2314671/",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igf1-growth",
+    "title": "Intrauterine growth retardation and postnatal growth failure associated with deletion of the insulin-like growth factor I gene (1996)",
+    "publisher": "New England Journal of Medicine via PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8857020/",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "igf2-growth",
+    "title": "Paternally inherited IGF2 mutation and growth restriction (2015)",
+    "publisher": "New England Journal of Medicine via PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26154720/",
+    "accessed": "2026-12-28"
   }
 ]

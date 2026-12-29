@@ -2929,5 +2929,87 @@
       "igfbp-bach"
     ],
     "limits": "Selected mechanism. Its contribution varies with biological context."
+  },
+  {
+    "id": "igf1-chain",
+    "topic": "molecule",
+    "statement": "Mature human IGF-1 has 70 amino acids. Its three disulfide bonds connect cysteines 6–48, 18–61 and 47–52.",
+    "tier": "reference",
+    "sources": [
+      "rcsb-1gzr",
+      "igf1-disulfides"
+    ],
+    "limits": "Positions count from the start of the mature chain. The 1GZR crystal structure represents one experimental setting."
+  },
+  {
+    "id": "igf2-chain",
+    "topic": "molecule",
+    "statement": "Mature human IGF-2 has 67 amino acids. Its three disulfide bonds connect cysteines 9–47, 21–60 and 46–51.",
+    "tier": "reference",
+    "sources": [
+      "rcsb-1igl",
+      "igf2-disulfides"
+    ],
+    "limits": "Mature-chain positions. The 1IGL solution NMR study used acidic conditions."
+  },
+  {
+    "id": "igf-gh-control",
+    "topic": "molecule",
+    "statement": "Growth hormone stimulates IGF-1 production. IGF-2 expression does not follow the same GH-dependent pattern.",
+    "tier": "reference",
+    "sources": [
+      "igf-ligands"
+    ],
+    "limits": "Overview of regulation. Other influences vary across tissues and stages of development."
+  },
+  {
+    "id": "igf-shared-receptor",
+    "topic": "molecule",
+    "statement": "Both IGF-1 and IGF-2 can activate the type 1 IGF receptor (IGF1R).",
+    "tier": "reference",
+    "sources": [
+      "igf-receptors"
+    ],
+    "limits": "The response depends in part on which receptors a cell expresses."
+  },
+  {
+    "id": "igf-insulin-receptor",
+    "topic": "molecule",
+    "statement": "The A isoform of the insulin receptor (IR-A) binds IGF-2 with high affinity and IGF-1 with lower affinity.",
+    "tier": "reference",
+    "sources": [
+      "igf-receptors"
+    ],
+    "limits": "Qualitative comparison for IR-A. Other receptor forms have different binding properties."
+  },
+  {
+    "id": "igf-clearance",
+    "topic": "molecule",
+    "statement": "The type 2 IGF receptor (IGF2R) binds IGF-2 and directs it toward degradation, limiting how much remains available to signal.",
+    "tier": "reference",
+    "sources": [
+      "igf-receptors"
+    ],
+    "limits": "This describes a major clearance function of IGF2R."
+  },
+  {
+    "id": "igf1-development",
+    "topic": "molecule",
+    "statement": "A child with a deletion in the IGF1 gene had restricted growth before birth and continued growth failure after birth.",
+    "tier": "clinical",
+    "sources": [
+      "igf1-growth"
+    ],
+    "limits": "A single case illustrates the role of IGF-1 across both periods. It cannot establish how common this outcome is."
+  },
+  {
+    "id": "igf2-development",
+    "topic": "molecule",
+    "statement": "In one family, four relatives who inherited an IGF2 variant from their fathers had growth restriction. The findings suggest that IGF-2 contributes to growth both before and after birth.",
+    "tier": "clinical",
+    "sources": [
+      "igf2-growth"
+    ],
+    "limits": "One family with a specific variant. The study cannot quantify the contribution of IGF-2 to growth in the general population."
   }
 ]
