@@ -110,3 +110,11 @@ it("finds the structural explorer by each deposited entry", async () => {
     expect(pages?.items.map(item => item.url), term).toContain("/molecule/structures");
   }
 });
+
+it("finds the comparative viewer by overlay and coverage", async () => {
+  const { search } = await import("../src/lib/search");
+  for (const term of ["comparative 3D", "IGF overlay", "coordinate coverage", "side by side"]) {
+    const pages = search(entries,term).find(g => g.label === "Pages");
+    expect(pages?.items.map(item => item.url),term).toContain("/molecule/compare");
+  }
+});

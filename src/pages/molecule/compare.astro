@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { medicalWebPageLd } from "../../lib/seo";
+import { newestAccessed, uniqueSources, getSource } from "../../lib/data";
+import { structures, structureSources, igfBonds } from "../../lib/structureRecords";
+import { compare, coverage, anchorRmsd, type Panel } from "../../lib/compareStructures";
+
+const title = "Comparative 3D explorer";
+const description = "Compare growth hormone and IGF structures side by side, overlay IGF-1 and IGF-2 at six cysteines, and inspect gaps in the experimental coordinates.";
+const initial: Panel[] = structures.slice(1).map(s => ({id:s.id,chains:s.chains.map(([id]) => id),yaw:0,pitch:0,zoom:1}));
+const traces = compare(initial[0],initial[1]);
+const actions = ["Left","Right","Up","Down","Zoom out","Zoom in"];
+---
+<BaseLayout wide title={title} description={description}
+  jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/compare",lastReviewed:newestAccessed(structureSources)})}>
+  <ScienceHeading section="Structural biology" title={title}>
+    Compare two experimental structures at a shared scale while linked. Choose the GH complex twice to isolate different receptor chains, or overlay the two IGFs.
+  </ScienceHeading>
+  <div class="comparison">
+    <div class="bar" hidden>
+      <label><input type="checkbox" checked id="sync" /> Link rotation and zoom</label>
+      <button id="overlay" aria-pressed="false">Overlay IGFs</button>
+      <button id="reset">Reset views</button>
+    </div>
+    <p class="status" role="status"></p>
+    <canvas class="combined" width="1000" height="1000" tabindex="0" hidden aria-label="IGF overlay" aria-describedby="gestures"></canvas>
+    <div class="pair">
+      {initial.map((panel,i) => (
+        <section aria-label={i ? "Second structure" : "First structure"}>
+          <label class="chooser" hidden>{i ? "02" : "01"}
+            <select aria-label={i ? "Second structure" : "First structure"}>
+              {structures.map(s => <option value={s.id} selected={s.id === panel.id}>{s.id} · {s.name}</option>)}
+            </select>
+          </label>
+          <svg viewBox="0 0 500 500" role="img" aria-label={structures[i+1].name}>
+            {traces[i].map(({a,b}) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={i ? "#ffbc72" : "#62e1cf"} stroke-width="8" stroke-linecap="round"/>)}
+          </svg>
+          <canvas width="1000" height="1000" tabindex="0" hidden aria-describedby="gestures"></canvas>
+          <div class="tools" hidden>
+            {actions.map((action,j) => <button data-action={action} aria-label={action} title={action}>{["←","→","↑","↓","−","+"][j]}</button>)}
+          </div>
+          {structures.map((s,k) => (
+            <div data-entry={s.id} hidden={s.id !== panel.id}>
+              <h2>{s.name}</h2>
+              <p class="method">{s.id} · {s.method}</p>
+              {s.chains.map(([id,name],j) => {
+                const {count,total,gaps} = coverage(s.id,id);
+                return <div class="coverage">
+                  <label>
+                    <input type="checkbox" value={id} checked hidden />
+                    <i style={`background:var(--c${j})`}></i>
+                    {id} · {name}
+                    <strong>{count} / {total}</strong>
+                  </label>
+                  <small>{gaps.length ? "Missing " + gaps.join(", ") : "All positions resolved"}</small>
+                </div>;
+              })}
+              <div class="links">
+                <a href={`/molecule/structures?entry=${s.id}`}>Inspect residues</a>
+                <a href={getSource(structureSources[k]).url}>RCSB PDB ↗</a>
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+    <p id="gestures">Drag either model or focus it and use the arrow keys. Use + and − to zoom. Linking adopts the first view’s orientation and zoom.</p>
+  </div>
+  <h2>Reading the comparison</h2>
+  <p>Counts show alpha-carbon positions in the trace against the mature hormone length or the receptor segment numbered 32–236. The deposited GH chain ends at 190. The maps leave gaps open.</p>
+  <details>
+    <summary>How the IGF overlay works · {anchorRmsd.toFixed(2)} Å at six positions</summary>
+    <p>A rigid fit rotates and translates IGF-2 model 1 onto IGF-1 using the alpha carbons of the six cysteines in the <a href="/molecule/igf-1-vs-igf-2">three disulfide pairs</a>. White rings mark those positions.</p>
+    {Object.entries(igfBonds).map(([id,pairs]) => <p class="method">{id} · {pairs.map(pair => pair.join("–")).join(" / ")}</p>)}
+    <p>The root-mean-square deviation of {anchorRmsd.toFixed(2)} Å describes these six positions only. The two experiments used different methods. The fit cannot establish whole-chain similarity, molecular motion or binding strength.</p>
+  </details>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(structureSources)} />
+</BaseLayout>
+<script>
+  import { mountComparison } from "../../lib/compareControls";
+  mountComparison(document.querySelector<HTMLElement>(".comparison")!);
+</script>
+<style>
+  [hidden] { display:none !important; }
+  .comparison { border-block:1px solid var(--fg); padding-block:1rem; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,2.5rem); }
+  section { --c0:#62e1cf; --c1:#99bbff; --c2:#e5cdff; }
+  section + section { --c0:#ffbc72; }
+  canvas,svg { background:#10242c; width:100%; aspect-ratio:1; vertical-align:middle; }
+  canvas { touch-action:none; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  .combined:not([hidden]) { display:block; margin:1rem auto; width:min(100%,65vh,38rem); }
+  .bar:not([hidden]),.tools:not([hidden]),.links { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
+  .bar label { margin-right:auto; }
+  .tools { margin-top:.6rem; }
+  .links { gap:0 1rem; font-size:.94rem; }
+  .links a,label:not([hidden]) { display:flex; gap:.5rem; align-items:center; min-height:44px; }
+  .chooser { margin-bottom:.6rem; font:.85rem var(--font-mono); color:var(--teal); }
+  select,button { min-height:44px; min-width:44px; padding:.5rem; font:inherit; background:var(--bg); color:var(--fg); border:1px solid var(--border); cursor:pointer; }
+  select { flex:1; min-width:0; font:1rem var(--font-ui); }
+  :is(button,select,canvas,input,summary):focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  button:hover { border-color:var(--teal); }
+  button[aria-pressed=true] { background:var(--teal); color:var(--bg); }
+  button:disabled { opacity:.55; cursor:default; }
+  input { accent-color:var(--teal); }
+  h2 { font-size:1.6rem; margin:1.25rem 0 .5rem; }
+  .coverage { border-top:1px solid var(--border); padding-bottom:.6rem; }
+  strong { margin-left:auto; font:.88rem var(--font-mono); }
+  i { width:.8rem; height:.8rem; background:var(--c0); border:1px solid #10242c; border-radius:50%; }
+  p { max-width:75ch; line-height:1.55; }
+  .method,small { color:var(--muted); font:.84rem/1.5 var(--font-mono); }
+  .status,#gestures { color:var(--muted); font:.95rem/1.5 var(--font-ui); }
+  summary { padding:.75rem 0; cursor:pointer; color:var(--teal); }
+  @media(max-width:43rem) { .pair { grid-template-columns:minmax(0,1fr); } .bar label { width:100%; } }
+</style>
