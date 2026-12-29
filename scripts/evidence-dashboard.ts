@@ -1,3 +1,4 @@
+import { reviewId, reviewState, type Review } from "./evidence-reviews.ts";
 import { createHash } from "node:crypto";
 import { digest, type Check, type Target } from "./evidence-model.ts";
 
@@ -5,8 +6,8 @@ type Summary = {
   checkedAt:string; urls:number; records:number; needsReview:number;
   registryRecords:number; counts:Record<string,number>;
 };
-type Finding = {target:Target;check?:Check;reasons:string[]};
-type Snapshot = {
+export type Finding = {target:Target;check?:Check;reasons:string[]};
+export type Snapshot = {
   summary:Summary;
   issues:{url:string; reasons:string[]; marker?:string; status?:number}[];
 };
@@ -34,13 +35,14 @@ function link(url:string,label:string) {
 
 const filters = `
 const controls=document.querySelector("form"), rows=[...document.querySelectorAll("[data-reasons]")];
+const state=document.querySelector("#state");
 const search=document.querySelector("#search"), reason=document.querySelector("#reason"), age=document.querySelector("#age");
 function update(){
   const term=search.value.trim().toLowerCase();
   let visible=0;
   for(const row of rows){
     row.hidden=!!((reason.value && !row.dataset.reasons.split(" ").includes(reason.value)) ||
-      (age.value && row.dataset.age!==age.value) || !row.textContent.toLowerCase().includes(term));
+      (state.value && row.dataset.state!==state.value) || (age.value && row.dataset.age!==age.value) || !row.textContent.toLowerCase().includes(term));
     if(!row.hidden) visible++;
   }
   document.querySelector("output").textContent=visible+" of "+rows.length+" URLs";
@@ -73,7 +75,7 @@ meter{accent-color:#196662;width:7rem;vertical-align:middle}.scroll{overflow:aut
 @media print{form:not([hidden]){display:none}.history{max-height:none}}
 `;
 
-export function dashboard(history:Snapshot[], queue:Finding[]) {
+export function dashboard(history:Snapshot[], queue:Finding[], events:Review[]=[]) {
   const {summary:s}=history.at(-1)!;
   const c=s.counts;
   const previous=history.at(-2);
@@ -84,18 +86,25 @@ export function dashboard(history:Snapshot[], queue:Finding[]) {
   const reasons=[...new Set(queue.flatMap(row=>row.reasons))].sort();
   const rows=queue.map(({target:t,reasons,check})=>{
     const age=!previous?"Baseline":prior.has(t.url)?"Continuing":"New";
+    const notes=events.filter(e=>e.url===t.url);
+    const state=reviewState(history,t.url,notes.at(-1));
+    const id=reviewId(s.checkedAt,t.url);
     const past=history.flatMap(scan=>{
       const issue=scan.issues.find(i=>i.url===t.url);
       return issue ? [`<li>${escapeText(scan.summary.checkedAt)} · ${escapeText(issue.reasons.join(", "))} ${issue.status??""} ${issue.marker?" · marker "+escapeText(issue.marker):""}</li>`] : [];
     });
-    return `<details data-age="${age}" data-reasons="${escapeText(reasons.join(" "))}">
-      <summary>${escapeText(t.sources[0]?.title||t.url)}<span>${age} · ${escapeText(reasons.join(" · "))} ${check?.status?" · HTTP "+check.status:""}</span></summary>
+    return `<details data-state="${state}" data-age="${age}" data-reasons="${escapeText(reasons.join(" "))}">
+      <summary>${escapeText(t.sources[0]?.title||t.url)}<span>${state} · ${age} · ${escapeText(reasons.join(" · "))} ${check?.status?" · HTTP "+check.status:""}</span></summary>
       <p>${link(t.url,t.url)}</p>
       ${t.sources.map(record=>`<p>${escapeText(record.id)} · Last accessed ${escapeText(record.accessed)}</p>`).join("")}
       ${check?.registryVerified?"<p>Registry identity verified separately.</p>":""}
       ${check?.publication?`<p>Europe PMC match · ${link(check.publication.url,check.publication.title)}</p>`:""}
       <p>References · ${escapeText(t.references.join(", ")||"Rendered link only")}</p>
       <p>Pages · ${escapeText(t.pages.join(", ")||"No direct anchor")}</p>
+      <strong>Editorial review</strong>
+      <p><code>npm run review -- acknowledge ${id}</code></p>
+      <p>Use <code>resolve</code> or <code>reopen</code> in place of <code>acknowledge</code>. Enter your note at the prompt, then refresh this report.</p>
+      ${notes.length?`<ul>${notes.reverse().map(e=>`<li>${escapeText(e.at)} · ${escapeText(e.action)} · ${escapeText(e.note)}</li>`).join("")}</ul>`:""}
       <strong>Flag history</strong><ul>${past.reverse().join("")}</ul>
     </details>`;
   }).join("");
@@ -126,9 +135,12 @@ export function dashboard(history:Snapshot[], queue:Finding[]) {
       <p>These URLs may have changed or left the inventory. Confirm each outcome against its source.</p>
       <ul>${absent.map(url=>"<li>"+link(url,url)+"</li>").join("")}</ul></details>`:""}
     <div class="line"><h2>Review queue</h2><output aria-live="polite"></output></div>
+    <p>Review decisions leave scan counts unchanged. A resolved URL flagged again returns as recurring.</p>
     <form hidden><label>Search<input type="search" id="search" placeholder="URL, claim or page"></label>
     <label>Reason<select id="reason"><option value="">All reasons</option>${reasons.map(r=>"<option>"+escapeText(r)+"</option>").join("")}</select></label>
     <label>History<select id="age"><option value="">All findings</option>${previous?"<option>New</option><option>Continuing</option>":"<option>Baseline</option>"}</select></label>
+    <label>Review<select id="state"><option value="">All states</option>
+    <option>Open</option><option>Acknowledged</option><option>Resolved</option><option>Recurring</option><option>Changed</option></select></label>
     <button type="reset">Reset</button></form>
     ${rows||"<p>No URLs flagged in this scan.</p>"}</main><script>${filters}</script></body></html>`;
 }

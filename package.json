@@ -16,6 +16,7 @@
     "test": "vitest run",
     "validate": "node scripts/validate.mjs",
     "linkcheck": "node scripts/linkcheck.mjs",
+    "review": "node --experimental-strip-types scripts/review.ts",
     "evidence": "npm run build && node --experimental-strip-types scripts/evidence.ts"
   },
   "dependencies": {

@@ -130,11 +130,34 @@ it("keeps the queue local and excludes it from an aggregate run",()=>{
     expect(html).toContain("claim/test-claim");
     expect(html).toContain("No reachable pages");
     expect(JSON.parse(snapshot)[0].issues[0].url).toBe(privateUrl);
+    const id=html.match(/npm run review -- acknowledge ([a-f0-9]{16})/)![1];
+    const review=(action:string,key:string,input:string)=>{
+      const result=spawnSync(process.execPath,[
+        "--experimental-strip-types",join(process.cwd(),"scripts/review.ts"),action,key,
+      ],{cwd:root,encoding:"utf8",input:input+"\n"});
+      expect(result.stdout+result.stderr).not.toMatch(/private-note|example.invalid/);
+      return result.status;
+    };
+    const journal=join(root,".editorial/reviews.jsonl");
+    expect(review("resolve","stale","private-note")).toBe(1);
+    expect(review("resolve",id," ")).toBe(1);
+    expect(existsSync(journal)).toBe(false);
+    expect(review("acknowledge",id,"<private-note>")).toBe(0);
+    expect(readFileSync(report,"utf8")).toContain('data-state="Acknowledged"');
+    expect(review("resolve",id,"Checked manually")).toBe(0);
+    const updated=readFileSync(report,"utf8");
+    expect(updated).toContain('data-state="Resolved"');
+    expect(updated).toContain("&lt;private-note&gt;");
+    expect(updated).not.toContain("<private-note>");
+    expect(readFileSync(journal,"utf8").trim().split("\n")).toHaveLength(2);
     run("--offline");
     run("--aggregate");
-    expect(readFileSync(report,"utf8")).toBe(html);
+    expect(readFileSync(report,"utf8")).toBe(updated);
     expect(readFileSync(history,"utf8")).toBe(snapshot);
     expect(JSON.parse(readFileSync(path,"utf8")).queue[0]).toEqual(row);
+    expect(run()).not.toContain("private-note");
+    expect(readFileSync(report,"utf8")).toContain('data-state="Recurring"');
+    expect(review("reopen",id,"prior scan")).toBe(1);
   } finally { rmSync(root,{recursive:true,force:true}); }
 });
 

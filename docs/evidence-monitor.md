@@ -10,7 +10,7 @@ Use the project’s supported Node version with dependencies installed via `npm 
 - `npm run evidence -- --offline` builds and checks recorded review dates only. It writes `.editorial/dates.json` and preserves the live queue and baseline.
 - `node --experimental-strip-types scripts/evidence.ts --aggregate` checks an existing build and prints counts only. It does not write a queue.
 
-Keep the local directory private. It is ignored by Git and outside both `public` and `dist`. Never upload the queue as a workflow artifact. Each live scan replaces the previous queue. Keep working notes separately.
+Keep the local directory private. It is ignored by Git and outside both `public` and `dist`. Never upload the queue as a workflow artifact. Each live scan replaces the previous queue. Review notes persist in a separate local journal.
 
 The inventory combines source records, archive documents and external HTTP links in rendered HTML anchors. It strips fragments, keeps query parameters and checks a shared destination once. Queue entries list the affected claims, products, trials, archive notes and referring routes. Links found only in HTML have no editorial access date. The monitor does not check fragment targets, script-generated URLs, images or documents inside a PDF.
 
@@ -56,3 +56,13 @@ After a local live scan, open `.editorial/dashboard.html` directly in a browser.
 The first scan sets the comparison baseline. New and continuing findings compare URLs against the preceding local live queue, even when the reason changed. A URL can disappear because the inventory changed. Confirm the source before closing a review. A scan with zero reachable pages still records a warning and exits unsuccessfully.
 
 `.editorial/history.json` keeps the latest 52 local live scans by UTC timestamp, including totals and flagged URLs with reasons, statuses and hashed markers. It contains no response bodies. Offline date checks and aggregate runs leave both files alone. Past public workflow counts cannot reconstruct private history. Keep this directory private and outside any published build or shared artifact.
+
+## Recording editorial decisions
+
+1. Open a finding in the private dashboard. Copy its command, for example `npm run review -- acknowledge ID`, using the displayed ID for this scan.
+2. Use `acknowledge` to track ongoing work, `resolve` to record a completed review or `reopen` to return a finding to Open.
+3. Enter a single line of 1–2000 characters at the prompt. Refresh the dashboard to see the note and filter by review state. Finish one operation before starting another scan or review.
+
+IDs expire on the next live scan. The command works offline and appends to `.editorial/reviews.jsonl`. This private plaintext journal persists beyond the 52-scan window. Keep sensitive personal information out of notes. Each current finding shows prior notes for its URL. Decisions never update public sources, change access dates or suppress automated checks.
+
+An acknowledgment carries forward only while consecutive retained scans show the same reasons, HTTP status and validator marker. A difference shows as Changed. When the acknowledging scan ages out, check the finding again. A URL flagged again after resolution or returning after a gap appears as Recurring. These labels apply to the URL and do not imply a particular claim is wrong.
