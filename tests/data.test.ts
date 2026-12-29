@@ -119,6 +119,10 @@ describe("joins", () => {
       "axis-gh-pulses",
       "axis-igf1-production",
       "axis-igf1-feedback",
+      "ghr-complex",
+      "ghr-pair",
+      "ghr-jak2",
+      "ghr-stat5",
     ]);
   });
 
