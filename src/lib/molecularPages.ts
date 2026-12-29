@@ -54,6 +54,12 @@ export const molecularPages = [
     keywords: "compare 3D overlay side by side alignment cysteine superposition RMSD IGF1 IGF2 GH receptor missing coordinates",
   },
   {
+    url: "/molecule/ensemble",
+    title: "IGF-2 NMR ensemble explorer",
+    text: "Overlay 20 IGF-2 models and inspect the spread at each residue.",
+    keywords: "1IGL solution NMR ensemble conformers IGF2 residue variability dispersion alignment",
+  },
+  {
     url: "/molecule/provenance",
     title: "Structural evidence and downloads",
     text: "Check experimental methods, coordinate gaps, archive revisions and trace files.",

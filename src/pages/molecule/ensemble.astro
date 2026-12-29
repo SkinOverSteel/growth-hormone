@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { medicalWebPageLd } from "../../lib/seo";
+import { newestAccessed, uniqueSources, getSource } from "../../lib/data";
+import { core, projectModels, peak, spread } from "../../lib/ensemble";
+
+const title = "IGF-2 NMR ensemble explorer";
+const description = "Explore 20 solution NMR models of IGF-2 from PDB 1IGL and compare the positional spread of all 67 residues.";
+const sources = ["rcsb-1igl"];
+const paths = projectModels(0,0);
+const dot = paths[0][peak].split(",");
+---
+<BaseLayout wide title={title} description={description}
+  jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/ensemble",lastReviewed:newestAccessed(sources)})}>
+  <ScienceHeading section="Structural biology" title={title}>
+    One chain, 20 models. Follow the highlighted trace to see where the models agree and where they diverge.
+  </ScienceHeading>
+  <section aria-label="IGF-2 model viewer">
+    <div class="stage">
+      <svg viewBox="0 0 500 500" role="img" aria-label="Aligned alpha-carbon traces of IGF-2. The amber marker follows the selected residue.">
+        <g fill="none" stroke="#99bbff" stroke-opacity=".32" stroke-width="1.6">
+          {paths.map(points=><polyline points={points.join(" ")} />)}
+        </g>
+        <polyline id="active" points={paths[0].join(" ")} fill="none" stroke="#62e1cf" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx={dot[0]} cy={dot[1]} r="6" fill="#ffbc72" stroke="#10242c" stroke-width="2" />
+      </svg>
+      <span>1IGL · A &nbsp; / &nbsp; <span id="counter">Model 1 of 20</span></span>
+    </div>
+    <div class="panel">
+      <h2>Residue spread</h2>
+      <p id="reading" aria-live="polite">A{peak+1} · {spread[peak].toFixed(2)} Å across 20 models</p>
+      <div class="plot" aria-hidden="true">
+        {spread.map((v,i)=><i class:list={{selected:i===peak}} style={`height:${100*v/spread[peak]}%`}></i>)}
+      </div>
+      <div class="axis"><span>1</span><span>34</span><span>67</span></div>
+      <form hidden>
+        <label>Residue <input name="position" type="range" min="1" max="67" value={peak+1}/></label>
+        <label>Model <input name="model" type="range" min="1" max="20" value="1"/></label>
+        <label>Rotate <input name="yaw" type="range" min="-180" max="180" value="0"/></label>
+        <label>Tilt <input name="pitch" type="range" min="-90" max="90" value="0"/></label>
+        <label><input name="overlay" type="checkbox" checked/> Show other models</label>
+        <button type="reset">Reset view</button>
+      </form>
+      <p>Each bar shows the spread at one position. Residue {peak+1} has the largest spread ({spread[peak].toFixed(2)} Å). The amber dot marks the selected position on the teal model.</p>
+    </div>
+  </section>
+  <h2>How to read the ensemble</h2>
+  <p>The 20 models represent alternative structures consistent with the NMR measurements. Their order has no time scale. A wider spread alone cannot establish how fast a region moves.</p>
+  <p>The <a href={getSource(sources[0]).url}>1IGL study</a> identified residues 5–28 and 41–62 as well defined. We rotate and translate each model to fit the 46 alpha carbons in those regions to model 1. For each residue we calculate the root mean square distance from its mean position across all 20 aligned models, in angstroms (Å).</p>
+  <details>
+    <summary>All 67 residue measurements</summary>
+    <table>
+      <thead><tr><th>Chain A position</th><th>Used for alignment</th><th>Spread (Å)</th></tr></thead>
+      <tbody>{spread.map((v,i)=><tr><th scope="row">{i+1}</th><td>{core(i+1)?"Yes":"No"}</td><td>{v.toFixed(2)}</td></tr>)}</tbody>
+    </table>
+  </details>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(sources)} />
+</BaseLayout>
+<script>
+  import { projectModels, spread } from "../../lib/ensemble";
+  const form = document.querySelector<HTMLFormElement>(".panel form")!;
+  const stage = document.querySelector(".stage")!;
+  const bars = document.querySelectorAll(".plot i");
+  const value = (name:string) => Number(form.querySelector<HTMLInputElement>(`[name="${name}"]`)!.value);
+  function draw() {
+    const i = value("position")-1, m = value("model")-1;
+    const paths = projectModels(value("yaw")*Math.PI/180,value("pitch")*Math.PI/180);
+    const overlay = form.querySelector<HTMLInputElement>("[name=overlay]")!.checked;
+    stage.querySelectorAll("g polyline").forEach((line,j)=>{
+      line.setAttribute("points",paths[j].join(" "));
+      line.setAttribute("visibility",overlay && j!==m ? "visible" : "hidden");
+    });
+    stage.querySelector("#active")!.setAttribute("points",paths[m].join(" "));
+    const [x,y] = paths[m][i].split(",");
+    const dot = stage.querySelector("circle")!;
+    dot.setAttribute("cx",x);
+    dot.setAttribute("cy",y);
+    stage.querySelector("#counter")!.textContent = "Model "+(m+1)+" of 20";
+    bars.forEach((bar,j)=>bar.classList.toggle("selected",j===i));
+    document.querySelector("#reading")!.textContent = "A"+(i+1)+" · "+spread[i].toFixed(2)+" Å across 20 models";
+  }
+  form.hidden = false;
+  form.oninput = draw;
+  form.onreset = () => requestAnimationFrame(draw);
+  draw();
+</script>
+<style>
+  section { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1rem,4vw,4rem); align-items:center; margin-block:2rem; }
+  .stage { position:relative; background:#10242c; color:#62e1cf; }
+  .stage > span { position:absolute; top:1rem; left:1rem; font: .85rem monospace; }
+  svg { display:block; width:100%; }
+  .panel h2 { margin:0; }
+  #reading,.axis { font-variant-numeric:tabular-nums; }
+  .plot { display:flex; gap:1px; height:6rem; align-items:end; border-bottom:1px solid; }
+  i { flex:1; background:currentColor; opacity:.45; }
+  i.selected { opacity:1; }
+  .axis { display:flex; justify-content:space-between; font-size:.8rem; }
+  label { display:flex; min-height:44px; justify-content:space-between; align-items:center; }
+  label:last-of-type { justify-content:start; gap:.5rem; }
+  input[type=range] { width:70%; height:36px; cursor:pointer; }
+  button { background:none; color:inherit; border:1px solid; padding:.6rem 1rem; font:inherit; cursor:pointer; }
+  summary { cursor:pointer; padding-block:1rem; }
+  table { width:100%; text-align:left; font-variant-numeric:tabular-nums; }
+  th,td { padding:.4rem; border-bottom:1px solid; }
+  @media(max-width:760px) { section { grid-template-columns:1fr; } }
+</style>
