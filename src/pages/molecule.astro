@@ -1,4 +1,5 @@
 ---
+import ScienceHeading from "../components/ScienceHeading.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
 import Prose from "../components/Prose.astro";
@@ -33,12 +34,14 @@ const description = "Explore the 191 amino acids of mature human growth hormone 
     }),
   ]}
 >
-  <h1>The growth hormone molecule</h1>
-  <p>Explore the <a href="/claims/gh1-mature-191">191 residues of mature human GH</a>. Switch between the folded protein and its sequence, or follow the signal through the <a href="/axis">GH/IGF-1 axis</a>.</p>
+  <ScienceHeading section="Structural biology" title="The growth hormone molecule">
+    Explore the <a href="/claims/gh1-mature-191">191 residues of mature human GH</a>. Switch between the folded protein and its sequence, or follow the signal through the <a href="/axis">GH/IGF-1 axis</a>.
+  </ScienceHeading>
   <Fold />
+  <h2>Numbering and evidence</h2>
   <Prose>
     <p>
-      Positions follow the 217-residue UniProt precursor unless marked mature. Subtract 26 to convert
+      In the records below, positions follow the 217-residue UniProt precursor unless marked mature. Subtract 26 to convert
       to mature numbering.
     </p>
     {

@@ -1,4 +1,5 @@
 ---
+import ScienceHeading from "../components/ScienceHeading.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
 import { getClaim, newestAccessed, uniqueSources } from "../lib/data";
@@ -25,7 +26,9 @@ const numbers = new Map(cited.map((source, i) => [source.id, i + 1]));
 
 <BaseLayout title={title} description={description}
   jsonLd={medicalWebPageLd({ name: title, description, path: "/axis", lastReviewed: newestAccessed(cited.map(source => source.id)) })}>
-  <h1>{title}</h1>
+  <ScienceHeading section="Human physiology" title={title}>
+    Trace the release of <a href="/molecule">growth hormone</a>, the production of IGF-1 and the feedback signal that returns to the hypothalamus and pituitary.
+  </ScienceHeading>
   <div class="scope-banner">
     This diagram shows one feedback loop in normal adult human physiology. It does not predict hormone levels or interpret lab results.
   </div>
@@ -82,15 +85,16 @@ const numbers = new Map(cited.map((source, i) => [source.id, i + 1]));
   li:nth-child(2)::before { background: repeating-linear-gradient(to right, var(--accent) 0 5px, transparent 5px 9px) 0 2rem / 100% 2px no-repeat; }
   li:last-child::before { height: 2rem; border-bottom: 2px dashed var(--accent); border-bottom-right-radius: .6rem; }
   .return { position: absolute; top: calc(2rem - 4px); right: calc(var(--loop) - 10px); border: 5px solid transparent; border-right: 9px solid var(--accent); }
-  details { background: var(--surface); border: 1px solid var(--border); border-radius: .65rem; }
-  details[open] { border-color: var(--accent); }
+  details { border-block: 1px solid var(--border); }
+  details[open] { border-top-color: var(--fg); background: var(--surface); }
+  summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
   summary { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; padding: 1rem; cursor: pointer; font: 500 1.4rem/1.2 var(--font-display); }
   summary::-webkit-details-marker { display: none; }
   .step, .toggle { color: var(--accent); font: 500 .875rem/1.6rem var(--font-mono); }
   .toggle::before { content: '+'; font-size: 1.25rem; }
   details[open] .toggle::before { content: '−'; }
   .signal { display: block; color: var(--muted); margin-top: .25rem; font: 400 .9rem/1.5 var(--font-ui); }
-  .evidence { border-top: 1px solid var(--border); padding: 1rem; }
+  .evidence { border-left: 2px solid var(--teal); margin: 0 1rem 1rem; padding-left: 1rem; line-height: 1.65; }
   .evidence p { margin: 0; }
   .evidence p + p { margin-top: .8rem; }
   .record { font-size: .85rem; white-space: nowrap; }

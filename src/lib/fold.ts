@@ -5,7 +5,19 @@ const mature = 'FPTIPLSRLFDNAMLRAHRLHQLAFDTYQEFEEA' +
   'ALLKNYGLLYCFRKDMDKVETFLRIVQCRSVEGSCGF';
 
 // 3HHR, chain A: H1–H4, excluding short helices HA–HC.
-const helices = [[9, 34], [72, 92], [106, 128], [155, 184]];
+export const helices = [[9, 34], [72, 92], [106, 128], [155, 184]];
+
+export function residueLocation(position: number) {
+  const index = helices.findIndex(([a, b]) => position >= a && position <= b);
+  const bounds = helices[index];
+  return {
+    precursor: position + 26,
+    helix: index + 1,
+    annotation: bounds
+      ? `Helix ${index + 1} · mature ${bounds[0]}–${bounds[1]}`
+      : 'Outside the four main helices',
+  };
+}
 
 export function foldResidues(svg: string) {
   // The artwork paints in depth order. Follow its directed connectors instead.
@@ -18,7 +30,7 @@ export function foldResidues(svg: string) {
     const [x, y] = point.split(' ').map(Number);
     point = next.get(point);
     const position = i + 1;
-    const helix = helices.findIndex(([a, b]) => position >= a && position <= b) + 1;
+    const { helix } = residueLocation(position);
     const estimated = (position >= 148 && position <= 153) || position === 191;
     return { code, position, x, y, helix, estimated };
   });
