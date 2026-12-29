@@ -75,3 +75,13 @@ it('finds the endocrine atlas by tissue, signal and carrier', async () => {
     expect(pages?.items.map(item => item.url)).toContain('/axis');
   }
 });
+
+it("finds each IGFBP by protein or gene name", async () => {
+  const { search } = await import("../src/lib/search");
+  for (let n = 1; n <= 6; n++) {
+    for (const term of ["IGFBP-" + n, "IGFBP" + n]) {
+      const pages = search(entries, term).find(group => group.label === "Pages");
+      expect(pages?.items.map(item => item.url)).toContain("/molecule/igfbp");
+    }
+  }
+});

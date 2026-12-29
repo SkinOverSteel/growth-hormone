@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { newestAccessed, uniqueSources } from "../../lib/data";
+import { medicalWebPageLd } from "../../lib/seo";
+import { domainClaim, proteins, igfbpSources } from "../../lib/igfbp";
+
+const title = "IGF-binding protein atlas";
+const description = "Compare IGFBP-1 through IGFBP-6 by mature chain length, IGF-1 and IGF-2 binding, tissue RNA expression and biological role.";
+const views = ["All", "Structure", "Binding", "Tissue RNA", "Function"];
+const longest = Math.max(...proteins.map(p => p.length));
+---
+<BaseLayout title={title} description={description} wide printPage
+  jsonLd={medicalWebPageLd({name: title, description, path: "/molecule/igfbp", lastReviewed: newestAccessed(igfbpSources)})}>
+  <ScienceHeading section="GH/IGF-1 endocrine axis" title={title}>
+    Six proteins carry insulin-like growth factors (IGFs) in blood and tissues.
+    Compare what they have in common and how each can change the availability of IGF-1 or IGF-2.
+    <a href="/axis#transport">See the transport pathway</a>.
+  </ScienceHeading>
+  <figure>
+    <div class="chain" aria-hidden="true">
+      <b>N-terminal</b><span>Linker</span><b>C-terminal</b>
+    </div>
+    <figcaption>
+      {domainClaim.statement} The diagram shows the order of the regions. Their widths are illustrative.
+      <a href={`/claims/${domainClaim.id}`}>Domain evidence</a>
+    </figcaption>
+  </figure>
+  <div class="compare">
+    <fieldset>
+      <legend>Compare by</legend>
+      {views.map((view, index) => (
+        <label><input type="radio" name="aspect" value={index} checked={index === 0} />{view}</label>
+      ))}
+    </fieldset>
+    <div class="guide">
+      <p class="structure">Bars share a zero baseline and count amino acids in the mature protein. RGD stands for arginine, glycine and aspartate.</p>
+      <p class="binding">Binding compares IGF-1 with IGF-2 within each protein. “Similar” means comparable affinity in the cited review. Assay conditions can change the comparison.</p>
+      <p class="rna">Human Protein Atlas categories describe tissue RNA expression. They cannot tell us how much protein circulates in blood.</p>
+    </div>
+    {proteins.map(p => (
+      <article id={p.id} aria-labelledby={p.id + "-name"}>
+        <h2 id={p.id + "-name"}><a href={'#' + p.id}>{p.name}</a></h2>
+        <div class="fields">
+          <div class="structure">
+            <h3>Mature chain</h3>
+            <div class="measure">
+              <span class="track"><span style={{width: (100 * p.length / longest) + "%"}}></span></span>
+              <strong>{p.length} aa</strong>
+            </div>
+            {p.feature}
+          </div>
+          <div class="binding"><h3>IGF affinity</h3>{p.affinity}</div>
+          <div class="rna"><h3>Tissue RNA</h3>{p.rna}</div>
+          <div class="role"><h3>Selected function</h3>{p.role.statement}</div>
+        </div>
+        <details>
+          <summary>Evidence for {p.name}</summary>
+          {[p.profile, p.tissue, p.role].map((claim, i) => (
+            <div class="evidence">
+              {i < 2 && <p>{claim.statement}</p>}
+              <p>{claim.limits}</p>
+              <a href={`/claims/${claim.id}`}>{["Structure and binding", "Tissue RNA", "Function"][i]} record</a>
+              {uniqueSources(claim.sources).map(source => (
+                <a href={source.url}>{source.publisher.split(" via ")[0]} ↗</a>
+              ))}
+            </div>
+          ))}
+        </details>
+      </article>
+    ))}
+  </div>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(igfbpSources)} />
+</BaseLayout>
+
+<style>
+  figure { margin:1.8rem 0; padding:1.5rem 0; border-block:1px solid var(--border); }
+  .chain { display:grid; grid-template-columns:1fr .85fr 1fr; align-items:center; max-width:38rem; margin:auto; text-align:center; font:clamp(.72rem,2vw,.95rem) var(--font-mono); }
+  .chain b { background:var(--teal); color:var(--bg); padding:1rem 0; border-radius:2rem; font-weight:500; }
+  .chain span { border-block:2px dashed var(--teal); padding:.45rem 0; }
+  figcaption { max-width:68ch; margin:1.2rem auto 0; font-size:.95rem; line-height:1.55; }
+  fieldset { border:0; padding:0; margin:0 0 1rem; display:flex; flex-wrap:wrap; gap:.5rem; min-width:0; }
+  legend, h3 { color:var(--teal); font:500 .77rem/1.5 var(--font-mono); letter-spacing:.07em; text-transform:uppercase; margin:0 0 .55rem; }
+  label { display:flex; align-items:center; gap:.5rem; border:1px solid var(--border); padding:.5rem .8rem; cursor:pointer; min-height:44px; }
+  input { margin:0; accent-color:var(--teal); }
+  label:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+  label:has(:checked) { border-color:var(--teal); background:var(--surface); }
+  .guide { color:var(--muted); font:.93rem/1.55 var(--font-ui); margin-bottom:1.25rem; }
+  p { margin:.4rem 0; }
+  article { display:grid; grid-template-columns:8rem minmax(0,1fr); gap:.5rem 1rem; border-top:1px solid var(--fg); padding:1.25rem 0 .75rem; scroll-margin-top:5rem; break-inside:avoid; }
+  article:target { border-top:3px solid var(--accent); }
+  h2 { margin:0; font-size:1.75rem; }
+  h2 a { color:inherit; text-decoration:none; }
+  h2 a:hover { text-decoration:underline; }
+  .fields { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); gap:1rem; line-height:1.5; }
+  .role { grid-column:1/-1; max-width:72ch; }
+  .measure { display:flex; align-items:center; gap:.65rem; margin-bottom:.4rem; font:.86rem var(--font-mono); }
+  .track { flex:1; background:var(--border); }
+  .track span { display:block; height:.6rem; background:var(--teal); }
+  details { grid-column:2; font-size:.92rem; }
+  summary { cursor:pointer; color:var(--teal); padding:.75rem 0; }
+  .evidence { border-left:2px solid var(--border); padding-left:1rem; margin:.8rem 0; line-height:1.55; }
+  .evidence a { display:inline-block; margin-right:1rem; overflow-wrap:anywhere; }
+  @media screen {
+    .compare:has([value="1"]:checked) :is(.binding,.rna,.role),
+    .compare:has([value="2"]:checked) :is(.structure,.rna,.role),
+    .compare:has([value="3"]:checked) :is(.structure,.binding,.role),
+    .compare:has([value="4"]:checked) :is(.structure,.binding,.rna) { display:none; }
+    .compare:has(input:checked:not([value="0"])) .fields { grid-template-columns:minmax(0,1fr); }
+  }
+  @supports not selector(:has(*)) { fieldset { display:none; } }
+  @media(max-width:48rem) {
+    article { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    details { grid-column:1; }
+    .fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .structure { grid-column:1/-1; }
+  }
+  @media print { fieldset { display:none; } }
+</style>
