@@ -1,30 +1,38 @@
 ---
-import { molecularPages } from "../lib/molecularPages";
+import { atlasNeighbors, atlasSections } from "../lib/atlas";
 const path = Astro.url.pathname.replace(/\/$/, "");
-const hub = path === "/molecule";
+const { previous, next } = atlasNeighbors(path);
 ---
 <nav aria-label="Molecular discovery">
-  <p>{hub ? "Explore the molecule" : "Related molecular references"}</p>
-  {molecularPages.filter(page => hub || page.url !== path).map(page => (
-    <a href={page.url === path ? "#explorer" : page.url}>
-      <strong>{page.title}</strong>
-      <span>{page.text}</span>
-      <b aria-hidden="true">{page.url === path ? "↓" : "→"}</b>
-    </a>
-  ))}
+  <div class="index">
+    <a href="/molecule#directory">← Atlas directory</a>
+    <a href="/molecule#evidence">Molecular evidence</a>
+  </div>
+  <div class="adjacent">
+    {previous && <a href={previous.url}><span>Previous</span>{previous.title}</a>}
+    {next && <a href={next.url}><span>Next →</span>{next.title}</a>}
+  </div>
+  <details>
+    <summary>All atlas sections</summary>
+    <a href="/molecule#explorer">GH fold and sequence</a>
+    {atlasSections.map(section => (
+      <div>
+        <span>{section.title}</span>
+        {section.entries.filter(p => p.url !== path).map(p => <a href={p.url}>{p.title}</a>)}
+      </div>
+    ))}
+  </details>
 </nav>
 <style>
-  nav { margin-block:1.75rem; border-block:1px solid var(--fg); }
-  p { margin:0; padding:.85rem 0; font:500 .78rem/1.5 var(--font-mono); letter-spacing:.1em; color:var(--teal); text-transform:uppercase; }
-  a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto; align-items:center; gap:1rem; min-height:48px; padding:.9rem .25rem; border-top:1px solid var(--border); text-decoration:none; }
-  strong { font:500 1.35rem/1.2 var(--font-display); color:var(--fg); }
-  span { font:.92rem/1.45 var(--font-ui); color:var(--muted); }
-  b { font-weight:400; font-size:1.3rem; }
-  a:is(:hover,:focus-visible) strong { color:var(--accent); text-decoration:underline; text-underline-offset:.18em; }
-  a:focus-visible { outline:2px solid var(--teal); }
-  @media(max-width:38rem) {
-    a { grid-template-columns:minmax(0,1fr) auto; gap:.25rem .8rem; }
-    b { grid-column:2; grid-row:1 / 3; }
-  }
+  nav { margin-block:2rem; border-block:1px solid var(--fg); }
+  .index, .adjacent { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; }
+  a, summary { display:block; padding:.75rem 0; line-height:1.45; font-size:.95rem; min-height:44px; }
+  summary { display:list-item; cursor:pointer; color:var(--teal); }
+  .adjacent { border-block:1px solid var(--border); }
+  .adjacent a { flex:1 1 14rem; font:500 1.4rem/1.2 var(--font-display); color:var(--fg); text-decoration:none; padding:1rem 0; }
+  span { display:block; font:500 .76rem/1.5 var(--font-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--teal); margin-bottom:.35rem; }
+  details div { padding:.8rem 0; border-top:1px solid var(--border); }
+  .adjacent a:hover { text-decoration:underline; text-underline-offset:.15em; }
+  :is(a,summary):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
   @media print { nav { display:none; } }
 </style>

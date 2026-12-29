@@ -2,8 +2,8 @@ export const molecularPages = [
   {
     url: "/molecule",
     title: "Molecular atlas",
-    text: "Explore the fold, sequence and disulfide bonds.",
-    keywords: "HGH GH1 human growth hormone structure molecule residues helices",
+    text: "Explore the GH fold, compare variants and trace the GH/IGF-1 pathway.",
+    keywords: "HGH GH1 human growth hormone structure molecule residues helices disulfide bonds sequence atlas directory discovery hub molecular evidence",
   },
   {
     url: "/molecule/variants",

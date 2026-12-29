@@ -1,4 +1,5 @@
 ---
+import MolecularNav from "../components/MolecularNav.astro";
 import ScienceHeading from "../components/ScienceHeading.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
@@ -85,6 +86,7 @@ const numbers = new Map(cited.map((source, i) => [source.id, i + 1]));
     </div>
   </div>
   <p>Explore the <a href="/molecule">GH molecule</a> or read about <a href="/assays">GH and IGF-1 assays</a>.</p>
+  <MolecularNav />
   <CitationFootnote sources={cited} />
 </BaseLayout>
 
