@@ -36,7 +36,7 @@ npm run build
 
 ## Evidence monitor
 
-After `npm ci`, run `npm run evidence` to build the site and generate the private local review queue. Use `npm run evidence -- --offline` to check review dates without contacting publishers. The weekly GitHub workflow publishes counts only. See the [editorial review guide](docs/evidence-monitor.md).
+After `npm ci`, run `npm run evidence` to build the site and generate the private local review queue. Open `.editorial/dashboard.html` directly in a browser to compare scans and filter findings. Use `npm run evidence -- --offline` to check review dates without contacting publishers. The weekly GitHub workflow publishes counts only. See the [editorial review guide](docs/evidence-monitor.md).
 
 ## Scope
 

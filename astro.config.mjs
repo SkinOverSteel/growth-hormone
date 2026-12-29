@@ -9,6 +9,12 @@ export default defineConfig({
   compressHTML: true,
   trailingSlash: "never",
   vite: {
+    server: {
+      fs: {
+        // Retain Vite's sensitive file exclusions alongside local evidence reports.
+        deny: [".env", ".env.*", "*.{crt,pem,key,p12,pfx,cer,der}", ".npmrc", ".yarnrc.yml", "**/.git/**", "**/.editorial/**"],
+      },
+    },
     plugins: [/** @type {any} */ (tailwindcss())],
   },
 });

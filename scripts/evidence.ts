@@ -1,3 +1,4 @@
+import { appendScan, dashboard } from "./evidence-dashboard.ts";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
@@ -17,7 +18,7 @@ const targets=inventory(process.cwd(),"dist");
 
 function save(name:string,value:unknown) {
   const file=join(directory,name);
-  writeFileSync(file+".tmp",JSON.stringify(value,null,2)+"\n",{mode:0o600});
+  writeFileSync(file+".tmp",typeof value==="string"?value:JSON.stringify(value,null,2)+"\n",{mode:0o600});
   renameSync(file+".tmp",file);
 }
 
@@ -95,6 +96,13 @@ if(!aggregate){
     reasons.some(s=>s.startsWith("trial-") || s==="revision-signal" || s==="registry-updated") ? 1 : 2;
   queue.sort((a,b)=>priority(a.reasons)-priority(b.reasons)||a.target.url.localeCompare(b.target.url));
   save(offline?"dates.json":"queue.json",{summary,queue});
+  if(!offline){
+    const path=join(directory,"history.json");
+    const history=appendScan(existsSync(path)?JSON.parse(readFileSync(path,"utf8")):[],summary,queue);
+    save("history.json",history);
+    save("dashboard.html",dashboard(history,queue));
+    console.log("Open .editorial/dashboard.html locally for evidence review.");
+  }
 }
 console.log("Evidence summary "+JSON.stringify(summary));
 if (aggregate && process.env.GITHUB_STEP_SUMMARY) {
