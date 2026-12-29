@@ -11,6 +11,10 @@ export function mountTimeline(root:HTMLElement) {
     // A direct milestone link must remain visible even with a stale filter.
     const current = buttons.some(b=>b.dataset.filter===requested) &&
       (!target || target.dataset.topic===requested) ? requested : "all";
+    if (requested && current==="all") {
+      url.searchParams.delete("topic");
+      history.replaceState(history.state,"",url);
+    }
     buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===current)));
     let count = 0;
     events.forEach((event,i)=>{

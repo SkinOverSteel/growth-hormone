@@ -15,12 +15,6 @@ export const GET: APIRoute = () => {
     {type:'History',title:'The Unpublished Files',url:'/archive/unpublished-files',text:'Missing results, journal articles, PubMed and sponsor disclosures.'},
     { type:'History', title:'The GH Graveyard', url:'/archive/gh-graveyard', text:'Somavaratan, VELOCITY, terminated studies and discontinued products.' },
     { type:'History', title:'Historical archive', url:'/archive',text:'US growth hormone history and regulatory documents.' },
-    {
-      type:"History",title:timelineTitle,url:timelinePath,
-      text:"1956–2020 · GH publications, approvals and assay standards.",
-      keywords:"growth hormone research history "+milestones.map(m=>
-        [m.year,topics[m.topic],m.title,m.finding,m.source.label].join(" ")).join(" "),
-    },
     ...features.map(f=>({type:'History',title:f.title,url:`/archive/${f.slug}`,text:`${f.era} · ${f.deck}`,keywords:f.parts.map(p=>`${p.date} ${p.heading} ${p.text}`).join(' ')})),
     { type:'Registry',title:'Missing Results Index',url:'/trials/results/none',text:'Selected trials without registry results.' },
     {
@@ -45,6 +39,13 @@ export const GET: APIRoute = () => {
       keywords: "assays GH IGF-1 assay explorer calibration reference standards GHBP IGFBP binding proteins laboratory measurement",
       url: "/assays",
       text: assays.map((claim) => claim.statement).join(" "),
+    },
+    // The timeline spans multiple subjects. Keep focused pages first on tied matches.
+    {
+      type:"History",title:timelineTitle,url:timelinePath,
+      text:"1956–2020 · GH publications, approvals and assay standards.",
+      keywords:"growth hormone research history "+milestones.map(m=>
+        [m.year,topics[m.topic],m.title,m.finding,m.source.label].join(" ")).join(" "),
     },
     {
       type: "Products",
