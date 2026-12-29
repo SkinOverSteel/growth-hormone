@@ -1,6 +1,7 @@
 // Run with node scripts/structures.mjs to regenerate the local traces.
 // Source: wwPDB archive via RCSB. Coordinates in Å, author chain IDs.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
+import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
 export function extract(id, pdb, annotations = null) {
@@ -48,13 +49,35 @@ export async function download(id, annotations = null) {
   return extract(id, await response.text(), annotations);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// --check compares the actual coordinates and annotations without updating the files.
+export async function refreshStructures(checkOnly) {
   const rows = {};
   const records = {};
   for (const id of ['3HHR','1GZR','1IGL']) {
     records[id] = { names: {}, contacts: {} };
     rows[id] = await download(id, records[id]);
   }
+  if (checkOnly) {
+    const read = async name => JSON.parse(await readFile('src/lib/' + name + '.json', 'utf8'));
+    const localRows = await read('traces');
+    const localRecords = await read('residueRecords');
+    const changed = [];
+    for (const id of Object.keys(rows)) {
+      const samePoints = isDeepStrictEqual(rows[id], localRows[id]);
+      const sameNames = isDeepStrictEqual(records[id].names, localRecords[id].names);
+      const sameContacts = isDeepStrictEqual(records[id].contacts, localRecords[id].contacts);
+      console.log(id, rows[id].length, { samePoints, sameNames, sameContacts });
+      if (!samePoints || !sameNames || !sameContacts) changed.push(id);
+    }
+    if (changed.length) throw Error('Review PDB differences for ' + changed.join(', '));
+    return;
+  }
   await writeFile('src/lib/residueRecords.json', JSON.stringify(records) + '\n');
   await writeFile('src/lib/traces.json', JSON.stringify(rows) + '\n');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const args = process.argv.slice(2);
+  if (args.length > 1 || (args.length && args[0] !== '--check')) throw Error('Expected --check or no arguments');
+  await refreshStructures(args[0] === '--check');
 }
