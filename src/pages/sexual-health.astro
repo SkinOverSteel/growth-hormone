@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { healthPage as page } from "../lib/glossary";
+import { medicalWebPageLd } from "../lib/seo";
+const eau="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/";
+const ed=eau+"management-of-erectile-dysfunction";
+const size=eau+"penile-size-abnormalities-and-dysmorphophobia";
+const pe=eau+"disorders-of-ejaculation";
+---
+<BaseLayout title={page.title} description={page.text}
+  jsonLd={medicalWebPageLd({name:page.title,description:page.text,path:page.url})}>
+  <article>
+    <a href="/discover">← Scientific Discovery Hub</a>
+    <h1>{page.title}</h1>
+    <p class="lead">A firmer erection, more control over ejaculation, recovery from injury and a lasting change in size are four different outcomes. Check which one a study actually measured.</p>
+    <aside>
+      <strong>After an injury</strong>
+      <p>A sudden pop with pain and immediate loss of erection can mean a penile fracture. Go to an emergency department immediately. <a href="https://my.clevelandclinic.org/health/diseases/21707-penile-fracture">Recognize a fracture · Cleveland Clinic</a></p>
+    </aside>
+    <nav aria-label="Questions in this guide">
+      <a href="#gh">GH and IGF-1</a><a href="#ed">Erections</a><a href="#pe">Ejaculation</a>
+      <a href="#size">Enlargement</a><a href="#healing">Healing claims</a>
+    </nav>
+    <section id="gh">
+      <h2>Can growth hormone improve sexual performance?</h2>
+      <p>Research on men with growth hormone disorders links both excess and deficiency to sexual problems. Evidence for deficiency is limited. These observations do not establish that taking <a href="/glossary#gh">GH</a> improves erections in adults with normal hormone levels.</p>
+      <p>One study measured <a href="/glossary#igf-1">IGF-1</a> and sexual function in 65 men. A correlation between a blood test and a questionnaire score cannot show what would happen if someone took a drug to raise that level.</p>
+      <div class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/39586237/">Review of GH disorders</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/21753778/">IGF-1 observational study</a></div>
+    </section>
+    <section id="ed">
+      <h2>What helps with erection firmness?</h2>
+      <p>For recurring trouble getting or keeping an erection, ask a clinician to review medications and cardiovascular risk factors. Regular aerobic activity and managing those risks can improve erectile function.</p>
+      <h3>Prescription drugs</h3>
+      <p>PDE5 inhibitors such as sildenafil and tadalafil help blood flow during sexual stimulation. A better erection does not demonstrate permanent tissue growth.</p>
+      <p><strong>Never combine PDE5 inhibitors with nitrates such as nitroglycerin or recreational nitrites (“poppers”).</strong> Blood pressure can fall dangerously.</p>
+      <h3>Protein and amino acids</h3>
+      <p>Researchers have studied L-arginine, an amino acid, for mild erectile dysfunction (ED). The European Association of Urology reports a small average improvement in erection scores that some people may not notice. Those studies do not establish that extra dietary protein or protein shakes increase penile size.</p>
+      <div class="refs"><a href={ed}>EAU guideline on ED and supplements</a>
+        <a href="https://patients.uroweb.org/condition/erectile-dysfunction/all-treatments-ed/medicines-ed">How ED medicines work</a></div>
+    </section>
+    <section id="pe">
+      <h2>What if ejaculation happens sooner than intended?</h2>
+      <p>In clinical research, PE means premature ejaculation. Timing, a sense of limited control and distress all matter. Tell a clinician whether this has always happened or started recently.</p>
+      <p>For a new problem, the first step is to look for contributing conditions such as ED. For lifelong PE, ask about options such as a lidocaine–prilocaine spray. It can also numb a partner through contact.</p>
+      <div class="refs"><a href={pe}>EAU guidance on premature ejaculation</a></div>
+    </section>
+    <section id="size">
+      <h2>Can hormones or devices enlarge the adult penis?</h2>
+      <p>The EAU strongly advises against using hormones to increase penile size after puberty. This includes growth hormone. Evidence from childhood treatment cannot establish an adult benefit.</p>
+      <p>Small studies suggest that traction devices may increase length. The EAU recommendation is weak. Discuss expected benefits, risks and measurement with a urologist before trying a device. Manual exercises such as jelqing lack reliable evidence and can cause pain and scarring.</p>
+      <div class="refs"><a href={size}>EAU guidance on penile size</a>
+        <a href="https://www.mayoclinic.org/healthy-lifestyle/sexual-health/in-depth/penis/art-20045363">Mayo Clinic review of enlargement products</a></div>
+    </section>
+    <section id="healing">
+      <h2>Do peptides or growth factors speed healing?</h2>
+      <p><strong>BPC-157.</strong> The FDA identifies limited safety information, potential immune reactions and concerns about impurities in compounded preparations. There is no established role here for self-injecting a peptide after penile injury. Seek medical assessment for pain or injury.</p>
+      <p><strong>Platelet-rich plasma (PRP).</strong> A randomized trial involving 61 men with mild to moderate ED found no significant advantage over placebo on its main erectile function measure. The trial did not test repair of an acute tear or permanent enlargement.</p>
+      <div class="refs"><a href="https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks">FDA safety assessment of BPC-157</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/37120727/">Placebo-controlled PRP trial</a></div>
+    </section>
+    <a href="/methodology">How to read the evidence →</a>
+  </article>
+</BaseLayout>
+<style>
+  h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.03;margin:1.5rem 0;text-wrap:balance}
+  .lead{font:500 1.4rem/1.4 var(--font-display)}
+  aside{margin:1.5rem 0;padding:1rem 1.25rem;background:var(--surface);border-left:3px solid var(--accent)}
+  aside strong{color:var(--accent)}
+  p{margin:.75rem 0 0;line-height:1.7}
+  nav,.refs{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
+  nav a,.refs a{display:inline-flex;align-items:center;min-height:44px}
+  .refs{margin-top:.75rem}
+  .refs a{color:var(--teal)}
+  section{border-top:1px solid var(--border);padding:1.8rem 0;scroll-margin-top:4rem}
+  h2{font-size:2rem;margin:0;text-wrap:balance}
+  h3{font-size:1.4rem}
+</style>

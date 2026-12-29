@@ -1,3 +1,4 @@
+import { glossaryPage, healthPage, terms } from "../lib/glossary";
 import { hub } from "../lib/discovery";
 import { axisPage } from "../lib/atlas";
 import { regionsOfAxis } from "../lib/axis";
@@ -13,6 +14,8 @@ export const prerender = true;
 export const GET: APIRoute = () => {
   const assays = claims.filter((claim) => claim.topic === "assays");
   const entries = [
+    { ...glossaryPage, type:"Science" },
+    { ...healthPage, type:"Science" },
     { ...hub, type: "Science", keywords: "discover directory guided paths explorers" },
     {type:'History',title:'The Unpublished Files',url:'/archive/unpublished-files',text:'Missing results, journal articles, PubMed and sponsor disclosures.'},
     { type:'History', title:'The GH Graveyard', url:'/archive/gh-graveyard', text:'Somavaratan, VELOCITY, terminated studies and discontinued products.' },
@@ -100,6 +103,9 @@ export const GET: APIRoute = () => {
     })),
   ];
 
+  entries.push(...terms.map(t=>({
+    type:"Science",title:t.name+" definition",url:t.url,text:t.meaning,keywords:"glossary abbreviation",
+  })));
   return new Response(JSON.stringify(entries), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });

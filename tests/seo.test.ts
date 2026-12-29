@@ -42,6 +42,7 @@ describe("primary navigation", () => {
       "/archive",
       "/updates",
       "/discover",
+      "/glossary",
       "/molecule",
       "/axis",
       "/assays",

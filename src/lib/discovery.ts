@@ -1,3 +1,4 @@
+import { glossaryPage, healthPage } from "./glossary";
 import { atlasSections } from "./atlas";
 import { molecularPages } from "./molecularPages";
 import { timelinePath, timelineTitle } from "./scientificTimeline";
@@ -15,12 +16,14 @@ export const groups: {title:string; entries:Resource[]}[] = [
     entries:i===0 ? [molecularPages.find(p=>p.url==="/molecule")!,...section.entries] : section.entries,
   })),
   { title:"Measurement and clinical records", entries:[
+    healthPage,
     {url:"/assays",title:"GH and IGF-1 assays",text:"Compare laboratory methods and the limits of individual measurements."},
     {url:"/trials",title:"Trials Observatory",text:"Browse registered studies by condition, intervention and results status.",keywords:"clinical trials NCT"},
     {url:"/products",title:"Product directory",text:"Compare US products and follow links to prescribing information."},
     {url:"/trials/results/none",title:"Missing Results Index",text:"Find trials without posted registry results."},
   ]},
   { title:"Evidence and history", entries:[
+    glossaryPage,
     {url:"/claims",title:"Claims by evidence tier",text:"Read individual findings, their limits and the sources behind them."},
     {url:"/sources",title:"Source library",text:"Look up cited papers, labels and reference records."},
     {url:"/methodology",title:"Methodology",text:"See how the reference assigns evidence tiers."},

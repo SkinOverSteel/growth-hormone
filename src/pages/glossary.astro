@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { glossaryPage as page, terms, healthPage } from "../lib/glossary";
+import { canonicalUrl } from "../lib/seo";
+import { normalize } from "../lib/search";
+const schema={
+  "@context":"https://schema.org","@type":"DefinedTermSet",name:page.title,url:canonicalUrl(page.url),
+  hasDefinedTerm:terms.map(t=>({"@type":"DefinedTerm",name:t.meaning,alternateName:t.name,
+    description:t.claim.statement,url:canonicalUrl(t.url)})),
+};
+---
+<BaseLayout wide title="Growth hormone glossary and abbreviations" description={page.text} jsonLd={schema}>
+  <div class="lexicon">
+    <a href="/discover">← Scientific Discovery Hub</a>
+    <h1>{page.title}</h1>
+    <p>{page.text}</p>
+    <div class="tools" hidden>
+      <label>Find a term<input type="search" placeholder="Try GHBP, IGF1 or pituitary" /></label>
+      <button type="button">Reset</button>
+      <output aria-live="polite"></output>
+    </div>
+    <nav aria-label="Jump to a term">{terms.map(t=><a href={"#"+t.slug}>{t.name}</a>)}</nav>
+    <p id="empty" hidden>No matches. Try a shorter term or reset the search.</p>
+    {terms.map(t=><section id={t.slug} data-entry={normalize([t.name,t.meaning,t.claim.statement].join(" "))}>
+      <h2><a href={"#"+t.slug}>{t.name}</a><span>{t.meaning}</span></h2>
+      <div>
+        <p>{t.claim.statement}</p>
+        <div class="links">
+          <a href={"/claims/"+t.claim.id}>Claim and sources</a>
+          <a href={t.atlas}>Explore in context →</a>
+        </div>
+      </div>
+    </section>)}
+    <p>Related guide · <a href={healthPage.url}>{healthPage.title}</a></p>
+  </div>
+</BaseLayout>
+<script>
+  import { normalize } from "../lib/search";
+  const root=document.querySelector<HTMLElement>(".lexicon")!;
+  const tools=root.querySelector<HTMLElement>(".tools")!;
+  const input=tools.querySelector("input")!;
+  const rows=[...root.querySelectorAll<HTMLElement>("[data-entry]")];
+  function update(){
+    const words=normalize(input.value).split(" ");
+    let count=0;
+    for(const row of rows){
+      row.hidden=!words.every(word=>row.dataset.entry!.includes(word));
+      if(!row.hidden) count++;
+    }
+    tools.querySelector("output")!.textContent=count+" of "+rows.length;
+    root.querySelector<HTMLElement>("#empty")!.hidden=count>0;
+  }
+  function clear(){input.value="";update();}
+  input.addEventListener("input",update);
+  tools.querySelector("button")!.addEventListener("click",()=>{clear();input.focus();});
+  root.querySelector("nav")!.addEventListener("click",clear);
+  window.addEventListener("hashchange",()=>{
+    const target=rows.find(row=>"#"+row.id===location.hash);
+    if(target?.hidden){clear();target.scrollIntoView();}
+  });
+  tools.hidden=false;
+  clear();
+</script>
+<style>
+  .lexicon{max-width:1020px;margin:auto}
+  h1{font-size:clamp(2.6rem,6vw,5rem);margin:1.4rem 0}
+  .tools,nav,.links{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1rem}
+  .tools{margin:1.5rem 0 .75rem;align-items:end}
+  [hidden]{display:none!important}
+  label{flex:1;min-width:min(100%,16rem)}
+  input,button{display:block;color:var(--fg);background:var(--surface);border:1px solid var(--muted);height:46px;padding:0 .8rem}
+  input{width:100%;margin-top:.4rem}
+  button{cursor:pointer}
+  output{padding:.7rem 0;color:var(--muted)}
+  nav,.links{font-size:.91rem}
+  nav a,.links a{display:inline-flex;align-items:center;min-height:44px}
+  nav{font-family:var(--font-mono);margin-bottom:1rem}
+  section{display:grid;grid-template-columns:1fr 2fr;gap:2rem;border-top:1px solid var(--border);padding:1.5rem .75rem;scroll-margin-top:5rem}
+  section:target{background:var(--surface);border-top-color:var(--accent)}
+  h2{font-size:2rem;margin:0}
+  h2 a{color:var(--fg);text-decoration:none}
+  h2 span{display:block;color:var(--teal);font:500 .92rem/1.5 var(--font-ui);margin-top:.25rem}
+  @media(max-width:680px){section{grid-template-columns:1fr;gap:.8rem}}
+</style>

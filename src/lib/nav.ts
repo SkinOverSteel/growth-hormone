@@ -36,6 +36,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Science",
     links: [
       { href: "/discover", label: "Discovery hub" },
+      { href: "/glossary", label: "Glossary" },
       { href: "/molecule", label: "Molecule" },
       { href: "/axis", label: "GH/IGF-1 axis" },
       { href: "/assays", label: "Assays" },
