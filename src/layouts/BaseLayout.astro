@@ -1,4 +1,6 @@
 ---
+import LearningPath from "../components/LearningPath.astro";
+import { paths } from "../lib/discovery";
 import Analytics from "@vercel/analytics/astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
@@ -106,6 +108,7 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
       class:list={["page", wide && "page-wide"]}
       id="content"
     >
+      {paths.some(p=>p.steps.some(([url])=>url===path)) && <LearningPath route={path} />}
       <slot />
     </main>
     <footer class="site-footer">

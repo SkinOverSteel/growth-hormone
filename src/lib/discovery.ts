@@ -32,19 +32,19 @@ export const groups: {title:string; entries:Resource[]}[] = [
 export const resources=groups.flatMap(g=>g.entries);
 
 export const paths=[
-  { question:"Where does GH bind?", steps:[
-    ["/molecule/structures","Rotate the complex"],
-    ["/molecule/contacts","Compare receptor contacts"],
-    ["/molecule/provenance","Check the coordinates"],
+  { id:"binding", question:"Where does GH bind?", steps:[
+    ["/molecule/structures","Rotate the complex","Select 3HHR and rotate the model until you can distinguish GH from the receptor chains."],
+    ["/molecule/contacts","Compare receptor contacts","Choose one contact in 3HHR and check whether it also appears in 1A22."],
+    ["/molecule/provenance","Check the coordinates","Find the experimental method and the gaps in coordinate coverage for the structure you viewed."],
   ]},
-  { question:"How does the signal travel?", steps:[
-    ["/axis","Map the GH/IGF-1 axis"],
-    ["/molecule/signaling","Follow receptor signaling"],
-    ["/molecule/igfbp","Explore IGF transport"],
+  { id:"signaling", question:"How does the signal travel?", steps:[
+    ["/axis","Map the GH/IGF-1 axis","Trace the route from the pituitary to the liver, then follow the feedback loop."],
+    ["/molecule/signaling","Follow receptor signaling","Follow the diagram from receptor binding to JAK2 and STAT5."],
+    ["/molecule/igfbp","Explore IGF transport","Choose two binding proteins and compare their roles in IGF transport."],
   ]},
-  { question:"What supports a claim?", steps:[
-    ["/methodology","Read the evidence tiers"],
-    ["/claims","Examine a claim"],
-    ["/sources","Find the original source"],
+  { id:"evidence", question:"What supports a claim?", steps:[
+    ["/methodology","Read the evidence tiers","Choose one evidence tier and identify what it tells you about a source."],
+    ["/claims","Examine a claim","Find a claim in that tier. Read its limits and note the title of a cited source."],
+    ["/sources","Find the original source","Find the title you noted and compare the source with the wording of the claim."],
   ]},
 ] as const;
