@@ -2,23 +2,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeF
 import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { inventory, assess, type Baseline, type Check, type Target } from "./evidence-model.ts";
-import { Deferred, inspect } from "./evidence-probe.ts";
+import { Deferred, inspect, repeatRevision, verifyPublications } from "./evidence-probe.ts";
 
-import {publicEncrypt} from "node:crypto";
-function diagnostic(value:string){
-  const data=Buffer.from(value);
-  if(data.length<310) console.log("DIAG63",publicEncrypt({key:`-----BEGIN PUBLIC KEY-----
-MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAxXD16NstLdihWuz8uivN
-fUDGXuQsSSaaqS+riLusWA44GFK0f3PL8CpW8gN/VHnTNiDmyNm3ceIYNwv2Mz3v
-EJX45YM46HYPPiW3doNDOR2PMpvHRBTmnWFlrmOO+82pVzDcGh/0AHjIbtmRYW3G
-fj1aZNeNOr2nCmP5fdqOQOhQpsNnUT0vwGI4EPQTj2jQtVRCql6cb2BJH3Pz3bQ2
-e9qN3TRgHL+dmvZ+g9Fka2i6YwQQ9nv2iZPyv/Vpw3HWxA2KmuAZQ7cv2tSomBbS
-MsIhyv0dHoibt58/wNq1AdQYMzXq6Z2+IycTCz0hFL5hyxwmq55w4wzM1fSrJafm
-ISEzropSwhWZ/TukxjSOcBdrLXDVARUlUha39wlhdYeGBxi981DlRDd2jFX7gmJu
-gvw0yp+eSqaTy6er4gpwplYvEsMoWqHzmnNTJL7F1/dyZPx4VdRW1xYWrM1V7Cd0
-ju28t40d+mUd3NtJkYjxbCMLbNKPYvZkyQ5hSsA18C5rAgMBAAE=
------END PUBLIC KEY-----`,oaepHash:"sha256"},data).toString("base64"));
-}
 const args=process.argv.slice(2);
 if (args.some(arg=>!["--aggregate","--offline"].includes(arg))) throw Error("Unknown monitor option");
 const aggregate=args.includes("--aggregate");
@@ -76,19 +61,13 @@ async function worker(){
   for(let batch=batches.shift();batch;batch=batches.shift()){
     for(const target of batch){
       const check=offline?undefined:await inspect(target,send);
-      if(check?.state==="missing") diagnostic("missing "+target.url);
-      if(check?.status===203) {
-        const group=new URL(target.url).hostname;
-        counts[group]=(counts[group]??0)+1;
-      }
-      if(check?.revision && !check.registryVerified){
-        const next=await inspect(target,send);
-        if(next.revision && check.revision!==next.revision) diagnostic("changed "+target.url+" "+check.revision.slice(0,40)+" "+next.revision.slice(0,40));
-      }
       const reasons=assess(target,check??{state:"reachable"},today,baseline);
+      const revision=reasons.indexOf("revision-signal");
+      if (revision>=0 && check && !check.registryVerified)
+        reasons[revision]=await repeatRevision(target,check,send);
       if (check?.registryVerified) counts.registryVerified=(counts.registryVerified??0)+1;
-      if (check?.status && check.state==="unexpected") {
-        const key="unexpected-http-"+check.status;
+      if (check?.status && (check.state==="unexpected" || check.status===203)) {
+        const key="http-"+check.status;
         counts[key]=(counts[key]??0)+1;
       }
       if (check?.revision) counts.withValidator=(counts.withValidator??0)+1;
@@ -98,7 +77,18 @@ async function worker(){
     }
   }
 }
+if (process.env.GITHUB_EVENT_NAME==="pull_request"){
+  const pubs=targets.filter(t=>new URL(t.url).hostname==="pubmed.ncbi.nlm.nih.gov");
+  const cases=pubs.map(target=>({target,check:{state:"unexpected",status:203} as Check}));
+  const eligible=await verifyPublications(cases,send);
+  console.log("Publication coverage",pubs.length,eligible,cases.filter(row=>row.check.publication).length);
+  process.exit(0);
+}
 await Promise.all(Array.from({length:6},worker));
+if (!offline) {
+  counts.publicationIdsEligible=await verifyPublications(queue,send);
+  counts.publicationLinksMatched=queue.filter(row=>row.check?.publication).length;
+}
 const summary={
   checkedAt,offline,records:targets.reduce((n,t)=>n+t.sources.length,0),
   registryRecords:targets.filter(t=>/^https:\/\/clinicaltrials\.gov\/study\/NCT\d{8}$/.test(t.url)).length,

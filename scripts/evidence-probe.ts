@@ -2,6 +2,7 @@ import type { Check, Target } from "./evidence-model.ts";
 
 // External URLs also appear in rendered HTML. Do not fetch arbitrary destinations.
 const allowed = new Set(`
+www.ebi.ac.uk
 academic.oup.com
 adc.bmj.com
 clinicaltrials.gov
@@ -91,10 +92,9 @@ async function request(start:string,send:Send,registry=false):Promise<Check & {b
       const state=classify(status);
       const destination = url.origin+url.pathname;
       if (status===203) {
-        const sample=await prefix(response,6000);
-        const finding=/captcha|checking your browser|challenge|are you human|verify you|proof.of.work|access denied/i.test(sample)?"challenge":"other";
-        console.log("Response category",finding);
-        return {status,state,destination};
+        const html=await prefix(response,8000);
+        const challenge=/captcha|checking your browser|are you human|verify you|proof.of.work|access denied|browser challenge/i.test(html);
+        return {status,state:challenge ? "restricted" : "unexpected",destination};
       }
       if (state!=="reachable") {
         await response.body?.cancel();
@@ -139,4 +139,45 @@ export async function inspect(target:Target, send:Send):Promise<Check> {
     if (target.sources.some(s=>s.accessed<updated)) drift.push("registry-updated");
     return {...check,registryVerified:true,revision:JSON.stringify([updated,status,record.hasResults]),drift};
   } catch { return {...check,revision:undefined,drift:["registry-unverified"]}; }
+}
+
+// A secondary index can confirm the publication identity without validating
+// the original response or the claim. Only send public numeric identifiers.
+export async function verifyPublications(rows:{target:Target;check?:Check}[],send:Send) {
+  const pending=new Map<string,Check[]>();
+  for (const {target,check} of rows) {
+    if (!check || ![203,403].includes(check.status??0)) continue;
+    const id=target.url.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/([1-9]\d{0,8})\/?$/)?.[1];
+    if (!id) continue;
+    if (!pending.has(id)) pending.set(id,[]);
+    pending.get(id)!.push(check);
+  }
+  const ids=[...pending.keys()];
+  for (let i=0;i<ids.length;i+=25) {
+    const batch=ids.slice(i,i+25);
+    const query="SRC:MED AND ("+batch.map(id=>"EXT_ID:"+id).join(" OR ")+")";
+    const url=new URL("https://www.ebi.ac.uk/europepmc/webservices/rest/search");
+    url.search=new URLSearchParams({query,format:"json",pageSize:"25",resultType:"lite"}).toString();
+    const reply=await request(url.href,send,true);
+    if (reply.status===429 || reply.state==="deferred") break;
+    if (reply.state!=="reachable" || reply.destination!==url.origin+url.pathname) continue;
+    try {
+      const records=JSON.parse(reply.body!).resultList.result;
+      if (!Array.isArray(records)) continue;
+      for (const item of records) {
+        if (item?.source!=="MED" || !batch.includes(item.id) || item.pmid!==item.id ||
+            typeof item.title!=="string" || !item.title.trim()) continue;
+        for (const check of pending.get(item.id)!) {
+          check.publication={pmid:item.id,title:item.title.trim(),url:"https://europepmc.org/article/MED/"+item.id};
+        }
+      }
+    } catch { continue; }
+  }
+  return ids.length;
+}
+
+export async function repeatRevision(target:Target, first:Check, send:Send) {
+  const second=await inspect(target,send);
+  if (second.state!=="reachable" || !second.revision) return "revision-unconfirmed";
+  return first.revision===second.revision ? "revision-signal" : "unstable-validator";
 }

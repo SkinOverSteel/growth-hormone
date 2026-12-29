@@ -75,6 +75,7 @@ export type Check = {
   state:"reachable"|"missing"|"restricted"|"transient"|"unexpected"|"manual"|"deferred";
   status?:number;
   destination?:string;
+  publication?:{pmid:string;title:string;url:string};
   registryVerified?:boolean;
   revision?:string;
   drift?:string[];
