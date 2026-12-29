@@ -1,5 +1,6 @@
 ---
 import { readFileSync } from 'node:fs';
+import MolecularNav from "../../components/MolecularNav.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BondOverlay from '../../components/BondOverlay.astro';
 import { disulfides, foldResidues, helices, residueLink, residueLocation } from '../../lib/fold';
@@ -47,6 +48,7 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
       <p class="label">growth-hormone.com/molecule/plate</p>
     </div>
   </article>
+  <MolecularNav />
 </BaseLayout>
 <script>
   const printButton = document.querySelector<HTMLButtonElement>('[data-print-plate]');

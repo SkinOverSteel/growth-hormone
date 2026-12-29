@@ -93,3 +93,12 @@ it("finds the IGF comparison by growth factor, receptor and structure", async ()
     expect(pages?.items.map(item => item.url), term).toContain("/molecule/igf-1-vs-igf-2");
   }
 });
+
+it("finds the atlas directory without duplicating the axis", async () => {
+  const { search } = await import("../src/lib/search");
+  for (const term of ["molecular atlas", "atlas directory", "molecular evidence"]) {
+    const pages = search(entries, term).find(group => group.label === "Pages");
+    expect(pages?.items.map(item => item.url), term).toContain("/molecule");
+  }
+  expect(entries.filter((item: { url: string }) => item.url === "/axis")).toHaveLength(1);
+});

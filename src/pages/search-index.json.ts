@@ -1,4 +1,5 @@
-import { axisTitle, regionsOfAxis } from "../lib/axis";
+import { axisPage } from "../lib/atlas";
+import { regionsOfAxis } from "../lib/axis";
 import { molecularPages } from "../lib/molecularPages";
 import collections from "../lib/collections.json";
 import { features } from "../lib/archive";
@@ -16,8 +17,7 @@ export const GET: APIRoute = () => {
     ...features.map(f=>({type:'History',title:f.title,url:`/archive/${f.slug}`,text:`${f.era} · ${f.deck}`,keywords:f.parts.map(p=>`${p.date} ${p.heading} ${p.text}`).join(' ')})),
     { type:'Registry',title:'Missing Results Index',url:'/trials/results/none',text:'Selected trials without registry results.' },
     {
-      type: "Science", title: axisTitle, url: "/axis",
-      text: "Explore GH pulses, tissue responses, circulating IGF-1 and negative feedback.",
+      type: "Science", ...axisPage,
       keywords: "IGFBP3 IGF1 ternary complex " + regionsOfAxis.map(region =>
         [region.name, region.signal, ...region.claims.map(claim => claim.statement)].join(" ")
       ).join(" "),
