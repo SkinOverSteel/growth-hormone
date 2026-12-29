@@ -105,7 +105,7 @@ it("finds the atlas directory without duplicating the axis", async () => {
 
 it("finds the structural explorer by each deposited entry", async () => {
   const { search } = await import("../src/lib/search");
-  for (const term of ["3D explorer", "3HHR", "1GZR", "1IGL", "residue inspector", "receptor contacts"]) {
+  for (const term of ["3D explorer", "3HHR", "1GZR", "1IGL", "residue inspector", "receptor contacts", "1HGU", "1A22", "2GF1", "G120R"]) {
     const pages = search(entries, term).find(group => group.label === "Pages");
     expect(pages?.items.map(item => item.url), term).toContain("/molecule/structures");
   }

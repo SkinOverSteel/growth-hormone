@@ -5,8 +5,8 @@ import { getStaticPaths, GET } from "../src/pages/molecule/data/[file]";
 
 it("publishes exactly one CSV and JSON for each structure", async () => {
   const paths = getStaticPaths();
-  expect(paths).toHaveLength(6);
-  expect(new Set(paths.map(p => p.params.file)).size).toBe(6);
+  expect(paths).toHaveLength(12);
+  expect(new Set(paths.map(p => p.params.file)).size).toBe(12);
   for (const path of paths) {
     const {id,format} = path.props;
     const response = await GET(path as unknown as Parameters<typeof GET>[0]);
@@ -37,8 +37,8 @@ it("preserves author numbering and the original XYZ frame in both files", () => 
 });
 
 it("separates ensemble size, X-ray resolution and independent review dates", () => {
-  expect(provenance.map(p => p.resolutionAngstrom)).toEqual([2.8,2,null]);
-  expect(provenance.map(p => p.submittedModels)).toEqual([1,1,20]);
+  expect(provenance.map(p => p.resolutionAngstrom)).toEqual([2.8,2,null,2.5,2.6,null]);
+  expect(provenance.map(p => p.submittedModels)).toEqual([1,1,20,1,1,1]);
   expect(reviewDate("2024-02-29")).toBe("2025-02-28");
   for (const p of provenance) {
     expect(p.released <= p.revised && p.revised <= p.reviewed).toBe(true);

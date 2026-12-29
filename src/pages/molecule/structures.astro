@@ -15,7 +15,7 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
 <BaseLayout wide title={title} description={description}
   jsonLd={medicalWebPageLd({name:title, description, path:"/molecule/structures", lastReviewed:newestAccessed(structureSources)})}>
   <ScienceHeading section="Structural biology" title={title}>
-    Rotate the GH–receptor complex or inspect either insulin-like growth factor. Each trace follows the alpha carbons recorded in an experimental structure.
+    Inspect six structures, including GH alone, two receptor complexes and crystal and solution models of IGF-1. Each trace follows the alpha carbons recorded in an experimental structure.
     <a href="/molecule/compare">Compare two structures →</a>
   </ScienceHeading>
   <div class="viewer">
@@ -47,6 +47,7 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
         {structures.map(s => <option value={s.id}>{s.id} · {s.name}</option>)}
       </select>
       <div id="method"></div>
+      <p id="context"></p>
       <fieldset>
         <legend>Visible chains</legend>
         <div id="chains"></div>

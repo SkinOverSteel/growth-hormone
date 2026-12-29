@@ -21,7 +21,7 @@ it("maps every resolved point to an author residue and omits missing coordinates
 it("pairs cysteines in both directions for the hormone and receptor chains", () => {
   for (const model of structures) {
     const bonded = model.chains.flatMap(([chain]) => positions(model.id,chain)).filter(r => r.partner);
-    expect(bonded).toHaveLength(model.id === "3HHR" ? 16 : 6);
+    expect(bonded).toHaveLength(model.id === "3HHR" ? 16 : model.id === "1A22" ? 10 : model.id === "1HGU" ? 4 : 6);
     for (const r of bonded) {
       expect(r.name).toBe("CYS");
       expect(residueInfo(model.id,r.partner!)?.partner).toBe(r.key);

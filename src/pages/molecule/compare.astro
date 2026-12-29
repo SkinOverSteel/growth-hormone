@@ -10,16 +10,22 @@ import { compare, coverage, anchorRmsd, type Panel } from "../../lib/compareStru
 
 const title = "Comparative 3D explorer";
 const description = "Compare growth hormone and IGF structures side by side, overlay IGF-1 and IGF-2 at six cysteines, and inspect gaps in the experimental coordinates.";
-const initial: Panel[] = structures.slice(1).map(s => ({id:s.id,chains:s.chains.map(([id]) => id),yaw:0,pitch:0,zoom:1}));
+const initial: Panel[] = structures.slice(1,3).map(s => ({id:s.id,chains:s.chains.map(([id]) => id),yaw:0,pitch:0,zoom:1}));
 const traces = compare(initial[0],initial[1]);
 const actions = ["Left","Right","Up","Down","Zoom out","Zoom in"];
 ---
 <BaseLayout wide title={title} description={description}
   jsonLd={medicalWebPageLd({name:title,description,path:"/molecule/compare",lastReviewed:newestAccessed(structureSources)})}>
   <ScienceHeading section="Structural biology" title={title}>
-    Compare two experimental structures at a shared scale while linked. Choose the GH complex twice to isolate different receptor chains, or overlay the two IGFs.
+    Compare two experimental structures at a shared scale while linked. Select different receptor complexes or overlay any two IGF entries.
   </ScienceHeading>
   <div class="comparison">
+    <div class="presets" hidden>
+      <button data-pair="1HGU,3HHR">Free and bound GH</button>
+      <button data-pair="1A22,3HHR">Receptor complexes</button>
+      <button data-pair="1GZR,2GF1">IGF-1 crystal and solution</button>
+      <button data-pair="1GZR,1IGL">IGF-1 and IGF-2</button>
+    </div>
     <div class="bar" hidden>
       <label><input type="checkbox" checked id="sync" /> Link rotation and zoom</label>
       <button id="overlay" aria-pressed="false">Overlay IGFs</button>
@@ -46,6 +52,7 @@ const actions = ["Left","Right","Up","Down","Zoom out","Zoom in"];
             <div data-entry={s.id} hidden={s.id !== panel.id}>
               <h2>{s.name}</h2>
               <p class="method">{s.id} · {s.method}</p>
+              <p>{s.note}</p>
               {s.chains.map(([id,name],j) => {
                 const {count,total,gaps} = coverage(s.id,id);
                 return <div class="coverage">
@@ -71,12 +78,12 @@ const actions = ["Left","Right","Up","Down","Zoom out","Zoom in"];
     <p id="gestures">Drag either model or focus it and use the arrow keys. Use + and − to zoom. Linking adopts the first view’s orientation and zoom.</p>
   </div>
   <h2>Reading the comparison</h2>
-  <p>Counts show alpha-carbon positions in the trace against the mature hormone length or the receptor segment numbered 32–236. The deposited GH chain ends at 190. The maps leave gaps open.</p>
+  <p>Counts show alpha-carbon positions in the trace against the mature hormone length or the receptor segment (32–236 for 3HHR, 201–438 for 1A22). The 3HHR hormone chain ends at 190. GH entries retain their own experimental orientations. The maps leave gaps open.</p>
   <details>
-    <summary>How the IGF overlay works · {anchorRmsd.toFixed(2)} Å at six positions</summary>
-    <p>A rigid fit rotates and translates IGF-2 model 1 onto IGF-1 using the alpha carbons of the six cysteines in the <a href="/molecule/igf-1-vs-igf-2">three disulfide pairs</a>. White rings mark those positions.</p>
+    <summary>How the IGF overlay works</summary>
+    <p>Each solution structure (1IGL model 1 and 2GF1) is independently rotated and translated onto the IGF-1 crystal structure (1GZR) using the alpha carbons of the six cysteines in the <a href="/molecule/igf-1-vs-igf-2">three disulfide pairs</a>. White rings mark those positions.</p>
     {Object.entries(igfBonds).map(([id,pairs]) => <p class="method">{id} · {pairs.map(pair => pair.join("–")).join(" / ")}</p>)}
-    <p>The root-mean-square deviation of {anchorRmsd.toFixed(2)} Å describes these six positions only. The two experiments used different methods. The fit cannot establish whole-chain similarity, molecular motion or binding strength.</p>
+    <p>For 1IGL against 1GZR, the root-mean-square deviation of {anchorRmsd.toFixed(2)} Å describes these six positions only. The two experiments used different methods. The fit cannot establish whole-chain similarity, molecular motion or binding strength.</p>
   </details>
   <MolecularNav />
   <CitationFootnote sources={uniqueSources(structureSources)} />
@@ -95,6 +102,7 @@ const actions = ["Left","Right","Up","Down","Zoom out","Zoom in"];
   canvas { touch-action:none; cursor:grab; }
   canvas:active { cursor:grabbing; }
   .combined:not([hidden]) { display:block; margin:1rem auto; width:min(100%,65vh,38rem); }
+  .presets:not([hidden]) { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
   .bar:not([hidden]),.tools:not([hidden]),.links { display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
   .bar label { margin-right:auto; }
   .tools { margin-top:.6rem; }

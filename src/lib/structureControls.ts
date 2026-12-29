@@ -1,6 +1,6 @@
 import { residueInfo, positions, pick, type Point } from "./residueEvidence";
 import { residueLink } from "./fold";
-import { structures } from "./structureRecords";
+import { hasReceptor, structures } from "./structureRecords";
 import { view, coordinates } from "./structureView";
 
 export function mountViewer(root: HTMLElement) {
@@ -86,9 +86,10 @@ export function mountViewer(root: HTMLElement) {
     }
     residues.value = key;
     const bits = [info.name + " · " + (info.receptor ? "Author position " : "Mature position ") + info.number];
-    if (info.location) bits.push("Precursor " + info.location.precursor, info.location.annotation);
+    if (info.location) bits.push("Precursor " + info.location.precursor, "3HHR reference: " + info.location.annotation);
+    if (info.reference) bits.push((model.id === "1A22" ? "Engineered substitution" : "Deposited sequence conflict") + " · GH reference " + info.reference);
     if (!info.resolved) bits.push("No deposited coordinate. This position is absent from the trace.");
-    else if (model.id === "3HHR" && !info.contacts.length) bits.push("No opposing chain within 4.5 Å");
+    else if (hasReceptor(model.id) && !info.contacts.length) bits.push("No opposing chain within 4.5 Å");
     selection.textContent = bits.join(" · ");
     partners.replaceChildren();
     function link(target: string) {
@@ -115,6 +116,7 @@ export function mountViewer(root: HTMLElement) {
     }
     sourceLink.href = "/sources/rcsb-" + model.id.toLowerCase();
     sourceLink.textContent = model.id + " record";
+    sequenceLink.textContent = info.reference ? "Reference GH sequence" : "GH sequence";
     sequenceLink.hidden = !info.gh;
     if (info.gh) sequenceLink.href = residueLink(info.number,true);
     const url = new URL(location.href);
@@ -134,7 +136,7 @@ export function mountViewer(root: HTMLElement) {
     for (const input of inputs) input.disabled = input.checked && visible.length === 1;
     for (const item of chainMenu.options) item.disabled = !visible.includes(item.value);
     if (selected && !visible.includes(selected[0])) inspect(positions(model.id,visible[0])[0].key);
-    contacts.disabled = model.id !== "3HHR" || !visible.includes("A") || visible.length < 2;
+    contacts.disabled = !hasReceptor(model.id) || !visible.includes("A") || visible.length < 2;
     const rows = coordinates[model.id].filter(r => visible.includes(r[0]));
     const hits = rows.filter(r => [...r[5]].some(p => visible.includes(p))).length;
     output.textContent = model.id + " · " + rows.length + " alpha carbons" +
@@ -152,9 +154,10 @@ export function mountViewer(root: HTMLElement) {
     chainMenu.replaceChildren(...model.chains.map(([id,label]) => new Option(id + " · " + label,id)));
     select.value = model.id;
     root.querySelector("#method")!.textContent = model.method;
+    root.querySelector("#context")!.textContent = model.note;
     root.querySelector("#stamp")!.textContent = model.id;
     root.querySelector("#record")!.setAttribute("href", "#" + model.id);
-    root.querySelector<HTMLElement>("#interface")!.hidden = model.id !== "3HHR";
+    root.querySelector<HTMLElement>("#interface")!.hidden = !hasReceptor(model.id);
     chains.replaceChildren();
     model.chains.forEach(([id,name],i) => {
       const label = document.createElement("label");
@@ -171,7 +174,7 @@ export function mountViewer(root: HTMLElement) {
     const params = new URLSearchParams(location.search);
     const key = (params.get("chain") ?? "") + (params.get("residue") ?? "");
     const useRequest = initial && requested === model.id && residueInfo(model.id,key);
-    inspect(useRequest ? key : { "3HHR":"A53", "1GZR":"B6", "1IGL":"A9" }[model.id], !initial);
+    inspect(useRequest ? key : { "3HHR":"A53", "1GZR":"B6", "1IGL":"A9", "1HGU":"A53", "1A22":"A120", "2GF1":"A6" }[model.id], !initial);
   }
   select.onchange = () => {
     model = structures.find(s => s.id === select.value)!;

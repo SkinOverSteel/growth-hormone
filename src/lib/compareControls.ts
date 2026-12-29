@@ -1,5 +1,5 @@
 import { compare, canOverlay, type Panel } from "./compareStructures";
-import { igfBonds, structures } from "./structureRecords";
+import { isIgf, igfBonds, structures } from "./structureRecords";
 
 export function mountComparison(root: HTMLElement) {
   const sections = [...root.querySelectorAll("section")];
@@ -42,7 +42,7 @@ export function mountComparison(root: HTMLElement) {
         ctx.globalAlpha = .8 + depth*.19;
         ctx.stroke();
         ctx.globalAlpha = 1;
-        if (overlay && panel.id !== "3HHR") {
+        if (overlay && isIgf(panel.id)) {
           const anchors: readonly number[] = igfBonds[panel.id].flat();
           for (const point of [a,b]) {
             if (anchors.includes(point.number)) rings.set(i+"-"+point.number,point);
@@ -82,7 +82,7 @@ export function mountComparison(root: HTMLElement) {
     });
     status.textContent = overlay
       ? panels[0].id+" in teal · "+panels[1].id+" in amber · White rings mark the six alignment positions."
-      : toggle.disabled ? "Side by side. Overlay requires one IGF-1 and one IGF-2 structure."
+      : toggle.disabled ? "Side by side. Overlay requires two different IGF entries."
       : "IGFs aligned at six cysteines. Choose Overlay IGFs to see both traces together.";
     linkFrom(0);
   }
@@ -146,9 +146,37 @@ export function mountComparison(root: HTMLElement) {
       action(i,keys[e.key]);
     };
   }
+  function savePair() {
+    const url = new URL(location.href);
+    url.searchParams.set("left", panels[0].id);
+    url.searchParams.set("right", panels[1].id);
+    history.replaceState(history.state,"",url);
+  }
+  root.querySelector<HTMLElement>(".presets")!.hidden = false;
+  root.querySelectorAll<HTMLButtonElement>("[data-pair]").forEach(button => {
+    button.onclick = () => {
+      const ids = button.dataset.pair!.split(",");
+      sections.forEach((section,i) => {
+        section.querySelector("select")!.value = ids[i];
+        load(i);
+        Object.assign(panels[i],zero);
+      });
+      sync.checked = true;
+      overlay = false;
+      layout();
+      savePair();
+    };
+  });
+  const query = new URLSearchParams(location.search);
   sections.forEach((section,i) => {
+    const id = query.get(i === 0 ? "left" : "right")?.toUpperCase();
+    if (id && structures.some(s => s.id === id)) section.querySelector("select")!.value = id;
     load(i);
-    section.querySelector("select")!.onchange = () => { load(i); layout(); };
+    section.querySelector("select")!.onchange = () => {
+      load(i);
+      layout();
+      savePair();
+    };
     section.querySelectorAll<HTMLButtonElement>("button").forEach(b => b.onclick = () => action(i,b.dataset.action!));
     bind(canvases[i],i);
     section.querySelector("svg")!.remove();
