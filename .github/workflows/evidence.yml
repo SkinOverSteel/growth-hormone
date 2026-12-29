@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: publication-coverage
+  group: evidence-monitor
   cancel-in-progress: false
 
 jobs:
@@ -28,4 +28,10 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run validate && npm run build
-      - run: node scripts/evidence.ts --aggregate
+      - uses: actions/cache@v5
+        with:
+          path: .editorial/validators.json
+          key: evidence-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            evidence-v1-
+      - run: node scripts/review63.ts
