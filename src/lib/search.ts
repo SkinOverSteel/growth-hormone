@@ -47,6 +47,8 @@ export function search(entries: SearchEntry[], query: string): Group[] {
     const molecular = entry.url === "/molecule" || entry.url.startsWith("/molecule/");
     const alias = molecular && /^(hgh|somatrem|protropin|191aa|192aa|20kda|22kda)$/.test(key);
     const score = title === key || id === key ? 5 :
+      // Prefer explicit receptor terms over prefix matches such as GHRH.
+      molecular && (key === "ghr" || key === "jak2") && words.includes(key) ? 4.5 :
       alias ? 4.5 : title.startsWith(key) ? 4 :
       entry.type === "Product" && normalize(entry.text).includes(key) ? 3 :
       title.includes(key) ? 2 : entry.type === "Trial" ? 1 : 0;

@@ -78,9 +78,11 @@ const range = (start:number,end:number) => start<=18 ? "Removed" : (start-18)+"â
   }
   mode.onchange = () => {
     const mature = mode.selectedIndex===1;
+    const removed = mature && slider.valueAsNumber<=18;
     field.max = slider.max = String(sequence.length-(mature ? 18 : 0));
     field.value = String(Math.max(1,slider.valueAsNumber+(mature ? -18 : 18)));
     update();
+    if (removed) result.value = "Signal peptide removed. Showing the first mature residue. "+result.value;
   };
   field.oninput = update;
   slider.oninput = () => { field.value=slider.value; update(); };
