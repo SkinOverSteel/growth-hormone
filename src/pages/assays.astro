@@ -1,55 +1,117 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ScienceHeading from "../components/ScienceHeading.astro";
 import CitationFootnote from "../components/CitationFootnote.astro";
-import Prose from "../components/Prose.astro";
 import TierBadge from "../components/TierBadge.astro";
 import TierFootnote from "../components/TierFootnote.astro";
-import { claims, newestAccessed, uniqueSources } from "../lib/data";
+import { newestAccessed } from "../lib/data";
+import { assayClaims, assaySources, assayTopics } from "../lib/assayExplorer";
 import { datasetLd, medicalWebPageLd } from "../lib/seo";
 
-const items = claims.filter((claim) => claim.topic === "assays");
-const cited = uniqueSources(items.flatMap((claim) => claim.sources));
-const citeIndex = new Map(cited.map((source, index) => [source.id, index + 1]));
-const description = "Growth hormone and IGF-1 assay claims, restated from the data layer.";
+const title = "GH and IGF-1 assay explorer";
+const description = "Compare growth hormone and IGF-1 assays by biological variation, antibody specificity, binding proteins, reference intervals and WHO calibration standards.";
+const citeIndex = new Map(assaySources.map((source,i)=>[source.id,i+1]));
+const hormones = [["gh","GH"],["igf1","IGF-1"]] as const;
 ---
-
-<BaseLayout
-  title="Assays"
-  description={description}
+<BaseLayout wide printPage title={title} description={description}
   jsonLd={[
-    medicalWebPageLd({
-      name: "Assays",
-      description,
-      path: "/assays",
-      lastReviewed: newestAccessed(cited.map((source) => source.id)),
-    }),
-    datasetLd({
-      name: "Growth hormone and IGF-1 assay claims",
-      description,
-      path: "/assays",
-    }),
-  ]}
->
-  <h1>Assays</h1>
-  <div class="scope-banner">
-    This page renders the <span class="mono">assays</span> claims already in the data. It adds no new
-    statements. It does not recommend a laboratory method or a diagnostic cutoff.
+    medicalWebPageLd({name:title,description,path:"/assays",lastReviewed:newestAccessed(assaySources.map(s=>s.id))}),
+    datasetLd({name:"Growth hormone and IGF-1 assay claims",description,path:"/assays"}),
+  ]}>
+  <ScienceHeading section="Laboratory measurement" title={title}>
+    Why might two results differ? Compare what changes in the body, what each test detects and how laboratories calibrate their measurements.
+  </ScienceHeading>
+  <div id="assay-explorer">
+    <form hidden autocomplete="off" aria-label="Filter assay evidence">
+      <fieldset>
+        <legend>Hormone</legend>
+        <div class="options">
+          <label><input type="radio" name="hormone" value="both" checked/><span>Compare both</span></label>
+          {hormones.map(([key,name])=><label><input type="radio" name="hormone" value={key}/><span>{name}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Topic</legend>
+        <div class="options">
+          <label><input type="radio" name="topic" value="all" checked/><span>All topics</span></label>
+          {assayTopics.map(topic=><label><input type="radio" name="topic" value={topic.id}/><span>{topic.label}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="summary">
+        <output aria-live="polite">{assayClaims.length} claims</output>
+        <button type="submit">Reset filters</button>
+      </div>
+    </form>
+    {assayTopics.map((topic,i)=>(
+      <section data-topic={topic.id} aria-labelledby={topic.id}>
+        <div class="kicker">0{i+1} / {topic.label}</div>
+        <h2 id={topic.id}>{topic.question}</h2>
+        <div class="pair">
+          {hormones.map(([key,name])=>(
+            <article data-hormone={key}>
+              <h3>{name}</h3>
+              {topic[key].map(group=>(
+                <div class="group">
+                  <h4>{group.title}</h4>
+                  {group.claims.map(claim=>(
+                    <div data-claim={claim.id}>
+                      <p>{claim.statement}{" "}
+                        {claim.sources.map(id=><a class="figure" aria-label={`Citation ${citeIndex.get(id)}`} href={`#cite-${citeIndex.get(id)}`}>[{citeIndex.get(id)}]</a>)}
+                      </p>
+                      <div class="meta">
+                        <TierBadge tier={claim.tier}/>
+                        <a href={`/claims/${claim.id}`} aria-label={`Evidence for ${claim.statement}`}>Claim record</a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </article>
+          ))}
+        </div>
+        {topic.id==="biology" && <p class="related"><a href="/molecule/pulsatility">Explore GH pulses and sample timing →</a></p>}
+        {topic.id==="methods" && <p class="related"><a href="/molecule/ghbp">GH binding protein →</a><a href="/molecule/igfbp">IGF-binding proteins →</a></p>}
+      </section>
+    ))}
   </div>
-  <Prose>
-    {
-      items.map((claim) => (
-        <p>
-          {claim.statement}{" "}
-          {claim.sources.map((id) => (
-            <a href={`#cite-${citeIndex.get(id)}`} class="figure">
-              [{citeIndex.get(id)}]
-            </a>
-          ))}{" "}
-          <TierBadge tier={claim.tier} />
-        </p>
-      ))
-    }
-  </Prose>
-  <CitationFootnote sources={cited} heading="Citations" />
+  <CitationFootnote sources={assaySources} heading={`All citations (${assaySources.length})`}/>
   <TierFootnote />
 </BaseLayout>
+<script>
+  import { mountAssays } from "../lib/assayFilters";
+  mountAssays(document.querySelector<HTMLElement>("#assay-explorer")!);
+</script>
+<style>
+  #assay-explorer { max-width:70rem; }
+  [hidden] { display:none !important; }
+  form { display:flex; flex-wrap:wrap; align-items:end; gap:1rem 2rem; padding:1rem 0; border-block:1px solid var(--border); }
+  fieldset { min-width:0; border:0; padding:0; margin:0; }
+  legend,.kicker { font:500 .76rem/1.5 var(--font-mono); text-transform:uppercase; letter-spacing:.09em; }
+  legend { color:var(--muted); margin-bottom:.45rem; }
+  .options,.summary,.meta,.related { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
+  label { position:relative; cursor:pointer; }
+  input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; }
+  label span { display:flex; align-items:center; min-height:44px; padding:.4rem .8rem; border:1px solid var(--border); font-size:.9rem; }
+  input:checked + span { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+  label:hover span { border-color:var(--teal); }
+  .summary { gap:1rem; min-height:44px; font-size:.85rem; }
+  output { font-variant-numeric:tabular-nums; }
+  button { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; cursor:pointer; min-height:44px; }
+  button:disabled { color:var(--muted); cursor:default; text-decoration:none; }
+  section { margin-block:2.5rem; }
+  .kicker { color:var(--muted); }
+  h2 { margin:.35rem 0 1.25rem; font:500 clamp(1.65rem,4vw,2.4rem)/1.15 var(--font-display); }
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:1.75rem clamp(1.25rem,4vw,3.5rem); }
+  article { --ink:var(--teal); max-width:70ch; border-top:3px solid var(--ink); }
+  article[data-hormone="igf1"] { --ink:var(--accent); }
+  h3 { color:var(--ink); margin:.7rem 0; font:500 1.8rem/1.2 var(--font-display); }
+  h4 { font:500 1rem/1.4 var(--font-ui); margin:0 0 .55rem; }
+  .group + .group { margin-top:1.6rem; }
+  [data-claim] { border-bottom:1px solid var(--border); padding:.75rem 0 1rem; break-inside:avoid; }
+  [data-claim] p { margin:0; max-width:var(--measure); }
+  .meta { font-size:.8rem; margin-top:.6rem; gap:.85rem; }
+  .meta :global(.tier-tip) { max-width:min(18rem,80vw); }
+  .related { margin:1rem 0; gap:.75rem 1.5rem; }
+  @media print { form,.related { display:none; } .pair { display:block; } h2,h3,h4 { break-after:avoid; } }
+</style>

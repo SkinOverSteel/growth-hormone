@@ -46,7 +46,7 @@ const hours = Array.from({length:9},(_,i)=>i);
   </figure>
   <h2>What one sample misses</h2>
   <p>At hour 2, the first curve peaks while the second remains low. At hour 4, the pattern reverses. A low reading at one moment can miss a pulse earlier or later.</p>
-  <p>{sampling.statement} <a href={"/claims/"+sampling.id}>Sampling evidence</a> · <a href="/assays">GH and IGF-1 assays</a></p>
+  <p>{sampling.statement} <a href={"/claims/"+sampling.id}>Sampling evidence</a> · <a href="/assays?hormone=gh&topic=interpretation">Limits of GH measurements</a></p>
   <h2>What the sleep study found</h2>
   <p>Researchers monitored sleep and collected blood every 30 minutes over 38 nights. {sleep.statement}</p>
   <p>The study cannot tell you when an individual’s GH will peak. <a href={"/claims/"+sleep.id}>Study design and limits</a></p>
