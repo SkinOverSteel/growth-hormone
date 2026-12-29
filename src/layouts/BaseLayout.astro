@@ -33,7 +33,7 @@ const {
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonical = canonicalUrl(canonicalPath ?? path, canonicalSearch);
-const pageTitle = `${title} · growth-hormone`;
+const pageTitle = path === "/" ? title : `${title} · growth-hormone`;
 const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
 ---
 
@@ -80,7 +80,7 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="header-bar">
-        <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
+        <a class="brand" href="/">growth-hormone<sup aria-hidden="true">1</sup></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav class="nav" id="site-nav" aria-label="Primary">
           <ul>
@@ -108,7 +108,7 @@ const structuredData = jsonLd ? jsonLdGraph(jsonLd) : undefined;
       <div class="footer-inner">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand" href="/">growth-hormone<sup aria-hidden="true">[1]</sup></a>
+            <a class="brand" href="/">growth-hormone<sup aria-hidden="true">1</sup></a>
             <p class="footer-position">An independent reference on human growth hormone. <a href="/updates#about">About this reference</a></p>
           </div>
           {

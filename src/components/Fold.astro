@@ -2,6 +2,11 @@
 import { readFileSync } from 'node:fs';
 import { foldResidues } from '../lib/fold';
 
+interface Props {
+  monograph?: boolean;
+}
+
+const { monograph = false } = Astro.props;
 const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', 'utf8'));
 ---
 <figure class="gh-fold">
@@ -28,7 +33,14 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
     <input type="range" min="1" max="191" value="1" aria-label="Inspect mature residue" />
   </div>
   <figcaption>
-    Color marks the four main helices. Sequence: <a href="/sources/uniprot-p01241">UniProt P01241</a>, mature residues 1–191.
+    {monograph ? (
+      <div class="identity">
+        {residues.length} residues · 4 α-helices · <a href="/sources/uniprot-p01241" aria-label="UniProt P01241">P01241</a>
+      </div>
+    ) : (
+      <>Sequence: <a href="/sources/uniprot-p01241">UniProt P01241</a>, mature residues 1–191. </>
+    )}
+    Color marks the four main helices.
     Shape: <a href="https://www.rcsb.org/structure/3HHR" rel="noopener noreferrer">PDB 3HHR</a>, chain A, receptor omitted.
     Positions 148–153 and 191 are estimated because the structure does not resolve them. Some letters are offset for clarity.
   </figcaption>
@@ -109,6 +121,12 @@ const residues = foldResidues(readFileSync('public/fold-in-letters-light.svg', '
   .gh-fold .drawing .letters span.selected { color:var(--accent-fg); background:var(--accent); z-index:1; box-shadow:0 0 0 2px var(--bg); }
   .inspect { text-align:center; font-variant-numeric:tabular-nums; }
   input { width:100%; padding:0; height:1.7rem; accent-color:var(--accent); cursor:pointer; }
+  .identity {
+    color:var(--fg);
+    font:500 .8rem/1.5 var(--font-mono);
+    margin-bottom:.4rem;
+    text-align:center;
+  }
   figcaption { color:var(--muted); font-size:.78rem; border-top:1px solid var(--border); padding-top:.6rem; }
   @media (prefers-reduced-motion:no-preference) {
     .drawing { animation:settle 1.6s ease-out; }
