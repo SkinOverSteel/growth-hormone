@@ -1,3 +1,4 @@
+import { igfPath, igfSources } from "../lib/igfComparison";
 import { igfbpSources } from "../lib/igfbp";
 import { axisSources } from "../lib/axis";
 import { signalingPath, signalingSources } from "../lib/signaling";
@@ -57,6 +58,7 @@ const entries: SitemapEntry[] = [
   staticEntry("/archive/hgh-anti-aging"),
   staticEntry("/archive/withdrawn-or-discontinued"),
   entry("/axis", axisSources),
+  entry(igfPath, igfSources),
   entry("/molecule/igfbp", igfbpSources),
   staticEntry("/updates"),
   entry("/", sources.map((source) => source.id)),

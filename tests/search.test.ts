@@ -85,3 +85,11 @@ it("finds each IGFBP by protein or gene name", async () => {
     }
   }
 });
+
+it("finds the IGF comparison by growth factor, receptor and structure", async () => {
+  const { search } = await import("../src/lib/search");
+  for (const term of ["IGF-1", "IGF2", "IGF-II", "IGF1R", "IGF2R", "IR-A", "1GZR", "1IGL"]) {
+    const pages = search(entries, term).find(group => group.label === "Pages");
+    expect(pages?.items.map(item => item.url), term).toContain("/molecule/igf-1-vs-igf-2");
+  }
+});

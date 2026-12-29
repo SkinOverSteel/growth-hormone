@@ -30,6 +30,12 @@ export const molecularPages = [
     keywords: "GHR 3HHR STAT5B JAK2 STAT5 signalling receptor dimer phosphorylation nucleus transcription",
   },
   {
+    url: "/molecule/igf-1-vs-igf-2",
+    title: "IGF-1 vs. IGF-2 molecular atlas",
+    text: "Compare disulfide bonds, receptors and growth before and after birth.",
+    keywords: "IGF1 IGF2 IGF-I IGF-II insulin-like growth factors IGF1R IGF2R IR-A 1GZR 1IGL prenatal postnatal clearance",
+  },
+  {
     url: "/molecule/igfbp",
     title: "IGF-binding protein atlas",
     text: "Compare six proteins by chain length, IGF binding, tissue RNA and function.",
