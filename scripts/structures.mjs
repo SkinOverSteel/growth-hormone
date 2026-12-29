@@ -4,6 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
+/** @typedef {{names: Record<string, string>, contacts: Record<string, string[]>}} Annotations */
+/** @param {string} id @param {string} pdb @param {Annotations | null} annotations */
 export function extract(id, pdb, annotations = null) {
   const atoms = pdb.split('ENDMDL')[0].split(/\r?\n/)
     .filter(l => l.startsWith('ATOM  ') && ' A'.includes(l[16]) && l.slice(76,78).trim() !== 'H')
@@ -13,7 +15,7 @@ export function extract(id, pdb, annotations = null) {
     }));
   if (!atoms.length || atoms.some(a => !a.xyz.every(Number.isFinite))) throw Error('Invalid PDB ' + id);
   const contacts = new Map();
-  if (id === '3HHR') {
+  if (id === '3HHR' || id === '1A22') {
     const receptors = atoms.filter(a => a.chain !== 'A');
     for (const a of atoms.filter(a => a.chain === 'A')) {
       for (const b of receptors) {
@@ -43,6 +45,7 @@ export function extract(id, pdb, annotations = null) {
   ]);
 }
 
+/** @param {string} id @param {Annotations | null} annotations */
 export async function download(id, annotations = null) {
   const response = await fetch('https://files.rcsb.org/download/' + id + '.pdb', { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw Error(id + ' HTTP ' + response.status);
@@ -53,7 +56,7 @@ export async function download(id, annotations = null) {
 export async function refreshStructures(checkOnly) {
   const rows = {};
   const records = {};
-  for (const id of ['3HHR','1GZR','1IGL']) {
+  for (const id of ['3HHR','1GZR','1IGL','1HGU','1A22','2GF1']) {
     records[id] = { names: {}, contacts: {} };
     rows[id] = await download(id, records[id]);
   }

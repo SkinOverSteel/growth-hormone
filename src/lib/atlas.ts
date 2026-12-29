@@ -45,6 +45,7 @@ export const atlasList = {
 
 const topics = [
   ["GH structure and variants", /^gh1-/],
+  ["Experimental structures", /^structure-/],
   ["Endocrine axis", /^axis-/],
   ["Receptor signaling", /^ghr-/],
   ["IGF-1 and IGF-2", /^igf[12]?-/],

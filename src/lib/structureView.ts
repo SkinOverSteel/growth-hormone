@@ -1,5 +1,5 @@
 import traces from "./traces.json";
-import type { Entry } from "./structureRecords";
+import { isIgf, type Entry } from "./structureRecords";
 
 export type Row = [chain: string, number: number, x: number, y: number, z: number, partners: string];
 export const coordinates = traces as Record<Entry, Row[]>;
@@ -7,7 +7,7 @@ export const coordinates = traces as Record<Entry, Row[]>;
 export function view(id: Entry, visible: string[], yaw: number, pitch: number, zoom: number) {
   const rows = coordinates[id].filter(r => visible.includes(r[0]));
   if (!rows.length) return [];
-  return project(rows, id === "3HHR", visible, yaw, pitch, zoom, bounds(rows));
+  return project(rows, !isIgf(id), visible, yaw, pitch, zoom, bounds(rows));
 }
 
 export function bounds(rows: Row[]) {

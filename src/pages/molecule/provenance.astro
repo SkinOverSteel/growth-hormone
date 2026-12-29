@@ -9,7 +9,7 @@ import { structureSources } from "../../lib/structureRecords";
 import { provenance } from "../../lib/provenance";
 
 const title = "Structural evidence and downloads";
-const description = "Review the experiments behind 3HHR, 1GZR and 1IGL. Check missing residues, archive revisions and source dates, then download alpha-carbon traces in CSV or JSON.";
+const description = "Review six GH and IGF structures. Check missing residues, archive revisions and source dates, then download alpha-carbon traces in CSV or JSON.";
 const path = "/molecule/provenance";
 const datasets = provenance.map(entry => ({
   "@type":"Dataset", name:entry.id + " alpha-carbon trace",
@@ -29,7 +29,7 @@ const datasets = provenance.map(entry => ({
   <nav class="index" aria-label="Experimental entries">
     {provenance.map(e => <a href={"#"+e.id}><b>{e.id} ↓</b> {e.name}</a>)}
   </nav>
-  <p class="guide">The bars count alpha carbons in the trace against the mature hormone length or the receptor segment numbered 32–236. Missing positions use author numbering. Coverage describes how much of the chain appears in the trace.</p>
+  <p class="guide">The bars count alpha carbons in the trace against the mature hormone length or the receptor segment listed for each entry. Missing positions use author numbering. Coverage describes how much of the chain appears in the trace.</p>
   {provenance.map(e => (
     <article id={e.id}>
       <header>
@@ -50,7 +50,7 @@ const datasets = provenance.map(entry => ({
             </div>
           ))}
           <p>{e.note}</p>
-          {e.resolutionAngstrom === null && <p>Solution NMR reports an ensemble of models. An X-ray resolution value does not apply.</p>}
+          {e.resolutionAngstrom === null && <p>X-ray resolution does not apply to solution NMR.</p>}
           <div class="links">
             <a href={`/molecule/structures?entry=${e.id}`}>Inspect residues</a>
             <a href={e.source}>RCSB record ↗</a>
@@ -78,7 +78,7 @@ const datasets = provenance.map(entry => ({
   <section>
     <h2>Using the files</h2>
     <p>CSV contains one row per resolved alpha carbon with the entry, model, author chain, residue number, amino acid, atom and original x, y and z coordinates in ångströms. JSON includes the same rows plus methods, references, review dates and gaps.</p>
-    <p>The traces use the first model and omit positions without coordinates. The <a href="/molecule/compare">IGF overlay</a> rotates and translates IGF-2 only in the viewer. Use the full PDB file for other atoms, additional NMR models or atom-level contact measurements.</p>
+    <p>The traces use the first model and omit positions without coordinates. The <a href="/molecule/compare">IGF overlay</a> uses the 1GZR reference frame only in the viewer. Use the full PDB file for other atoms, additional NMR models or atom-level contact measurements.</p>
     <h2>What was checked</h2>
     <p>Archive revisions come from RCSB. The source review date records when the entry was read. The local verification date records a separate comparison of trace coordinates, residue names and derived contact lists against a fresh extraction. Reviews are due after 365 days.</p>
   </section>

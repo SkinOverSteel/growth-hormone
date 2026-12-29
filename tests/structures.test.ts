@@ -16,12 +16,12 @@ it("uses the first model and the inclusive heavy atom cutoff", () => {
 });
 
 it("preserves author chains, fitted rotations and unresolved breaks", () => {
-  expect(structures.map(s => coordinates[s.id].length)).toEqual([573,61,67]);
+  expect(structures.map(s => coordinates[s.id].length)).toEqual([573,61,67,186,372,70]);
   for (const s of structures) {
     const chains = s.chains.map(([id]) => id);
     expect([...new Set(coordinates[s.id].map(row => row[0]))]).toEqual(chains);
     const initial = view(s.id,chains,0,0,1);
-    expect(initial.length).toBe({"3HHR":565,"1GZR":59,"1IGL":66}[s.id]);
+    expect(initial.length).toBe({"3HHR":565,"1GZR":59,"1IGL":66,"1HGU":184,"1A22":366,"2GF1":69}[s.id]);
     const rotated = view(s.id,chains,1.7,-.84,1);
     expect(rotated).not.toEqual(initial);
     expect(view(s.id,chains,0,0,1)).toEqual(initial);

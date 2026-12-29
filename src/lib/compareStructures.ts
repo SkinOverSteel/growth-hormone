@@ -1,4 +1,4 @@
-import { igfBonds, type Entry } from "./structureRecords";
+import { referenceRange, isIgf, igfBonds, type Entry } from "./structureRecords";
 import { bounds, coordinates, project, type Row } from "./structureView";
 
 type Vec = [number, number, number];
@@ -47,8 +47,10 @@ const align = fit(moving,fixed);
 export const anchorRmsd = Math.sqrt(moving.reduce((s,p,i) =>
   s + Math.hypot(...subtract(align(p),fixed[i])) ** 2, 0) / fixed.length);
 
+const alignSolution = fit(anchors("2GF1"),fixed);
 export const aligned: Record<Entry,Row[]> = {
   ...coordinates,
+  "2GF1": coordinates["2GF1"].map(r => [r[0], r[1], ...alignSolution(xyz(r)),r[5]]),
   "1IGL": coordinates["1IGL"].map(r => [r[0], r[1], ...align(xyz(r)), r[5]]),
 };
 export interface Panel {
@@ -60,7 +62,7 @@ export interface Panel {
 }
 
 export function canOverlay(a: Entry,b: Entry) {
-  return a !== b && a !== "3HHR" && b !== "3HHR";
+  return a !== b && isIgf(a) && isIgf(b);
 }
 
 export function compare(a: Panel, b: Panel) {
@@ -72,14 +74,12 @@ export function compare(a: Panel, b: Panel) {
     frames.fill(common);
   }
   const radius = Math.max(...frames.map(f => f.radius));
-  return pair.map((p,i) => project(traces[i],p.id === "3HHR",p.chains,p.yaw,p.pitch,p.zoom,
+  return pair.map((p,i) => project(traces[i],!isIgf(p.id),p.chains,p.yaw,p.pitch,p.zoom,
     {...frames[i],radius}));
 }
 
 export function coverage(id: Entry, chain: string) {
-  const receptor = id === "3HHR" && chain !== "A";
-  const start = receptor ? 32 : 1;
-  const end = receptor ? 236 : { "3HHR":191, "1GZR":70, "1IGL":67 }[id];
+  const [start,end] = referenceRange(id,chain);
   const seen = new Set(coordinates[id].filter(r => r[0] === chain).map(r => r[1]));
   const gaps: string[] = [];
   for (let n=start; n<=end; n++) {

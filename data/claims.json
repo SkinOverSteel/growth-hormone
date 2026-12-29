@@ -3011,5 +3011,35 @@
       "igf2-growth"
     ],
     "limits": "One family with a specific variant. The study cannot quantify the contribution of IGF-2 to growth in the general population."
+  },
+  {
+    "id": "structure-1hgu",
+    "topic": "molecule",
+    "statement": "The 1HGU crystal structure shows human growth hormone without a bound receptor.",
+    "tier": "reference",
+    "sources": [
+      "rcsb-1hgu"
+    ],
+    "limits": "The PDB file flags 12 sequence conflicts with UniProt P01241. A difference in this record alone cannot establish a naturally occurring variant."
+  },
+  {
+    "id": "structure-1a22",
+    "topic": "molecule",
+    "statement": "The 1A22 crystal structure shows the G120R growth hormone variant bound to one extracellular receptor domain.",
+    "tier": "reference",
+    "sources": [
+      "rcsb-1a22"
+    ],
+    "limits": "Both the hormone sequence and receptor count differ from 3HHR. The comparison cannot isolate the effect of either change."
+  },
+  {
+    "id": "structure-2gf1",
+    "topic": "molecule",
+    "statement": "The 2GF1 entry reports one solution NMR model of human IGF-1.",
+    "tier": "reference",
+    "sources": [
+      "rcsb-2gf1"
+    ],
+    "limits": "One deposited model cannot describe the full range of conformations in solution."
   }
 ]
