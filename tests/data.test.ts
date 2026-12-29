@@ -155,6 +155,9 @@ describe("joins", () => {
       "igf-clearance",
       "igf1-development",
       "igf2-development",
+      "structure-1hgu",
+      "structure-1a22",
+      "structure-2gf1",
     ]);
   });
 

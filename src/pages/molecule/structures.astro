@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ScienceHeading from "../../components/ScienceHeading.astro";
 import CitationFootnote from "../../components/CitationFootnote.astro";
 import MolecularNav from "../../components/MolecularNav.astro";
-import { newestAccessed, uniqueSources, getSource } from "../../lib/data";
+import { newestAccessed, uniqueSources, getClaim, getSource } from "../../lib/data";
 import { medicalWebPageLd } from "../../lib/seo";
 import { structures, structureSources } from "../../lib/structureRecords";
 import { view } from "../../lib/structureView";
@@ -75,6 +75,7 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
       <div>
         <span>{s.method}</span>
         <p>{s.note}</p>
+        {getClaim(`structure-${s.id.toLowerCase()}`) && <a href={`/claims/structure-${s.id.toLowerCase()}`}>Claim and limits</a>}
         <a href={getSource(structureSources[i]).url}>RCSB PDB ↗</a>
         <a href={`/molecule/provenance#${s.id}`}>Evidence and data</a>
         <a href={s.related}>{s.label} →</a>
