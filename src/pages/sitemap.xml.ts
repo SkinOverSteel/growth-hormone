@@ -1,3 +1,4 @@
+import { signalingPath, signalingSources } from "../lib/signaling";
 import { architecturePath, architectureSources } from "../lib/architectures";
 import type { APIRoute } from "astro";
 import {
@@ -65,6 +66,7 @@ const entries: SitemapEntry[] = [
   ),
   entry("/claims", claims.flatMap((claim) => claim.sources)),
   entry("/sources", sources.map((source) => source.id)),
+  entry(signalingPath, signalingSources),
   entry(architecturePath, architectureSources),
   staticEntry("/molecule/plate"),
   staticEntry("/molecule/191-vs-192"),

@@ -2648,5 +2648,45 @@
       "label-sogroya"
     ],
     "limits": "US prescribing information, section 12.3."
+  },
+  {
+    "id": "ghr-complex",
+    "topic": "molecule",
+    "statement": "The 3HHR crystal structure shows one human growth hormone molecule bound to the extracellular portions of two growth hormone receptor (GHR) chains.",
+    "tier": "reference",
+    "sources": [
+      "rcsb-3hhr"
+    ],
+    "limits": "The crystal contains only the extracellular receptor domains. It cannot show how the signal crosses the membrane."
+  },
+  {
+    "id": "ghr-pair",
+    "topic": "molecule",
+    "statement": "Two GHR chains can already form a pair before GH binds. Binding changes the arrangement of the pair.",
+    "tier": "reference",
+    "sources": [
+      "gh-gene-regulation"
+    ],
+    "limits": "Model of activation in the membrane. The schematic does not specify the precise motion."
+  },
+  {
+    "id": "ghr-jak2",
+    "topic": "molecule",
+    "statement": "The receptor lacks its own kinase activity. After GH binds, the associated enzyme JAK2 becomes active and adds phosphate groups to the intracellular part of the receptor.",
+    "tier": "reference",
+    "sources": [
+      "gh-gene-regulation"
+    ],
+    "limits": "One signaling route. Other pathways also contribute to the cellular response."
+  },
+  {
+    "id": "ghr-stat5",
+    "topic": "molecule",
+    "statement": "JAK2 phosphorylates STAT5 proteins recruited to the receptor. Phosphorylated STAT5 proteins pair up and move into the nucleus, where they bind DNA and regulate gene transcription.",
+    "tier": "reference",
+    "sources": [
+      "gh-gene-regulation"
+    ],
+    "limits": "A simplified pathway. Which genes respond depends on the cell."
   }
 ]

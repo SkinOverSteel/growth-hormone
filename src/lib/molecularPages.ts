@@ -24,6 +24,12 @@ export const molecularPages = [
     keywords: "long acting growth hormone somatropin somatrem somatrogon lonapegsomatropin somapacitan Genotropin Protropin Ngenla Skytrofa Sogroya mPEG linker",
   },
   {
+    url: "/molecule/signaling",
+    title: "Receptor binding & signaling atlas",
+    text: "Follow growth hormone from receptor binding to JAK2 and STAT5.",
+    keywords: "GHR 3HHR STAT5B JAK2 STAT5 signalling receptor dimer phosphorylation nucleus transcription",
+  },
+  {
     url: "/molecule/plate",
     title: "Printable structural plate",
     text: "Helix ranges, cysteine pairs and precursor numbering.",

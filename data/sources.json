@@ -1209,5 +1209,19 @@
     "publisher": "European Medicines Agency",
     "url": "https://www.ema.europa.eu/en/documents/product-information/ngenla-epar-product-information_en.pdf",
     "accessed": "2026-12-28"
+  },
+  {
+    "id": "rcsb-3hhr",
+    "title": "3HHR — Human growth hormone and extracellular domain of its receptor",
+    "publisher": "RCSB Protein Data Bank",
+    "url": "https://www.rcsb.org/structure/3HHR",
+    "accessed": "2026-12-28"
+  },
+  {
+    "id": "gh-gene-regulation",
+    "title": "Minireview: Mechanisms of Growth Hormone-Mediated Gene Regulation",
+    "publisher": "Molecular Endocrinology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4075164/",
+    "accessed": "2026-12-28"
   }
 ]

@@ -59,3 +59,11 @@ it('finds the architecture comparison while preserving brand matches', async () 
     }
   }
 });
+
+it('finds the receptor pathway by structure and signaling proteins', async () => {
+  const { search } = await import('../src/lib/search');
+  for (const term of ['3HHR', 'GHR', 'JAK2', 'STAT5', 'receptor binding']) {
+    const pages = search(entries, term).find(group => group.label === 'Pages');
+    expect(pages?.items.map(item => item.url)).toContain('/molecule/signaling');
+  }
+});
