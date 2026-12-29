@@ -34,7 +34,8 @@ export const GET: APIRoute = () => {
     })),
     {
       type: "Assays",
-      title: "Assays",
+      title: "GH and IGF-1 assay explorer",
+      keywords: "assays GH IGF-1 assay explorer calibration reference standards GHBP IGFBP binding proteins laboratory measurement",
       url: "/assays",
       text: assays.map((claim) => claim.statement).join(" "),
     },
