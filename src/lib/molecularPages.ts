@@ -54,6 +54,12 @@ export const molecularPages = [
     keywords: "compare 3D overlay side by side alignment cysteine superposition RMSD IGF1 IGF2 GH receptor missing coordinates",
   },
   {
+    url: "/molecule/provenance",
+    title: "Structural evidence and downloads",
+    text: "Check experimental methods, coordinate gaps, archive revisions and trace files.",
+    keywords: "structural provenance PDB source freshness alpha carbon CSV JSON download resolution X-ray NMR models coverage",
+  },
+  {
     url: "/molecule/plate",
     title: "Printable structural plate",
     text: "Helix ranges, cysteine pairs and precursor numbering.",

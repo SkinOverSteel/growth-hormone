@@ -60,6 +60,7 @@ const actions = ["Left","Right","Up","Down","Zoom out","Zoom in"];
               })}
               <div class="links">
                 <a href={`/molecule/structures?entry=${s.id}`}>Inspect residues</a>
+                <a href={`/molecule/provenance#${s.id}`}>Evidence and data</a>
                 <a href={getSource(structureSources[k]).url}>RCSB PDB ↗</a>
               </div>
             </div>

@@ -75,6 +75,7 @@ const initial = view("3HHR", ["A","B","C"], 0, 0, 1);
         <span>{s.method}</span>
         <p>{s.note}</p>
         <a href={getSource(structureSources[i]).url}>RCSB PDB ↗</a>
+        <a href={`/molecule/provenance#${s.id}`}>Evidence and data</a>
         <a href={s.related}>{s.label} →</a>
       </div>
     </article>

@@ -76,6 +76,7 @@ const entries: SitemapEntry[] = [
   entry(architecturePath, architectureSources),
   entry("/molecule/structures", structureSources),
   entry("/molecule/compare", structureSources),
+  entry("/molecule/provenance", structureSources),
   staticEntry("/molecule/plate"),
   staticEntry("/molecule/191-vs-192"),
   entry("/molecule/variants", ["uniprot-p01241"]),

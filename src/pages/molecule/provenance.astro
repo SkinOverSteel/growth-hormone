@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ScienceHeading from "../../components/ScienceHeading.astro";
+import MolecularNav from "../../components/MolecularNav.astro";
+import CitationFootnote from "../../components/CitationFootnote.astro";
+import { buildDate, newestAccessed, uniqueSources } from "../../lib/data";
+import { canonicalUrl, medicalWebPageLd } from "../../lib/seo";
+import { structureSources } from "../../lib/structureRecords";
+import { provenance } from "../../lib/provenance";
+
+const title = "Structural evidence and downloads";
+const description = "Review the experiments behind 3HHR, 1GZR and 1IGL. Check missing residues, archive revisions and source dates, then download alpha-carbon traces in CSV or JSON.";
+const path = "/molecule/provenance";
+const datasets = provenance.map(entry => ({
+  "@type":"Dataset", name:entry.id + " alpha-carbon trace",
+  description:entry.method + ". " + entry.note,
+  url:canonicalUrl(path)+"#"+entry.id, isBasedOn:entry.source, citation:entry.article,
+  distribution:entry.downloads.map(file => ({
+    "@type":"DataDownload", contentUrl:canonicalUrl(file.url),
+    encodingFormat:file.format === "csv" ? "text/csv" : "application/json",
+  })),
+}));
+---
+<BaseLayout wide title={title} description={description}
+  jsonLd={[medicalWebPageLd({name:title,description,path,lastReviewed:newestAccessed(structureSources)}),...datasets]}>
+  <ScienceHeading section="Molecular atlas · Provenance" title={title}>
+    Trace each model back to its experiment. Check which positions have coordinates and download the data behind the <a href="/molecule/structures">3D explorer</a>.
+  </ScienceHeading>
+  <nav class="index" aria-label="Experimental entries">
+    {provenance.map(e => <a href={"#"+e.id}><b>{e.id} ↓</b> {e.name}</a>)}
+  </nav>
+  <p class="guide">The bars count alpha carbons in the trace against the mature hormone length or the receptor segment numbered 32–236. Missing positions use author numbering. Coverage describes how much of the chain appears in the trace.</p>
+  {provenance.map(e => (
+    <article id={e.id}>
+      <header>
+        <div>
+          <div class="tag">PDB · {e.id}</div>
+          <h2>{e.name}</h2>
+        </div>
+        <strong>{e.method}</strong>
+      </header>
+      <div class="spread">
+        <div>
+          <h3>Coordinate coverage</h3>
+          {e.chains.map(c => (
+            <div class="chain">
+              <div class="line"><b>{c.chain} · {c.label}</b><span>{c.count} / {c.total}</span></div>
+              <div class="track" aria-hidden="true"><div style={{width:(100*c.count/c.total)+"%"}}></div></div>
+              <div class="note">{c.reference} · {c.gaps.length ? "Missing " + c.gaps.join(", ") : "Complete trace"}</div>
+            </div>
+          ))}
+          <p>{e.note}</p>
+          {e.resolutionAngstrom === null && <p>Solution NMR reports an ensemble of models. An X-ray resolution value does not apply.</p>}
+          <div class="links">
+            <a href={`/molecule/structures?entry=${e.id}`}>Inspect residues</a>
+            <a href={e.source}>RCSB record ↗</a>
+            <a href={e.article}>Primary paper ↗</a>
+          </div>
+        </div>
+        <div>
+          <h3>Archive and review dates</h3>
+          <dl>
+            <div><dt>First released</dt><dd><time datetime={e.released}>{e.released}</time></dd></div>
+            <div><dt>Revision {e.revision}</dt><dd><time datetime={e.revised}>{e.revised}</time></dd></div>
+            <div><dt>Source reviewed</dt><dd><time datetime={e.reviewed}>{e.reviewed}</time></dd></div>
+            <div><dt>Local data verified</dt><dd><time datetime={e.verified}>{e.verified}</time></dd></div>
+            <div><dt>{buildDate() > e.reviewDue ? "Review overdue" : "Review due"}</dt><dd><time datetime={e.reviewDue}>{e.reviewDue}</time></dd></div>
+          </dl>
+          <div class="downloads">
+            {e.downloads.map(file => <a href={file.url} download={e.id+"."+file.format}
+              aria-label={`Download ${e.id} alpha-carbon trace as ${file.format.toUpperCase()}`}>{file.format.toUpperCase()} ↓</a>)}
+            <a href={e.pdbFile}>Full PDB file ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  ))}
+  <section>
+    <h2>Using the files</h2>
+    <p>CSV contains one row per resolved alpha carbon with the entry, model, author chain, residue number, amino acid, atom and original x, y and z coordinates in ångströms. JSON includes the same rows plus methods, references, review dates and gaps.</p>
+    <p>The traces use the first model and omit positions without coordinates. The <a href="/molecule/compare">IGF overlay</a> rotates and translates IGF-2 only in the viewer. Use the full PDB file for other atoms, additional NMR models or atom-level contact measurements.</p>
+    <h2>What was checked</h2>
+    <p>Archive revisions come from RCSB. The source review date records when the entry was read. The local verification date records a separate comparison of trace coordinates, residue names and derived contact lists against a fresh extraction. Reviews are due after 365 days.</p>
+  </section>
+  <MolecularNav />
+  <CitationFootnote sources={uniqueSources(structureSources)} />
+</BaseLayout>
+<style>
+  .index, .links, .downloads, header, .line, dl div { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; }
+  .index { border-block:1px solid var(--fg); padding:.5rem 0; gap:0 2rem; }
+  .index b, .tag, h3 { font:500 .8rem/1.5 var(--font-mono); color:var(--teal); letter-spacing:.08em; text-transform:uppercase; }
+  .index b { margin-right:.5rem; }
+  .index a,.links a,.downloads a { display:inline-flex; align-items:center; min-height:44px; }
+  a:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+  p { line-height:1.6; max-width:72ch; }
+  .note,.guide { color:var(--muted); font:.94rem/1.55 var(--font-ui); }
+  article, section { border-top:1px solid var(--fg); padding:1.6rem 0; scroll-margin-top:5rem; break-inside:avoid; }
+  article:target { border-top:3px solid var(--teal); }
+  header,.line,dl div { justify-content:space-between; }
+  h2 { font-size:clamp(1.65rem,3vw,2.25rem); margin:.35rem 0; line-height:1.15; }
+  .spread { display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(1rem,5vw,4rem); }
+  .spread > div { min-width:0; }
+  .chain { margin:1rem 0; }
+  .line span,dd,strong { font:500 .9rem/1.5 var(--font-mono); }
+  .track { background:var(--border); margin:.5rem 0; }
+  .track div { height:.45rem; background:var(--teal); }
+  dl div { border-top:1px solid var(--border); padding:.65rem 0; }
+  dd { margin:0; }
+  .links,.downloads { font-size:.94rem; }
+  .downloads a[download] { border:1px solid var(--teal); padding:.5rem 1rem; text-decoration:none; }
+  .downloads a[download]:hover { background:var(--teal); color:var(--bg); }
+  @media(max-width:48rem) { .spread { grid-template-columns:minmax(0,1fr); gap:0; } }
+</style>
