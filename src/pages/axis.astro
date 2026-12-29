@@ -67,6 +67,7 @@ const numbers = new Map(cited.map((source, i) => [source.id, i + 1]));
               <a class="record" href={`/claims/${claim.id}`} aria-label={`Claim record: ${claim.id}`}>Claim record</a>
             </p>
           ))}
+          {id === "release" && <a href="/molecule/pulsatility">Explore GH pulses and sleep timing →</a>}
           {id === "transport" && (
             <details>
               <summary>What makes a ternary complex?</summary>

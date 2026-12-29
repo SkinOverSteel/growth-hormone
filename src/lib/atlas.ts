@@ -14,7 +14,7 @@ const pages = [...molecularPages, axisPage];
 const sections = [
   ["Structure and sequence", ["/molecule/structures", "/molecule/compare", "/molecule/contacts", "/molecule/ensemble", "/molecule/provenance", "/molecule/variants", "/molecule/plate"]],
   ["Recombinant forms", ["/molecule/191-vs-192", "/molecule/products"]],
-  ["Signaling and transport", ["/axis", "/molecule/receptor", "/molecule/ghbp", "/molecule/signaling", "/molecule/igf-1-vs-igf-2", "/molecule/igfbp"]],
+  ["Signaling and transport", ["/axis", "/molecule/pulsatility", "/molecule/receptor", "/molecule/ghbp", "/molecule/signaling", "/molecule/igf-1-vs-igf-2", "/molecule/igfbp"]],
 ] as const;
 
 export const atlasSections = sections.map(([title, paths]) => ({
@@ -47,6 +47,7 @@ const topics = [
   ["GH structure and variants", /^gh1-/],
   ["Experimental structures", /^structure-/],
   ["Endocrine axis", /^axis-/],
+  ["GH pulsatility", /^pulse-/],
   ["Receptor signaling", /^ghr-/],
   ["Growth hormone binding protein", /^ghbp-/],
   ["IGF-1 and IGF-2", /^igf[12]?-/],

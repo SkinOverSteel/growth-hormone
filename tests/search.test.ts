@@ -142,3 +142,11 @@ it("finds GHBP separately from the IGF carriers", async () => {
     expect(pages?.items.map(item => item.url),term).toContain("/molecule/ghbp");
   }
 });
+
+it("finds the pulse explorer by sleep and sampling terms",async()=>{
+  const { search } = await import("../src/lib/search");
+  for(const term of ["GH pulses","pulsatility","deep sleep","random GH","GH sampling"]){
+    const pages = search(entries,term).find(group=>group.label==="Pages");
+    expect(pages?.items.map(item=>item.url),term).toContain("/molecule/pulsatility");
+  }
+});
