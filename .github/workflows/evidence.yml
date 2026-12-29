@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '23 9 * * 1'
   workflow_dispatch:
+  pull_request:
+    types: [opened]
 
 permissions:
   contents: read
@@ -14,6 +16,7 @@ concurrency:
 
 jobs:
   monitor:
+    if: github.event_name != 'pull_request' || (github.head_ref == 'codex/citation-recovery' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

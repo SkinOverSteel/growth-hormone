@@ -90,6 +90,12 @@ async function request(start:string,send:Send,registry=false):Promise<Check & {b
       }
       const state=classify(status);
       const destination = url.origin+url.pathname;
+      if (status===203) {
+        const sample=await prefix(response,6000);
+        const finding=/captcha|checking your browser|challenge|are you human|verify you|proof.of.work|access denied/i.test(sample)?"challenge":"other";
+        console.log("Response category",finding);
+        return {status,state,destination};
+      }
       if (state!=="reachable") {
         await response.body?.cancel();
         return {status,state,destination};
