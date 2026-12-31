@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version: 26
       - run: npm ci
       - run: npm run validate && npm run build
       - uses: actions/cache@v5
