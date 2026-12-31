@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { claims, getClaim, getSource } from "../src/lib/data";
 import { resources } from "../src/lib/discovery";
-import { glossaryPage, healthPage, terms } from "../src/lib/glossary";
+import { childhoodPage, glossaryPage, healthPage, terms } from "../src/lib/glossary";
 import { GET } from "../src/pages/search-index.json.ts";
 import { search } from "../src/lib/search";
 
@@ -46,4 +46,30 @@ it("shows the nitrate warning on both sexual health pages",()=>{
     const text=readFileSync(new URL(`../src/pages/${p}.astro`,import.meta.url),"utf8");
     expect(text).toMatch(/<ClaimText id="pde5-nitrate-contraindication"[^>]* warning/);
   }
+});
+
+it("shows every childhood height and safety claim in the guide, with limits",()=>{
+  const text=readFileSync(new URL("../src/pages/childhood-treatment.astro",import.meta.url),"utf8");
+  const used=[...text.matchAll(/<ClaimText id="([^"]+)" limits( warning)? \/>/g)].map(m=>m[1]);
+  // Every claim must request its limits, and none may repeat.
+  expect(used.length).toBe(text.match(/<ClaimText /g)?.length);
+  expect(new Set(used).size).toBe(used.length);
+  const sources=["height-trial-2021","real4-trial-2022","ighd-adult-height-2025",
+    "belgian-first-year-response-2019","saghe-mortality-2020","saghe-cancer-2017","saghe-france-2012",
+    "ccss-second-neoplasms-2006","gh-cancer-survivor-consensus-2022","kigs-full-cohort-2022"];
+  const labelWarnings=["systemic-reactions","intracranial-hypertension","slipped-epiphysis",
+    "scoliosis-progression","glucose-tolerance","pancreatitis","prader-willi-deaths"].map(n=>`somatropin-${n}`);
+  const expected=claims.filter(c=>c.sources.some(s=>sources.includes(s))
+    ||/^(ghd-children|somatrogon-children)-/.test(c.id)
+    ||labelWarnings.includes(c.id));
+  expect(expected.length).toBe(25);
+  for(const claim of expected) expect(used,claim.id).toContain(claim.id);
+  expect(text).not.toMatch(/pubmed|pmc\.ncbi|mg\/kg/);
+});
+
+it("finds the childhood guide through the hub and site search",async()=>{
+  expect(resources.map(r=>r.url)).toContain(childhoodPage.url);
+  const entries=await (await GET({} as never)).json();
+  for(const q of ["childhood treatment","pediatric side effects"])
+    expect(search(entries,q).flatMap(g=>g.items.map(i=>i.url)),q).toContain(childhoodPage.url);
 });

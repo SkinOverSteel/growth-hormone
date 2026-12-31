@@ -1,4 +1,4 @@
-import { glossaryPage, healthPage } from "./glossary";
+import { childhoodPage, glossaryPage, healthPage } from "./glossary";
 import { atlasSections } from "./atlas";
 import { molecularPages } from "./molecularPages";
 import { timelinePath, timelineTitle } from "./scientificTimeline";
@@ -23,6 +23,7 @@ export const groups: {title:string; entries:Resource[]}[] = [
     entries:i===0 ? [molecularPages.find(p=>p.url==="/molecule")!,...section.entries] : section.entries,
   })),
   { title:"Measurement and clinical records", entries:[
+    childhoodPage,
     healthPage,
     functionAtlas,
     {url:"/assays",title:"GH and IGF-1 assays",text:"Compare laboratory methods and the limits of individual measurements."},

@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClaimText from "../components/ClaimText.astro";
+import { childhoodPage as page } from "../lib/glossary";
+import { medicalWebPageLd } from "../lib/seo";
+---
+<BaseLayout title={page.title} description={page.text}
+  jsonLd={medicalWebPageLd({name:page.title,description:page.text,path:page.url})}>
+  <article>
+    <a href="/discover">← Scientific Discovery Hub</a>
+    <h1>{page.title}</h1>
+    <p class="lead">Children with growth hormone deficiency grew faster in the first year of treatment. Evidence on adult height is weaker, and long-term safety findings are mixed.</p>
+    <p>The height studies here cover growth hormone deficiency only. The safety studies also include children treated for other conditions.</p>
+    <aside>
+      <h2>Symptoms to report during treatment</h2>
+      <p>Get emergency care for trouble breathing or swelling of the face or throat, which can be signs of a serious allergic reaction.</p>
+      <p>Contact the child’s care team promptly about:</p>
+      <ul>
+        <li>headache with vision changes, nausea or vomiting</li>
+        <li>a new limp, or hip or knee pain</li>
+        <li>severe stomach pain that does not go away</li>
+        <li>new or louder snoring, or pauses in breathing during sleep, in a child with Prader-Willi syndrome</li>
+      </ul>
+      <p><a href="#warnings">See the label warnings behind this list</a></p>
+    </aside>
+    <nav aria-label="Questions in this guide">
+      <a href="#growth">Growth rate</a><a href="#weekly">Weekly products</a><a href="#adult-height">Adult height</a>
+      <a href="#mortality">Long-term survival</a><a href="#cancer">Cancer</a><a href="#warnings">Side effects</a><a href="#unknown">Open questions</a>
+    </nav>
+    <section id="growth">
+      <h2>Do children grow faster?</h2>
+      <p>These results come from two studies described in US product labels. Neither had an untreated group.</p>
+      <ClaimText id="ghd-children-first-year-velocity" limits />
+      <ClaimText id="ghd-children-dose-response" limits />
+    </section>
+    <section id="weekly">
+      <h2>How do weekly products compare with daily ones?</h2>
+      <p>Each trial compared a weekly product with daily growth hormone. The trials did not compare the weekly products with each other.</p>
+      <ClaimText id="lonapegsomatropin-children-velocity" limits />
+      <ClaimText id="somatrogon-children-velocity" limits />
+      <ClaimText id="somapacitan-children-velocity" limits />
+    </section>
+    <section id="adult-height">
+      <h2>Are treated children taller as adults?</h2>
+      <p>Faster growth in one year does not show how tall a child will be as an adult.</p>
+      <ClaimText id="ighd-treated-adult-height" limits />
+      <ClaimText id="ghd-first-year-response-adult-height" limits />
+    </section>
+    <section id="mortality">
+      <h2>What happens to survival in the long term?</h2>
+      <p>These studies compare death rates in treated people with rates in the general population. A ratio of 1 means no difference.</p>
+      <ClaimText id="childhood-gh-mortality-low-risk" limits />
+      <ClaimText id="childhood-gh-mortality-underlying-disease" limits />
+      <ClaimText id="childhood-gh-mortality-sga" limits />
+      <ClaimText id="childhood-gh-mortality-specific-causes" limits />
+      <ClaimText id="childhood-gh-mortality-france" limits />
+    </section>
+    <section id="cancer">
+      <h2>Does treatment change cancer risk?</h2>
+      <h3>Without a previous cancer</h3>
+      <ClaimText id="childhood-gh-cancer-no-prior-disease" limits />
+      <ClaimText id="childhood-gh-cancer-bone-bladder" limits />
+      <h3>After a previous cancer</h3>
+      <ClaimText id="childhood-gh-prior-cancer-dose" limits />
+      <ClaimText id="childhood-cancer-survivors-gh-second-neoplasm" limits />
+      <ClaimText id="cancer-survivors-gh-consensus" limits />
+    </section>
+    <section id="warnings">
+      <h2>What side effects are reported?</h2>
+      <ClaimText id="kigs-serious-adverse-events" limits />
+      <h3>US label warnings</h3>
+      <p>These are selected warnings from the Genotropin label, not the full list. A warning does not say how often a problem happens.</p>
+      <ClaimText id="somatropin-prader-willi-deaths" limits warning />
+      <ClaimText id="somatropin-systemic-reactions" limits />
+      <ClaimText id="somatropin-intracranial-hypertension" limits />
+      <ClaimText id="somatropin-slipped-epiphysis" limits />
+      <ClaimText id="somatropin-scoliosis-progression" limits />
+      <ClaimText id="somatropin-glucose-tolerance" limits />
+      <ClaimText id="somatropin-pancreatitis" limits />
+      <ClaimText id="genotropin-local-reactions" limits />
+    </section>
+    <section id="unknown">
+      <h2>What do these studies leave open?</h2>
+      <ul>
+        <li><strong>How much adult height treatment adds.</strong> The adult height study here was not randomized, so other differences may explain part of the gap.</li>
+        <li><strong>Whether treatment caused the raised risks.</strong> The long-term studies observed patients and cannot settle this.</li>
+        <li><strong>How weekly products affect adult height.</strong> The trials here measured growth over 52 weeks.</li>
+        <li><strong>Height in other conditions.</strong> This page does not yet cover height results for Turner syndrome, idiopathic short stature or children born small for gestational age.</li>
+      </ul>
+    </section>
+    <a href="/trials?collection=Pediatric+growth">Pediatric growth trials →</a><br />
+    <a href="/products">Products and prescribing information →</a><br />
+    <a href="/methodology">How to read the evidence →</a>
+  </article>
+</BaseLayout>
+<style>
+  h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.03;margin:1.5rem 0;text-wrap:balance}
+  .lead{font:500 1.4rem/1.4 var(--font-display)}
+  aside{margin:1.5rem 0;padding:1rem 1.25rem;background:var(--surface);border-left:3px solid var(--accent)}
+  aside h2{font-size:1.4rem;color:var(--accent)}
+  p{margin:.75rem 0 0;line-height:1.7}
+  ul{margin:.75rem 0 0;padding-left:1.25rem;list-style:disc;line-height:1.7}
+  li+li{margin-top:.35rem}
+  nav{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
+  nav a{display:inline-flex;align-items:center;min-height:44px}
+  section{border-top:1px solid var(--border);padding:1.8rem 0;scroll-margin-top:4rem}
+  h2{font-size:2rem;margin:0;text-wrap:balance}
+  h3{font-size:1.4rem;margin:1.5rem 0 0}
+</style>
