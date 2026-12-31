@@ -56,13 +56,15 @@ it("shows every childhood height and safety claim in the guide, with limits",()=
   expect(new Set(used).size).toBe(used.length);
   const sources=["height-trial-2021","real4-trial-2022","ighd-adult-height-2025",
     "belgian-first-year-response-2019","saghe-mortality-2020","saghe-cancer-2017","saghe-france-2012",
-    "ccss-second-neoplasms-2006","gh-cancer-survivor-consensus-2022","kigs-full-cohort-2022"];
+    "ccss-second-neoplasms-2006",
+    "turner-canadian-trial-2005","turner-placebo-trial-2011","turner-cochrane-2007","turner-psychosocial-2019",
+    "iss-placebo-trial-2004","iss-adult-height-review-2011","iss-cochrane-2007","iss-psychological-trial-2004","gh-cancer-survivor-consensus-2022","kigs-full-cohort-2022"];
   const labelWarnings=["systemic-reactions","intracranial-hypertension","slipped-epiphysis",
     "scoliosis-progression","glucose-tolerance","pancreatitis","prader-willi-deaths"].map(n=>`somatropin-${n}`);
   const expected=claims.filter(c=>c.sources.some(s=>sources.includes(s))
     ||/^(ghd-children|somatrogon-children)-/.test(c.id)
     ||labelWarnings.includes(c.id));
-  expect(expected.length).toBe(25);
+  expect(expected.length).toBe(33);
   for(const claim of expected) expect(used,claim.id).toContain(claim.id);
   expect(text).not.toMatch(/pubmed|pmc\.ncbi|mg\/kg/);
 });

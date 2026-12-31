@@ -1566,5 +1566,61 @@
     "publisher": "The Journal of Clinical Endocrinology & Metabolism",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9693805/",
     "accessed": "2026-12-31"
+  },
+  {
+    "id": "turner-canadian-trial-2005",
+    "title": "Impact of growth hormone supplementation on adult height in Turner syndrome: results of the Canadian randomized controlled trial (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15784709/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "turner-placebo-trial-2011",
+    "title": "Growth Hormone plus Childhood Low-Dose Estrogen in Turner’s Syndrome (abstract)",
+    "publisher": "The New England Journal of Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21449786/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "turner-cochrane-2007",
+    "title": "Recombinant growth hormone for children and adolescents with Turner syndrome (abstract)",
+    "publisher": "Cochrane Database of Systematic Reviews",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17253498/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "turner-psychosocial-2019",
+    "title": "Growth Hormone Supplementation and Psychosocial Functioning to Adult Height in Turner Syndrome: A Questionnaire Study of Participants in the Canadian Randomized Trial",
+    "publisher": "Frontiers in Endocrinology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425861/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "iss-placebo-trial-2004",
+    "title": "Effect of growth hormone treatment on adult height in peripubertal children with idiopathic short stature: a randomized, double-blind, placebo-controlled trial (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15240584/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "iss-adult-height-review-2011",
+    "title": "Impact of growth hormone therapy on adult height of children with idiopathic short stature: systematic review (abstract)",
+    "publisher": "BMJ",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21398350/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "iss-cochrane-2007",
+    "title": "Recombinant growth hormone for idiopathic short stature in children and adolescents (abstract)",
+    "publisher": "Cochrane Database of Systematic Reviews",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17636758/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "iss-psychological-trial-2004",
+    "title": "Psychological adaptation in children with idiopathic short stature treated with growth hormone or placebo (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15472178/",
+    "accessed": "2026-12-31"
   }
 ]

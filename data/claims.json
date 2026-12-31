@@ -3623,5 +3623,89 @@
       "label-genotropin"
     ],
     "limits": "US prescribing information, section 5.2. The label gives no rate. Applies to Prader-Willi syndrome with one or more of these risk factors."
+  },
+  {
+    "id": "turner-adult-height-untreated-control",
+    "topic": "products",
+    "statement": "In a Canadian randomized trial in girls with Turner syndrome, mean height at the end of the study was 147.5 cm with growth hormone and 141.0 cm without it.",
+    "tier": "clinical",
+    "sources": [
+      "turner-canadian-trial-2005",
+      "label-humatrope"
+    ],
+    "limits": "Open-label, with untreated controls. Of 154 girls, 15 of 76 treated and 35 of 78 untreated girls withdrew, which could bias the result. Estimated gain 7.2 cm (confidence interval 6.0 to 8.4) in the paper and 5.4 cm in the US Humatrope label, which counts fewer girls. Paper read as an abstract.",
+    "trial_id": "nct-00191113"
+  },
+  {
+    "id": "turner-adult-height-placebo",
+    "topic": "products",
+    "statement": "In a double-blind trial of 149 girls with Turner syndrome, growth hormone increased adult height by an average of 5.0 cm compared with placebo.",
+    "tier": "clinical",
+    "sources": [
+      "turner-placebo-trial-2011"
+    ],
+    "limits": "Some girls in both the growth hormone and placebo groups also took low-dose estrogen in childhood. Funded by the US National Institutes of Health and Eli Lilly, which makes Humatrope. Based on the abstract."
+  },
+  {
+    "id": "turner-treated-height-below-average",
+    "topic": "products",
+    "statement": "A 2007 Cochrane review concluded that women with Turner syndrome treated with growth hormone were taller than untreated women but still shorter than the normal range.",
+    "tier": "clinical",
+    "sources": [
+      "turner-cochrane-2007"
+    ],
+    "limits": "Only one trial in the review, with 104 women, reported final height. The review predates the 2011 placebo-controlled trial. Based on the abstract."
+  },
+  {
+    "id": "turner-psychosocial-functioning",
+    "topic": "products",
+    "statement": "In the Canadian Turner syndrome trial, questionnaires found no overall difference in social, behavioral, self-esteem or academic measures between treated and untreated girls.",
+    "tier": "clinical",
+    "sources": [
+      "turner-psychosocial-2019"
+    ],
+    "limits": "131 girls. Families knew who was treated, and the study may have been too small to detect modest effects. Some differences appeared at single time points, in both directions. Eli Lilly funded some study costs.",
+    "trial_id": "nct-00191113"
+  },
+  {
+    "id": "iss-adult-height-placebo",
+    "topic": "products",
+    "statement": "In a double-blind trial of children with idiopathic short stature, adult height was an average of 3.7 cm greater with growth hormone than with placebo.",
+    "tier": "clinical",
+    "sources": [
+      "iss-placebo-trial-2004",
+      "label-humatrope"
+    ],
+    "limits": "Adult height was measured in only 33 of 68 children. Difference 0.51 standard deviations (95% CI 0.10 to 0.92). Children were 9 to 16 years old, and most were boys. Paper read as an abstract."
+  },
+  {
+    "id": "iss-adult-height-review",
+    "topic": "products",
+    "statement": "A 2011 systematic review of children with idiopathic short stature found that adult height was about 4 cm greater with growth hormone, with highly variable individual responses.",
+    "tier": "clinical",
+    "sources": [
+      "iss-adult-height-review-2011"
+    ],
+    "limits": "Three randomized trials with 115 children in total. Seven non-randomized trials gave a difference of about 3 cm. Based on the abstract."
+  },
+  {
+    "id": "iss-treated-height-below-peers",
+    "topic": "products",
+    "statement": "A 2007 Cochrane review concluded that children treated with growth hormone for idiopathic short stature remain relatively short compared with peers of normal height.",
+    "tier": "clinical",
+    "sources": [
+      "iss-cochrane-2007"
+    ],
+    "limits": "Ten randomized trials, of which two reported adult or near-adult height. Based on the abstract."
+  },
+  {
+    "id": "iss-psychological-adaptation",
+    "topic": "products",
+    "statement": "In a placebo-controlled trial of children with idiopathic short stature, growth hormone did not change children’s own ratings of self-perception.",
+    "tier": "clinical",
+    "sources": [
+      "iss-psychological-trial-2004"
+    ],
+    "limits": "68 children, whose scores were in the normal range before treatment. Parents reported a trend toward fewer behavior problems in years 3 and 4. The authors say an effect on quality of life remains undetermined. Based on the abstract."
   }
 ]
