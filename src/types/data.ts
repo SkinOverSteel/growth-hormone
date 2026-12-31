@@ -4,7 +4,7 @@
  */
 
 export const TIERS = ["reference", "clinical", "preclinical", "third_party"] as const;
-export const TOPICS = ["molecule", "products", "assays", "trials", "regulation"] as const;
+export const TOPICS = ["molecule", "products", "assays", "trials", "regulation", "sexual_health"] as const;
 export const CLASSES = ["somatropin", "long_acting", "somatrem", "pituitary"] as const;
 export const STATUSES = ["listed", "discontinued", "withdrawn"] as const;
 export const TRIAL_STATUSES = [

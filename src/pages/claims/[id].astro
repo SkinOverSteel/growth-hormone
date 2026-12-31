@@ -30,7 +30,7 @@ const sources = sourcesForIds(claim.sources);
     headline: claim.statement,
     identifier: claim.id,
     url: `${SITE}/claims/${claim.id}`,
-    about: "Human growth hormone",
+    about: claim.topic === "sexual_health" ? "Male sexual health" : "Human growth hormone",
   }}
 >
   <p class="muted"><a href="/claims">Claims</a></p>

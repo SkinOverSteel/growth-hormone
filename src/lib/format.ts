@@ -37,7 +37,8 @@ export function formatApproval(value: string | undefined): string {
 }
 
 export function formatTopic(value: Topic): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
+  const words = value.replaceAll("_", " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 export function formatAccessed(isoDate: string): string {

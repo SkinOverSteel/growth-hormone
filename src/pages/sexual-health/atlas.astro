@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClaimText from "../../components/ClaimText.astro";
 import { functionAtlas as page } from "../../lib/discovery";
 import { medicalWebPageLd } from "../../lib/seo";
 ---
@@ -14,15 +15,13 @@ import { medicalWebPageLd } from "../../lib/seo";
       <div>
         <span class="index">01 / Molecular signal</span>
         <h2>How does PDE5 affect the signal?</h2>
-        <p>During sexual stimulation, nerves and cells lining blood vessels release nitric oxide (NO). In smooth muscle, NO activates soluble guanylyl cyclase (sGC). This enzyme converts GTP into cyclic guanosine monophosphate (cGMP).</p>
-        <p>cGMP signaling lowers free calcium inside the cell and helps smooth muscle relax. Phosphodiesterase type 5 (PDE5) breaks down cGMP.</p>
-        <p>Medicines such as sildenafil slow that breakdown. They still rely on sexual stimulation to work.</p>
-        <p class="safety"><strong>Never combine PDE5 inhibitors with nitrates or recreational nitrites (“poppers”).</strong> Blood pressure can fall dangerously.</p>
-        <div class="refs">
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4443003/">NO and sGC</a>
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3776492/">PDE5 inhibitors</a>
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU safety guidance</a>
-        </div>
+        <ClaimText id="erection-nitric-oxide-release" />
+        <ClaimText id="nitric-oxide-sgc-cgmp" />
+        <ClaimText id="cgmp-lowers-calcium" />
+        <ClaimText id="pde5-breaks-down-cgmp" />
+        <ClaimText id="pde5-inhibition-preserves-cgmp" />
+        <ClaimText id="pde5-inhibitors-need-stimulation" />
+        <ClaimText id="pde5-nitrate-contraindication" warning />
       </div>
       <fieldset>
         <legend>Compare enzyme activity</legend>
@@ -50,10 +49,9 @@ import { medicalWebPageLd } from "../../lib/seo";
       <div>
         <span class="index">02 / Vascular response</span>
         <h2>Why does blood stay in the tissue?</h2>
-        <p>As smooth muscle relaxes, arteries widen and more blood enters the spaces called sinusoids. The expanding spaces compress small veins against a tough outer layer, the tunica albuginea.</p>
-        <p>More blood enters while less drains away. This temporary change in pressure and volume helps maintain firmness. It provides no evidence of permanent enlargement.</p>
-        <div class="refs"><a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/">Physiology of erection</a>
-          <a href="/sexual-health#size">Evidence on adult size</a></div>
+        <ClaimText id="erection-arterial-inflow" />
+        <ClaimText id="erection-venous-compression" limits />
+        <div class="refs"><a href="/sexual-health#size">Evidence on adult size</a></div>
       </div>
       <fieldset>
         <legend>Compare blood flow</legend>
@@ -86,12 +84,14 @@ import { medicalWebPageLd } from "../../lib/seo";
       <div>
         <span class="index">03 / Endocrine evidence</span>
         <h2>Where do GH and IGF-1 fit?</h2>
-        <p>Growth hormone stimulates IGF-1 production. The <a href="/axis">GH/IGF-1 axis</a> has its own feedback loop. The studies here do not establish GH as a trigger for the NO pathway shown above.</p>
+        <ClaimText id="axis-igf1-production" />
+        <p>The <a href="/axis">GH/IGF-1 axis</a> has its own feedback loop. The studies here do not establish GH as a trigger for the NO pathway shown above.</p>
       </div>
       <div>
         <h3>What researchers measured</h3>
-        <p>A <a href="https://pubmed.ncbi.nlm.nih.gov/21753778/">study of 65 men</a> compared IGF-1 levels with sexual function questionnaires. An association cannot tell us whether raising IGF-1 would improve erections.</p>
-        <p>A <a href="https://pubmed.ncbi.nlm.nih.gov/39586237/">review of GH disorders</a> describes sexual difficulties in men with GH excess and more limited evidence in GH deficiency. These findings do not establish a benefit from extra GH in adults with normal levels.</p>
+        <ClaimText id="igf1-sexual-function-correlation" limits />
+        <ClaimText id="gh-excess-erectile-dysfunction" limits />
+        <ClaimText id="gh-deficiency-erectile-dysfunction" limits />
         <div class="refs"><a href="/glossary#igf-1">IGF-1 glossary</a><a href="/discover">Scientific Discovery Hub →</a></div>
       </div>
     </section>
@@ -106,7 +106,6 @@ import { medicalWebPageLd } from "../../lib/seo";
   h2{font-size:clamp(2rem,3vw,2.7rem);line-height:1.1;margin:.8rem 0}
   h3{margin:0;font-size:1.65rem}
   p{line-height:1.65;margin-top:1rem}
-  .safety{border-left:3px solid var(--accent);padding-left:1rem}
   .refs,.switch{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.8rem}
   .refs a,label{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem}
   fieldset{background:var(--surface);border:1px solid var(--border);padding:0 clamp(.8rem,2vw,1.6rem) 1.4rem;min-width:0;align-self:start}

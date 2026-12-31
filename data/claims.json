@@ -3103,5 +3103,279 @@
       "gh-laboratory-review"
     ],
     "limits": "This limitation applies to random GH samples. Stimulation tests use a different sampling protocol."
+  },
+  {
+    "id": "penile-fracture-signs",
+    "topic": "sexual_health",
+    "statement": "A penile fracture typically causes a sudden cracking or popping sound, pain and immediate loss of erection.",
+    "tier": "clinical",
+    "sources": [
+      "eau-urogenital-trauma"
+    ],
+    "limits": "Typical presentation in a clinical guideline. Imaging may be needed when signs are unclear."
+  },
+  {
+    "id": "penile-fracture-surgery",
+    "topic": "sexual_health",
+    "statement": "The European Association of Urology strongly recommends surgical repair of a diagnosed penile fracture.",
+    "tier": "clinical",
+    "sources": [
+      "eau-urogenital-trauma"
+    ],
+    "limits": "European guideline, as accessed. Applies to a tear of the tunica albuginea, not to bruising without a tear."
+  },
+  {
+    "id": "gh-excess-erectile-dysfunction",
+    "topic": "sexual_health",
+    "statement": "A 2024 review links growth hormone excess in men to erectile dysfunction, mostly through vascular and metabolic effects.",
+    "tier": "clinical",
+    "sources": [
+      "corona-gh-sexual-health-2024"
+    ],
+    "limits": "Men with a GH disorder. An association does not show what added GH does in men with normal levels. Based on the abstract."
+  },
+  {
+    "id": "gh-deficiency-erectile-dysfunction",
+    "topic": "sexual_health",
+    "statement": "A 2024 review links growth hormone deficiency in men to erectile dysfunction, but the evidence is limited.",
+    "tier": "clinical",
+    "sources": [
+      "corona-gh-sexual-health-2024"
+    ],
+    "limits": "Men with a GH disorder. Does not establish that GH treatment improves erections. Based on the abstract."
+  },
+  {
+    "id": "igf1-sexual-function-correlation",
+    "topic": "sexual_health",
+    "statement": "In a study of 65 men, higher IGF-1 levels correlated modestly with better sexual function questionnaire scores.",
+    "tier": "clinical",
+    "sources": [
+      "pastuszak-igf1-2011"
+    ],
+    "limits": "Observational correlation (r = 0.31 for the SHIM score). It cannot show whether raising IGF-1 would improve erections. Based on the abstract."
+  },
+  {
+    "id": "ed-lifestyle-risk-factors",
+    "topic": "sexual_health",
+    "statement": "Physical activity, particularly aerobic exercise, weight loss and treatment of cardiovascular risk factors may improve sexual function in men with erectile dysfunction.",
+    "tier": "clinical",
+    "sources": [
+      "eau-erectile-dysfunction"
+    ],
+    "limits": "European guideline summary of several studies, as accessed. Improvement is reported in specific populations."
+  },
+  {
+    "id": "pde5-inhibitors-erectile-function",
+    "topic": "sexual_health",
+    "statement": "Phosphodiesterase type 5 (PDE5) inhibitors significantly improve erectile function in men with erectile dysfunction.",
+    "tier": "clinical",
+    "sources": [
+      "eau-erectile-dysfunction"
+    ],
+    "limits": "The outcome is erectile function, not permanent tissue growth or size."
+  },
+  {
+    "id": "pde5-inhibitors-need-stimulation",
+    "topic": "sexual_health",
+    "statement": "PDE5 inhibitors do not cause an erection without sexual stimulation, because they prolong a signal that must already be present.",
+    "tier": "clinical",
+    "sources": [
+      "ferguson-pde5-2013"
+    ],
+    "limits": "Review of oral PDE5 inhibitors in humans."
+  },
+  {
+    "id": "pde5-nitrate-contraindication",
+    "topic": "sexual_health",
+    "statement": "PDE5 inhibitors must not be combined with organic nitrates or recreational nitrites (“poppers”), because blood pressure can fall dangerously.",
+    "tier": "clinical",
+    "sources": [
+      "eau-erectile-dysfunction",
+      "ferguson-pde5-2013"
+    ],
+    "limits": "An absolute contraindication in the European guideline. It covers any form of organic nitrate or nitric oxide donor."
+  },
+  {
+    "id": "l-arginine-erectile-function",
+    "topic": "sexual_health",
+    "statement": "A meta-analysis found a small average improvement in erectile function scores with L-arginine compared with placebo.",
+    "tier": "clinical",
+    "sources": [
+      "eau-erectile-dysfunction"
+    ],
+    "limits": "Mean 2.74 points on the IIEF-EF scale, as summarized by the European guideline. Some people may not notice it. It does not concern dietary protein or penile size."
+  },
+  {
+    "id": "premature-ejaculation-definition",
+    "topic": "sexual_health",
+    "statement": "Definitions of premature ejaculation combine time to ejaculation, perceived control and distress.",
+    "tier": "clinical",
+    "sources": [
+      "eau-ejaculation-disorders"
+    ],
+    "limits": "Shared elements of the DSM-5 and ISSM definitions, as described by the European guideline."
+  },
+  {
+    "id": "premature-ejaculation-acquired-first-step",
+    "topic": "sexual_health",
+    "statement": "For acquired premature ejaculation, the first goal is to treat an underlying cause such as erectile dysfunction.",
+    "tier": "clinical",
+    "sources": [
+      "eau-ejaculation-disorders"
+    ],
+    "limits": "European guideline. Applies to a problem that developed later, not to lifelong premature ejaculation."
+  },
+  {
+    "id": "lidocaine-prilocaine-spray-pe",
+    "topic": "sexual_health",
+    "statement": "A lidocaine–prilocaine spray is approved in the European Union for lifelong premature ejaculation.",
+    "tier": "clinical",
+    "sources": [
+      "eau-ejaculation-disorders"
+    ],
+    "limits": "European Medicines Agency approval as reported by the guideline. Not a statement about US approval."
+  },
+  {
+    "id": "topical-anesthetic-partner-transfer",
+    "topic": "sexual_health",
+    "statement": "Topical anesthetics used for premature ejaculation can transfer to a partner and cause numbness.",
+    "tier": "clinical",
+    "sources": [
+      "eau-ejaculation-disorders"
+    ],
+    "limits": "The guideline describes transfer with creams and gels. With the spray, reduced genital sensation was reported in 1.0% of female partners."
+  },
+  {
+    "id": "adult-penile-size-hormones",
+    "topic": "sexual_health",
+    "statement": "The European Association of Urology strongly recommends against using testosterone or other hormonal therapies to increase penile size after puberty.",
+    "tier": "clinical",
+    "sources": [
+      "eau-penile-size"
+    ],
+    "limits": "European guideline, as accessed. It does not name growth hormone. Hormonal treatment of boys with micropenis is a separate recommendation."
+  },
+  {
+    "id": "penile-traction-length",
+    "topic": "sexual_health",
+    "statement": "Small studies suggest that penile traction therapy can increase penile length.",
+    "tier": "clinical",
+    "sources": [
+      "eau-penile-size"
+    ],
+    "limits": "Poor-quality evidence from small, varied cohorts. The guideline’s recommendation is weak, and it reports no effect on girth."
+  },
+  {
+    "id": "jelqing-clinician-warnings",
+    "topic": "sexual_health",
+    "statement": "A 2025 study of online enlargement videos notes that clinicians warn jelqing is ineffective and can cause injury.",
+    "tier": "clinical",
+    "sources": [
+      "sahin-enlargement-videos-2025"
+    ],
+    "limits": "A study of video content, not a trial of jelqing."
+  },
+  {
+    "id": "jelqing-hard-flaccid-reports",
+    "topic": "sexual_health",
+    "statement": "Some men with hard flaccid syndrome report that symptoms began after an event such as jelqing.",
+    "tier": "clinical",
+    "sources": [
+      "abdessater-hard-flaccid-2020"
+    ],
+    "limits": "Self-reported onset in a rare, poorly defined condition. It does not establish cause or how often this happens."
+  },
+  {
+    "id": "bpc-157-compounding-risk",
+    "topic": "sexual_health",
+    "statement": "FDA says compounded drugs containing BPC-157 may pose a risk of immune reactions, and that it lacks enough information to know whether they would harm people.",
+    "tier": "reference",
+    "sources": [
+      "fda-cjc-compounding"
+    ],
+    "limits": "US compounding assessment. FDA also notes impurity concerns. It lists BPC-157 among substances whose nominations were withdrawn."
+  },
+  {
+    "id": "prp-erectile-dysfunction-trial",
+    "topic": "sexual_health",
+    "statement": "A placebo-controlled trial that randomized 61 men with mild to moderate erectile dysfunction found no significant advantage for platelet-rich plasma on its primary outcome.",
+    "tier": "clinical",
+    "sources": [
+      "masterson-prp-2023"
+    ],
+    "limits": "Two injections one month apart, measured one month after the second. It did not test repair of an acute injury or enlargement. Based on the abstract."
+  },
+  {
+    "id": "erection-nitric-oxide-release",
+    "topic": "sexual_health",
+    "statement": "During sexual stimulation, nerves and endothelial cells in the penis release nitric oxide.",
+    "tier": "preclinical",
+    "sources": [
+      "ferguson-pde5-2013",
+      "lasker-ed-review-2010"
+    ],
+    "limits": "Summarized from reviews of erectile physiology."
+  },
+  {
+    "id": "nitric-oxide-sgc-cgmp",
+    "topic": "sexual_health",
+    "statement": "Nitric oxide activates soluble guanylyl cyclase (sGC), which converts GTP into cyclic guanosine monophosphate (cGMP).",
+    "tier": "preclinical",
+    "sources": [
+      "ferguson-pde5-2013",
+      "lasker-ed-review-2010"
+    ],
+    "limits": "Smooth muscle signaling, summarized from reviews."
+  },
+  {
+    "id": "cgmp-lowers-calcium",
+    "topic": "sexual_health",
+    "statement": "cGMP signaling lowers the calcium concentration inside smooth muscle cells, which relaxes them.",
+    "tier": "preclinical",
+    "sources": [
+      "lasker-ed-review-2010"
+    ],
+    "limits": "Smooth muscle signaling, summarized from a review."
+  },
+  {
+    "id": "pde5-breaks-down-cgmp",
+    "topic": "sexual_health",
+    "statement": "PDE5 breaks down cGMP, which reduces the signal for smooth muscle relaxation.",
+    "tier": "preclinical",
+    "sources": [
+      "ferguson-pde5-2013",
+      "lasker-ed-review-2010"
+    ],
+    "limits": "Smooth muscle signaling, summarized from reviews."
+  },
+  {
+    "id": "pde5-inhibition-preserves-cgmp",
+    "topic": "sexual_health",
+    "statement": "PDE5 inhibitors slow the breakdown of cGMP, so the relaxation signal lasts longer.",
+    "tier": "preclinical",
+    "sources": [
+      "ferguson-pde5-2013"
+    ],
+    "limits": "Mechanism only. Clinical effect is a separate claim."
+  },
+  {
+    "id": "erection-arterial-inflow",
+    "topic": "sexual_health",
+    "statement": "As smooth muscle relaxes, arteries widen and more blood flows into the spaces of the erectile tissue.",
+    "tier": "preclinical",
+    "sources": [
+      "lasker-ed-review-2010"
+    ],
+    "limits": "Summarized from a review of erectile physiology."
+  },
+  {
+    "id": "erection-venous-compression",
+    "topic": "sexual_health",
+    "statement": "The expanding spaces compress small veins against the tunica albuginea, which reduces blood flow out of the penis.",
+    "tier": "preclinical",
+    "sources": [
+      "lasker-ed-review-2010"
+    ],
+    "limits": "A temporary change in pressure and volume. It is not evidence of permanent enlargement."
   }
 ]
