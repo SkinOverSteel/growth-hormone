@@ -9,6 +9,11 @@ export const healthPage={
   text:"Compare evidence on erectile function, premature ejaculation, penile enlargement and injury recovery.",
   keywords:"sexual performance penis enhancement PE ED PDE5 drug sildenafil tadalafil growth factors protein peptides healing BPC-157 platelet rich plasma PRP L-arginine traction",
 };
+export const childhoodPage={
+  title:"Growth hormone treatment in childhood",url:"/childhood-treatment",
+  text:"Compare evidence on height, long-term safety and side effects in children given growth hormone.",
+  keywords:"pediatric children kids height short stature GHD deficiency safety risks side effects weekly daily somatropin mortality cancer scoliosis Prader-Willi",
+};
 
 const entries=[
   ["ALS","Acid-labile subunit","axis-ternary","/molecule/igfbp"],
