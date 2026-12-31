@@ -264,6 +264,9 @@ describe("freshness", () => {
       "somatrogon-children-velocity": /no untreated group.*95% CI/i,
       "somapacitan-children-velocity": /no untreated group.*95% CI/i,
       "ighd-treated-adult-height": /not randomized/i,
+      "turner-adult-height-untreated-control": /untreated controls.*35 of 78 untreated girls withdrew/i,
+      "turner-adult-height-placebo": /Eli Lilly/,
+      "iss-adult-height-placebo": /only 33 of 68 children.*95% CI/i,
       "ghd-first-year-response-adult-height": /registry/i,
     };
     for (const [id, limits] of Object.entries(expected)) {
