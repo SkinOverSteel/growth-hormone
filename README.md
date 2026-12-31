@@ -56,7 +56,7 @@ After `npm ci`, run `npm run evidence` to build the site and generate the privat
 - [ ] Renderer consolidation: one shared module for the two structure viewers ([scope](docs/site.md#renderer-consolidation))
 - [ ] Evidence breadth beyond assay methodology
 - [x] Citation monitoring and per-record review dates
-- [ ] First efficacy claims
+- [x] First efficacy claims (height in childhood GH deficiency)
 
 ## Contributing
 

@@ -3377,5 +3377,81 @@
       "lasker-ed-review-2010"
     ],
     "limits": "A temporary change in pressure and volume. It is not evidence of permanent enlargement."
+  },
+  {
+    "id": "ghd-children-first-year-velocity",
+    "topic": "products",
+    "statement": "In an open-label study of 314 previously untreated children with growth hormone deficiency, mean growth rate rose from 3.6 to 8.8 cm per year after one year of Humatrope.",
+    "tier": "reference",
+    "sources": [
+      "label-humatrope"
+    ],
+    "limits": "No control group, so the change cannot be separated from growth that would have happened anyway. US prescribing information, section 14.1. One-year growth rate, not adult height."
+  },
+  {
+    "id": "ghd-children-dose-response",
+    "topic": "products",
+    "statement": "In a randomized study of 111 children with growth hormone deficiency, the two higher Norditropin dose groups gained more height over two years than the lowest dose group, with no significant difference between the two higher groups.",
+    "tier": "reference",
+    "sources": [
+      "label-norditropin"
+    ],
+    "limits": "Open-label comparison of three doses, with no untreated group. US prescribing information, section 14.1. Two-year height gain, not adult height. Not dosing guidance."
+  },
+  {
+    "id": "lonapegsomatropin-children-velocity",
+    "topic": "products",
+    "statement": "In a 52-week randomized trial of 161 children with growth hormone deficiency, mean growth rate was 11.2 cm per year with weekly lonapegsomatropin and 10.3 cm per year with daily somatropin.",
+    "tier": "clinical",
+    "sources": [
+      "height-trial-2021",
+      "label-skytrofa"
+    ],
+    "limits": "Previously untreated, prepubertal children; open-label; no untreated group. Difference 0.9 cm per year (95% CI 0.2 to 1.5). The registry lists 162 enrolled; 161 were treated. One-year growth rate, not adult height. Trial paper read as an abstract.",
+    "trial_id": "nct-02781727"
+  },
+  {
+    "id": "somatrogon-children-velocity",
+    "topic": "products",
+    "statement": "In a 52-week randomized trial of 224 children with growth hormone deficiency, mean growth rate was 10.1 cm per year with weekly somatrogon and 9.8 cm per year with daily somatropin.",
+    "tier": "reference",
+    "sources": [
+      "label-ngenla"
+    ],
+    "limits": "Previously untreated, prepubertal children; open-label; no untreated group. Difference 0.3 cm per year (95% CI −0.2 to 0.9). US prescribing information, section 14.1. One-year growth rate, not adult height.",
+    "trial_id": "nct-02968004"
+  },
+  {
+    "id": "somapacitan-children-velocity",
+    "topic": "products",
+    "statement": "In a 52-week randomized trial of 200 children with growth hormone deficiency, mean growth rate was 11.2 cm per year with weekly somapacitan and 11.7 cm per year with daily growth hormone, which met the trial’s noninferiority test.",
+    "tier": "clinical",
+    "sources": [
+      "real4-trial-2022",
+      "label-sogroya"
+    ],
+    "limits": "Previously untreated, prepubertal children; open-label; no untreated group. Difference −0.5 cm per year (95% CI −1.1 to 0.2). Noninferior means not worse by more than a preset margin. One-year growth rate, not adult height. Trial paper read as an abstract.",
+    "trial_id": "nct-03811535"
+  },
+  {
+    "id": "ighd-treated-adult-height",
+    "topic": "products",
+    "statement": "In a retrospective study of 169 people with idiopathic growth hormone deficiency, mean adult height was 169.5 cm in those treated with growth hormone and 165.5 cm in those who were not.",
+    "tier": "clinical",
+    "sources": [
+      "ighd-adult-height-2025"
+    ],
+    "limits": "Not randomized, so other differences may explain part of the gap. Median treatment was 1.55 years. The untreated group’s adult height score differs between the abstract (−0.78) and the results table (−0.62)."
+  },
+  {
+    "id": "ghd-first-year-response-adult-height",
+    "topic": "products",
+    "statement": "In Belgian registry studies of children treated for growth hormone deficiency, first-year growth response was a poor predictor of a poor adult height outcome.",
+    "tier": "clinical",
+    "sources": [
+      "belgian-first-year-response-2019",
+      "belgian-two-year-response-2021"
+    ],
+    "limits": "Prepubertal children treated for at least four years; 129 and 110 children from the same registry, so the groups may overlap. Two-year response did not meaningfully improve prediction. Based on the abstracts."
   }
 ]

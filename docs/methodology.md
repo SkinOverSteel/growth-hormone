@@ -37,6 +37,19 @@ A claim never gets a higher tier than its sources support. Preprints are not acc
 
 WHO International Standard instructions from NIBSC are treated as `reference`. The 2011 GH and IGF-I assay consensus and the 2016 Endocrine Society hypopituitarism guideline are treated as `clinical`. This repository has no separate tier for consensus statements or practice guidelines.
 
+## Efficacy claims
+
+An efficacy claim reports what one study or review measured. It is not a recommendation.
+
+- Name the population, the outcome and the comparison in the statement. If there was no control group, say so in `limits`.
+- Keep outcomes separate. A one-year growth rate is not adult height.
+- Give the difference and its confidence interval when the source reports them. A trial against another growth hormone product does not measure benefit over no treatment.
+- Leave out dose amounts. Dosing is out of scope.
+- A result taken from a label is `reference`. A result taken from a study report is `clinical`, even when a label also gives it.
+- Do not cite a retracted paper.
+
+The first set covers height in childhood growth hormone deficiency. Other uses, such as Turner syndrome and idiopathic short stature, are not covered yet.
+
 ## Sexual health sources
 
 Claims with `topic: "sexual_health"` support `/sexual-health` and its atlas. European Association of Urology guidelines are treated as `clinical`, like the guidelines above. Cell-signaling and blood-flow mechanisms summarized from reviews are treated as `preclinical`. When only an abstract was read, the `limits` field says so.
