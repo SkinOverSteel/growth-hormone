@@ -17,6 +17,7 @@ In scope, because they render existing records:
 - Molecule page, which restates the `molecule` claims and shows one illustration of the fold
 - Assays page, which restates the `assays` claims
 - Trials page, which restates the `trials` claims
+- Sexual health guide and molecular atlas, which restate the `sexual_health` claims
 - Privacy page, which states what the site measures and what it stores in the browser
 - Trials table and trial pages, which render `data/trials.json` and the linked `trials` claims
 - Header search, which opens from the search icon and indexes Products, Claims, Sources, Molecule, Assays, and Trials

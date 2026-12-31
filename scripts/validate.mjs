@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 
 const TIERS = ["reference", "clinical", "preclinical", "third_party"];
-const TOPICS = ["molecule", "products", "assays", "trials", "regulation"];
+const TOPICS = ["molecule", "products", "assays", "trials", "regulation", "sexual_health"];
 const CLASSES = ["somatropin", "long_acting", "somatrem", "pituitary"];
 const STATUSES = ["listed", "discontinued", "withdrawn"];
 const TRIAL_STATUSES = [

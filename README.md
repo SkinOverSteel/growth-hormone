@@ -40,7 +40,7 @@ After `npm ci`, run `npm run evidence` to build the site and generate the privat
 
 ## Scope
 
-**Covered:** the molecule, approved products, laboratory assays, clinical trials, and regulatory history.
+**Covered:** the molecule, approved products, laboratory assays, clinical trials, regulatory history, and evidence on male sexual health where it is often linked to growth hormone.
 
 **Not covered:** dosing protocols, vendors, prices, or where to obtain anything. Pull requests that add these will be closed.
 

@@ -1,0 +1,30 @@
+---
+import { getClaim } from "../lib/data";
+import { TIER_LABELS } from "../lib/tiers";
+
+interface Props {
+  id: string;
+  limits?: boolean;
+  warning?: boolean;
+}
+
+const { id, limits = false, warning = false } = Astro.props;
+const claim = getClaim(id);
+if (!claim) throw new Error(`Unknown claim: ${id}`);
+---
+
+<div class:list={["claim-text", { warning }]}>
+  <p>
+    {warning ? <strong>{claim.statement}</strong> : claim.statement}
+    <a href={`/claims/${claim.id}`} aria-label={`Evidence and limits: ${claim.statement}`}>{TIER_LABELS[claim.tier]} evidence →</a>
+  </p>
+  {limits && claim.limits && <p class="limits">Limits: {claim.limits}</p>}
+</div>
+
+<style>
+  .claim-text { margin-top: .85rem; }
+  p { margin: 0; line-height: 1.7; }
+  a { font-size: .85rem; color: var(--teal); white-space: nowrap; }
+  .limits { margin-top: .2rem; font-size: .9rem; color: var(--muted); }
+  .warning { border-left: 3px solid var(--accent); padding-left: 1rem; }
+</style>

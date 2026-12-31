@@ -37,6 +37,12 @@ A claim never gets a higher tier than its sources support. Preprints are not acc
 
 WHO International Standard instructions from NIBSC are treated as `reference`. The 2011 GH and IGF-I assay consensus and the 2016 Endocrine Society hypopituitarism guideline are treated as `clinical`. This repository has no separate tier for consensus statements or practice guidelines.
 
+## Sexual health sources
+
+Claims with `topic: "sexual_health"` support `/sexual-health` and its atlas. European Association of Urology guidelines are treated as `clinical`, like the guidelines above. Cell-signaling and blood-flow mechanisms summarized from reviews are treated as `preclinical`. When only an abstract was read, the `limits` field says so.
+
+These pages render statements from `data/claims.json`. Text written directly in a page is limited to navigation, plain-language definitions, conclusions drawn from the claims beside it, and advice to seek care.
+
 ## Trial sources
 
 ClinicalTrials.gov records are treated as `reference`. A registry status, enrollment count, stop reason, or results-posted flag is not a finding about efficacy or safety. `data/trials.json` holds the trial identity. Claims with `topic: "trials"` hold the sourced assertions and may link to a trial with `trial_id`.

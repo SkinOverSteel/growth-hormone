@@ -112,7 +112,7 @@ export function filterClaims(list: Claim[], filter: ClaimFilter): Claim[] {
   });
 }
 
-const TOPIC_VALUES = ["molecule", "products", "assays", "trials", "regulation"] as const;
+const TOPIC_VALUES = ["molecule", "products", "assays", "trials", "regulation", "sexual_health"] as const;
 const TIER_VALUES = ["reference", "clinical", "preclinical", "third_party"] as const;
 
 export function parseTopicParam(value: string | null): Topic | "" {
