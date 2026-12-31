@@ -256,6 +256,30 @@ describe("freshness", () => {
     expect(buildDate(new Date("2026-12-24T22:00:00Z"))).toBe("2026-12-24");
   });
 
+  it("keeps childhood efficacy claims to measured outcomes, with their comparison on record", () => {
+    const expected: Record<string, RegExp> = {
+      "ghd-children-first-year-velocity": /no control group/i,
+      "ghd-children-dose-response": /no untreated group/i,
+      "lonapegsomatropin-children-velocity": /no untreated group.*95% CI/i,
+      "somatrogon-children-velocity": /no untreated group.*95% CI/i,
+      "somapacitan-children-velocity": /no untreated group.*95% CI/i,
+      "ighd-treated-adult-height": /not randomized/i,
+      "ghd-first-year-response-adult-height": /registry/i,
+    };
+    for (const [id, limits] of Object.entries(expected)) {
+      const claim = claims.find((item) => item.id === id);
+      expect(claim?.limits, id).toMatch(limits);
+      expect(`${claim?.statement} ${claim?.limits}`, id).not.toMatch(/mg\/kg|\bmg\b|\bIU\b/);
+      if (id.endsWith("children-velocity")) {
+        const trial = trials.find((item) => item.id === claim?.trial_id);
+        // A treated count that differs from registry enrollment must be explained.
+        expect(`${claim?.statement} ${claim?.limits}`, id).toMatch(
+          new RegExp(`of ${trial?.enrollment} children|registry lists ${trial?.enrollment} enrolled`),
+        );
+      }
+    }
+  });
+
   it("adds the six adult GH outcome claims with limits", () => {
     const ids = [
       "ghd-replacement-lean-mass",
