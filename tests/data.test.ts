@@ -19,7 +19,7 @@ import {
   sources,
   trials,
 } from "../src/lib/data";
-import { historicalProducts } from "../src/lib/history";
+import { formatEventDate, productsWithoutEvents, regulatoryEvents } from "../src/lib/history";
 import {
   CLAIM_FIELDS,
   CLAIM_OPTIONAL_FIELDS,
@@ -213,16 +213,36 @@ describe("joins", () => {
     expect(sorted.at(-1)?.status).toBe("withdrawn");
   });
 
-  it("orders withdrawn and discontinued products by recorded dates", () => {
-    const history = historicalProducts();
-    expect(history.every((entry) => entry.product.status !== "listed")).toBe(true);
-    expect(history.map((entry) => entry.product.id)).toContain("asellacrin");
-    expect(history.map((entry) => entry.product.id)).toContain("nutropin-aq");
-    const keys = history.map((entry) => entry.sortKey);
+  it("orders regulatory events by date and restates each claim once", () => {
+    const keys = regulatoryEvents.map((event) => event.date.replace("pre-1982", "1981"));
     expect(keys).toEqual([...keys].sort());
-    expect(history.find((entry) => entry.product.id === "asellacrin")?.claim?.id).toBe(
-      "asellacrin-withdrawn",
-    );
+    const ids = regulatoryEvents.map((event) => event.claim.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("uses only event dates stated by the linked claim", () => {
+    for (const { claim, date } of regulatoryEvents) {
+      const text = `${claim.statement} ${claim.limits ?? ""}`;
+      const [year, month, day] = date.split("-");
+      const label = formatEventDate(date);
+      const forms = date === "pre-1982" ? [date]
+        : day ? [label, `${Number(day)} ${label.split(" ")[0]} ${year}`]
+        : month ? [label] : [year];
+      expect(forms.some((form) => text.includes(form)), `${claim.id}: ${date}`).toBe(true);
+    }
+  });
+
+  it("includes every recorded approval and withdrawal, and lists products without events", () => {
+    for (const product of products) {
+      const events = regulatoryEvents.filter((event) => event.product?.id === product.id);
+      if (product.approval_date) {
+        expect(events.some((e) => e.kind === "approval" && e.date === product.approval_date), product.id).toBe(true);
+      }
+      if (product.status === "withdrawn") {
+        expect(events.some((e) => e.kind === "withdrawal"), product.id).toBe(true);
+      }
+      expect(productsWithoutEvents.includes(product), product.id).toBe(events.length === 0);
+    }
   });
 });
 

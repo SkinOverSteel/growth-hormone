@@ -36,8 +36,9 @@ with sync_playwright() as playwright:
     assert compare.locator('table').evaluate('t => t.getBoundingClientRect().right <= innerWidth')
     page.goto(base + '/products/history')
     events = page.get_by_role('list', name='Regulatory timeline').locator('li')
-    assert events.count() == sum(p['status'] != 'listed' for p in records)
+    assert events.count() > len([p for p in records if p['status'] == 'withdrawn']) * 2
     assert events.first.evaluate("e => getComputedStyle(e, '::before').content != 'none'")
-    assert events.locator('a[href^="/claims/"]').count() > 0
-    assert events.locator('a[href^="/products/"]').count() == events.count()
+    assert events.locator('a[href^="/claims/"]').count() == events.count()
+    assert events.locator('a[href^="/products/"]').count() > 0
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     browser.close()

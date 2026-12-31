@@ -1,61 +1,69 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatStatus } from "../../lib/format";
-import { historicalProducts } from "../../lib/history";
+import { eventKinds, formatEventDate, productsWithoutEvents, regulatoryEvents } from "../../lib/history";
 import { datasetLd } from "../../lib/seo";
 
-const entries = historicalProducts();
 const description =
-  "Withdrawn and discontinued growth hormone products already in the data set, listed in date order.";
+  "US approvals, withdrawals, agency decisions and enforcement actions involving growth hormone, in date order, each linked to a sourced claim.";
 ---
 
 <BaseLayout
-  title="Regulatory history"
+  title="Regulatory timeline"
   description={description}
   jsonLd={datasetLd({
-    name: "Withdrawn and discontinued growth hormone products",
+    name: "US growth hormone regulatory timeline",
     description,
     path: "/products/history",
   })}
 >
   <p class="muted"><a href="/products">Products</a></p>
-  <h1>Regulatory history</h1>
+  <h1>Regulatory timeline</h1>
   <p>Search by product or closure reason in <a href="/archive/gh-graveyard">The GH Graveyard</a>.</p>
   <div class="scope-banner">
-    This page lists withdrawn and discontinued product records already in the data. It adds no new
-    claims. Status records marketing or approval state, not safety.
+    This is a selection of dated US events already in the data, not a complete regulatory record.
+    An approval or withdrawal records regulatory state, not safety.
   </div>
   <p>
-    Entries are ordered by a date already recorded on the product or on an existing claim that cites
-    the same source. A withdrawal date is used when an existing claim records one. Otherwise the
-    list uses the recorded approval date or label year.
+    Every entry links to the claim it restates, where you can check the source and its limits. Dates
+    are only as precise as that claim: some give a day, others a month or a year.
   </p>
   <ol class="history-list" role="list" aria-label="Regulatory timeline">
     {
-      entries.map((entry) => (
+      regulatoryEvents.map(({ claim, date, kind, product }) => (
         <li>
           <div class="event-date">
-            <span class="figure">{entry.dateLabel}</span>
-            <span class="muted">{entry.dateKind}</span>
+            <span class="figure">{formatEventDate(date)}</span>
+            <span class="muted">{eventKinds[kind]}</span>
           </div>
           <div class="card">
-            <h2><a href={`/products/${entry.product.id}`}>{entry.product.brand}</a></h2>
-            <p class="muted">{formatStatus(entry.product.status)}</p>
-          {entry.claim && (
-            <p>
-              <a href={`/claims/${entry.claim.id}`}>{entry.claim.statement}</a>
-            </p>
-          )}
+            <p><a href={`/claims/${claim.id}`}>{claim.statement}</a></p>
+            {product && (
+              <p class="muted">
+                <a href={`/products/${product.id}`}>{product.brand}</a> · {formatStatus(product.status)}
+              </p>
+            )}
           </div>
         </li>
       ))
     }
   </ol>
+  <h2 id="undated">Products with no dated event here</h2>
+  <p>The data does not yet hold a dated approval or withdrawal claim for these products.</p>
+  <ul class="undated" role="list">
+    {
+      productsWithoutEvents.map((product) => (
+        <li>
+          <a href={`/products/${product.id}`}>{product.brand}</a> · {formatStatus(product.status)}
+        </li>
+      ))
+    }
+  </ul>
 </BaseLayout>
 
 <style>
   .history-list { gap: 0; margin-top: 2rem; }
-  li {
+  .history-list li {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -64,20 +72,20 @@ const description =
     margin-left: .45rem;
     break-inside: avoid;
   }
-  li::before, li:not(:last-child)::after {
+  .history-list li::before, .history-list li:not(:last-child)::after {
     content: "";
     position: absolute;
     left: 0;
     transform: translateX(-50%);
   }
-  li::before {
+  .history-list li::before {
     top: .4rem;
     width: .8rem;
     height: .8rem;
     border: 2px solid var(--accent);
     border-radius: 50%;
   }
-  li:not(:last-child)::after {
+  .history-list li:not(:last-child)::after {
     top: 1.2rem;
     bottom: -.4rem;
     border-left: 1px solid var(--muted);
@@ -85,9 +93,11 @@ const description =
   .event-date { overflow-wrap: anywhere; }
   .event-date .figure { font-size: 1.05rem; }
   .muted { display: block; font-size: .9rem; }
-  h2 { margin: 0; }
   p + p { margin-top: .5rem; }
+  .card p { margin: 0; }
+  .card .muted { margin-top: .5rem; }
+  .undated { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; list-style: none; }
   @media (max-width: 38rem) {
-    li { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-left: 1rem; }
+    .history-list li { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-left: 1rem; }
   }
 </style>

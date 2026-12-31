@@ -51,9 +51,9 @@ After `npm ci`, run `npm run evidence` to build the site and generate the privat
 - [x] Discontinued and historical products, including pituitary-derived hormone
 - [x] GH and IGF-1 assays, and why results differ between labs
 - [x] Registered trials, including those that failed or never reported
-- [ ] Regulatory timeline
+- [x] Regulatory timeline
 - [x] Website
-- [ ] Renderer consolidation
+- [ ] Renderer consolidation: one shared module for the two structure viewers ([scope](docs/site.md#renderer-consolidation))
 - [ ] Evidence breadth beyond assay methodology
 - [x] Citation monitoring and per-record review dates
 - [ ] First efficacy claims
