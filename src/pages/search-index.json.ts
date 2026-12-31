@@ -30,7 +30,7 @@ export const GET: APIRoute = () => {
       ).join(" "),
     },
     { type: "Reference", title: "Research notes and updates", url: "/updates", text: "Publication history and source checks." },
-    { type: "Reference", title: "Regulatory timeline", url: "/products/history", text: "Withdrawn and discontinued US products." },
+    { type: "Reference", title: "Regulatory timeline", url: "/products/history", text: "US approvals, withdrawals, agency decisions and enforcement actions by date." },
     { type: "Tool", title: "Compare products", url: "/products#compare", text: "US product records side by side." },
     ...molecularPages.map(page => ({
       ...page,

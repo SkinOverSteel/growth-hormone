@@ -1,121 +1,77 @@
 import type { Claim, Product } from "../types/data";
-import { claimsCitingSource, getClaim, products } from "./data";
+import { getClaim, getProduct, products } from "./data";
 
-const MONTHS: Record<string, string> = {
-  january: "01",
-  february: "02",
-  march: "03",
-  april: "04",
-  may: "05",
-  june: "06",
-  july: "07",
-  august: "08",
-  september: "09",
-  october: "10",
-  november: "11",
-  december: "12",
-};
+export const eventKinds = {
+  approval: "Approval",
+  withdrawal: "Approval withdrawn",
+  decision: "Agency decision",
+  enforcement: "Enforcement and courts",
+  warning: "Consumer warning",
+} as const;
 
-export interface HistoryEntry {
-  product: Product;
-  sortKey: string;
-  dateLabel: string;
-  dateKind: string;
-  claim?: Claim;
+export type EventKind = keyof typeof eventKinds;
+
+export interface RegulatoryEvent {
+  claim: Claim;
+  /** As precise as the claim: YYYY-MM-DD, YYYY-MM, YYYY, or pre-1982. */
+  date: string;
+  kind: EventKind;
+  product?: Product;
 }
 
-function parseRecordedDate(value: string | undefined): string | undefined {
-  if (!value) return undefined;
-  const iso = value.match(/\b(\d{4}-\d{2}-\d{2})\b/);
-  if (iso) return iso[1];
-  const named = value.match(
-    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/i,
-  );
-  if (named) {
-    const month = MONTHS[named[1].toLowerCase()];
-    return `${named[3]}-${month}-${named[2].padStart(2, "0")}`;
-  }
-  const year = value.match(/\b((?:19|20)\d{2})\b/);
-  return year?.[1];
+// Each event restates one existing claim. The date must appear in that claim's
+// statement or limits, so nothing here is more precise than the record.
+const records: [claim: string, date: string, kind: EventKind, product?: string][] = [
+  ["asellacrin-pre-1982", "pre-1982", "approval", "asellacrin"],
+  ["crescormon-pre-1982", "pre-1982", "approval", "crescormon"],
+  ["nhpp-stopped-1985", "1985", "decision", "nhpp-pituitary-hgh"],
+  ["protropin-approval-1985", "1985-10-17", "approval", "protropin"],
+  ["humatrope-approval-1987", "1987-03-08", "approval", "humatrope"],
+  ["protropin-appeal", "1990-06", "enforcement", "protropin"],
+  ["nutropin-original-approval", "1993-11-17", "approval", "nutropin"],
+  ["saizen-original-approval", "1996-10-08", "approval", "saizen"],
+  ["nutropin-depot-approval-1999", "1999-12-22", "approval", "nutropin-depot"],
+  ["asellacrin-withdrawn", "2002-11-12", "withdrawal", "asellacrin"],
+  ["iss-approval", "2003-07", "approval", "humatrope"],
+  ["crescormon-withdrawn", "2003-09-17", "withdrawal", "crescormon"],
+  ["ftc-advertising", "2005", "enforcement"],
+  ["protropin-withdrawn", "2006-06-16", "withdrawal", "protropin"],
+  ["valtropin-approval-2007", "2007-04-19", "approval", "valtropin"],
+  ["nutropin-depot-withdrawn", "2007-12-07", "withdrawal", "nutropin-depot"],
+  ["accretropin-original-approval", "2008-01-23", "approval", "accretropin"],
+  ["blum-plea", "2008-02", "enforcement"],
+  ["segredo-diversion", "2010", "enforcement"],
+  ["dnp-unapproved", "2012", "enforcement"],
+  ["geref-withdrawal", "2013", "decision"],
+  ["tev-tropin-rename", "2015-06-12", "decision", "zomacton"],
+  ["valtropin-withdrawn", "2019-05-01", "withdrawal", "valtropin"],
+  ["ikids-undisclosed", "2025-09", "warning"],
+];
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+  "September", "October", "November", "December"];
+
+export function formatEventDate(date: string): string {
+  if (date === "pre-1982") return "Before 1982";
+  const [year, month, day] = date.split("-");
+  if (!month) return year;
+  const name = MONTHS[Number(month) - 1];
+  return day ? `${name} ${Number(day)}, ${year}` : `${name} ${year}`;
 }
 
-function withdrawalClaim(product: Product): Claim | undefined {
-  return claimsCitingSource(product.label_source).find(
-    (claim) => claim.id.endsWith("-withdrawn") || /withdrew approval/i.test(claim.statement),
-  );
-}
+const sortKey = (date: string) => (date === "pre-1982" ? "1981" : date);
 
-export function historyEntryForProduct(product: Product): HistoryEntry {
-  if (product.status === "withdrawn") {
-    const claim = withdrawalClaim(product);
-    const parsed = parseRecordedDate(claim?.limits) ?? parseRecordedDate(claim?.statement);
-    if (claim && parsed) {
-      return {
-        product,
-        sortKey: parsed,
-        dateLabel: claim.limits ?? parsed,
-        dateKind: "Withdrawal date recorded on an existing claim",
-        claim,
-      };
-    }
-  }
+export const regulatoryEvents: RegulatoryEvent[] = records
+  .map(([claimId, date, kind, productId]) => {
+    const claim = getClaim(claimId);
+    if (!claim) throw new Error(`Unknown claim on the regulatory timeline: ${claimId}`);
+    const product = productId ? getProduct(productId) : undefined;
+    if (productId && !product) throw new Error(`Unknown product on the regulatory timeline: ${productId}`);
+    return { claim, date, kind, product };
+  })
+  .sort((a, b) => sortKey(a.date).localeCompare(sortKey(b.date)));
 
-  if (product.id === "nhpp-pituitary-hgh") {
-    const claim = getClaim("nhpp-stopped-1985");
-    const parsed = parseRecordedDate(claim?.limits) ?? parseRecordedDate(claim?.statement);
-    if (claim && parsed) {
-      return {
-        product,
-        sortKey: parsed,
-        dateLabel: "1985",
-        dateKind: "Distribution stop recorded on an existing claim",
-        claim,
-      };
-    }
-  }
-
-  if (product.approval_date && product.approval_date !== "pre-1982") {
-    return {
-      product,
-      sortKey: product.approval_date,
-      dateLabel: product.approval_date,
-      dateKind: "Approval date recorded on the product",
-    };
-  }
-
-  if (product.approval_date === "pre-1982") {
-    return {
-      product,
-      sortKey: "1981",
-      dateLabel: "pre-1982",
-      dateKind: "Approval date recorded on the product",
-    };
-  }
-
-  if (product.label_year != null) {
-    return {
-      product,
-      sortKey: String(product.label_year),
-      dateLabel: String(product.label_year),
-      dateKind: "Label year recorded on the product",
-    };
-  }
-
-  return {
-    product,
-    sortKey: "9999",
-    dateLabel: "—",
-    dateKind: "No date recorded on the product",
-  };
-}
-
-export function historicalProducts(list: Product[] = products): HistoryEntry[] {
-  return list
-    .filter((product) => product.status === "withdrawn" || product.status === "discontinued")
-    .map(historyEntryForProduct)
-    .sort((a, b) => {
-      const date = a.sortKey.localeCompare(b.sortKey);
-      if (date !== 0) return date;
-      return a.product.brand.localeCompare(b.product.brand);
-    });
-}
+/** Products for which no dated event is on file. Shown so the gap is visible. */
+export const productsWithoutEvents: Product[] = products
+  .filter((product) => !regulatoryEvents.some((event) => event.product?.id === product.id))
+  .sort((a, b) => a.brand.localeCompare(b.brand));

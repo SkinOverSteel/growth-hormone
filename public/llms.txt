@@ -34,7 +34,7 @@ This site renders the data layer in the growth-hormone repository. It does not s
 
 - [Home](https://growth-hormone.com/): Overview of the reference, evidence tiers, and record counts.
 - [Products](https://growth-hormone.com/products): US growth hormone products, including discontinued and historical records.
-- [Regulatory history](https://growth-hormone.com/products/history): Withdrawn and discontinued product records already in the data, listed in date order.
+- [Regulatory timeline](https://growth-hormone.com/products/history): Dated US approvals, withdrawals, agency decisions and enforcement actions, each linked to a sourced claim.
 - [Claims](https://growth-hormone.com/claims): Individual statements, each with an evidence tier and sources.
 - [Sources](https://growth-hormone.com/sources): Every source cited by a product, claim, or trial, with the accessed date.
 - [Molecule](https://growth-hormone.com/molecule): Molecule claims restated from the data layer.

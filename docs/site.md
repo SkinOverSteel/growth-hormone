@@ -11,7 +11,7 @@ Run `node scripts/check-edition.mjs` after `npm run build` to verify the publica
 In scope, because they render existing records:
 
 - Products, including discontinued and historical records
-- Regulatory history, which lists withdrawn and discontinued product records already in the data
+- Regulatory timeline, which restates dated US claims already in the data and names the products that have none. To add an event, add the sourced claim first, then its entry in `src/lib/history.ts`
 - Claims
 - Sources
 - Molecule page, which restates the `molecule` claims and shows one illustration of the fold
@@ -32,6 +32,18 @@ These two pages do unit conversion and arithmetic. They keep no records and reco
 
 Protocol, risk, and vendor pages are not part of this milestone.
 
+## Renderer consolidation
+
+Planned, not started. The roadmap item covers the two canvas viewers for deposited structures: `/molecule/structures` (`src/lib/structureControls.ts`) and `/molecule/compare` (`src/lib/compareControls.ts`). They already share projection code in `src/lib/structureView.ts`. Each still has its own copy of:
+
+- segment drawing (outline, chain color, depth shading)
+- camera actions and limits
+- pointer dragging and keyboard controls
+
+The item is done when both pages use one shared module for those three jobs, and rotation, zoom, reset, residue picking, linked cameras and the IGF overlay still work. Two differences need a decision first: maximum zoom is 3 in the single viewer and 4 in the comparison, and only the single viewer ignores drags under 4 pixels, which it needs to tell a click from a drag.
+
+Out of scope: the fold diagram, the ensemble view and the other SVG figures. They draw different data and do not use these controls.
+
 ## Cloudflare Pages
 
 This repository includes Pages config and does not deploy.
@@ -40,7 +52,7 @@ This repository includes Pages config and does not deploy.
 | --- | --- |
 | Build command | `npm run build` |
 | Output directory | `dist` |
-| Node | 20 or later |
+| Node | 22.23.4 or later |
 
 Retired claim ids redirect from `vercel.json`. `permanent: true` on Vercel is a 308, so the redirect uses `statusCode: 301`. `public/_redirects` keeps the same map for the unused Pages config.
 

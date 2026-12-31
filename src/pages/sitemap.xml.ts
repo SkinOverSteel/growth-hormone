@@ -1,3 +1,4 @@
+import { regulatoryEvents } from "../lib/history";
 import { hub, resources } from "../lib/discovery";
 import { structureSources } from "../lib/structureRecords";
 import { igfPath, igfSources } from "../lib/igfComparison";
@@ -67,9 +68,7 @@ const entries: SitemapEntry[] = [
   entry("/products", products.map((product) => product.label_source)),
   entry(
     "/products/history",
-    products
-      .filter((product) => product.status === "withdrawn" || product.status === "discontinued")
-      .map((product) => product.label_source),
+    regulatoryEvents.flatMap((event) => event.claim.sources),
   ),
   entry("/claims", claims.flatMap((claim) => claim.sources)),
   entry("/sources", sources.map((source) => source.id)),
