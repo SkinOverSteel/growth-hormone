@@ -280,6 +280,28 @@ describe("freshness", () => {
     }
   });
 
+  it("keeps childhood safety claims balanced and qualified", () => {
+    const bySource = (id: string) => claims.filter((claim) => claim.sources.includes(id));
+    for (const id of ["saghe-mortality-2020", "saghe-cancer-2017", "saghe-france-2012"]) {
+      const cohort = bySource(id);
+      expect(cohort.length, id).toBeGreaterThan(0);
+      for (const claim of cohort) expect(claim.limits, claim.id).toMatch(/cannot prove or rule out cause/);
+    }
+    // Each European analysis reports both raised and unraised risks.
+    for (const id of ["saghe-mortality-2020", "saghe-cancer-2017"]) {
+      const text = bySource(id).map((claim) => claim.statement);
+      expect(text.some((s) => /not significantly raised|no clear increase/.test(s)), id).toBe(true);
+      expect(text.some((s) => /was raised|were raised|more frequent/.test(s)), id).toBe(true);
+    }
+    expect(bySource("kigs-full-cohort-2022")[0].limits).toMatch(/Pfizer.*no untreated group/);
+    for (const name of ["intracranial-hypertension", "slipped-epiphysis", "scoliosis-progression",
+      "glucose-tolerance", "pancreatitis", "prader-willi-deaths"]) {
+      const claim = claims.find((item) => item.id === `somatropin-${name}`);
+      expect(claim?.tier, name).toBe("reference");
+      expect(claim?.limits, name).toMatch(/label gives no rate/);
+    }
+  });
+
   it("adds the six adult GH outcome claims with limits", () => {
     const ids = [
       "ghd-replacement-lean-mass",

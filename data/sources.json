@@ -1524,5 +1524,47 @@
     "publisher": "Frontiers in Endocrinology",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34140931/",
     "accessed": "2026-12-31"
+  },
+  {
+    "id": "saghe-mortality-2020",
+    "title": "Long-term mortality after childhood growth hormone treatment: the SAGhE cohort study (abstract)",
+    "publisher": "The Lancet Diabetes & Endocrinology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32707116/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "saghe-cancer-2017",
+    "title": "Cancer Risks in Patients Treated With Growth Hormone in Childhood: The SAGhE European Cohort Study (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28187225/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "saghe-france-2012",
+    "title": "Long-term mortality after recombinant growth hormone treatment for isolated growth hormone deficiency or childhood short stature: preliminary report of the French SAGhE study (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22238382/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "ccss-second-neoplasms-2006",
+    "title": "Growth hormone treatment and risk of second neoplasms in the childhood cancer survivor (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16822820/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "gh-cancer-survivor-consensus-2022",
+    "title": "Safety of growth hormone replacement in survivors of cancer and intracranial and pituitary tumours: a consensus statement",
+    "publisher": "European Journal of Endocrinology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9066587/",
+    "accessed": "2026-12-31"
+  },
+  {
+    "id": "kigs-full-cohort-2022",
+    "title": "Safety and Efficacy of Pediatric Growth Hormone Therapy: Results From the Full KIGS Cohort",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9693805/",
+    "accessed": "2026-12-31"
   }
 ]

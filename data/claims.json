@@ -3453,5 +3453,175 @@
       "belgian-two-year-response-2021"
     ],
     "limits": "Prepubertal children treated for at least four years; 129 and 110 children from the same registry, so the groups may overlap. Two-year response did not meaningfully improve prediction. Based on the abstracts."
+  },
+  {
+    "id": "childhood-gh-mortality-low-risk",
+    "topic": "products",
+    "statement": "In a European cohort treated with growth hormone in childhood, all-cause mortality was not significantly raised in people with isolated growth hormone deficiency or idiopathic short stature.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-mortality-2020"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Standardized mortality ratio 1.1 (95% CI 0.9 to 1.3). The full cohort was 24,232 people in eight countries. Based on the abstract."
+  },
+  {
+    "id": "childhood-gh-mortality-underlying-disease",
+    "topic": "products",
+    "statement": "In the same European cohort, mortality was higher in people whose underlying disease already carried a moderate or high risk, and it was not linked to growth hormone dose.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-mortality-2020"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Standardized mortality ratios 3.8 (moderate risk) and 17.1 (high risk). The authors associate all-cause mortality with the underlying diagnosis. Based on the abstract."
+  },
+  {
+    "id": "childhood-gh-mortality-sga",
+    "topic": "products",
+    "statement": "In the European cohort, all-cause mortality was raised in people born small for gestational age, a result driven by the French group.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-mortality-2020"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Standardized mortality ratio 1.5 (95% CI 1.1 to 1.9). Based on the abstract."
+  },
+  {
+    "id": "childhood-gh-mortality-specific-causes",
+    "topic": "products",
+    "statement": "In the European cohort, deaths from circulatory and blood-system diseases were raised in every risk group.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-mortality-2020"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. The authors call for longer surveillance. Based on the abstract."
+  },
+  {
+    "id": "childhood-gh-mortality-france",
+    "topic": "products",
+    "statement": "An earlier French report found higher all-cause mortality in 6,928 people treated with growth hormone in childhood for growth hormone deficiency or short stature.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-france-2012"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Standardized mortality ratio 1.33 (95% CI 1.08 to 1.64). Preliminary report from one country; the 2020 analysis covered all eight. Based on the abstract."
+  },
+  {
+    "id": "childhood-gh-cancer-no-prior-disease",
+    "topic": "products",
+    "statement": "A European cohort of 23,984 people treated with growth hormone in childhood found no clear increase in cancer risk among those with growth failure and no other major disease.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-cancer-2017"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Cancer risk was not related to treatment duration or cumulative dose. Based on the abstract."
+  },
+  {
+    "id": "childhood-gh-cancer-bone-bladder",
+    "topic": "products",
+    "statement": "In the European cancer cohort, bone and bladder cancers were significantly more frequent than expected in treated people with no previous cancer.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-cancer-2017"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. The authors say these findings need further investigation. Based on the abstract."
+  },
+  {
+    "id": "childhood-gh-prior-cancer-dose",
+    "topic": "products",
+    "statement": "In the European cancer cohort, cancer mortality rose with daily growth hormone dose among people treated after a previous cancer.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-cancer-2017"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. The authors describe the trend as unexplained. Based on the abstract."
+  },
+  {
+    "id": "childhood-cancer-survivors-gh-second-neoplasm",
+    "topic": "products",
+    "statement": "In a study of childhood cancer survivors, those treated with growth hormone developed second neoplasms at about twice the rate of survivors who were not.",
+    "tier": "clinical",
+    "sources": [
+      "ccss-second-neoplasms-2006"
+    ],
+    "limits": "Rate ratio 2.15 (95% CI 1.3 to 3.5), from 20 cases among 361 treated survivors. Not randomized. The excess appeared to shrink with longer follow-up. Based on the abstract."
+  },
+  {
+    "id": "cancer-survivors-gh-consensus",
+    "topic": "products",
+    "statement": "A 2022 expert consensus judged that growth hormone replacement has a minor effect on second neoplasm risk compared with patient and cancer treatment factors.",
+    "tier": "clinical",
+    "sources": [
+      "gh-cancer-survivor-consensus-2022"
+    ],
+    "limits": "Expert consensus, not a new study. It notes that some studies found a significant association and others did not. Several authors report ties to growth hormone manufacturers."
+  },
+  {
+    "id": "kigs-serious-adverse-events",
+    "topic": "products",
+    "statement": "In a manufacturer’s registry of 83,803 children treated with growth hormone, 3.7% had a serious adverse event of any cause and 0.4% died.",
+    "tier": "clinical",
+    "sources": [
+      "kigs-full-cohort-2022"
+    ],
+    "limits": "Pfizer created and supported the registry. Events were counted whether or not treatment caused them, and may be underreported. There was no untreated group. Median observation was 3.1 years."
+  },
+  {
+    "id": "somatropin-intracranial-hypertension",
+    "topic": "products",
+    "statement": "The US Genotropin label reports raised pressure inside the skull (intracranial hypertension) in a small number of patients treated with somatropins, usually within the first eight weeks.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.5. The label gives no rate. It says symptoms resolved after treatment was stopped or the dose reduced."
+  },
+  {
+    "id": "somatropin-slipped-epiphysis",
+    "topic": "products",
+    "statement": "The US Genotropin label warns of slipped capital femoral epiphysis, a hip growth-plate injury, in children receiving somatropin.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.10. The label gives no rate. Endocrine disorders and rapid growth also raise the risk. New limp, hip pain or knee pain needs medical evaluation."
+  },
+  {
+    "id": "somatropin-scoliosis-progression",
+    "topic": "products",
+    "statement": "The US Genotropin label warns that existing scoliosis can progress during the rapid growth that somatropin causes.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.11. The label gives no rate. It says somatropin has not been shown to make scoliosis more common."
+  },
+  {
+    "id": "somatropin-glucose-tolerance",
+    "topic": "products",
+    "statement": "The US Genotropin label warns that somatropin may reduce insulin sensitivity and unmask impaired glucose tolerance or diabetes.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.4. The label gives no rate. It names obesity, Turner syndrome and family history as risk factors."
+  },
+  {
+    "id": "somatropin-pancreatitis",
+    "topic": "products",
+    "statement": "The US Genotropin label reports rare cases of pancreatitis with somatropin, with some evidence of a greater risk in children than in adults.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.15. The label gives no rate. Persistent severe abdominal pain needs medical evaluation."
+  },
+  {
+    "id": "somatropin-prader-willi-deaths",
+    "topic": "products",
+    "statement": "The US Genotropin label reports deaths after starting somatropin in children with Prader-Willi syndrome who had severe obesity, airway obstruction, sleep apnea or an unidentified respiratory infection.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.2. The label gives no rate. Applies to Prader-Willi syndrome with one or more of these risk factors."
   }
 ]

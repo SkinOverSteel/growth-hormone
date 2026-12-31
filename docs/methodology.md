@@ -50,6 +50,16 @@ An efficacy claim reports what one study or review measured. It is not a recomme
 
 The first set covers height in childhood growth hormone deficiency. Other uses, such as Turner syndrome and idiopathic short stature, are not covered yet.
 
+## Safety claims
+
+- Say whether a finding is an observed association, a reported case or a label warning. None of these alone proves cause.
+- Report raised and unraised risks from the same study. Do not cite only one side.
+- Give the ratio and its confidence interval when the source reports them.
+- Record in `limits` when a manufacturer ran or funded a safety registry.
+- Label warnings are `reference`. When the label gives no rate, say so.
+
+The first set covers growth hormone treatment in childhood.
+
 ## Sexual health sources
 
 Claims with `topic: "sexual_health"` support `/sexual-health` and its atlas. European Association of Urology guidelines are treated as `clinical`, like the guidelines above. Cell-signaling and blood-flow mechanisms summarized from reviews are treated as `preclinical`. When only an abstract was read, the `limits` field says so.
