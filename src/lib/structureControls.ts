@@ -2,6 +2,11 @@ import { residueInfo, positions, pick, type Point } from "./residueEvidence";
 import { residueLink } from "./fold";
 import { hasReceptor, structures } from "./structureRecords";
 import { view, coordinates } from "./structureView";
+import { beginFrame, bindControls, drawSegment, homeCamera, moveCamera } from "./viewerControls";
+
+const MAX_ZOOM = 3;
+// A smaller movement is a click, which picks a residue.
+const DRAG_THRESHOLD = 4;
 
 export function mountViewer(root: HTMLElement) {
   const canvas = root.querySelector("canvas")!;
@@ -16,7 +21,7 @@ export function mountViewer(root: HTMLElement) {
   const colors = ["--hormone","--first","--second"].map(v => stage.getPropertyValue(v).trim());
   const requested = new URLSearchParams(location.search).get("entry")?.toUpperCase();
   let model: typeof structures[number] = structures.find(s => s.id === requested) ?? structures[0];
-  let yaw = 0, pitch = 0, zoom = 1;
+  const camera = {...homeCamera};
   let visible: string[] = [];
   let selected = "";
   let points: Point[] = [];
@@ -30,27 +35,15 @@ export function mountViewer(root: HTMLElement) {
   let frame = 0;
   function draw() {
     frame = 0;
-    ctx.setTransform(2,0,0,2,0,0);
-    ctx.clearRect(0,0,500,500);
-    ctx.lineCap = "round";
-    const segments = view(model.id,visible,yaw,pitch,zoom);
+    beginFrame(ctx);
+    const segments = view(model.id,visible,camera.yaw,camera.pitch,camera.zoom);
     points = segments.flatMap(s => [s.a,s.b]);
     const palette = new Map<string,string>(model.chains.map(([chain],i) => [chain, colors[i]]));
-    const width = (segments.length > 300 ? 6 : 9) * Math.sqrt(zoom);
-    for (const {a,b,depth} of segments) {
-      ctx.beginPath();
-      ctx.moveTo(a.x,a.y);
-      ctx.lineTo(b.x,b.y);
-      ctx.lineWidth = width+2;
-      ctx.strokeStyle = "#10242c";
-      ctx.stroke();
-      ctx.lineWidth = width;
-      ctx.globalAlpha = .78 + depth*.21;
-      ctx.strokeStyle = palette.get(a.chain)!;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
+    const width = (segments.length > 300 ? 6 : 9) * Math.sqrt(camera.zoom);
+    for (const segment of segments) {
+      drawSegment(ctx,segment,palette.get(segment.a.chain)!,width,[.78,.21]);
       if (contacts.checked && !contacts.disabled) {
-        for (const point of [a,b]) {
+        for (const point of [segment.a,segment.b]) {
           if (!point.contact) continue;
           ctx.beginPath();
           ctx.arc(point.x,point.y,width*.83,0,2*Math.PI);
@@ -144,7 +137,7 @@ export function mountViewer(root: HTMLElement) {
     redraw();
   }
   function reset() {
-    yaw = 0; pitch = 0; zoom = 1;
+    Object.assign(camera,homeCamera);
     contacts.checked = false;
     for (const input of chains.querySelectorAll("input")) input.checked = true;
     update();
@@ -182,52 +175,22 @@ export function mountViewer(root: HTMLElement) {
   };
   chains.onchange = contacts.onchange = update;
   function action(name: string) {
-    switch(name) {
-      case "Left": yaw -= .2; break;
-      case "Right": yaw += .2; break;
-      case "Up": pitch += .2; break;
-      case "Down": pitch -= .2; break;
-      case "Zoom in": zoom = Math.min(3,zoom*1.2); break;
-      case "Zoom out": zoom = Math.max(.6,zoom/1.2); break;
-      case "Reset": reset(); return;
-      default: return;
-    }
-    redraw();
+    if (name === "Reset") reset();
+    else if (moveCamera(camera,name,MAX_ZOOM)) redraw();
   }
   for (const button of root.querySelectorAll<HTMLButtonElement>("[data-action]")) button.onclick = () => action(button.dataset.action!);
-  const keys = new Map(Object.entries({ArrowLeft:"Left",ArrowRight:"Right",ArrowUp:"Up",ArrowDown:"Down",
-    "+":"Zoom in","=":"Zoom in","-":"Zoom out",Home:"Reset"}));
-  canvas.onkeydown = event => {
-    const name = keys.get(event.key);
-    if (!name || event.metaKey || event.ctrlKey || event.altKey) return;
-    event.preventDefault();
-    action(name);
-  };
-  let drag: {id:number,x:number,y:number} | undefined;
-  let moved = false;
-  canvas.onpointerdown = event => {
-    if (drag || event.button !== 0) return;
-    moved = false;
-    canvas.setPointerCapture(event.pointerId);
-    drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
-  };
-  canvas.onpointermove = event => {
-    if (!drag || drag.id !== event.pointerId) return;
-    if (!moved && Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 4) return;
-    moved = true;
-    yaw += (event.clientX - drag.x) * .012;
-    pitch += (event.clientY - drag.y) * .012;
-    drag.x = event.clientX; drag.y = event.clientY;
-    redraw();
-  };
-  canvas.onpointerup = event => {
-    if (!drag || drag.id !== event.pointerId || moved) return;
-    const rect = canvas.getBoundingClientRect();
-    const scale = 500 / rect.width;
-    const key = pick(points,(event.clientX-rect.left)*scale,(event.clientY-rect.top)*scale,14*scale);
-    if (key && visible.includes(key[0])) inspect(key);
-  };
-  canvas.onlostpointercapture = () => { drag = undefined; };
+  bindControls(canvas,{
+    camera: () => camera,
+    onAction: action,
+    onDrag: redraw,
+    dragThreshold: DRAG_THRESHOLD,
+    onTap(event) {
+      const rect = canvas.getBoundingClientRect();
+      const scale = 500 / rect.width;
+      const key = pick(points,(event.clientX-rect.left)*scale,(event.clientY-rect.top)*scale,14*scale);
+      if (key && visible.includes(key[0])) inspect(key);
+    },
+  });
   choose(true);
   root.querySelector<HTMLElement>(".inspect")!.hidden = false;
   root.querySelector("svg")!.remove();
