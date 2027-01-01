@@ -53,7 +53,7 @@ After `npm ci`, run `npm run evidence` to build the site and generate the privat
 - [x] Registered trials, including those that failed or never reported
 - [x] Regulatory timeline
 - [x] Website
-- [ ] Renderer consolidation: one shared module for the two structure viewers ([scope](docs/site.md#renderer-consolidation))
+- [x] Renderer consolidation: one shared module for the two structure viewers ([scope](docs/site.md#renderer-consolidation))
 - [ ] Evidence breadth beyond assay methodology
 - [x] Citation monitoring and per-record review dates
 - [x] First efficacy claims (height in childhood GH deficiency, Turner syndrome and idiopathic short stature)

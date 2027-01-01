@@ -1,5 +1,8 @@
 import { compare, canOverlay, type Panel } from "./compareStructures";
 import { isIgf, igfBonds, structures } from "./structureRecords";
+import { beginFrame, bindControls, drawSegment, homeCamera, moveCamera } from "./viewerControls";
+
+const MAX_ZOOM = 4;
 
 export function mountComparison(root: HTMLElement) {
   const sections = [...root.querySelectorAll("section")];
@@ -15,7 +18,6 @@ export function mountComparison(root: HTMLElement) {
 
   let overlay = false;
   let frame = 0;
-  const zero = {yaw:0,pitch:0,zoom:1};
   function draw() {
     frame = 0;
     const paths = compare(panels[0],panels[1]);
@@ -23,25 +25,15 @@ export function mountComparison(root: HTMLElement) {
     const frames = overlay ? [layers.flat().sort((a,b) => a.depth-b.depth)] : layers;
     frames.forEach((segments,index) => {
       const ctx = (overlay ? combined : canvases[index]).getContext("2d")!;
-      ctx.setTransform(2,0,0,2,0,0);
-      ctx.clearRect(0,0,500,500);
-      ctx.lineCap = "round";
+      beginFrame(ctx);
       const rings = new Map<string,{x:number,y:number}>();
-      for (const {a,b,depth,i} of segments) {
+      for (const segment of segments) {
+        const {a,b,i} = segment;
         const panel = panels[i];
         const model = structures.find(s => s.id === panel.id)!;
         const width = (segments.length > 300 ? 5 : 8)*Math.sqrt(panel.zoom);
-        ctx.beginPath();
-        ctx.moveTo(a.x,a.y);
-        ctx.lineTo(b.x,b.y);
-        ctx.lineWidth = width+2;
-        ctx.strokeStyle = "#10242c";
-        ctx.stroke();
-        ctx.lineWidth = width;
-        ctx.strokeStyle = colors[i][model.chains.findIndex(([chain]) => chain === a.chain)];
-        ctx.globalAlpha = .8 + depth*.19;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
+        const color = colors[i][model.chains.findIndex(([chain]) => chain === a.chain)];
+        drawSegment(ctx,segment,color,width,[.8,.19]);
         if (overlay && isIgf(panel.id)) {
           const anchors: readonly number[] = igfBonds[panel.id].flat();
           for (const point of [a,b]) {
@@ -93,7 +85,7 @@ export function mountComparison(root: HTMLElement) {
     const boxes = [...section.querySelectorAll<HTMLElement>("[data-entry]")];
     boxes.forEach(el => el.hidden = el.dataset.entry !== model.id);
     const inputs = [...boxes.find(el => !el.hidden)!.querySelectorAll("input")];
-    const camera = panels[i] ?? zero;
+    const camera = panels[i] ?? homeCamera;
     panels[i] = {yaw:camera.yaw,pitch:camera.pitch,zoom:camera.zoom,id:model.id,chains:[]};
     function update() {
       const chains = inputs.filter(el => el.checked).map(el => el.value);
@@ -110,41 +102,14 @@ export function mountComparison(root: HTMLElement) {
     update();
   }
   function action(i: number, key: string) {
-    const p = panels[i];
-    switch (key) {
-      case "Left": p.yaw -= .2; break;
-      case "Right": p.yaw += .2; break;
-      case "Up": p.pitch += .2; break;
-      case "Down": p.pitch -= .2; break;
-      case "Zoom in": p.zoom = Math.min(4,p.zoom*1.2); break;
-      case "Zoom out": p.zoom = Math.max(.6,p.zoom/1.2); break;
-      case "Reset": Object.assign(p,zero); break;
-    }
-    linkFrom(i);
+    if (moveCamera(panels[i],key,MAX_ZOOM)) linkFrom(i);
   }
   function bind(canvas: HTMLCanvasElement,i: number) {
-    let pointer: number | null = null, x = 0, y = 0;
-    canvas.onpointerdown = e => {
-      if (e.button !== 0 || pointer !== null) return;
-      pointer = e.pointerId;
-      canvas.setPointerCapture(pointer);
-      x = e.clientX; y = e.clientY;
-    };
-    canvas.onpointermove = e => {
-      if (e.pointerId !== pointer) return;
-      panels[i].yaw += (e.clientX-x)*.012;
-      panels[i].pitch += (e.clientY-y)*.012;
-      x = e.clientX; y = e.clientY;
-      linkFrom(i);
-    };
-    canvas.onlostpointercapture = () => { pointer = null; };
-    const keys: Record<string,string> = {ArrowLeft:"Left",ArrowRight:"Right",ArrowUp:"Up",ArrowDown:"Down",
-      "+":"Zoom in","=":"Zoom in","-":"Zoom out",Home:"Reset"};
-    canvas.onkeydown = e => {
-      if (e.altKey || e.ctrlKey || e.metaKey || !keys[e.key]) return;
-      e.preventDefault();
-      action(i,keys[e.key]);
-    };
+    bindControls(canvas,{
+      camera: () => panels[i],
+      onAction: key => action(i,key),
+      onDrag: () => linkFrom(i),
+    });
   }
   function savePair() {
     const url = new URL(location.href);
@@ -159,7 +124,7 @@ export function mountComparison(root: HTMLElement) {
       sections.forEach((section,i) => {
         section.querySelector("select")!.value = ids[i];
         load(i);
-        Object.assign(panels[i],zero);
+        Object.assign(panels[i],homeCamera);
       });
       sync.checked = true;
       overlay = false;
@@ -189,7 +154,7 @@ export function mountComparison(root: HTMLElement) {
   };
   toggle.onclick = () => { overlay = !overlay; layout(); };
   root.querySelector<HTMLButtonElement>("#reset")!.onclick = () => {
-    panels.forEach(p => Object.assign(p,zero));
+    panels.forEach(p => Object.assign(p,homeCamera));
     redraw();
   };
   root.querySelector<HTMLElement>(".bar")!.hidden = false;
