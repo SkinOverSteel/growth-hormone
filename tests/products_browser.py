@@ -15,8 +15,8 @@ with sync_playwright() as playwright:
     rows = page.locator('[data-product]:visible')
     assert rows.count() == sum('approval_date' not in p for p in records)
     assert rows.first.evaluate('row => row.getBoundingClientRect().right <= innerWidth')
-    page.get_by_role('combobox', name='Labeler').select_option('Pfizer')
-    assert 'Genotropin' in rows.first.inner_text()
+    page.get_by_role('combobox', name='Labeler').select_option('Eli Lilly and Company')
+    assert 'Humatrope' in rows.first.inner_text()
     page.get_by_role('combobox', name='Status').select_option('withdrawn')
     assert rows.count() == 0
     page.get_by_role('button', name='Clear filters').click()
@@ -29,8 +29,8 @@ with sync_playwright() as playwright:
     page.goto(base + '/products#compare')
     compare = page.locator('#compare')
     compare.get_by_role('combobox', name='First product').select_option('asellacrin')
-    compare.get_by_role('combobox', name='Second product').select_option('genotropin')
-    assert compare.get_by_role('columnheader').all_inner_texts() == ['Brand', 'Asellacrin', 'Genotropin']
+    compare.get_by_role('combobox', name='Second product').select_option('humatrope')
+    assert compare.get_by_role('columnheader').all_inner_texts() == ['Brand', 'Asellacrin', 'Humatrope']
     assert compare.get_by_role('row', name='Approved').inner_text().split() == ['Approved', 'pre-1982', '—']
     assert compare.get_by_role('link').count() >= 4
     assert compare.locator('table').evaluate('t => t.getBoundingClientRect().right <= innerWidth')

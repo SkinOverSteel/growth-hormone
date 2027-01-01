@@ -2576,9 +2576,10 @@
     "statement": "FDA records show marketing approval for Humatrope on 8 March 1987 for paediatric growth hormone deficiency.",
     "tier": "reference",
     "sources": [
-      "fda-humatrope-orphan-1987"
+      "fda-humatrope-orphan-1987",
+      "drugsfda-humatrope"
     ],
-    "limits": "United States, original indication."
+    "limits": "United States, original indication. FDA records conflict: the orphan drug database gives March 8, 1987, while Drugs@FDA gives October 16, 1986."
   },
   {
     "id": "protein-aggregate-risk",
@@ -3707,5 +3708,115 @@
       "iss-psychological-trial-2004"
     ],
     "limits": "68 children, whose scores were in the normal range before treatment. Parents reported a trend toward fewer behavior problems in years 3 and 4. The authors say an effect on quality of life remains undetermined. Based on the abstract."
+  },
+  {
+    "id": "genotropin-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Genotropin BLA 020280 original approval as August 24, 1995.",
+    "tier": "reference",
+    "sources": [
+      "purple-genotropin"
+    ],
+    "limits": "August 24, 1995"
+  },
+  {
+    "id": "nutropin-aq-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Nutropin AQ BLA 020522 original approval as December 29, 1995.",
+    "tier": "reference",
+    "sources": [
+      "purple-nutropin-aq"
+    ],
+    "limits": "December 29, 1995"
+  },
+  {
+    "id": "serostim-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Serostim BLA 020604 original approval as August 23, 1996.",
+    "tier": "reference",
+    "sources": [
+      "purple-serostim"
+    ],
+    "limits": "August 23, 1996"
+  },
+  {
+    "id": "norditropin-current-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Norditropin BLA 021148 original approval as June 20, 2000.",
+    "tier": "reference",
+    "sources": [
+      "purple-norditropin"
+    ],
+    "limits": "June 20, 2000. This is the current application. An earlier Norditropin application was approved in 1995."
+  },
+  {
+    "id": "omnitrope-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Omnitrope BLA 021426 original approval as May 30, 2006.",
+    "tier": "reference",
+    "sources": [
+      "purple-omnitrope"
+    ],
+    "limits": "May 30, 2006"
+  },
+  {
+    "id": "sogroya-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Sogroya BLA 761156 original approval as August 28, 2020.",
+    "tier": "reference",
+    "sources": [
+      "purple-sogroya"
+    ],
+    "limits": "August 28, 2020"
+  },
+  {
+    "id": "skytrofa-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Skytrofa BLA 761177 original approval as August 25, 2021.",
+    "tier": "reference",
+    "sources": [
+      "purple-skytrofa"
+    ],
+    "limits": "August 25, 2021"
+  },
+  {
+    "id": "ngenla-original-approval",
+    "topic": "regulation",
+    "statement": "FDA Purple Book lists Ngenla BLA 761184 original approval as June 27, 2023.",
+    "tier": "reference",
+    "sources": [
+      "purple-ngenla"
+    ],
+    "limits": "June 27, 2023"
+  },
+  {
+    "id": "norditropin-first-approval",
+    "topic": "regulation",
+    "statement": "FDA lists the first Norditropin application, NDA 019721, as approved on May 8, 1995.",
+    "tier": "reference",
+    "sources": [
+      "fda-withdrawn-biologics-2020"
+    ],
+    "limits": "May 8, 1995. This application was later withdrawn. Norditropin is now sold under BLA 021148."
+  },
+  {
+    "id": "norditropin-first-application-withdrawn",
+    "topic": "regulation",
+    "statement": "FDA withdrew approval of the first Norditropin application, NDA 19-721, effective June 18, 2009.",
+    "tier": "reference",
+    "sources": [
+      "fr-norditropin-withdrawal-2009"
+    ],
+    "limits": "Withdrawn at the company’s request because the product was no longer marketed. Norditropin remains approved under BLA 021148."
+  },
+  {
+    "id": "zomacton-original-approval",
+    "topic": "regulation",
+    "statement": "FDA records list the first approval under application 019774, now sold as Zomacton, as May 25, 1995.",
+    "tier": "reference",
+    "sources": [
+      "drugsfda-zomacton"
+    ],
+    "limits": "May 25, 1995. The product was later sold as Tev-Tropin before the 2015 name change to Zomacton."
   }
 ]

@@ -40,7 +40,8 @@
     "labeler": "Pfizer",
     "status": "listed",
     "label_source": "label-genotropin",
-    "label_year": 1987
+    "label_year": 1987,
+    "approval_date": "1995-08-24"
   },
   {
     "id": "humatrope",
@@ -60,7 +61,8 @@
     "labeler": "Pfizer",
     "status": "listed",
     "label_source": "label-ngenla",
-    "label_year": 2023
+    "label_year": 2023,
+    "approval_date": "2023-06-27"
   },
   {
     "id": "nhpp-pituitary-hgh",
@@ -80,7 +82,8 @@
     "labeler": "Novo Nordisk",
     "status": "listed",
     "label_source": "label-norditropin",
-    "label_year": 1987
+    "label_year": 1987,
+    "approval_date": "1995-05-08"
   },
   {
     "id": "nutropin",
@@ -101,7 +104,8 @@
     "labeler": "Genentech",
     "status": "discontinued",
     "label_source": "label-nutropin-aq",
-    "label_year": 1987
+    "label_year": 1987,
+    "approval_date": "1995-12-29"
   },
   {
     "id": "nutropin-depot",
@@ -122,7 +126,8 @@
     "labeler": "Sandoz",
     "status": "listed",
     "label_source": "label-omnitrope",
-    "label_year": 1987
+    "label_year": 1987,
+    "approval_date": "2006-05-30"
   },
   {
     "id": "protropin",
@@ -154,7 +159,8 @@
     "labeler": "EMD Serono",
     "status": "listed",
     "label_source": "label-serostim",
-    "label_year": 1987
+    "label_year": 1987,
+    "approval_date": "1996-08-23"
   },
   {
     "id": "skytrofa",
@@ -164,7 +170,8 @@
     "labeler": "Ascendis Pharma",
     "status": "listed",
     "label_source": "label-skytrofa",
-    "label_year": 2021
+    "label_year": 2021,
+    "approval_date": "2021-08-25"
   },
   {
     "id": "sogroya",
@@ -174,7 +181,8 @@
     "labeler": "Novo Nordisk",
     "status": "listed",
     "label_source": "label-sogroya",
-    "label_year": 2020
+    "label_year": 2020,
+    "approval_date": "2020-08-28"
   },
   {
     "id": "valtropin",
@@ -195,6 +203,7 @@
     "labeler": "Ferring Pharmaceuticals",
     "status": "listed",
     "label_source": "label-zomacton",
-    "label_year": 1995
+    "label_year": 1995,
+    "approval_date": "1995-05-25"
   }
 ]
