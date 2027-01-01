@@ -232,6 +232,17 @@ describe("joins", () => {
     }
   });
 
+  it("records both Norditropin applications and the conflicting Humatrope dates", () => {
+    const events = regulatoryEvents.filter((event) => event.product?.id === "norditropin");
+    expect(events.map((event) => [event.date, event.kind])).toEqual([
+      ["1995-05-08", "approval"], ["2000-06-20", "approval"], ["2009-06-18", "withdrawal"],
+    ]);
+    expect(products.find((product) => product.id === "norditropin")?.status).toBe("listed");
+    expect(claims.find((claim) => claim.id === "humatrope-approval-1987")?.limits)
+      .toMatch(/conflict.*March 8, 1987.*October 16, 1986/);
+    expect(productsWithoutEvents).toEqual([]);
+  });
+
   it("includes every recorded approval and withdrawal, and lists products without events", () => {
     for (const product of products) {
       const events = regulatoryEvents.filter((event) => event.product?.id === product.id);

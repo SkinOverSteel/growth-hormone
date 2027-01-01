@@ -1622,5 +1622,75 @@
     "publisher": "The Journal of Clinical Endocrinology & Metabolism",
     "url": "https://pubmed.ncbi.nlm.nih.gov/15472178/",
     "accessed": "2026-12-31"
+  },
+  {
+    "id": "purple-genotropin",
+    "title": "Purple Book product details for Genotropin, BLA 020280",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=020280&event=productdetails",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "purple-serostim",
+    "title": "Purple Book product details for Serostim, BLA 020604",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=020604&event=productdetails",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "purple-norditropin",
+    "title": "Purple Book product details for Norditropin, BLA 021148",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=021148&event=productdetails",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "purple-omnitrope",
+    "title": "Purple Book product details for Omnitrope, BLA 021426",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=021426&event=productdetails",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "purple-sogroya",
+    "title": "Purple Book product details for Sogroya, BLA 761156",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=761156&event=productdetails",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "purple-skytrofa",
+    "title": "Purple Book product details for Skytrofa, BLA 761177",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=761177&event=productdetails",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "purple-ngenla",
+    "title": "Purple Book product details for Ngenla, BLA 761184",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=761184&event=productdetails",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "drugsfda-humatrope",
+    "title": "Drugs@FDA approval history for Humatrope, application 019640",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019640",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "drugsfda-zomacton",
+    "title": "Drugs@FDA approval history for Zomacton, application 019774",
+    "publisher": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=019774",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "fr-norditropin-withdrawal-2009",
+    "title": "Withdrawal of Approval of 92 New Drug Applications and 49 Abbreviated New Drug Applications (74 FR 23407)",
+    "publisher": "Federal Register",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2009-05-19/html/E9-11628.htm",
+    "accessed": "2027-01-01"
   }
 ]

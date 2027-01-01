@@ -48,6 +48,7 @@ const description =
       ))
     }
   </ol>
+  {productsWithoutEvents.length > 0 && <>
   <h2 id="undated">Products with no dated event here</h2>
   <p>The data does not yet hold a dated approval or withdrawal claim for these products.</p>
   <ul class="undated" role="list">
@@ -59,6 +60,7 @@ const description =
       ))
     }
   </ul>
+  </>}
 </BaseLayout>
 
 <style>
