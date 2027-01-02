@@ -48,7 +48,7 @@ An efficacy claim reports what one study or review measured. It is not a recomme
 - A result taken from a label is `reference`. A result taken from a study report is `clinical`, even when a label also gives it.
 - Do not cite a retracted paper.
 
-The childhood claims cover height in growth hormone deficiency, Turner syndrome and idiopathic short stature. The adult claims cover body composition, strength, quality of life, bone and heart measures in growth hormone deficiency, and studies in healthy adults. Say which group a result comes from: findings in deficient adults may not apply to healthy ones. Other uses, such as children born small for gestational age, are not covered yet.
+The childhood claims cover height in growth hormone deficiency, Turner syndrome, idiopathic short stature, Prader-Willi syndrome and children born small for gestational age. The adult claims cover body composition, strength, quality of life, bone and heart measures in growth hormone deficiency, and studies in healthy adults. Say which group a result comes from: findings in deficient adults may not apply to healthy ones. Other uses, such as Noonan syndrome and chronic kidney disease, are not covered yet.
 
 ## Safety claims
 

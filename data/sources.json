@@ -1769,5 +1769,61 @@
     "publisher": "The Journal of Clinical Endocrinology & Metabolism",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9202689/",
     "accessed": "2027-01-02"
+  },
+  {
+    "id": "sga-adult-height-meta-2009",
+    "title": "Impact of growth hormone therapy on adult height of children born small for gestational age (abstract)",
+    "publisher": "Pediatrics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19706577/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "sga-adolescent-trial-2003",
+    "title": "Improvement in adult height after growth hormone treatment in adolescents with short stature born small for gestational age: results of a randomized controlled study (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12679443/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "real8-sga-trial-2026",
+    "title": "Somapacitan in children born small for gestational age: a randomized controlled phase 3 trial (abstract)",
+    "publisher": "European Journal of Endocrinology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41782416/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "sga-quality-of-life-2005",
+    "title": "Quality of life in adolescents born small for gestational age: does growth hormone make a difference? (abstract)",
+    "publisher": "Hormone Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16205095/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "prader-willi-adult-height-2007",
+    "title": "Final adult height in children with Prader-Willi syndrome with and without human growth hormone treatment (abstract)",
+    "publisher": "American Journal of Medical Genetics Part A",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17567883/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "prader-willi-kigs-2017",
+    "title": "Growth Hormone Treatment in Children With Prader-Willi Syndrome: Three Years of Longitudinal Data in Prepubertal Children and Adult Height Data From the KIGS Database (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28323917/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "prader-willi-development-meta-2021",
+    "title": "Effects of growth hormone on cognitive, motor, and behavioral development in Prader-Willi syndrome children: a meta-analysis of randomized controlled trials (abstract)",
+    "publisher": "Endocrine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33222122/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "prader-willi-quality-of-life-2015",
+    "title": "Beneficial Effect of Growth Hormone Treatment on Health-Related Quality of Life in Children with Prader-Willi Syndrome: A Randomized Controlled Trial and Longitudinal Study (abstract)",
+    "publisher": "Hormone Research in Paediatrics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26279206/",
+    "accessed": "2027-01-02"
   }
 ]
