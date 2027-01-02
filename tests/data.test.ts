@@ -316,6 +316,25 @@ describe("freshness", () => {
     }
   });
 
+  it("keeps adult safety claims balanced, qualified and free of dose amounts", () => {
+    const observational = ["dutch-registry-mortality-2011", "kims-full-cohort-2022", "hypoccs-diabetes-2011", "hypoccs-fracture-2015"];
+    const adult = claims.filter((c) => /^(adult-gh|somatropin-adult-|gh-critical-illness|ghd-replacement-)/.test(c.id)
+      || /-adults-trunk-fat$/.test(c.id));
+    expect(adult.length).toBeGreaterThan(20);
+    for (const claim of adult) {
+      expect(`${claim.statement} ${claim.limits}`, claim.id).not.toMatch(/mg\/kg|\bmg\b|\bIU\b/);
+      if (claim.sources.some((id) => observational.includes(id))) {
+        expect(claim.limits, claim.id).toMatch(/cannot prove or rule out cause/);
+      }
+    }
+    const dutch = claims.filter((c) => c.sources.includes("dutch-registry-mortality-2011")).map((c) => c.statement);
+    expect(dutch.some((s) => /higher death rate/.test(s))).toBe(true);
+    expect(dutch.some((s) => /not raised/.test(s))).toBe(true);
+    const limits = (id: string) => claims.find((c) => c.id === id)?.limits;
+    expect(limits("adult-gh-new-cancer")).toMatch(/Pfizer, with no untreated group/);
+    expect(limits("ghd-replacement-fracture")).toMatch(/Eli Lilly/);
+  });
+
   it("adds the six adult GH outcome claims with limits", () => {
     const ids = [
       "ghd-replacement-lean-mass",

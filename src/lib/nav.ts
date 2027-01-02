@@ -44,6 +44,15 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: "guides",
+    label: "Guides",
+    links: [
+      { href: "/adult-treatment", label: "Adult treatment" },
+      { href: "/childhood-treatment", label: "Childhood treatment" },
+      { href: "/sexual-health", label: "Sexual health" },
+    ],
+  },
+  {
     id: "tools",
     label: "Tools",
     links: [{ href: "/calculators", label: "Calculators" }],

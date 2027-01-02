@@ -34,6 +34,7 @@ export const assayTopics = [
     id:"interpretation", label:"Interpretation", question:"What limits a comparison?",
     gh:[
       group("A single sample","gh-single-measure-adult"),
+      group("Stimulation tests","gh-stimulation-macimorelin"),
       group("Results over time","gh-interassay-variability","gh-same-assay-serial","gh-report-mass-units"),
     ],
     igf1:[group("Reference intervals in the 2011 consensus","igf1-sex-specific-6-18")],

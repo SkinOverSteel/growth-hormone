@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { claims, getClaim, getSource } from "../src/lib/data";
 import { resources } from "../src/lib/discovery";
-import { childhoodPage, glossaryPage, healthPage, terms } from "../src/lib/glossary";
+import { adultPage, childhoodPage, glossaryPage, healthPage, terms } from "../src/lib/glossary";
 import { GET } from "../src/pages/search-index.json.ts";
 import { search } from "../src/lib/search";
 
@@ -74,4 +74,27 @@ it("finds the childhood guide through the hub and site search",async()=>{
   const entries=await (await GET({} as never)).json();
   for(const q of ["childhood treatment","pediatric side effects"])
     expect(search(entries,q).flatMap(g=>g.items.map(i=>i.url)),q).toContain(childhoodPage.url);
+});
+
+it("shows every adult treatment claim in the guide, with limits",()=>{
+  const text=readFileSync(new URL("../src/pages/adult-treatment.astro",import.meta.url),"utf8");
+  const used=[...text.matchAll(/<ClaimText id="([^"]+)" limits( warning)? \/>/g)].map(m=>m[1]);
+  expect(used.length).toBe(text.match(/<ClaimText /g)?.length);
+  expect(new Set(used).size).toBe(used.length);
+  for(const id of used) expect(getClaim(id)?.limits,id).toBeTruthy();
+  const adult=/^(adult-gh|ghd-replacement-|somatropin-adult-|(lonapegsomatropin|somapacitan)-adults-|gh-critical-illness|gh-stimulation-)/;
+  for(const c of claims.filter(c=>adult.test(c.id))) expect(used,c.id).toContain(c.id);
+  // Results in healthy adults stay in their own section.
+  const healthy=text.slice(text.indexOf('<section id="healthy">'),text.indexOf('<section id="long-term">'));
+  for(const id of ["liu-aging-composition","liu-aging-harms","papadakis-function","gh-effects-nondeficient-smaller","wingate-strength"])
+    expect(healthy).toContain(`id="${id}"`);
+  expect(healthy).not.toMatch(/id="(ghd-|adult-)/);
+  expect(text).not.toMatch(/pubmed|pmc\.ncbi|mg\/kg/);
+});
+
+it("finds the adult guide through the hub and site search",async()=>{
+  expect(resources.map(r=>r.url)).toContain(adultPage.url);
+  const entries=await (await GET({} as never)).json();
+  for(const q of ["adult treatment","anti-aging"])
+    expect(search(entries,q).flatMap(g=>g.items.map(i=>i.url)),q).toContain(adultPage.url);
 });

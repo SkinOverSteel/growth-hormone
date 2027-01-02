@@ -14,6 +14,11 @@ export const childhoodPage={
   text:"Compare evidence on height, long-term safety and side effects in children given growth hormone.",
   keywords:"pediatric children kids height short stature ISS Turner syndrome GHD deficiency safety risks side effects weekly daily somatropin mortality cancer scoliosis Prader-Willi",
 };
+export const adultPage={
+  title:"Growth hormone treatment in adults",url:"/adult-treatment",
+  text:"Compare evidence on diagnosis, body composition, strength, long-term safety and side effects in adults given growth hormone.",
+  keywords:"adult AGHD GHD deficiency hypopituitarism pituitary replacement safety risks side effects anti-aging antiaging bodybuilding muscle strength fat loss quality of life mortality cancer diabetes bone fracture heart stimulation test macimorelin",
+};
 
 const entries=[
   ["ALS","Acid-labile subunit","axis-ternary","/molecule/igfbp"],

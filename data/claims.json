@@ -3818,5 +3818,257 @@
       "drugsfda-zomacton"
     ],
     "limits": "May 25, 1995. The product was later sold as Tev-Tropin before the 2015 name change to Zomacton."
+  },
+  {
+    "id": "adult-ghd-label-causes",
+    "topic": "products",
+    "statement": "The US Genotropin label covers adults whose growth hormone deficiency began in childhood or resulted from pituitary or hypothalamic disease, surgery, radiation therapy or trauma.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 1.2. Normal aging is not among the listed causes."
+  },
+  {
+    "id": "adult-ghd-stimulation-test",
+    "topic": "products",
+    "statement": "The US Genotropin label says that confirming growth hormone deficiency in an adult usually requires a stimulation test.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 1.2. It names two exceptions: several other pituitary hormone deficiencies due to organic disease, and congenital or genetic growth hormone deficiency."
+  },
+  {
+    "id": "adult-ghd-childhood-retest",
+    "topic": "products",
+    "statement": "The US Genotropin label says people treated for growth hormone deficiency in childhood should be reevaluated after their growth plates close, before treatment continues.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 1.2. Applies to people treated with somatropin for childhood growth hormone deficiency."
+  },
+  {
+    "id": "gh-stimulation-macimorelin",
+    "topic": "assays",
+    "statement": "In a trial of 139 adults, the oral macimorelin stimulation test agreed with the insulin tolerance test in 74% of positive results and 95% of negative results.",
+    "tier": "clinical",
+    "sources": [
+      "macimorelin-diagnostic-2018"
+    ],
+    "limits": "Positive agreement 95% CI 63% to 84%; negative agreement 95% CI 87% to 99%, at GH cutoffs of 2.8 ng/mL for macimorelin and 5.1 ng/mL for insulin tolerance. Participants had a high, intermediate or low likelihood of deficiency or were healthy controls. Authors included employees of the developer, Aeterna Zentaris. Based on the abstract."
+  },
+  {
+    "id": "lonapegsomatropin-adults-trunk-fat",
+    "topic": "products",
+    "statement": "In a 38-week trial in adults with growth hormone deficiency, weekly lonapegsomatropin lowered trunk fat percentage by 2.0 percentage points more than placebo.",
+    "tier": "clinical",
+    "sources": [
+      "foresight-trial-2026"
+    ],
+    "limits": "259 adults were treated across three groups; the registry lists 264 enrolled. P < .001; the abstract gives no confidence interval. A body composition measure, not a health event. Authors included employees of the maker, Ascendis Pharma. A 2026 correction changed baseline patient counts. Based on the abstract.",
+    "trial_id": "nct-04615273"
+  },
+  {
+    "id": "somapacitan-adults-trunk-fat",
+    "topic": "products",
+    "statement": "In a 34-week trial in adults with growth hormone deficiency, weekly somapacitan lowered trunk fat percentage by 1.5 percentage points more than placebo.",
+    "tier": "reference",
+    "sources": [
+      "label-sogroya"
+    ],
+    "limits": "US prescribing information, section 14.6. 95% CI 0.4 to 2.7. Trunk fat percentage fell by 1.1 points with somapacitan and 2.2 points with daily somatropin; the label reports no formal comparison of the two. A body composition measure, not a health event.",
+    "trial_id": "nct-02229851"
+  },
+  {
+    "id": "ghd-replacement-strength",
+    "topic": "products",
+    "statement": "A 2010 meta-analysis of eight placebo-controlled studies found no significant improvement in muscle strength with growth hormone in adults with growth hormone deficiency.",
+    "tier": "clinical",
+    "sources": [
+      "ghd-strength-meta-2010"
+    ],
+    "limits": "231 patients; average duration 6.7 months; thigh muscle strength only. The authors note that open-label studies suggest gains over a longer time, but those had no blinded comparison. Based on the abstract."
+  },
+  {
+    "id": "ghd-replacement-bone-density",
+    "topic": "products",
+    "statement": "A 2014 meta-analysis found that growth hormone raised spine and hip bone density in adults with growth hormone deficiency in controlled studies lasting more than one year.",
+    "tier": "clinical",
+    "sources": [
+      "ghd-bone-density-meta-2014"
+    ],
+    "limits": "Mean difference 0.038 g/cm² at the spine (95% CI 0.011 to 0.065) and 0.021 g/cm² at the femoral neck (95% CI 0.006 to 0.037). Shorter studies showed a nonsignificant fall. In subgroup analysis the increase was significant in men but not in women. Bone density is not the same as fracture risk. Based on the abstract."
+  },
+  {
+    "id": "ghd-replacement-fracture",
+    "topic": "products",
+    "statement": "In an international registry of 9,641 adults with growth hormone deficiency, fractures were less frequent in those who received growth hormone than in those who did not.",
+    "tier": "clinical",
+    "sources": [
+      "hypoccs-fracture-2015"
+    ],
+    "limits": "Observational; it cannot prove or rule out cause. Adjusted hazard ratio 0.69 (95% CI 0.54 to 0.88). No difference was seen in people who already had osteoporosis (0.97, 95% CI 0.48 to 1.95). Mean follow-up 4.6 years. Funded by Eli Lilly, a growth hormone manufacturer. Based on the abstract."
+  },
+  {
+    "id": "ghd-replacement-heart-measures",
+    "topic": "products",
+    "statement": "A 2020 meta-analysis of 11 trials found that growth hormone slightly changed heart structure and pumping measures in adults with growth hormone deficiency.",
+    "tier": "clinical",
+    "sources": [
+      "ghd-heart-meta-2020"
+    ],
+    "limits": "Ejection fraction rose by 2.12 (95% CI 1.34 to 2.90) and resting heart rate by 3.03 (95% CI 2.00 to 4.06). These are heart measurements, not heart attacks, strokes or deaths. The abstract does not say how many trials had a control group. Based on the abstract."
+  },
+  {
+    "id": "adult-gh-mortality-dutch",
+    "topic": "products",
+    "statement": "In a Dutch national registry, 2,229 adults treated for growth hormone deficiency had a higher death rate than the general population.",
+    "tier": "clinical",
+    "sources": [
+      "dutch-registry-mortality-2011"
+    ],
+    "limits": "Observational; it cannot prove or rule out cause. Standardized mortality ratio 1.27 (95% CI 1.04 to 1.56). Underlying disease influenced mortality. Mortality in the smaller untreated and partly treated groups did not differ from the general population. Based on the abstract."
+  },
+  {
+    "id": "adult-gh-mortality-dutch-women-heart",
+    "topic": "products",
+    "statement": "In the Dutch registry, deaths from cardiovascular disease remained raised in treated women after high-risk patients were excluded.",
+    "tier": "clinical",
+    "sources": [
+      "dutch-registry-mortality-2011"
+    ],
+    "limits": "Observational; it cannot prove or rule out cause. The abstract gives no ratio for this result. All-cause mortality in these women, and in treated men, did not differ from the general population. Based on the abstract."
+  },
+  {
+    "id": "adult-gh-mortality-dutch-cancer",
+    "topic": "products",
+    "statement": "In the Dutch registry, deaths from cancer were not raised in adults treated with growth hormone.",
+    "tier": "clinical",
+    "sources": [
+      "dutch-registry-mortality-2011"
+    ],
+    "limits": "Observational; it cannot prove or rule out cause. Compared with general population rates. The abstract gives no ratio for this result. Based on the abstract."
+  },
+  {
+    "id": "adult-gh-mortality-review",
+    "topic": "products",
+    "statement": "A 2023 meta-analysis found no high-quality evidence that growth hormone replacement improves survival in adults with growth hormone deficiency.",
+    "tier": "clinical",
+    "sources": [
+      "adult-ghd-mortality-meta-2023"
+    ],
+    "limits": "The authors cite selection bias and improvements in other care over time. They also say the available data suggest that replacement contributes to normal survival rates. Based on the abstract."
+  },
+  {
+    "id": "adult-gh-new-cancer",
+    "topic": "products",
+    "statement": "In a manufacturer’s registry of 15,809 patients treated for growth hormone deficiency, new cancers were about as frequent as in the general population.",
+    "tier": "clinical",
+    "sources": [
+      "kims-full-cohort-2022"
+    ],
+    "limits": "Observational; it cannot prove or rule out cause. Standardized incidence ratio 0.92 (95% CI 0.83 to 1.01), in people with no earlier cancer. Mean follow-up 5.3 years; the authors say slow-growing tumors may need longer. Mostly adults, with some adolescents. Sponsored by Pfizer, with no untreated group."
+  },
+  {
+    "id": "adult-gh-diabetes-incidence",
+    "topic": "products",
+    "statement": "An analysis of 6,631 adults treated for growth hormone deficiency reported no evidence of increased new diabetes.",
+    "tier": "clinical",
+    "sources": [
+      "hypoccs-diabetes-2011"
+    ],
+    "limits": "Observational; it cannot prove or rule out cause. Adjusted US incidence was 10.6 per 1,000 patient-years (95% CI 8.1 to 13.0) against 7.1 (95% CI 6.0 to 8.1) in a national survey; the authors point to more obesity among patients. French and German rates were comparable to reference populations. No untreated patient group. Based on the abstract."
+  },
+  {
+    "id": "gh-critical-illness-mortality",
+    "topic": "products",
+    "statement": "In two placebo-controlled trials in critically ill adults, more patients given high-dose growth hormone died in hospital than patients given placebo.",
+    "tier": "clinical",
+    "sources": [
+      "critical-illness-trials-1999"
+    ],
+    "limits": "532 intensive care patients, not selected for growth hormone deficiency. Deaths were 39% against 20% in the Finnish trial (relative risk 1.9, 95% CI 1.3 to 2.9) and 44% against 18% in the multinational trial (2.4, 95% CI 1.6 to 3.5). Doses were far higher than in replacement treatment. Based on the abstract."
+  },
+  {
+    "id": "somatropin-adult-swelling",
+    "topic": "products",
+    "statement": "In the placebo-controlled phase of Genotropin trials in adults with growth hormone deficiency, 17.5% of treated patients reported peripheral swelling, compared with 5.1% on placebo.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 6.1. First six months; 573 treated and 572 placebo patients. The label says fluid retention symptoms tended to be temporary or to respond to dose reduction."
+  },
+  {
+    "id": "somatropin-adult-joint-pain",
+    "topic": "products",
+    "statement": "In the placebo-controlled phase of Genotropin trials in adults with growth hormone deficiency, 17.3% of treated patients reported joint pain, compared with 4.2% on placebo.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 6.1. First six months; 573 treated and 572 placebo patients. The label groups joint pain with fluid retention symptoms."
+  },
+  {
+    "id": "somatropin-active-malignancy",
+    "topic": "products",
+    "statement": "The US Genotropin label says somatropin should generally not be used in people with active cancer.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 4. It also says to rule out a pituitary or other brain tumor before treatment and to stop treatment if a cancer recurs."
+  },
+  {
+    "id": "somatropin-adult-tumor-recurrence",
+    "topic": "products",
+    "statement": "The US Genotropin label says it is unknown whether somatropin replacement affects the return of brain and spinal cord tumors in adults.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.3. It advises routine monitoring of people whose deficiency resulted from a tumor inside the skull."
+  },
+  {
+    "id": "somatropin-diabetic-retinopathy",
+    "topic": "products",
+    "statement": "The US Genotropin label says somatropin must not be used in people with active proliferative or severe non-proliferative diabetic retinopathy.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 4. Diabetic retinopathy is eye damage caused by diabetes. The label gives no rate."
+  },
+  {
+    "id": "somatropin-hypoadrenalism",
+    "topic": "products",
+    "statement": "The US Genotropin label warns that somatropin may lower cortisol levels or reveal adrenal insufficiency in people with, or at risk of, pituitary hormone deficiencies.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.8. The label gives no rate. People already taking glucocorticoid replacement may need their treatment reviewed."
+  },
+  {
+    "id": "somatropin-hypothyroidism",
+    "topic": "products",
+    "statement": "The US Genotropin label warns that an underactive thyroid may first appear or worsen during somatropin treatment in people with growth hormone deficiency.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 5.9. The label gives no rate. It advises periodic thyroid tests."
+  },
+  {
+    "id": "somatropin-over-65-evidence",
+    "topic": "products",
+    "statement": "The US Genotropin label says its safety and effectiveness have not been evaluated in clinical studies of people aged 65 and over.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 8.5. It adds that older people may be more prone to adverse reactions. Applies to this product’s label."
   }
 ]
