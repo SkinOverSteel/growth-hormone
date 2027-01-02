@@ -1,5 +1,6 @@
 ---
 import { getClaim } from "../lib/data";
+import { splitLimits } from "../lib/keyLimits";
 import { TIER_LABELS } from "../lib/tiers";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 const { id, limits = false, warning = false } = Astro.props;
 const claim = getClaim(id);
 if (!claim) throw new Error(`Unknown claim: ${id}`);
+const parts = limits && claim.limits ? splitLimits(id, claim.limits) : undefined;
 ---
 
 <div class:list={["claim-text", { warning }]}>
@@ -18,8 +20,21 @@ if (!claim) throw new Error(`Unknown claim: ${id}`);
     {warning ? <strong>{claim.statement}</strong> : claim.statement}
     <a href={`/claims/${claim.id}`} aria-label={`Evidence and limits: ${claim.statement}`}>{TIER_LABELS[claim.tier]} evidence →</a>
   </p>
-  {limits && claim.limits && <p class="limits">Limits: {claim.limits}</p>}
+  {parts ? (
+    <p class="limits" id={`limits-${id}`}>Limits: <span class="rest">{parts.before}</span>{parts.key}<span class="rest">{parts.after}</span>
+      <button type="button" aria-expanded="false" aria-controls={`limits-${id}`}>All limits</button></p>
+  ) : limits && claim.limits && <p class="limits">Limits: {claim.limits}</p>}
 </div>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>(".claim-text .limits button");
+    if (!button) return;
+    const open = button.parentElement!.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Fewer limits" : "All limits";
+  });
+</script>
 
 <style>
   .claim-text { margin-top: .85rem; }
@@ -27,4 +42,13 @@ if (!claim) throw new Error(`Unknown claim: ${id}`);
   a { font-size: .85rem; color: var(--teal); white-space: nowrap; }
   .limits { margin-top: .2rem; font-size: .9rem; color: var(--muted); }
   .warning { border-left: 3px solid var(--accent); padding-left: 1rem; }
+  button { display: none; }
+  /* Only phones fold the finer detail. Print, wide screens and browsers without scripts show it all. */
+  @media screen and (max-width: 640px) and (scripting: enabled) {
+    .limits:not(.open) .rest { display: none; }
+    button {
+      display: inline-block; margin: -.6rem 0; padding: .6rem 0; border: 0; background: none;
+      font: inherit; font-size: .85rem; color: var(--teal); text-decoration: underline; cursor: pointer;
+    }
+  }
 </style>

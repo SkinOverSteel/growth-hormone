@@ -30,6 +30,7 @@ This site renders the data layer in the growth-hormone repository. It does not s
 
 - [Growth hormone treatment in adults](https://growth-hormone.com/adult-treatment): Evidence on diagnosis, benefits, long-term safety and label warnings, with deficient and healthy adults kept apart.
 - [Growth hormone treatment in childhood](https://growth-hormone.com/childhood-treatment): Evidence on height, long-term safety and label warnings, with limits.
+- [Growth hormone without a diagnosis](https://growth-hormone.com/without-diagnosis): Evidence on growth hormone, MK-677 and peptides used for aging, muscle or sport, with harms, US law and sport rules.
 - [GH/IGF-1 axis](https://growth-hormone.com/axis): Interactive diagram with sources.
 - [Updates](https://growth-hormone.com/updates): Research notes and publication history.
 - [Compare products](https://growth-hormone.com/products#compare): Compare US records side by side.

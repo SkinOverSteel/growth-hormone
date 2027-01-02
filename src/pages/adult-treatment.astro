@@ -22,7 +22,7 @@ import { medicalWebPageLd } from "../lib/seo";
       </ul>
       <p><a href="#warnings">See the label warnings behind this list</a></p>
     </aside>
-    <nav aria-label="Questions in this guide">
+    <nav id="questions" aria-label="Questions in this guide">
       <a href="#diagnosis">Diagnosis</a><a href="#body">Body composition</a><a href="#strength">Strength and wellbeing</a><a href="#bones-heart">Bones and heart</a>
       <a href="#healthy">Healthy adults</a><a href="#long-term">Long-term safety</a><a href="#warnings">Side effects</a><a href="#unknown">Open questions</a>
     </nav>
@@ -34,6 +34,7 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="adult-ghd-stimulation-test" limits />
       <ClaimText id="gh-stimulation-macimorelin" limits />
       <ClaimText id="adult-ghd-childhood-retest" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="body">
       <h2>Does treatment change body composition?</h2>
@@ -44,12 +45,14 @@ import { medicalWebPageLd } from "../lib/seo";
       <p>Each trial compared a weekly product with placebo. The trials did not compare the weekly products with each other.</p>
       <ClaimText id="lonapegsomatropin-adults-trunk-fat" limits />
       <ClaimText id="somapacitan-adults-trunk-fat" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="strength">
       <h2>Do people get stronger or feel better?</h2>
       <p>These results are also from adults with growth hormone deficiency.</p>
       <ClaimText id="ghd-replacement-strength" limits />
       <ClaimText id="ghd-replacement-qol" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="bones-heart">
       <h2>What about bones and the heart?</h2>
@@ -57,21 +60,19 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="ghd-replacement-bone-density" limits />
       <ClaimText id="ghd-replacement-fracture" limits />
       <ClaimText id="ghd-replacement-heart-measures" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="healthy">
       <h2>Does it help healthy adults?</h2>
-      <p>These studies enrolled people without diagnosed growth hormone deficiency.</p>
+      <p>These studies enrolled people without diagnosed growth hormone deficiency. This is a summary; a separate guide covers it in full.</p>
       <ClaimText id="us-unauthorized-uses" limits warning />
       <h3>Older adults</h3>
       <ClaimText id="liu-aging-composition" limits />
-      <ClaimText id="papadakis-function" limits />
       <ClaimText id="liu-aging-harms" limits />
       <h3>Exercise and sport</h3>
       <ClaimText id="gh-effects-nondeficient-smaller" limits />
-      <ClaimText id="wingate-work" limits />
-      <ClaimText id="wingate-strength" limits />
-      <ClaimText id="wingate-water" limits />
-      <p><a href="/archive/hgh-anti-aging">How growth hormone came to be sold as an anti-aging drug →</a></p>
+      <p><a href="/without-diagnosis">More on anti-aging, muscle, sport, MK-677 and peptides →</a></p>
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="long-term">
       <h2>Is long-term treatment safe?</h2>
@@ -86,6 +87,7 @@ import { medicalWebPageLd } from "../lib/seo";
       <h3>Blood sugar and diabetes</h3>
       <ClaimText id="ghd-replacement-glucose-insulin" limits />
       <ClaimText id="adult-gh-diabetes-incidence" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="warnings">
       <h2>What side effects are reported?</h2>
@@ -106,6 +108,7 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="somatropin-intracranial-hypertension" limits />
       <ClaimText id="somatropin-pancreatitis" limits />
       <ClaimText id="somatropin-over-65-evidence" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="unknown">
       <h2>What do these studies leave open?</h2>
@@ -116,7 +119,9 @@ import { medicalWebPageLd } from "../lib/seo";
         <li><strong>What long-term use does in healthy people.</strong> The trials in healthy adults here were short.</li>
         <li><strong>Other approved uses.</strong> This page does not cover adults treated for HIV-related wasting or short bowel syndrome.</li>
       </ul>
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
+    <a href="/without-diagnosis">Growth hormone without a diagnosis →</a><br />
     <a href="/childhood-treatment">Growth hormone treatment in childhood →</a><br />
     <a href="/trials">Clinical trials →</a><br />
     <a href="/products">Products and prescribing information →</a><br />
@@ -131,9 +136,17 @@ import { medicalWebPageLd } from "../lib/seo";
   p{margin:.75rem 0 0;line-height:1.7}
   ul{margin:.75rem 0 0;padding-left:1.25rem;list-style:disc;line-height:1.7}
   li+li{margin-top:.35rem}
-  nav{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
+  nav{scroll-margin-top:4rem;display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
   nav a{display:inline-flex;align-items:center;min-height:44px}
   section{border-top:1px solid var(--border);padding:1.8rem 0;scroll-margin-top:4rem}
   h2{font-size:2rem;margin:0;text-wrap:balance}
   h3{font-size:1.4rem;margin:1.5rem 0 0}
+  h3[id]{scroll-margin-top:5rem}
+  .top{display:none}
+  @media(max-width:640px){
+    .lead{font-size:1.2rem}
+    h2{font-size:1.65rem}
+    section{padding:1.3rem 0}
+    .top{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;font-size:.9rem}
+  }
 </style>

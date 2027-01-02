@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClaimText from "../components/ClaimText.astro";
+import { undiagnosedPage as page } from "../lib/glossary";
+import { medicalWebPageLd } from "../lib/seo";
+---
+<BaseLayout title={page.title} description={page.text}
+  jsonLd={medicalWebPageLd({name:page.title,description:page.text,path:page.url})}>
+  <article>
+    <a href="/discover">← Scientific Discovery Hub</a>
+    <h1>{page.title}</h1>
+    <p class="lead">In people without a diagnosed deficiency, growth hormone adds lean mass, but trials have not shown that it alone makes them stronger. Swelling is more common. In one trial, older men given it also had more joint pain and blood sugar problems. MK-677, a pill that raises growth hormone, added lean mass without a gain in strength and raised blood sugar.</p>
+    <p>This guide covers use for aging, muscle or sport. It gives no doses. For treatment of a diagnosed deficiency, read the <a href="/adult-treatment">adult guide</a>.</p>
+    <aside>
+      <h2>If you are already using it</h2>
+      <p>Get emergency care for trouble breathing, or swelling of the face or throat.</p>
+      <p>Contact a clinician promptly about:</p>
+      <ul>
+        <li>headache with vision changes, nausea or vomiting</li>
+        <li>severe stomach pain that does not go away</li>
+        <li>new swelling, joint pain, or numbness or tingling in the hands</li>
+        <li>unusual thirst or passing urine more often, which can be signs of high blood sugar</li>
+      </ul>
+      <p>Tell them everything you take, including peptides and supplements. <a href="#harms">See the evidence on harms</a></p>
+    </aside>
+    <nav id="questions" aria-label="Questions in this guide">
+      <a href="#aging">Aging</a><a href="#muscle">Muscle and sport</a><a href="#peptides">MK-677 and peptides</a><a href="#harms">Harms</a>
+      <a href="#products">Product quality</a><a href="#law">Law and sport rules</a><a href="#unknown">Open questions</a>
+    </nav>
+    <section id="aging">
+      <h2>Does it slow aging?</h2>
+      <p>These trials measured body composition and strength in healthy older adults. They did not test whether people lived longer or aged more slowly.</p>
+      <ClaimText id="liu-aging-composition" limits />
+      <ClaimText id="papadakis-function" limits />
+      <ClaimText id="older-adults-gh-strength" limits />
+      <p><a href="/archive/hgh-anti-aging">How growth hormone came to be sold as an anti-aging drug →</a></p>
+      <a class="top" href="#questions">↑ All questions</a>
+    </section>
+    <section id="muscle">
+      <h2>Does it build muscle or improve performance?</h2>
+      <p>Lean mass is everything in the body except fat, so it includes water. A gain in lean mass is not always a gain in muscle.</p>
+      <ClaimText id="gh-effects-nondeficient-smaller" limits />
+      <ClaimText id="young-adults-gh-performance" limits />
+      <h3>A trial in recreational athletes</h3>
+      <ClaimText id="wingate-strength" limits />
+      <ClaimText id="wingate-work" limits />
+      <ClaimText id="wingate-water" limits />
+      <a class="top" href="#questions">↑ All questions</a>
+    </section>
+    <section id="peptides">
+      <h2>What about <span class="nowrap">MK-677</span> and peptides?</h2>
+      <p>These drugs prompt the body to release its own growth hormone. They are often called secretagogues. Raising a hormone level does not show that someone will be stronger or healthier.</p>
+      <h3>MK-677 (ibutamoren)</h3>
+      <ClaimText id="ibutamoren-status" limits />
+      <ClaimText id="nass-mass" limits />
+      <ClaimText id="nass-function" limits />
+      <ClaimText id="nass-glucose" limits />
+      <ClaimText id="nass-appetite" limits />
+      <p>A separate trial tested MK-677 in older people recovering from a hip fracture. It stopped early.</p>
+      <ClaimText id="fracture-performance" limits />
+      <ClaimText id="fracture-signal" limits />
+      <ClaimText id="ibutamoren-fda-heart-failure" limits />
+      <h3>CJC-1295 and ipamorelin</h3>
+      <ClaimText id="cjc-biomarkers" limits />
+      <ClaimText id="cjc-fda-safety" limits />
+      <ClaimText id="ipamorelin-fda-safety" limits />
+      <h3>Sermorelin and tesamorelin</h3>
+      <ClaimText id="geref-withdrawal" limits />
+      <ClaimText id="tesamorelin-approved-use" limits />
+      <ClaimText id="tesamorelin-glucose-warning" limits />
+      <p><a href="/archive/secretagogue-boom">The history of these drugs →</a></p>
+      <a class="top" href="#questions">↑ All questions</a>
+    </section>
+    <section id="harms">
+      <h2>What harms are reported?</h2>
+      <h3>Older adults</h3>
+      <ClaimText id="older-adults-gh-glucose" limits />
+      <ClaimText id="liu-aging-harms" limits />
+      <ClaimText id="older-adults-gh-swelling" limits />
+      <ClaimText id="older-adults-gh-joint-pain" limits />
+      <h3>Younger adults</h3>
+      <ClaimText id="young-adults-gh-swelling-fatigue" limits />
+      <h3>High doses and long-term use</h3>
+      <p>The trials above were short and used controlled doses. Evidence on heavier use is indirect.</p>
+      <ClaimText id="ped-doses-untested" limits />
+      <ClaimText id="somatropin-long-term-excess" limits />
+      <ClaimText id="acromegaly-complications" limits />
+      <p><a href="/adult-treatment#warnings">Label warnings for prescribed growth hormone →</a></p>
+      <a class="top" href="#questions">↑ All questions</a>
+    </section>
+    <section id="products">
+      <h2>Is the product what it says?</h2>
+      <ClaimText id="hgh-unauthorized-source-risk" limits />
+      <ClaimText id="sport-products-ibutamoren" limits />
+      <ClaimText id="ikids-undisclosed" limits />
+      <ClaimText id="ftc-advertising" limits />
+      <a class="top" href="#questions">↑ All questions</a>
+    </section>
+    <section id="law">
+      <h2>Is it legal, and is it allowed in sport?</h2>
+      <h3>US law</h3>
+      <p>Other countries have their own rules.</p>
+      <ClaimText id="us-unauthorized-uses" limits warning />
+      <ClaimText id="us-distribution-law" limits />
+      <ClaimText id="us-compounding" limits />
+      <h3>Sport</h3>
+      <ClaimText id="wada-gh-prohibited" limits />
+      <ClaimText id="wada-releasing-factors" limits />
+      <p><a href="/archive/hgh-doping-files">How sport tests for growth hormone →</a></p>
+      <a class="top" href="#questions">↑ All questions</a>
+    </section>
+    <section id="unknown">
+      <h2>What do these studies leave open?</h2>
+      <ul>
+        <li><strong>What years of use do to healthy people.</strong> Most trials here lasted weeks or months, and the longest results are from one or two years.</li>
+        <li><strong>Whether it changes the risk of cancer, heart disease or early death in healthy people.</strong> None of these trials was designed to answer that.</li>
+        <li><strong>What high doses and drug combinations do.</strong> Trials have not copied the way many people use these drugs.</li>
+        <li><strong>Whether CJC-1295 or ipamorelin builds muscle or speeds recovery.</strong> The CJC-1295 trials here measured hormone levels, and the ipamorelin study tested digestion.</li>
+      </ul>
+      <a class="top" href="#questions">↑ All questions</a>
+    </section>
+    <a href="/adult-treatment">Growth hormone treatment in adults →</a><br />
+    <a href="/trials?collection=GH+secretagogues+and+releasing+hormones">Trials of secretagogues →</a><br />
+    <a href="/methodology">How to read the evidence →</a>
+  </article>
+</BaseLayout>
+<style>
+  h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.03;margin:1.5rem 0;text-wrap:balance}
+  .lead{font:500 1.4rem/1.4 var(--font-display)}
+  aside{margin:1.5rem 0;padding:1rem 1.25rem;background:var(--surface);border-left:3px solid var(--accent)}
+  aside h2{font-size:1.4rem;color:var(--accent)}
+  p{margin:.75rem 0 0;line-height:1.7}
+  ul{margin:.75rem 0 0;padding-left:1.25rem;list-style:disc;line-height:1.7}
+  li+li{margin-top:.35rem}
+  nav{scroll-margin-top:4rem;display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
+  nav a{display:inline-flex;align-items:center;min-height:44px}
+  section{border-top:1px solid var(--border);padding:1.8rem 0;scroll-margin-top:4rem}
+  h2{font-size:2rem;margin:0;text-wrap:balance}
+  h3{font-size:1.4rem;margin:1.5rem 0 0}
+  h3[id]{scroll-margin-top:5rem}
+  .nowrap{white-space:nowrap}
+  .top{display:none}
+  @media(max-width:640px){
+    .lead{font-size:1.2rem}
+    h2{font-size:1.65rem}
+    section{padding:1.3rem 0}
+    .top{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;font-size:.9rem}
+  }
+</style>

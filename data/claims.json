@@ -1569,7 +1569,7 @@
   {
     "id": "liu-aging-harms",
     "topic": "trials",
-    "statement": "The review found higher rates of soft tissue swelling, joint pain, carpal tunnel syndrome and gynecomastia with GH.",
+    "statement": "A 2007 systematic review in healthy older adults found higher rates of soft tissue swelling, joint pain, carpal tunnel syndrome and gynecomastia with GH.",
     "tier": "clinical",
     "sources": [
       "liu-aging-2007"
@@ -4190,5 +4190,185 @@
       "prader-willi-quality-of-life-2015"
     ],
     "limits": "Small trial with an untreated control group rather than placebo, so knowing who was treated may have influenced answers. Before treatment, children already rated their quality of life as similar to or higher than healthy children did. Based on the abstract."
+  },
+  {
+    "id": "older-adults-gh-strength",
+    "topic": "trials",
+    "statement": "In a 26-week double-blind trial of healthy adults aged 65 to 88, growth hormone alone increased lean mass but did not significantly increase strength in women or men.",
+    "tier": "clinical",
+    "sources": [
+      "blackman-older-adults-2002"
+    ],
+    "limits": "Strength rose in men given growth hormone with testosterone, a result of borderline significance (P = .05). 131 people were divided among four treatment groups. Based on the abstract."
+  },
+  {
+    "id": "older-adults-gh-glucose",
+    "topic": "trials",
+    "statement": "In a 26-week double-blind trial of healthy adults aged 65 to 88, diabetes or glucose intolerance occurred in 18 men given growth hormone and 7 men not given it.",
+    "tier": "clinical",
+    "sources": [
+      "blackman-older-adults-2002"
+    ],
+    "limits": "The counts include men who also took testosterone. P = .006. The trial enrolled 74 men; the abstract does not give the size of each comparison group. Based on the abstract."
+  },
+  {
+    "id": "older-adults-gh-swelling",
+    "topic": "trials",
+    "statement": "In a 26-week double-blind trial of healthy adults aged 65 to 88, 39% of women given growth hormone alone had swelling, compared with none given placebo.",
+    "tier": "clinical",
+    "sources": [
+      "blackman-older-adults-2002"
+    ],
+    "limits": "Small groups: 57 women were divided among four treatments. Based on the abstract."
+  },
+  {
+    "id": "older-adults-gh-joint-pain",
+    "topic": "trials",
+    "statement": "In a 26-week double-blind trial of healthy adults aged 65 to 88, 41% of men given growth hormone alone had joint pain, compared with none given placebo.",
+    "tier": "clinical",
+    "sources": [
+      "blackman-older-adults-2002"
+    ],
+    "limits": "Small groups: 74 men were divided among four treatments. Based on the abstract."
+  },
+  {
+    "id": "young-adults-gh-performance",
+    "topic": "trials",
+    "statement": "A 2017 meta-analysis of placebo-controlled trials in healthy young adults found that growth hormone increased lean mass but did not improve muscle strength or maximum oxygen uptake.",
+    "tier": "clinical",
+    "sources": [
+      "hermansen-young-adults-2017"
+    ],
+    "limits": "Treatment lasted weeks to months. 11 articles with 254 people. One study measured short-burst exercise capacity and found an increase. Based on the abstract."
+  },
+  {
+    "id": "young-adults-gh-swelling-fatigue",
+    "topic": "trials",
+    "statement": "A 2008 systematic review in healthy, fit young people found that swelling and fatigue were more frequent with growth hormone than without it.",
+    "tier": "clinical",
+    "sources": [
+      "liu-gh-athletic-2008"
+    ],
+    "limits": "Repeated treatment lasted only 20 days on average, so longer-term harm was not tested. 303 people received growth hormone. Based on the abstract."
+  },
+  {
+    "id": "nass-glucose",
+    "topic": "trials",
+    "statement": "In the one-year MK-677 trial, fasting blood glucose rose by an average of 0.3 mmol/L with MK-677 and did not change with placebo.",
+    "tier": "clinical",
+    "sources": [
+      "nass-mk677-2008"
+    ],
+    "limits": "Healthy adults aged 60 to 81; an estimate of insulin sensitivity also fell. 95% CI 0.1 to 0.4; P = .015. 65 people. Funded by the US National Institutes of Health; Merck supplied the drug and employed two authors."
+  },
+  {
+    "id": "nass-appetite",
+    "topic": "trials",
+    "statement": "In the one-year MK-677 trial, 67% of people given MK-677 reported increased appetite, compared with 36% given placebo.",
+    "tier": "clinical",
+    "sources": [
+      "nass-mk677-2008"
+    ],
+    "limits": "29 of 43 people against 8 of 22; P = .02. In half of those affected, appetite returned to normal within three months. Body weight rose by 2.7 kg with MK-677 and 0.8 kg with placebo. Merck supplied the drug and employed two authors."
+  },
+  {
+    "id": "ibutamoren-fda-heart-failure",
+    "topic": "regulation",
+    "statement": "FDA says ibutamoren (MK-677) poses significant safety risks because of the potential for congestive heart failure in certain patients.",
+    "tier": "reference",
+    "sources": [
+      "fda-cjc-compounding"
+    ],
+    "limits": "FDA cites one trial in people recovering from hip fracture, which stopped early. US compounding assessment, page dated April 2026. It gives no rate."
+  },
+  {
+    "id": "ipamorelin-fda-safety",
+    "topic": "regulation",
+    "statement": "FDA says a published study of intravenous ipamorelin reported serious adverse events, including deaths.",
+    "tier": "reference",
+    "sources": [
+      "fda-cjc-compounding"
+    ],
+    "limits": "FDA does not say that ipamorelin caused the deaths. The study tested the drug for slow stomach movement, not muscle or aging. FDA has found no safety information for some other ways of injecting it. US compounding assessment, page dated April 2026."
+  },
+  {
+    "id": "tesamorelin-approved-use",
+    "topic": "products",
+    "statement": "The US Egrifta WR label approves tesamorelin only for reducing excess abdominal fat in adults with HIV and lipodystrophy.",
+    "tier": "reference",
+    "sources": [
+      "label-egrifta-wr"
+    ],
+    "limits": "The label says it is not for weight loss and that long-term heart safety has not been established. US prescribing information, section 1. Lipodystrophy is an abnormal distribution of body fat."
+  },
+  {
+    "id": "tesamorelin-glucose-warning",
+    "topic": "products",
+    "statement": "The US Egrifta WR label warns that glucose intolerance or diabetes may develop with tesamorelin.",
+    "tier": "reference",
+    "sources": [
+      "label-egrifta-wr"
+    ],
+    "limits": "Applies to adults with HIV, the group the product is approved for. US prescribing information, section 5.4. The label advises checking glucose before and during treatment."
+  },
+  {
+    "id": "somatropin-long-term-excess",
+    "topic": "products",
+    "statement": "The US Genotropin label says long-term overdose could cause signs of gigantism or acromegaly, the conditions caused by excess growth hormone.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "The label gives no rate and does not say how long this takes. US prescribing information, section 10."
+  },
+  {
+    "id": "acromegaly-complications",
+    "topic": "products",
+    "statement": "Health problems in acromegaly can include type 2 diabetes, high blood pressure, heart disease, sleep apnea and arthritis.",
+    "tier": "reference",
+    "sources": [
+      "niddk-acromegaly"
+    ],
+    "limits": "Acromegaly comes from the body making too much growth hormone for a long time. This is not a study of people injecting it."
+  },
+  {
+    "id": "hgh-unauthorized-source-risk",
+    "topic": "regulation",
+    "statement": "FDA says people who use human growth hormone bought online or from unauthorized foreign sources are at high risk of adverse events.",
+    "tier": "reference",
+    "sources": [
+      "fda-import-alert-66-71"
+    ],
+    "limits": "FDA’s reason is that these purchases can bypass US drug safety controls. It gives no rate. Import alert, April 2026 revision."
+  },
+  {
+    "id": "sport-products-ibutamoren",
+    "topic": "regulation",
+    "statement": "In a five-year study of suspected illegal sport products by European and partner laboratories, ibutamoren was the substance reported most often.",
+    "tier": "third_party",
+    "sources": [
+      "geon-sport-products-2025"
+    ],
+    "limits": "Seized and suspect samples, so this does not show how common such products are. 324 samples from 13 countries, tested for three types of substance. About a quarter were presented as dietary supplements. Based on the abstract."
+  },
+  {
+    "id": "ped-doses-untested",
+    "topic": "trials",
+    "statement": "An Endocrine Society statement says trials cannot ethically reproduce the large doses and drug combinations common among users of performance-enhancing drugs.",
+    "tier": "clinical",
+    "sources": [
+      "pope-ped-statement-2014"
+    ],
+    "limits": "Covers performance-enhancing drugs as a group, not growth hormone alone. Based on the abstract."
+  },
+  {
+    "id": "wada-gh-prohibited",
+    "topic": "regulation",
+    "statement": "WADA’s Prohibited List includes growth hormone, its analogues and its fragments in section S2.2.3.",
+    "tier": "reference",
+    "sources": [
+      "wada-list-s2"
+    ],
+    "limits": "Sport rules as accessed in January 2027; not a finding about safety or benefit."
   }
 ]

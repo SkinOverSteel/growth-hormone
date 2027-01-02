@@ -23,24 +23,54 @@ import { medicalWebPageLd } from "../lib/seo";
       </ul>
       <p><a href="#warnings">See the label warnings behind this list</a></p>
     </aside>
-    <nav aria-label="Questions in this guide">
+    <section id="conditions" class="finder">
+      <h2>Find your child’s condition</h2>
+      <details>
+        <summary>Growth hormone deficiency</summary>
+        <p>Growth sped up in the first year of treatment. Treated people were taller as adults in one study, but it was not randomized. Three weekly products have been compared with daily ones.</p>
+        <p class="jump"><a href="#growth-ghd">Growth rate</a><a href="#weekly">Weekly products</a><a href="#height-ghd">Adult height</a></p>
+      </details>
+      <details>
+        <summary>Turner syndrome</summary>
+        <p>Girls given growth hormone were about 5 cm taller as adults than girls given placebo. They were still shorter than the normal range on average. One trial found no overall difference in wellbeing.</p>
+        <p class="jump"><a href="#height-turner">Adult height</a><a href="#wellbeing-turner-iss">Wellbeing</a></p>
+      </details>
+      <details>
+        <summary>Idiopathic short stature</summary>
+        <p>This means a child is very short with no known cause. Adult height was about 4 cm greater with treatment, and responses varied a lot. One trial found no change in how children saw themselves.</p>
+        <p class="jump"><a href="#height-iss">Adult height</a><a href="#wellbeing-turner-iss">Wellbeing</a></p>
+      </details>
+      <details>
+        <summary>Born small for gestational age</summary>
+        <p>Treated children were taller as adults in randomized trials, though responses varied. A large European study found a higher death rate than in the general population, and it cannot show whether treatment was the cause.</p>
+        <p class="jump"><a href="#growth-sga">Growth rate</a><a href="#weekly">Weekly products</a><a href="#height-sga">Adult height</a><a href="#wellbeing-sga">Wellbeing</a><a href="#mortality">Long-term survival</a></p>
+      </details>
+      <details>
+        <summary>Prader-Willi syndrome</summary>
+        <p>First-year growth was faster with treatment in two randomized trials. The adult height studies were not randomized. Deaths have been reported in children with certain risk factors, so read the warning first.</p>
+        <p class="jump"><a href="#warning-pws">Warning</a><a href="#growth-pws">Growth rate</a><a href="#height-pws">Adult height</a><a href="#wellbeing-pws">Wellbeing and development</a></p>
+      </details>
+      <p>For every condition, also read <a href="#mortality">long-term survival</a>, <a href="#cancer">cancer</a> and <a href="#warnings">side effects</a>.</p>
+    </section>
+    <nav id="questions" aria-label="Questions in this guide">
       <a href="#growth">Growth rate</a><a href="#weekly">Weekly products</a><a href="#adult-height">Adult height</a><a href="#wellbeing">Wellbeing</a>
       <a href="#mortality">Long-term survival</a><a href="#cancer">Cancer</a><a href="#warnings">Side effects</a><a href="#unknown">Open questions</a>
     </nav>
     <section id="growth">
       <h2>Do treated children grow faster?</h2>
       <p>These results come from studies described in US product labels.</p>
-      <h3>Growth hormone deficiency</h3>
+      <h3 id="growth-ghd">Growth hormone deficiency</h3>
       <p>Neither study had an untreated group.</p>
       <ClaimText id="ghd-children-first-year-velocity" limits />
       <ClaimText id="ghd-children-dose-response" limits />
-      <h3>Born small for gestational age</h3>
+      <h3 id="growth-sga">Born small for gestational age</h3>
       <p>This means a baby was smaller at birth than expected for the length of the pregnancy. Most catch up in early childhood. These studies enrolled children who stayed short.</p>
       <p>Some results are given in standard deviations, which show how far a height is from average for age and sex. In adults, one standard deviation is about 6 to 7 cm.</p>
       <ClaimText id="sga-two-year-height" limits />
-      <h3>Prader-Willi syndrome</h3>
+      <h3 id="growth-pws">Prader-Willi syndrome</h3>
       <p>Prader-Willi syndrome is a genetic condition that affects growth, muscle tone and appetite.</p>
       <ClaimText id="prader-willi-first-year-growth" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="weekly">
       <h2>How do weekly products compare with daily ones?</h2>
@@ -49,40 +79,43 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="somatrogon-children-velocity" limits />
       <ClaimText id="somapacitan-children-velocity" limits />
       <ClaimText id="somapacitan-sga-velocity" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="adult-height">
       <h2>Are treated children taller as adults?</h2>
       <p>Faster growth in one year does not show how tall a child will be as an adult.</p>
-      <h3>Turner syndrome</h3>
+      <h3 id="height-turner">Turner syndrome</h3>
       <ClaimText id="turner-adult-height-placebo" limits />
       <ClaimText id="turner-adult-height-untreated-control" limits />
       <ClaimText id="turner-treated-height-below-average" limits />
-      <h3>Idiopathic short stature</h3>
+      <h3 id="height-iss">Idiopathic short stature</h3>
       <p>Idiopathic short stature means a child is very short with no known cause.</p>
       <ClaimText id="iss-adult-height-placebo" limits />
       <ClaimText id="iss-adult-height-review" limits />
       <ClaimText id="iss-treated-height-below-peers" limits />
-      <h3>Born small for gestational age</h3>
+      <h3 id="height-sga">Born small for gestational age</h3>
       <ClaimText id="sga-adult-height-meta" limits />
       <ClaimText id="sga-adult-height-adolescents" limits />
-      <h3>Prader-Willi syndrome</h3>
+      <h3 id="height-pws">Prader-Willi syndrome</h3>
       <ClaimText id="prader-willi-adult-height-untreated" limits />
       <ClaimText id="prader-willi-adult-height-registry" limits />
-      <h3>Growth hormone deficiency</h3>
+      <h3 id="height-ghd">Growth hormone deficiency</h3>
       <ClaimText id="ighd-treated-adult-height" limits />
       <ClaimText id="ghd-first-year-response-adult-height" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="wellbeing">
       <h2>Does treatment improve wellbeing or development?</h2>
-      <h3>Turner syndrome and idiopathic short stature</h3>
+      <h3 id="wellbeing-turner-iss">Turner syndrome and idiopathic short stature</h3>
       <p>Two trials that measured height also used questionnaires about wellbeing. Neither showed a clear overall benefit.</p>
       <ClaimText id="turner-psychosocial-functioning" limits />
       <ClaimText id="iss-psychological-adaptation" limits />
-      <h3>Born small for gestational age</h3>
+      <h3 id="wellbeing-sga">Born small for gestational age</h3>
       <ClaimText id="sga-quality-of-life" limits />
-      <h3>Prader-Willi syndrome</h3>
+      <h3 id="wellbeing-pws">Prader-Willi syndrome</h3>
       <ClaimText id="prader-willi-quality-of-life" limits />
       <ClaimText id="prader-willi-development" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="mortality">
       <h2>What happens to survival in the long term?</h2>
@@ -92,6 +125,7 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="childhood-gh-mortality-sga" limits />
       <ClaimText id="childhood-gh-mortality-specific-causes" limits />
       <ClaimText id="childhood-gh-mortality-france" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="cancer">
       <h2>Does treatment change cancer risk?</h2>
@@ -104,13 +138,16 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="childhood-gh-prior-cancer-dose" limits />
       <ClaimText id="childhood-cancer-survivors-gh-second-neoplasm" limits />
       <ClaimText id="cancer-survivors-gh-consensus" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="warnings">
       <h2>What side effects are reported?</h2>
       <ClaimText id="kigs-serious-adverse-events" limits />
       <h3>US label warnings</h3>
       <p>These are selected warnings from the Genotropin label, not the full list. A warning does not say how often a problem happens.</p>
-      <ClaimText id="somatropin-prader-willi-deaths" limits warning />
+      <div id="warning-pws">
+        <ClaimText id="somatropin-prader-willi-deaths" limits warning />
+      </div>
       <ClaimText id="somatropin-systemic-reactions" limits />
       <ClaimText id="somatropin-intracranial-hypertension" limits />
       <ClaimText id="somatropin-slipped-epiphysis" limits />
@@ -118,6 +155,7 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="somatropin-glucose-tolerance" limits />
       <ClaimText id="somatropin-pancreatitis" limits />
       <ClaimText id="genotropin-local-reactions" limits />
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <section id="unknown">
       <h2>What do these studies leave open?</h2>
@@ -128,6 +166,7 @@ import { medicalWebPageLd } from "../lib/seo";
         <li><strong>How weekly products affect adult height.</strong> The trials here measured growth over 52 weeks.</li>
         <li><strong>Height in other conditions.</strong> This page does not cover Noonan syndrome, SHOX deficiency or chronic kidney disease.</li>
       </ul>
+      <a class="top" href="#questions">↑ All questions</a>
     </section>
     <a href="/adult-treatment">Growth hormone treatment in adults →</a><br />
     <a href="/trials?collection=Pediatric+growth">Pediatric growth trials →</a><br />
@@ -143,9 +182,28 @@ import { medicalWebPageLd } from "../lib/seo";
   p{margin:.75rem 0 0;line-height:1.7}
   ul{margin:.75rem 0 0;padding-left:1.25rem;list-style:disc;line-height:1.7}
   li+li{margin-top:.35rem}
-  nav{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
+  nav{scroll-margin-top:4rem;display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
   nav a{display:inline-flex;align-items:center;min-height:44px}
   section{border-top:1px solid var(--border);padding:1.8rem 0;scroll-margin-top:4rem}
   h2{font-size:2rem;margin:0;text-wrap:balance}
   h3{font-size:1.4rem;margin:1.5rem 0 0}
+  .finder{padding-bottom:1rem}
+  .finder h2{font-size:1.5rem}
+  details{border-bottom:1px solid var(--border)}
+  summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:500;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;color:var(--teal)}
+  details[open] summary::after{content:"−"}
+  details p{margin-top:0}
+  .jump{display:flex;flex-wrap:wrap;gap:0 1.15rem;padding-bottom:.5rem}
+  .jump a{display:inline-flex;align-items:center;min-height:44px}
+  #warning-pws{scroll-margin-top:5rem}
+  h3[id]{scroll-margin-top:5rem}
+  .top{display:none}
+  @media(max-width:640px){
+    .lead{font-size:1.2rem}
+    h2{font-size:1.65rem}
+    section{padding:1.3rem 0}
+    .top{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;font-size:.9rem}
+  }
 </style>

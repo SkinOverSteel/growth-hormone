@@ -4,7 +4,7 @@
     "title": "Genotropin (somatropin) prescribing information",
     "publisher": "DailyMed, US National Library of Medicine",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ffebf88b-d257-4542-9808-74d9b7167765",
-    "accessed": "2026-12-24"
+    "accessed": "2027-01-02"
   },
   {
     "id": "label-humatrope",
@@ -74,7 +74,7 @@
     "title": "Import Alert 66-71: Unapproved Human Growth Hormone",
     "publisher": "US Food and Drug Administration",
     "url": "https://www.accessdata.fda.gov/cms_ia/importalert_204.html",
-    "accessed": "2026-12-24"
+    "accessed": "2027-01-02"
   },
   {
     "id": "uniprot-p01241",
@@ -767,7 +767,7 @@
     "title": "The Prohibited List: S2.2 growth hormone and releasing factors",
     "publisher": "WADA",
     "url": "https://www.wada-ama.org/en/prohibited-list",
-    "accessed": "2026-12-27"
+    "accessed": "2027-01-02"
   },
   {
     "id": "teichman-cjc-2006",
@@ -780,8 +780,8 @@
     "id": "nass-mk677-2008",
     "title": "Effects of an oral ghrelin mimetic on body composition and clinical outcomes in healthy older adults",
     "publisher": "Annals of Internal Medicine",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/18981485",
-    "accessed": "2026-12-27"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2757071/",
+    "accessed": "2027-01-02"
   },
   {
     "id": "adunsky-fracture-2011",
@@ -809,14 +809,14 @@
     "title": "Certain bulk drug substances for use in compounding that may present significant safety risks",
     "publisher": "FDA",
     "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
-    "accessed": "2026-12-27"
+    "accessed": "2027-01-02"
   },
   {
     "id": "fda-ikids-2025",
     "title": "Agebox iKids Growth Day Formula may be harmful due to hidden ingredient",
     "publisher": "FDA",
     "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/agebox-ikids-growth-day-formula-may-be-harmful-due-hidden-ingredient",
-    "accessed": "2026-12-27"
+    "accessed": "2027-01-02"
   },
   {
     "id": "ctgov-nct00074529",
@@ -1824,6 +1824,48 @@
     "title": "Beneficial Effect of Growth Hormone Treatment on Health-Related Quality of Life in Children with Prader-Willi Syndrome: A Randomized Controlled Trial and Longitudinal Study (abstract)",
     "publisher": "Hormone Research in Paediatrics",
     "url": "https://pubmed.ncbi.nlm.nih.gov/26279206/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "blackman-older-adults-2002",
+    "title": "Growth hormone and sex steroid administration in healthy aged women and men: a randomized controlled trial (abstract)",
+    "publisher": "JAMA",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12425705/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "hermansen-young-adults-2017",
+    "title": "Impact of GH administration on athletic performance in healthy young adults: a systematic review and meta-analysis of placebo-controlled trials (abstract)",
+    "publisher": "Growth Hormone & IGF Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28514721/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "pope-ped-statement-2014",
+    "title": "Adverse health consequences of performance-enhancing drugs: an Endocrine Society scientific statement (abstract)",
+    "publisher": "Endocrine Reviews",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24423981/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "geon-sport-products-2025",
+    "title": "SARMs, metabolic modulators and growth hormone secretagogues in suspected illegal medicines, bought as sport performance enhancers (abstract)",
+    "publisher": "Drug Testing and Analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40551438/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "label-egrifta-wr",
+    "title": "Egrifta WR (tesamorelin) prescribing information",
+    "publisher": "DailyMed, US National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "niddk-acromegaly",
+    "title": "Acromegaly",
+    "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly",
     "accessed": "2027-01-02"
   }
 ]
