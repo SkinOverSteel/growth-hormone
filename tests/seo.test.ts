@@ -47,6 +47,9 @@ describe("primary navigation", () => {
       "/axis",
       "/assays",
       "/trials",
+      "/adult-treatment",
+      "/childhood-treatment",
+      "/sexual-health",
       "/calculators",
     ]);
   });

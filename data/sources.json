@@ -1692,5 +1692,82 @@
     "publisher": "Federal Register",
     "url": "https://www.govinfo.gov/content/pkg/FR-2009-05-19/html/E9-11628.htm",
     "accessed": "2027-01-01"
+  },
+  {
+    "id": "macimorelin-diagnostic-2018",
+    "title": "Macimorelin as a Diagnostic Test for Adult GH Deficiency (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29860473/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "foresight-trial-2026",
+    "title": "Efficacy and Safety of Once-Weekly Lonapegsomatropin in Adults With Growth Hormone Deficiency: foresiGHt Trial Results (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41420532/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "ghd-strength-meta-2010",
+    "title": "The effect of growth hormone (GH) replacement on muscle strength in patients with GH-deficiency: a meta-analysis (abstract)",
+    "publisher": "Clinical Endocrinology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19769614/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "ghd-bone-density-meta-2014",
+    "title": "Effects of recombinant human growth hormone therapy on bone mineral density in adults with growth hormone deficiency: a meta-analysis (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24423364/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "hypoccs-fracture-2015",
+    "title": "Fracture risk in adult patients treated with growth hormone replacement therapy for growth hormone deficiency: a prospective observational cohort study (abstract)",
+    "publisher": "The Lancet Diabetes & Endocrinology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25876453/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "ghd-heart-meta-2020",
+    "title": "Cardiovascular effects of growth hormone (GH) treatment on GH-deficient adults: a meta-analysis update (abstract)",
+    "publisher": "Pituitary",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32166618/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "dutch-registry-mortality-2011",
+    "title": "Does growth hormone replacement therapy reduce mortality in adults with growth hormone deficiency? Data from the Dutch National Registry of Growth Hormone Treatment in adults (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21849531/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "adult-ghd-mortality-meta-2023",
+    "title": "Meta-analysis of mortality in adults with growth hormone deficiency: Does growth hormone replacement therapy really improve mortality rates? (abstract)",
+    "publisher": "Best Practice & Research Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37914564/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "hypoccs-diabetes-2011",
+    "title": "Prevalence and incidence of diabetes mellitus in adult patients on growth hormone replacement for growth hormone deficiency: a surveillance database analysis (abstract)",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21543424/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "critical-illness-trials-1999",
+    "title": "Increased mortality associated with growth hormone treatment in critically ill adults (abstract)",
+    "publisher": "The New England Journal of Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10477776/",
+    "accessed": "2027-01-02"
+  },
+  {
+    "id": "kims-full-cohort-2022",
+    "title": "Long-term Safety of Growth Hormone in Adults With Growth Hormone Deficiency: Overview of 15 809 GH-Treated Patients",
+    "publisher": "The Journal of Clinical Endocrinology & Metabolism",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9202689/",
+    "accessed": "2027-01-02"
   }
 ]

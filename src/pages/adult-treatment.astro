@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClaimText from "../components/ClaimText.astro";
+import { adultPage as page } from "../lib/glossary";
+import { medicalWebPageLd } from "../lib/seo";
+---
+<BaseLayout title={page.title} description={page.text}
+  jsonLd={medicalWebPageLd({name:page.title,description:page.text,path:page.url})}>
+  <article>
+    <a href="/discover">← Scientific Discovery Hub</a>
+    <h1>{page.title}</h1>
+    <p class="lead">In adults with diagnosed growth hormone deficiency, treatment adds lean mass and reduces fat. Gains in wellbeing are modest, and strength did not improve in short trials. In healthy adults, lean mass gains are smaller, and side effects are more frequent than without treatment.</p>
+    <p>Results in people with a diagnosed deficiency may not apply to healthy people. This guide keeps the two groups apart.</p>
+    <aside>
+      <h2>Symptoms to report during treatment</h2>
+      <p>Get emergency care for trouble breathing or swelling of the face or throat, which can be signs of a serious allergic reaction.</p>
+      <p>Contact the care team promptly about:</p>
+      <ul>
+        <li>headache with vision changes, nausea or vomiting</li>
+        <li>severe stomach pain that does not go away</li>
+        <li>new swelling, joint pain, or numbness or tingling in the hands</li>
+      </ul>
+      <p><a href="#warnings">See the label warnings behind this list</a></p>
+    </aside>
+    <nav aria-label="Questions in this guide">
+      <a href="#diagnosis">Diagnosis</a><a href="#body">Body composition</a><a href="#strength">Strength and wellbeing</a><a href="#bones-heart">Bones and heart</a>
+      <a href="#healthy">Healthy adults</a><a href="#long-term">Long-term safety</a><a href="#warnings">Side effects</a><a href="#unknown">Open questions</a>
+    </nav>
+    <section id="diagnosis">
+      <h2>How is growth hormone deficiency diagnosed in adults?</h2>
+      <p>Growth hormone is released in pulses, so one ordinary blood sample says little. A stimulation test measures the response to a drug that should trigger a release.</p>
+      <ClaimText id="adult-ghd-label-causes" limits />
+      <ClaimText id="gh-single-measure-adult" limits />
+      <ClaimText id="adult-ghd-stimulation-test" limits />
+      <ClaimText id="gh-stimulation-macimorelin" limits />
+      <ClaimText id="adult-ghd-childhood-retest" limits />
+    </section>
+    <section id="body">
+      <h2>Does treatment change body composition?</h2>
+      <p>These studies enrolled adults with growth hormone deficiency. Lean mass includes water as well as muscle.</p>
+      <ClaimText id="ghd-replacement-lean-mass" limits />
+      <ClaimText id="ghd-lean-mass-dose-dependent" limits />
+      <h3>Weekly products</h3>
+      <p>Each trial compared a weekly product with placebo. The trials did not compare the weekly products with each other.</p>
+      <ClaimText id="lonapegsomatropin-adults-trunk-fat" limits />
+      <ClaimText id="somapacitan-adults-trunk-fat" limits />
+    </section>
+    <section id="strength">
+      <h2>Do people get stronger or feel better?</h2>
+      <p>These results are also from adults with growth hormone deficiency.</p>
+      <ClaimText id="ghd-replacement-strength" limits />
+      <ClaimText id="ghd-replacement-qol" limits />
+    </section>
+    <section id="bones-heart">
+      <h2>What about bones and the heart?</h2>
+      <p>Bone density and heart scans are indirect measures. Fewer fractures or heart attacks would matter more to patients, and the evidence on those is thinner.</p>
+      <ClaimText id="ghd-replacement-bone-density" limits />
+      <ClaimText id="ghd-replacement-fracture" limits />
+      <ClaimText id="ghd-replacement-heart-measures" limits />
+    </section>
+    <section id="healthy">
+      <h2>Does it help healthy adults?</h2>
+      <p>These studies enrolled people without diagnosed growth hormone deficiency.</p>
+      <ClaimText id="us-unauthorized-uses" limits warning />
+      <h3>Older adults</h3>
+      <ClaimText id="liu-aging-composition" limits />
+      <ClaimText id="papadakis-function" limits />
+      <ClaimText id="liu-aging-harms" limits />
+      <h3>Exercise and sport</h3>
+      <ClaimText id="gh-effects-nondeficient-smaller" limits />
+      <ClaimText id="wingate-work" limits />
+      <ClaimText id="wingate-strength" limits />
+      <ClaimText id="wingate-water" limits />
+      <p><a href="/archive/hgh-anti-aging">How growth hormone came to be sold as an anti-aging drug →</a></p>
+    </section>
+    <section id="long-term">
+      <h2>Is long-term treatment safe?</h2>
+      <p>These studies followed people treated for growth hormone deficiency, often caused by a pituitary tumor or its treatment. That illness can itself affect health. A ratio of 1 means no difference from the comparison group.</p>
+      <h3>Survival</h3>
+      <ClaimText id="adult-gh-mortality-dutch" limits />
+      <ClaimText id="adult-gh-mortality-dutch-women-heart" limits />
+      <ClaimText id="adult-gh-mortality-dutch-cancer" limits />
+      <ClaimText id="adult-gh-mortality-review" limits />
+      <h3>Cancer</h3>
+      <ClaimText id="adult-gh-new-cancer" limits />
+      <h3>Blood sugar and diabetes</h3>
+      <ClaimText id="ghd-replacement-glucose-insulin" limits />
+      <ClaimText id="adult-gh-diabetes-incidence" limits />
+    </section>
+    <section id="warnings">
+      <h2>What side effects are reported?</h2>
+      <ClaimText id="ghd-replacement-fluid-retention" limits />
+      <ClaimText id="somatropin-adult-swelling" limits />
+      <ClaimText id="somatropin-adult-joint-pain" limits />
+      <h3>Critical illness</h3>
+      <ClaimText id="gh-critical-illness-mortality" limits warning />
+      <h3>US label warnings</h3>
+      <p>These are selected warnings from the Genotropin label, not the full list. A warning does not say how often a problem happens.</p>
+      <ClaimText id="somatropin-active-malignancy" limits />
+      <ClaimText id="somatropin-adult-tumor-recurrence" limits />
+      <ClaimText id="somatropin-diabetic-retinopathy" limits />
+      <ClaimText id="somatropin-glucose-tolerance" limits />
+      <ClaimText id="somatropin-hypoadrenalism" limits />
+      <ClaimText id="somatropin-hypothyroidism" limits />
+      <ClaimText id="somatropin-systemic-reactions" limits />
+      <ClaimText id="somatropin-intracranial-hypertension" limits />
+      <ClaimText id="somatropin-pancreatitis" limits />
+      <ClaimText id="somatropin-over-65-evidence" limits />
+    </section>
+    <section id="unknown">
+      <h2>What do these studies leave open?</h2>
+      <ul>
+        <li><strong>Whether treatment helps people live longer.</strong> The survival studies here were not randomized, so other differences may explain the results.</li>
+        <li><strong>Whether it prevents fractures, heart attacks or strokes.</strong> The fracture result comes from a registry, and the heart studies measured the heart rather than events.</li>
+        <li><strong>Whether strength improves over several years.</strong> The blinded studies lasted about seven months on average.</li>
+        <li><strong>What long-term use does in healthy people.</strong> The trials in healthy adults here were short.</li>
+        <li><strong>Other approved uses.</strong> This page does not cover adults treated for HIV-related wasting or short bowel syndrome.</li>
+      </ul>
+    </section>
+    <a href="/childhood-treatment">Growth hormone treatment in childhood →</a><br />
+    <a href="/trials">Clinical trials →</a><br />
+    <a href="/products">Products and prescribing information →</a><br />
+    <a href="/methodology">How to read the evidence →</a>
+  </article>
+</BaseLayout>
+<style>
+  h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.03;margin:1.5rem 0;text-wrap:balance}
+  .lead{font:500 1.4rem/1.4 var(--font-display)}
+  aside{margin:1.5rem 0;padding:1rem 1.25rem;background:var(--surface);border-left:3px solid var(--accent)}
+  aside h2{font-size:1.4rem;color:var(--accent)}
+  p{margin:.75rem 0 0;line-height:1.7}
+  ul{margin:.75rem 0 0;padding-left:1.25rem;list-style:disc;line-height:1.7}
+  li+li{margin-top:.35rem}
+  nav{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.93rem}
+  nav a{display:inline-flex;align-items:center;min-height:44px}
+  section{border-top:1px solid var(--border);padding:1.8rem 0;scroll-margin-top:4rem}
+  h2{font-size:2rem;margin:0;text-wrap:balance}
+  h3{font-size:1.4rem;margin:1.5rem 0 0}
+</style>

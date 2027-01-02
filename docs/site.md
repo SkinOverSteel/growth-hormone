@@ -17,11 +17,12 @@ In scope, because they render existing records:
 - Molecule page, which restates the `molecule` claims and shows one illustration of the fold
 - Assays page, which restates the `assays` claims
 - Trials page, which restates the `trials` claims
+- Adult and childhood treatment guides, `/adult-treatment` and `/childhood-treatment`, which restate `products`, `trials`, `assays` and `regulation` claims with their limits
 - Sexual health guide and molecular atlas, which restate the `sexual_health` claims
 - Privacy page, which states what the site measures and what it stores in the browser
 - Trials table and trial pages, which render `data/trials.json` and the linked `trials` claims
 - Header search, which opens from the search icon and indexes Products, Claims, Sources, Molecule, Assays, and Trials
-- Header navigation with five links: Products, Claims, Trials, Archive, and Calculators. The footer lists every section, grouped as Reference, Science, and Tools
+- Header navigation with six links: Discover, Products, Claims, Trials, Archive, and Calculators. The footer lists every section, grouped as Reference, Science, Guides, and Tools
 - Theme choice in the footer (Auto, Light, Dark). Auto clears the stored choice and follows the system setting
 
 Presentational only, with no new data files:
