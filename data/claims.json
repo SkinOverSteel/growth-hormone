@@ -4070,5 +4070,105 @@
       "label-genotropin"
     ],
     "limits": "US prescribing information, section 8.5. It adds that older people may be more prone to adverse reactions. Applies to this product’s label."
+  },
+  {
+    "id": "sga-two-year-height",
+    "topic": "products",
+    "statement": "In four randomized trials of short children born small for gestational age, height rose by 1.2 to 1.7 standard deviations over two years with Genotropin and by 0.1 without treatment.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 14.3. Open-label; 209 children in total, aged 2 to 8 when the studies began. The range covers two dose groups. Two-year height, not adult height."
+  },
+  {
+    "id": "sga-adult-height-meta",
+    "topic": "products",
+    "statement": "In a 2009 meta-analysis of four randomized trials, short children born small for gestational age were taller as adults with growth hormone than without it, by 0.9 standard deviations.",
+    "tier": "clinical",
+    "sources": [
+      "sga-adult-height-meta-2009"
+    ],
+    "limits": "391 children. Mean height gain was 1.5 standard deviations with treatment and 0.25 without. The authors call the response highly variable and say treatment only partly reduces the height deficit. The abstract gives no confidence interval. Based on the abstract."
+  },
+  {
+    "id": "sga-adult-height-adolescents",
+    "topic": "products",
+    "statement": "In a randomized trial that began around age 10 to 13, adolescents born small for gestational age were taller as adults with growth hormone than without treatment, by 0.6 standard deviations.",
+    "tier": "clinical",
+    "sources": [
+      "sga-adolescent-trial-2003"
+    ],
+    "limits": "95% CI 0.2 to 0.9. The control group received no treatment, not placebo. Adult height was measured in 91 of 102 treated and 33 of 47 untreated patients in this analysis; 168 were randomized, so missing results could bias it. Based on the abstract."
+  },
+  {
+    "id": "somapacitan-sga-velocity",
+    "topic": "products",
+    "statement": "In a 52-week randomized trial of 142 children born small for gestational age, mean growth rate was 11.0 cm per year with weekly somapacitan, and 9.4 and 11.1 cm per year with two doses of daily growth hormone.",
+    "tier": "clinical",
+    "sources": [
+      "real8-sga-trial-2026"
+    ],
+    "limits": "Open-label, with no untreated group. Difference 1.6 cm per year against the lower daily dose (95% CI 0.91 to 2.23) and −0.1 against the higher daily dose (95% CI −0.75 to 0.60). One-year growth rate, not adult height. Authors included employees of the maker, Novo Nordisk. Based on the abstract."
+  },
+  {
+    "id": "sga-quality-of-life",
+    "topic": "products",
+    "statement": "In a study of 72 adolescents born small for gestational age, those treated with growth hormone scored better on some scales of a short-stature questionnaire, but not on a general health questionnaire.",
+    "tier": "clinical",
+    "sources": [
+      "sga-quality-of-life-2005"
+    ],
+    "limits": "44 treated and 28 untreated adolescents, average age 15.8. The abstract does not say that treatment was assigned at random, so other differences may explain the result. Based on the abstract."
+  },
+  {
+    "id": "prader-willi-first-year-growth",
+    "topic": "products",
+    "statement": "In two randomized trials in children with Prader-Willi syndrome, first-year growth averaged 11.6 and 10.7 cm with Genotropin, compared with 5.0 and 4.3 cm without treatment.",
+    "tier": "reference",
+    "sources": [
+      "label-genotropin"
+    ],
+    "limits": "US prescribing information, section 14.2. Open-label; 27 and 16 children. One-year growth, not adult height."
+  },
+  {
+    "id": "prader-willi-adult-height-untreated",
+    "topic": "products",
+    "statement": "In a review of medical records, 21 people with Prader-Willi syndrome treated with growth hormone reached close to average adult height, while 39 untreated people were much shorter.",
+    "tier": "clinical",
+    "sources": [
+      "prader-willi-adult-height-2007"
+    ],
+    "limits": "Not randomized, so other differences may explain part of the gap. Mean adult height was 0.3 standard deviations below average with treatment and 3.1 below without; starting height was matched. All treated children also had confirmed growth hormone deficiency. Based on the abstract."
+  },
+  {
+    "id": "prader-willi-adult-height-registry",
+    "topic": "products",
+    "statement": "In a manufacturer’s registry, 173 people with Prader-Willi syndrome treated with growth hormone had a mean adult height 1.2 standard deviations below average.",
+    "tier": "clinical",
+    "sources": [
+      "prader-willi-kigs-2017"
+    ],
+    "limits": "No untreated group. Height gain averaged 0.95 standard deviations overall, including a loss of 0.77 during puberty. The registry’s safety analysis of 2,332 children recorded 12 deaths; this cannot show whether treatment played a part. Authors included employees of Pfizer, which makes Genotropin. Based on the abstract."
+  },
+  {
+    "id": "prader-willi-development",
+    "topic": "products",
+    "statement": "A 2021 meta-analysis of randomized trials in children with Prader-Willi syndrome found better motor development with growth hormone, but no significant difference in cognition or behavior.",
+    "tier": "clinical",
+    "sources": [
+      "prader-willi-development-meta-2021"
+    ],
+    "limits": "Ten studies with 302 participants. Motor effect size 0.71 (95% CI 0.38 to 1.03), which the authors call moderate. Based on the abstract."
+  },
+  {
+    "id": "prader-willi-quality-of-life",
+    "topic": "products",
+    "statement": "In a randomized trial of 26 children with Prader-Willi syndrome, children given growth hormone reported better physical and social quality of life than untreated children.",
+    "tier": "clinical",
+    "sources": [
+      "prader-willi-quality-of-life-2015"
+    ],
+    "limits": "Small trial with an untreated control group rather than placebo, so knowing who was treated may have influenced answers. Before treatment, children already rated their quality of life as similar to or higher than healthy children did. Based on the abstract."
   }
 ]

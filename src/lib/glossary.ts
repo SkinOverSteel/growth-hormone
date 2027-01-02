@@ -12,7 +12,7 @@ export const healthPage={
 export const childhoodPage={
   title:"Growth hormone treatment in childhood",url:"/childhood-treatment",
   text:"Compare evidence on height, long-term safety and side effects in children given growth hormone.",
-  keywords:"pediatric children kids height short stature ISS Turner syndrome GHD deficiency safety risks side effects weekly daily somatropin mortality cancer scoliosis Prader-Willi",
+  keywords:"pediatric children kids height short stature ISS Turner syndrome GHD deficiency safety risks side effects weekly daily somatropin mortality cancer scoliosis Prader-Willi PWS SGA small for gestational age quality of life development",
 };
 export const adultPage={
   title:"Growth hormone treatment in adults",url:"/adult-treatment",

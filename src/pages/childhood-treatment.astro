@@ -9,7 +9,7 @@ import { medicalWebPageLd } from "../lib/seo";
   <article>
     <a href="/discover">← Scientific Discovery Hub</a>
     <h1>{page.title}</h1>
-    <p class="lead">In placebo-controlled trials, growth hormone added about 4 to 5 cm to average adult height in Turner syndrome and idiopathic short stature. Adult height evidence is weaker for growth hormone deficiency, and long-term safety findings are mixed.</p>
+    <p class="lead">In placebo-controlled trials, growth hormone added about 4 to 5 cm to average adult height in Turner syndrome and idiopathic short stature. Children born small for gestational age were also taller as adults in randomized trials. Adult height evidence is weaker for growth hormone deficiency and Prader-Willi syndrome, and long-term safety findings are mixed.</p>
     <p>Results for one condition may not apply to another. The long-term safety studies combine children treated for several conditions.</p>
     <aside>
       <h2>Symptoms to report during treatment</h2>
@@ -28,17 +28,27 @@ import { medicalWebPageLd } from "../lib/seo";
       <a href="#mortality">Long-term survival</a><a href="#cancer">Cancer</a><a href="#warnings">Side effects</a><a href="#unknown">Open questions</a>
     </nav>
     <section id="growth">
-      <h2>Do children with growth hormone deficiency grow faster?</h2>
-      <p>These results come from two studies described in US product labels. Neither had an untreated group.</p>
+      <h2>Do treated children grow faster?</h2>
+      <p>These results come from studies described in US product labels.</p>
+      <h3>Growth hormone deficiency</h3>
+      <p>Neither study had an untreated group.</p>
       <ClaimText id="ghd-children-first-year-velocity" limits />
       <ClaimText id="ghd-children-dose-response" limits />
+      <h3>Born small for gestational age</h3>
+      <p>This means a baby was smaller at birth than expected for the length of the pregnancy. Most catch up in early childhood. These studies enrolled children who stayed short.</p>
+      <p>Some results are given in standard deviations, which show how far a height is from average for age and sex. In adults, one standard deviation is about 6 to 7 cm.</p>
+      <ClaimText id="sga-two-year-height" limits />
+      <h3>Prader-Willi syndrome</h3>
+      <p>Prader-Willi syndrome is a genetic condition that affects growth, muscle tone and appetite.</p>
+      <ClaimText id="prader-willi-first-year-growth" limits />
     </section>
     <section id="weekly">
       <h2>How do weekly products compare with daily ones?</h2>
-      <p>Each trial enrolled children with growth hormone deficiency and compared a weekly product with daily growth hormone. The trials did not compare the weekly products with each other.</p>
+      <p>Each trial compared a weekly product with daily growth hormone. The first three enrolled children with growth hormone deficiency, and the last enrolled children born small for gestational age. The trials did not compare the weekly products with each other.</p>
       <ClaimText id="lonapegsomatropin-children-velocity" limits />
       <ClaimText id="somatrogon-children-velocity" limits />
       <ClaimText id="somapacitan-children-velocity" limits />
+      <ClaimText id="somapacitan-sga-velocity" limits />
     </section>
     <section id="adult-height">
       <h2>Are treated children taller as adults?</h2>
@@ -52,15 +62,27 @@ import { medicalWebPageLd } from "../lib/seo";
       <ClaimText id="iss-adult-height-placebo" limits />
       <ClaimText id="iss-adult-height-review" limits />
       <ClaimText id="iss-treated-height-below-peers" limits />
+      <h3>Born small for gestational age</h3>
+      <ClaimText id="sga-adult-height-meta" limits />
+      <ClaimText id="sga-adult-height-adolescents" limits />
+      <h3>Prader-Willi syndrome</h3>
+      <ClaimText id="prader-willi-adult-height-untreated" limits />
+      <ClaimText id="prader-willi-adult-height-registry" limits />
       <h3>Growth hormone deficiency</h3>
       <ClaimText id="ighd-treated-adult-height" limits />
       <ClaimText id="ghd-first-year-response-adult-height" limits />
     </section>
     <section id="wellbeing">
-      <h2>Does treatment improve wellbeing?</h2>
+      <h2>Does treatment improve wellbeing or development?</h2>
+      <h3>Turner syndrome and idiopathic short stature</h3>
       <p>Two trials that measured height also used questionnaires about wellbeing. Neither showed a clear overall benefit.</p>
       <ClaimText id="turner-psychosocial-functioning" limits />
       <ClaimText id="iss-psychological-adaptation" limits />
+      <h3>Born small for gestational age</h3>
+      <ClaimText id="sga-quality-of-life" limits />
+      <h3>Prader-Willi syndrome</h3>
+      <ClaimText id="prader-willi-quality-of-life" limits />
+      <ClaimText id="prader-willi-development" limits />
     </section>
     <section id="mortality">
       <h2>What happens to survival in the long term?</h2>
@@ -98,11 +120,11 @@ import { medicalWebPageLd } from "../lib/seo";
     <section id="unknown">
       <h2>What do these studies leave open?</h2>
       <ul>
-        <li><strong>How much adult height treatment adds in growth hormone deficiency.</strong> The study here was not randomized, so other differences may explain part of the gap.</li>
+        <li><strong>How much adult height treatment adds in growth hormone deficiency and Prader-Willi syndrome.</strong> The adult height studies here were not randomized, so other differences may explain part of the gap.</li>
         <li><strong>How much a particular child will gain.</strong> Trial results are averages, and individual responses vary.</li>
         <li><strong>Whether treatment caused the raised risks.</strong> The long-term studies observed patients and cannot settle this.</li>
         <li><strong>How weekly products affect adult height.</strong> The trials here measured growth over 52 weeks.</li>
-        <li><strong>Height in other conditions.</strong> This page does not yet cover height results for children born small for gestational age or those with Prader-Willi syndrome.</li>
+        <li><strong>Height in other conditions.</strong> This page does not cover Noonan syndrome, SHOX deficiency or chronic kidney disease.</li>
       </ul>
     </section>
     <a href="/adult-treatment">Growth hormone treatment in adults →</a><br />

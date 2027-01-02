@@ -279,6 +279,13 @@ describe("freshness", () => {
       "turner-adult-height-placebo": /Eli Lilly/,
       "iss-adult-height-placebo": /only 33 of 68 children.*95% CI/i,
       "ghd-first-year-response-adult-height": /registry/i,
+      "sga-two-year-height": /open-label.*not adult height/i,
+      "sga-adult-height-meta": /highly variable/,
+      "sga-adult-height-adolescents": /95% CI.*not placebo.*33 of 47 untreated/,
+      "somapacitan-sga-velocity": /no untreated group.*95% CI.*Novo Nordisk/,
+      "prader-willi-first-year-growth": /open-label.*not adult height/i,
+      "prader-willi-adult-height-untreated": /not randomized/i,
+      "prader-willi-adult-height-registry": /no untreated group.*12 deaths.*Pfizer/i,
     };
     for (const [id, limits] of Object.entries(expected)) {
       const claim = claims.find((item) => item.id === id);
