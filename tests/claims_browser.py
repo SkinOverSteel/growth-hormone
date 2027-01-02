@@ -30,5 +30,19 @@ with sync_playwright() as playwright:
     expect(rows).to_have_count(total(['assays'], ['clinical']))
     page.wait_for_timeout(500)
     assert len(loads) == 1, loads
+    # Topics start closed, and search opens the ones that match.
+    page.goto(base + '/claims')
+    expect(rows).to_have_count(0)
+    page.get_by_role('button', name='Open all topics').click()
+    expect(rows).to_have_count(total())
+    page.get_by_label('Search claims').fill('growth hormone macimorelin')
+    expect(page.locator('#gh-stimulation-macimorelin')).to_be_visible()
+    expect(page).to_have_url(base + '/claims?q=growth+hormone+macimorelin')
+    page.get_by_label('Search claims').fill('zzzz')
+    expect(page.get_by_text('No claims match', exact=True)).to_be_visible()
+    # A link to one claim opens its topic.
+    page.goto(base + '/claims')
+    page.goto(base + '/claims#rudman-composition')
+    expect(page.locator('#rudman-composition')).to_be_visible()
     browser.close()
 print('Claims filters verified.')
