@@ -311,8 +311,14 @@ describe("freshness", () => {
     // Each European analysis reports both raised and unraised risks.
     for (const id of ["saghe-mortality-2020", "saghe-cancer-2017"]) {
       const text = bySource(id).map((claim) => claim.statement);
-      expect(text.some((s) => /not significantly raised|no clear increase/.test(s)), id).toBe(true);
+      expect(text.some((s) => /not significantly raised|were not raised/.test(s)), id).toBe(true);
       expect(text.some((s) => /was raised|were raised|more frequent/.test(s)), id).toBe(true);
+    }
+    // The full paper reports a trend with treatment length; do not state the opposite.
+    const trend = claims.find((claim) => claim.id === "childhood-gh-cancer-duration-trend");
+    expect(trend?.statement).toMatch(/more frequent with longer treatment/);
+    for (const claim of bySource("saghe-cancer-2017")) {
+      expect(claim.limits, claim.id).not.toMatch(/risk was not related to treatment duration/);
     }
     expect(bySource("kigs-full-cohort-2022")[0].limits).toMatch(/Pfizer.*no untreated group/);
     for (const name of ["intracranial-hypertension", "slipped-epiphysis", "scoliosis-progression",
