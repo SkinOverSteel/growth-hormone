@@ -17,7 +17,7 @@ In scope, because they render existing records:
 - Molecule page, which restates the `molecule` claims and shows one illustration of the fold
 - Assays page, which restates the `assays` claims
 - Trials page, which restates the `trials` claims
-- Adult and childhood treatment guides, `/adult-treatment` and `/childhood-treatment`, which restate `products`, `trials`, `assays` and `regulation` claims with their limits
+- Treatment guides, `/adult-treatment`, `/childhood-treatment` and `/without-diagnosis`, which restate `products`, `trials`, `assays` and `regulation` claims with their limits. On phones each claim shows one key limit from `src/lib/keyLimits.ts`, and a button opens the rest
 - Sexual health guide and molecular atlas, which restate the `sexual_health` claims
 - Privacy page, which states what the site measures and what it stores in the browser
 - Trials table and trial pages, which render `data/trials.json` and the linked `trials` claims

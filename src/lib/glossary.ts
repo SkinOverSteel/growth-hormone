@@ -19,6 +19,11 @@ export const adultPage={
   text:"Compare evidence on diagnosis, body composition, strength, long-term safety and side effects in adults given growth hormone.",
   keywords:"adult AGHD GHD deficiency hypopituitarism pituitary replacement safety risks side effects anti-aging antiaging bodybuilding muscle strength fat loss quality of life mortality cancer diabetes bone fracture heart stimulation test macimorelin",
 };
+export const undiagnosedPage={
+  title:"Growth hormone without a diagnosis",url:"/without-diagnosis",
+  text:"Compare evidence on growth hormone, MK-677 and peptides used for aging, muscle or sport, including harms and US law.",
+  keywords:"HGH anti-aging antiaging longevity bodybuilding muscle strength athlete sport doping performance secretagogue peptide peptides MK-677 ibutamoren CJC-1295 ipamorelin sermorelin tesamorelin legal law side effects risks healthy adults",
+};
 
 const entries=[
   ["ALS","Acid-labile subunit","axis-ternary","/molecule/igfbp"],

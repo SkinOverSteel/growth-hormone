@@ -1,4 +1,4 @@
-import { adultPage, childhoodPage, glossaryPage, healthPage, terms } from "../lib/glossary";
+import { adultPage, childhoodPage, glossaryPage, healthPage, terms, undiagnosedPage } from "../lib/glossary";
 import { hub, functionAtlas } from "../lib/discovery";
 import { axisPage } from "../lib/atlas";
 import { regionsOfAxis } from "../lib/axis";
@@ -18,6 +18,7 @@ export const GET: APIRoute = () => {
     { ...functionAtlas, type:"Science" },
     { ...adultPage, type:"Science" },
     { ...childhoodPage, type:"Science" },
+    { ...undiagnosedPage, type:"Science" },
     { ...healthPage, type:"Science" },
     { ...hub, type: "Science", keywords: "discover directory guided paths explorers" },
     {type:'History',title:'The Unpublished Files',url:'/archive/unpublished-files',text:'Missing results, journal articles, PubMed and sponsor disclosures.'},

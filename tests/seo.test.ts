@@ -49,6 +49,7 @@ describe("primary navigation", () => {
       "/trials",
       "/adult-treatment",
       "/childhood-treatment",
+      "/without-diagnosis",
       "/sexual-health",
       "/calculators",
     ]);
