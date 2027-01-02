@@ -64,7 +64,7 @@ it("shows every childhood height and safety claim in the guide, with limits",()=
   const expected=claims.filter(c=>c.sources.some(s=>sources.includes(s))
     ||/^(ghd-children|somatrogon-children|sga|prader-willi|somapacitan-sga)-/.test(c.id)
     ||labelWarnings.includes(c.id));
-  expect(expected.length).toBe(43);
+  expect(expected.length).toBe(45);
   for(const claim of expected) expect(used,claim.id).toContain(claim.id);
   expect(text).not.toMatch(/pubmed|pmc\.ncbi|mg\/kg/);
 });

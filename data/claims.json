@@ -3304,7 +3304,7 @@
     "sources": [
       "masterson-prp-2023"
     ],
-    "limits": "Two injections one month apart, measured one month after the second. It did not test repair of an acute injury or enlargement. Based on the abstract."
+    "limits": "Two injections one month apart, measured one month after the second. It did not test repair of an acute injury or enlargement. Meaningful improvement was reported by 14 of 24 men given platelet-rich plasma and 15 of 28 given placebo. Nine men had no one-month result. Men could keep taking PDE5 inhibitors."
   },
   {
     "id": "erection-nitric-oxide-release",
@@ -3408,7 +3408,7 @@
       "height-trial-2021",
       "label-skytrofa"
     ],
-    "limits": "Previously untreated, prepubertal children; open-label; no untreated group. Difference 0.9 cm per year (95% CI 0.2 to 1.5). The registry lists 162 enrolled; 161 were treated. One-year growth rate, not adult height. Trial paper read as an abstract.",
+    "limits": "Previously untreated, prepubertal children; open-label; no untreated group. Difference 0.9 cm per year (95% CI 0.2 to 1.5). The registry lists 162 enrolled; 161 were treated. One-year growth rate, not adult height. Sponsored by the maker, Ascendis Pharma.",
     "trial_id": "nct-02781727"
   },
   {
@@ -3431,7 +3431,7 @@
       "real4-trial-2022",
       "label-sogroya"
     ],
-    "limits": "Previously untreated, prepubertal children; open-label; no untreated group. Difference −0.5 cm per year (95% CI −1.1 to 0.2). Noninferior means not worse by more than a preset margin. One-year growth rate, not adult height. Trial paper read as an abstract.",
+    "limits": "Previously untreated, prepubertal children; open-label; no untreated group. Difference −0.5 cm per year (95% CI −1.1 to 0.2). Noninferior means not worse by more than a preset margin, here 1.8 cm per year. One-year growth rate, not adult height. Funded by the maker, Novo Nordisk.",
     "trial_id": "nct-03811535"
   },
   {
@@ -3453,7 +3453,7 @@
       "belgian-first-year-response-2019",
       "belgian-two-year-response-2021"
     ],
-    "limits": "Prepubertal children treated for at least four years; 129 and 110 children from the same registry, so the groups may overlap. Two-year response did not meaningfully improve prediction. Based on the abstracts."
+    "limits": "Prepubertal children treated for at least four years; 129 and 110 children in overlapping groups from the same registry. In the first study, the usual cutoff missed 40% of children who went on to have a poor outcome. Two-year response did not meaningfully improve prediction."
   },
   {
     "id": "childhood-gh-mortality-low-risk",
@@ -3508,12 +3508,12 @@
   {
     "id": "childhood-gh-cancer-no-prior-disease",
     "topic": "products",
-    "statement": "A European cohort of 23,984 people treated with growth hormone in childhood found no clear increase in cancer risk among those with growth failure and no other major disease.",
+    "statement": "In a European cohort of people treated with growth hormone in childhood, overall cancer rates were not raised in those with growth failure and no other major disease.",
     "tier": "clinical",
     "sources": [
       "saghe-cancer-2017"
     ],
-    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Cancer risk was not related to treatment duration or cumulative dose. Based on the abstract."
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. New cancers: standardized incidence ratio 1.0 (95% CI 0.6 to 1.4), from 23 cases. Cancer deaths: ratio 0.8 (95% CI 0.4 to 1.6), from 8. New cancers were analyzed in 10,406 people of all diagnoses, deaths in 23,984. Average age at the end of follow-up was under 30, so cancers of later life could not be assessed."
   },
   {
     "id": "childhood-gh-cancer-bone-bladder",
@@ -3523,7 +3523,27 @@
     "sources": [
       "saghe-cancer-2017"
     ],
-    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. The authors say these findings need further investigation. Based on the abstract."
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Standardized incidence ratio 2.8 for bone (95% CI 1.1 to 7.5) and 16.3 for bladder (95% CI 5.2 to 50.4), from only 4 and 3 cases. The excess was significant in people with other underlying diseases, not in those with growth failure alone. The authors say these findings need further investigation."
+  },
+  {
+    "id": "childhood-gh-cancer-duration-trend",
+    "topic": "products",
+    "statement": "In the European cancer cohort, new cancers became more frequent with longer treatment and longer follow-up among people with growth failure and no other major disease.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-cancer-2017"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. Based on 23 cases; P = .02 for each trend. There was no significant trend with daily dose or total dose, or for cancer deaths. The authors call these findings inconsistent."
+  },
+  {
+    "id": "childhood-gh-hodgkin-trend",
+    "topic": "products",
+    "statement": "In the European cancer cohort, Hodgkin lymphoma became more frequent with longer follow-up after childhood growth hormone treatment.",
+    "tier": "clinical",
+    "sources": [
+      "saghe-cancer-2017"
+    ],
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. P = .001, from 8 cases. The overall number of cases was not significantly raised, and there was no trend with dose."
   },
   {
     "id": "childhood-gh-prior-cancer-dose",
@@ -3533,7 +3553,7 @@
     "sources": [
       "saghe-cancer-2017"
     ],
-    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. The authors describe the trend as unexplained. Based on the abstract."
+    "limits": "Observational cohort compared with general population rates; it cannot prove or rule out cause. The trend was strong (P < .001), but deaths did not rise with total dose or treatment length, and new cancers did not rise with daily dose. The authors call the interpretation uncertain."
   },
   {
     "id": "childhood-cancer-survivors-gh-second-neoplasm",
@@ -3645,7 +3665,7 @@
     "sources": [
       "turner-placebo-trial-2011"
     ],
-    "limits": "Some girls in both the growth hormone and placebo groups also took low-dose estrogen in childhood. Funded by the US National Institutes of Health and Eli Lilly, which makes Humatrope. Based on the abstract."
+    "limits": "Adult height was measured in 91 of 149 girls (61%); an analysis of all girls gave a similar result. Some girls in both the growth hormone and placebo groups also took low-dose estrogen in childhood. Funded by the US National Institutes of Health and Eli Lilly, which makes Humatrope."
   },
   {
     "id": "turner-treated-height-below-average",
@@ -3655,7 +3675,7 @@
     "sources": [
       "turner-cochrane-2007"
     ],
-    "limits": "Only one trial in the review, with 104 women, reported final height. The review predates the 2011 placebo-controlled trial. Based on the abstract."
+    "limits": "Only one of four trials in the review reported final height: 148 cm in 61 treated women and 141 cm in 43 untreated women. The review predates the 2011 placebo-controlled trial."
   },
   {
     "id": "turner-psychosocial-functioning",
@@ -3697,7 +3717,7 @@
     "sources": [
       "iss-cochrane-2007"
     ],
-    "limits": "Ten randomized trials, of which two reported adult or near-adult height. Based on the abstract."
+    "limits": "Ten randomized trials, of which two reported adult or near-adult height. Treated children were 7.5 cm taller in one, which reported girls only, and 3.7 cm taller in the other."
   },
   {
     "id": "iss-psychological-adaptation",
@@ -3867,7 +3887,7 @@
     "sources": [
       "foresight-trial-2026"
     ],
-    "limits": "259 adults were treated across three groups; the registry lists 264 enrolled. P < .001; the abstract gives no confidence interval. A body composition measure, not a health event. Authors included employees of the maker, Ascendis Pharma. A 2026 correction changed baseline patient counts. Based on the abstract.",
+    "limits": "259 adults were treated across three groups; the registry lists 264 enrolled. 95% CI 1.1 to 2.9. The trial made no formal comparison with daily growth hormone. A body composition measure, not a health event. Funded by the maker, Ascendis Pharma. A 2026 correction changed baseline patient counts.",
     "trial_id": "nct-04615273"
   },
   {
@@ -3969,7 +3989,7 @@
     "sources": [
       "kims-full-cohort-2022"
     ],
-    "limits": "Observational; it cannot prove or rule out cause. Standardized incidence ratio 0.92 (95% CI 0.83 to 1.01), in people with no earlier cancer. Mean follow-up 5.3 years; the authors say slow-growing tumors may need longer. Mostly adults, with some adolescents. Sponsored by Pfizer, with no untreated group."
+    "limits": "Observational; it cannot prove or rule out cause. Standardized incidence ratio 0.92 (95% CI 0.83 to 1.01), in people with no earlier cancer. The ratio was raised in some younger groups, including 2.25 (95% CI 1.08 to 4.13) in those who joined at age 15 to 24. Mean follow-up 5.3 years; the authors say slow-growing tumors may need longer. Mostly adults, with some adolescents. Sponsored by Pfizer, with no untreated group."
   },
   {
     "id": "adult-gh-diabetes-incidence",
